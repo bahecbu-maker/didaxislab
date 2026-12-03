@@ -78,6 +78,7 @@
   a{color:var(--navy);text-decoration:none;}
   h1,h2,h3{letter-spacing:-.02em;color:var(--navy);}
   section{scroll-margin-top:78px;}
+  [hidden]{display:none !important;}
 
   /* ── Barra superior (unificada con portada, recursos y juegos) ── */
   .topbar{border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);
@@ -194,12 +195,45 @@
   .cta h2{font-size:22px;font-weight:800;}
   .cta p{font-size:15px;color:var(--muted);margin-top:6px;max-width:54ch;}
   .cta-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;
-    padding:12px 20px;border-radius:11px;min-height:44px;transition:.18s;
-    color:#fff;background:var(--navy);white-space:nowrap;}
-  .btn:hover{background:var(--navy-dark);color:#fff;transform:translateY(-1px);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;
+    font-size:15px;font-weight:700;padding:12px 20px;border-radius:11px;min-height:44px;border:0;
+    cursor:pointer;transition:.18s;color:#fff;background:var(--navy);white-space:nowrap;}
+  .btn:hover:not(:disabled){background:var(--navy-dark);color:#fff;transform:translateY(-1px);}
+  .btn:disabled{opacity:.62;cursor:wait;}
   .btn-sec{color:var(--navy);background:var(--panel);border:1px solid #BFE6EE;}
-  .btn-sec:hover{background:#fff;border-color:var(--cyan);color:var(--cyan-deep);}
+  .btn-sec:hover:not(:disabled){background:#fff;border-color:var(--cyan);color:var(--cyan-deep);}
+
+  /* ── Ventana emergente de contacto (mismo lenguaje que #dlg-incrustar) ── */
+  #dlg-contacto{position:fixed;margin:auto;width:min(540px,92vw);max-height:92vh;overflow-y:auto;
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 28px 24px;
+    box-shadow:var(--shadow-lg);color:var(--ink);background:var(--panel);}
+  #dlg-contacto::backdrop{background:rgba(15,28,63,.44);backdrop-filter:blur(3px);}
+  .dlg-cerrar-x{position:absolute;top:14px;right:14px;}
+  .dlg-cerrar-x button{cursor:pointer;border:0;background:transparent;color:var(--muted);
+    font-size:17px;line-height:1;padding:7px 8px;border-radius:8px;}
+  .dlg-cerrar-x button:hover{color:var(--navy);background:#EEF2F7;}
+  #dlg-contacto h3{font-size:21px;font-weight:800;padding-right:32px;}
+  .dlg-intro{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5;}
+
+  .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+  .f-row{margin-top:12px;}
+  .f-lbl{display:block;margin-bottom:5px;font-size:11.5px;font-weight:700;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+  .f-in{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);
+    background:#F7F9FC;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;transition:border-color .15s,background .15s;}
+  .f-in:focus{outline:none;border-color:var(--cyan);background:#fff;
+    box-shadow:0 0 0 3px rgba(11,192,216,.16);}
+  textarea.f-in{resize:vertical;min-height:112px;line-height:1.5;}
+  .f-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
+
+  .f-estado{margin-top:14px;padding:10px 13px;border-radius:10px;font-size:13.5px;font-weight:600;
+    line-height:1.45;}
+  .f-estado.ok{background:#E3F8EE;border:1px solid #8FD9B6;color:#12613F;}
+  .f-estado.err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;}
+
+  .dlg-acciones{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap;}
+  .dlg-acciones form{display:contents;}
 
   /* ── Footer completo (unificado con portada, recursos y juegos) ── */
   footer{border-top:1px solid var(--line);background:var(--panel);}
@@ -237,6 +271,11 @@
     .wrap{padding:40px 18px;}
     .teach{grid-template-columns:1fr;}
     .cta{grid-template-columns:1fr;padding:22px 20px;}
+  }
+  @media (max-width:560px){
+    #dlg-contacto{padding:24px 20px 20px;}
+    .f-grid{grid-template-columns:1fr;}
+    .dlg-acciones .btn{flex:1 1 130px;}
   }
   @media (max-width:480px){
     .cta-actions .btn{flex:1 1 100%;}
@@ -295,9 +334,9 @@
           <a class="idlink" href="https://www.linkedin.com/in/hectorbanquez" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg>
             LinkedIn</a>
-          <a class="idlink" href="mailto:bahecbu@gmail.com">
+          <button class="idlink" type="button" id="btnAbrirContacto" aria-haspopup="dialog" aria-controls="dlg-contacto">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Escribir</a>
+            Escribir</button>
         </div>
       </div>
     </div>
@@ -591,6 +630,46 @@
     </div>
   </section>
 
+  <!-- ================= VENTANA EMERGENTE DE CONTACTO ================= -->
+  <dialog id="dlg-contacto" aria-labelledby="dlg-contacto-tit">
+    <form method="dialog" class="dlg-cerrar-x"><button aria-label="Cerrar">✕</button></form>
+    <h3 id="dlg-contacto-tit">Escribir al autor</h3>
+    <p class="dlg-intro">Envíame un mensaje sobre los laboratorios, los juegos, adaptaciones en tu colegio o colaboraciones académicas. Te responderé al correo que indiques.</p>
+
+    <form id="form-contacto" novalidate>
+      <!-- Campo trampa antispam (honeypot) -->
+      <input class="f-hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="f-grid">
+        <div>
+          <label class="f-lbl" for="c-nombre">Nombre</label>
+          <input class="f-in" id="c-nombre" name="nombre" type="text" maxlength="120" required autocomplete="name" placeholder="Tu nombre">
+        </div>
+        <div>
+          <label class="f-lbl" for="c-correo">Tu correo</label>
+          <input class="f-in" id="c-correo" name="correo" type="email" maxlength="160" required autocomplete="email" placeholder="nombre@ejemplo.com">
+        </div>
+      </div>
+
+      <div class="f-row">
+        <label class="f-lbl" for="c-asunto">Asunto</label>
+        <input class="f-in" id="c-asunto" name="asunto" type="text" maxlength="160" required placeholder="Ej. Uso de Rumbo Cartesiano en grado 7.º">
+      </div>
+
+      <div class="f-row">
+        <label class="f-lbl" for="c-mensaje">Mensaje</label>
+        <textarea class="f-in" id="c-mensaje" name="mensaje" rows="4" maxlength="4000" required placeholder="Cuéntame en qué te puedo ayudar o cómo resultó el recurso en clase…"></textarea>
+      </div>
+
+      <div class="f-estado" id="c-estado" role="status" aria-live="polite" hidden></div>
+
+      <div class="dlg-acciones">
+        <button type="submit" id="c-enviar" class="btn">Enviar mensaje</button>
+        <button type="button" id="c-cerrar" class="btn btn-sec">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
   <!-- ================= FOOTER UNIFICADO ================= -->
   <footer>
     <div class="foot-inner">
@@ -644,6 +723,97 @@
       </div>
     </div>
   </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbycxVOtaoeGryBeOXFzafsw1-MB9PJ3ZomhA74Q--ipfRqoPZvi1yjooXx1_9_Q6FLb/exec";
+
+  var dlg = document.getElementById("dlg-contacto");
+  var btnAbrir = document.getElementById("btnAbrirContacto");
+  var btnCerrar = document.getElementById("c-cerrar");
+  var form = document.getElementById("form-contacto");
+  var btnEnviar = document.getElementById("c-enviar");
+  var estado = document.getElementById("c-estado");
+  if (!dlg || !form) { return; }
+
+  function mostrarEstado(texto, tipo) {
+    estado.textContent = texto;
+    estado.className = "f-estado " + tipo;
+    estado.hidden = false;
+  }
+
+  function limpiarEstado() {
+    estado.hidden = true;
+    estado.textContent = "";
+    estado.className = "f-estado";
+  }
+
+  function abrirModal() {
+    limpiarEstado();
+    dlg.showModal();
+    var primero = document.getElementById("c-nombre");
+    if (primero) { primero.focus(); }
+  }
+
+  if (btnAbrir) { btnAbrir.addEventListener("click", abrirModal); }
+  if (btnCerrar) { btnCerrar.addEventListener("click", function () { dlg.close(); }); }
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) { dlg.close(); } });
+
+  if (location.hash === "#escribir") { abrirModal(); }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    limpiarEstado();
+
+    var datos = {
+      nombre:  form.nombre.value.trim(),
+      correo:  form.correo.value.trim(),
+      asunto:  form.asunto.value.trim(),
+      mensaje: form.mensaje.value.trim(),
+      empresa: form.empresa.value.trim()
+    };
+
+    if (!datos.nombre || !datos.correo || !datos.asunto || !datos.mensaje) {
+      mostrarEstado("Completa todos los campos antes de enviar.", "err");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) {
+      mostrarEstado("Escribe una dirección de correo válida para poder responderte.", "err");
+      form.correo.focus();
+      return;
+    }
+
+    btnEnviar.disabled = true;
+    btnEnviar.textContent = "Enviando…";
+
+    try {
+      /* Se envía como text/plain para evitar preflight CORS en Google Apps Script;
+         el script lee el JSON directamente desde e.postData.contents. */
+      var res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(datos),
+        redirect: "follow"
+      });
+
+      var json = await res.json();
+      if (json && json.ok) {
+        form.reset();
+        mostrarEstado("Mensaje enviado. Gracias por escribir, te responderé pronto al correo indicado.", "ok");
+      } else {
+        mostrarEstado((json && json.error) || "No se pudo enviar el mensaje. Inténtalo de nuevo.", "err");
+      }
+    } catch (err) {
+      mostrarEstado("No hubo conexión con el servicio de envío. Verifica tu red e inténtalo de nuevo.", "err");
+    } finally {
+      btnEnviar.disabled = false;
+      btnEnviar.textContent = "Enviar mensaje";
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
