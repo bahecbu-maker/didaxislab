@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#05050a">
     <title>Guardianes del Cero · Didaxis Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'">
+<meta name="description" content="Juego de defensa de torres de 30 oleadas con números enteros, ley de signos, potencias y jerarquía de operaciones, guía integrada e informe de sesión descargable en CSV.">
+<link rel="canonical" href="https://didaxislab.com/juegos/guardianes-del-cero">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Didaxis Lab">
 <meta property="og:locale" content="es_CO">
@@ -875,7 +878,7 @@
     --pt-marca-col:rgba(140,214,240,.66);
     --pt-titulo:linear-gradient(180deg,#ffffff 0%,#e8fbff 46%,#5fc9ee 100%);
     --pt-texto:rgba(226,240,250,.82); --pt-texto-2:rgba(226,240,250,.78);
-    --pt-tenue:rgba(200,222,238,.36);
+    --pt-tenue:rgba(200,222,238,.72);
     --pt-borde:rgba(76,201,240,.22);
     --pt-btn:linear-gradient(180deg,#63d6f7,#2196c4); --pt-btn-txt:#04222f;
     --pt-mota:#a8e8ff; --pt-mota-halo:rgba(76,201,240,.75);
@@ -1043,6 +1046,56 @@
   #game-container.pre-game #hud-top, #game-container.pre-game #board-wrap,
   #game-container.pre-game #bottom-dock { visibility: hidden; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "LearningResource"
+  ],
+  "@id": "https://didaxislab.com/juegos/guardianes-del-cero#juego",
+  "name": "Guardianes del Cero",
+  "description": "Juego de defensa de torres de 30 oleadas con números enteros, ley de signos, potencias y jerarquía de operaciones, guía integrada e informe de sesión descargable en CSV.",
+  "url": "https://didaxislab.com/juegos/guardianes-del-cero",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24798572",
+    "url": "https://doi.org/10.5281/zenodo.24798572"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.24798572",
+  "image": "https://didaxislab.com/og/og-guardianes-del-cero.png",
+  "inLanguage": "es-CO",
+  "learningResourceType": "Juego educativo",
+  "educationalUse": [
+    "practice",
+    "assessment"
+  ],
+  "interactivityType": "active",
+  "educationalLevel": "Grado 7.º en adelante",
+  "typicalAgeRange": "12-17",
+  "teaches": "Opuesto aditivo, suma y resta de números enteros, ley de los signos, potencias y jerarquía de operaciones.",
+  "genre": "Defensa de torres",
+  "gamePlatform": "Navegador web",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Cualquiera con un navegador actual",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "creator": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "publisher": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "isPartOf": {
+    "@id": "https://didaxislab.com/juegos/#lista"
+  }
+}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1093,7 +1146,7 @@
             </div>
             <button type="button" id="btn-pause" class="ctrl-btn" title="Pausa (tecla P)" aria-label="Pausa">⏸</button>
             <button type="button" id="btn-mute" class="ctrl-btn" title="Silenciar (tecla M)" aria-label="Silenciar">🔊</button>
-            <button type="button" id="btn-guide" class="ctrl-btn" title="Cómo se juega y ley de signos" aria-label="Ayuda: cómo se juega y ley de signos" onclick="openGuide('signos')">?</button>
+            <button type="button" id="btn-guide" class="ctrl-btn" title="Cómo se juega y ley de signos" aria-label="Ayuda: cómo se juega y ley de signos" data-on-click="h1">?</button>
             <button type="button" id="btn-fullscreen" class="ctrl-btn" title="Pantalla completa" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></button>
         </div>
     </header>
@@ -1216,12 +1269,12 @@
             </div>
   
             <div class="pt-botones">
-              <button class="pt-btn" onclick="startGame()">Iniciar defensa</button>
+              <button class="pt-btn" data-on-click="h2">Iniciar defensa</button>
             </div>
   
             <div class="pt-secundarios">
-              <button class="pt-btn ghost" onclick="openGuide('jugar')">📖 Cómo se juega</button>
-              <button class="pt-btn ghost" onclick="openGuide('signos')">± Ley de signos</button>
+              <button class="pt-btn ghost" data-on-click="h3">📖 Cómo se juega</button>
+              <button class="pt-btn ghost" data-on-click="h4">± Ley de signos</button>
               <button class="pt-btn ghost" id="btn-fullscreen-start">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                 Pantalla completa
@@ -1230,7 +1283,7 @@
   
             <div class="pt-pie">www.didaxislab.com</div>
             <p class="pt-creditos">Escenario y personajes dibujados con código · Tipografía Exo 2 bajo
-            SIL Open Font License 1.1 · Recurso educativo de Didaxis Lab bajo licencia CC BY 4.0 ·
+            SIL Open Font License 1.1 · Guardianes del Cero · Didaxis Lab · Héctor Banquez Buendía · CC BY 4.0 ·
             Funciona sin conexión.</p>
           </div>
           
@@ -1257,7 +1310,7 @@
             <textarea id="report-fallback" readonly></textarea>
         </div>
 
-        <button class="play-btn" onclick="location.reload()">REINTENTAR</button>
+        <button class="play-btn" data-on-click="h5">REINTENTAR</button>
         <a class="brand-result" href="https://didaxislab.com" target="_blank" rel="noopener">
             <span class="brand-chip"><svg viewBox="0 0 100 100"><g><line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/><line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/><circle cx="20" cy="20" r="15" fill="#0BC0D8"/><circle cx="80" cy="20" r="15" fill="#0BC0D8"/><circle cx="80" cy="80" r="15" fill="#0BC0D8"/><circle cx="20" cy="80" r="15" fill="#0BC0D8"/></g></svg></span>
             <span>Más juegos y simuladores en <b>www.didaxislab.com</b></span>
@@ -1270,7 +1323,7 @@
         <div class="pause-box glass-panel">
             <h2>PAUSA</h2>
             <p>El juego está en pausa.</p>
-            <button class="play-btn" onclick="game.togglePause()">REANUDAR</button>
+            <button class="play-btn" data-on-click="h6">REANUDAR</button>
         </div>
     </div>
 
@@ -1282,7 +1335,7 @@
                     <button class="guide-tab active" data-tab="jugar">Cómo se juega</button>
                     <button class="guide-tab" data-tab="signos">Ley de signos</button>
                 </div>
-                <button class="guide-close" onclick="closeGuide()" aria-label="Cerrar guía">✕</button>
+                <button class="guide-close" data-on-click="h7" aria-label="Cerrar guía">✕</button>
             </div>
 
             <div class="guide-body" id="guide-jugar">
@@ -1348,6 +1401,19 @@
 </div>
 
 <script>
+/* Sin manejadores en línea (Marco de calidad v2.1): el código de cada antiguo atributo on* se
+   enlaza aquí, antes que cualquier otro listener, con el mismo `this` y el mismo `event`. */
+const INLINE_HANDLERS = {
+  h1: function (event) { openGuide('signos') },
+  h2: function (event) { startGame() },
+  h3: function (event) { openGuide('jugar') },
+  h4: function (event) { openGuide('signos') },
+  h5: function (event) { location.reload() },
+  h6: function (event) { game.togglePause() },
+  h7: function (event) { closeGuide() }
+};
+document.querySelectorAll('[data-on-click]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-click')]; if (fn) el.addEventListener('click', fn); });
+
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
 // El tablero se diseña en horizontal (1920×1080). En pantallas altas se usa su
 // versión transpuesta (1080×1920): el mismo recorrido, las mismas distancias y

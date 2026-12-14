@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La senda del arquero — Didaxis Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'">
+<link rel="canonical" href="https://didaxislab.com/juegos/senda-del-arquero">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Didaxis Lab">
 <meta property="og:locale" content="es_CO">
@@ -56,7 +58,7 @@
     font-size:19px;font-weight:900;padding:17px 40px;border:0;border-radius:14px;cursor:pointer;
     box-shadow:0 6px 0 #B9761A,0 14px 34px rgba(240,163,42,.34);transition:transform .12s,filter .12s;}
   .btn-grande:hover{filter:brightness(1.07);} .btn-grande:active{transform:translateY(2px);box-shadow:0 4px 0 #B9761A;}
-  .portada .pie{margin-top:30px;font-size:12.5px;color:#64739A;}
+  .portada .pie{margin-top:30px;font-size:12.5px;color:#7A88AE;}
   .portada .pie a{color:#8795BA;}
 
   /* ===================== MAPA ===================== */
@@ -300,6 +302,56 @@
   [hidden]{display:none !important;}
   @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "LearningResource"
+  ],
+  "@id": "https://didaxislab.com/juegos/senda-del-arquero#juego",
+  "name": "La senda del arquero",
+  "description": "20 niveles en 4 actos de tiro con arco donde la flecha sigue una función cuadrática en forma de vértice, factorizada y general, con traductor algebraico en vivo e historial de tiros.",
+  "url": "https://didaxislab.com/juegos/senda-del-arquero",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24797031",
+    "url": "https://doi.org/10.5281/zenodo.24797031"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.24797031",
+  "image": "https://didaxislab.com/og/og-senda-del-arquero.png",
+  "inLanguage": "es-CO",
+  "learningResourceType": "Juego educativo",
+  "educationalUse": [
+    "practice",
+    "assessment"
+  ],
+  "interactivityType": "active",
+  "educationalLevel": "Grados 8.º y 9.º",
+  "typicalAgeRange": "13-15",
+  "teaches": "Función cuadrática en forma de vértice, factorizada y general; lectura de parámetros en la gráfica.",
+  "genre": "Rompecabezas",
+  "gamePlatform": "Navegador web",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Cualquiera con un navegador actual",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "creator": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "publisher": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "isPartOf": {
+    "@id": "https://didaxislab.com/juegos/#lista"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -326,7 +378,7 @@
     <button class="btn-grande" id="btnEmpezar" style="margin-top:0;">Empezar la senda</button>
     <button class="btn-sec" id="btnSeguirPartida" hidden>Seguir donde lo dejé</button>
   </div>
-  <p class="pie">20 niveles · 4 actos · funciona sin conexión<br>Didaxis Lab · CC BY 4.0</p>
+  <p class="pie">20 niveles · 4 actos · funciona sin conexión<br>Didaxis Lab · La senda del arquero · Héctor Banquez Buendía · CC BY 4.0</p>
 </section>
 
 <!-- ===================== MAPA ===================== -->
@@ -1475,7 +1527,7 @@ function refrescar(){
     ? '<b style="color:var(--oro)">' + estrellas[nivel] + ' ★</b> conseguidas'
     : '<span style="color:var(--gris)">sin resolver</span>';
   const pista = document.getElementById('pista');
-  if (disparosNivel >= 2 && estrellas[nivel] === 0){ pista.hidden = false; pista.textContent = '💡 ' + n.pista; }
+  if (disparosNivel >= 2 && estrellas[nivel] === 0){ pista.hidden = false; pista.textContent = 'Pista: ' + n.pista; }
   else pista.hidden = true;
 }
 function cargarNivel(i){

@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 <title>Guardianes del Claro — Defensa Numérica</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'">
+<meta name="description" content="Identificación de patrones y evaluación de funciones lineales, cuadráticas y exponenciales para defender la aldea noche a noche.">
+<link rel="canonical" href="https://didaxislab.com/juegos/guardianes-del-claro">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Didaxis Lab">
 <meta property="og:locale" content="es_CO">
@@ -237,7 +240,7 @@
     color:var(--parch);font-weight:400;box-shadow:none}
   .pt-btn.ghost:hover{border-color:var(--gold);background:rgba(224,178,86,.13)}
   .pt-pie{margin-top:22px;font-size:10.5px;letter-spacing:.16em;
-    color:rgba(233,220,194,.32);animation:ptSube .8s 1.4s both}
+    color:rgba(233,220,194,.78);animation:ptSube .8s 1.4s both}
 
   /* Luciérnagas: puntos que suben en diagonal y parpadean */
   .pt-luz{position:absolute;width:4px;height:4px;border-radius:50%;
@@ -739,6 +742,56 @@
   #reflectionText{width:100%;margin:12px 0;border:1px solid #98824f;padding:12px;background:#141e22;color:#fff1cd;border-radius:8px;font:16px Rubik,sans-serif}
   @media(max-width:520px){#siegeForm .siege-grid{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "LearningResource"
+  ],
+  "@id": "https://didaxislab.com/juegos/guardianes-del-claro#juego",
+  "name": "Guardianes del Claro",
+  "description": "Identificación de patrones y evaluación de funciones lineales, cuadráticas y exponenciales para defender la aldea noche a noche.",
+  "url": "https://didaxislab.com/juegos/guardianes-del-claro",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24795635",
+    "url": "https://doi.org/10.5281/zenodo.24795635"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.24795635",
+  "image": "https://didaxislab.com/og/og-guardianes-del-claro.png",
+  "inLanguage": "es-CO",
+  "learningResourceType": "Juego educativo",
+  "educationalUse": [
+    "practice",
+    "assessment"
+  ],
+  "interactivityType": "active",
+  "educationalLevel": "Grados 9.º a 11.º",
+  "typicalAgeRange": "14-17",
+  "teaches": "Evaluación de funciones lineales, cuadráticas y exponenciales; comparación de tasas de crecimiento.",
+  "genre": "Estrategia",
+  "gamePlatform": "Navegador web",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Cualquiera con un navegador actual",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "creator": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "publisher": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "isPartOf": {
+    "@id": "https://didaxislab.com/juegos/#lista"
+  }
+}
+</script>
 </head>
 <body>
 <button id="fsBtn" title="Pantalla Completa">⛶</button>
@@ -797,7 +850,7 @@
     <button class="pt-btn" id="ptJugar">Comenzar la vigilia</button>
   </div>
   <label class="pace"><input type="checkbox" id="rapid"> Acortar transiciones entre noches</label>
-  <div class="pt-pie">Guardado al inicio de cada noche en este navegador</div>
+  <div class="pt-pie">Guardado al inicio de cada noche en este navegador<br>Didaxis Lab · Guardianes del Claro · Héctor Banquez Buendía · CC BY 4.0</div>
 </div>
 
 <span id="saveNote" role="status"></span>

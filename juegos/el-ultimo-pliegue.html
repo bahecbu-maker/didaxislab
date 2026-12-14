@@ -1,4 +1,6 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2528"><meta name="description" content="Acompaña a un zorro de papel por dieciocho retos de geometría. Pliega cubos, prismas y pirámides, orienta rampas y enciende los faroles de tres mundos."><title>El último pliegue · Didaxis Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'">
+<link rel="canonical" href="https://didaxislab.com/juegos/el-ultimo-pliegue">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Didaxis Lab">
 <meta property="og:locale" content="es_CO">
@@ -97,7 +99,58 @@ footer{padding:13px clamp(18px,5vw,84px);color:#bdc8bb;font-size:.78rem;border-t
  .stagePage{padding-block:7px}
  #workshop:not([hidden]){gap:5px 14px}
 }
-</style><body><div class="shell"><header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 100 100">
+</style><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "LearningResource"
+  ],
+  "@id": "https://didaxislab.com/juegos/el-ultimo-pliegue#juego",
+  "name": "El último pliegue",
+  "description": "18 retos en 3 mundos de geometría espacial con banco de trabajo interactivo para plegar desarrollos planos de cubos, prismas y pirámides y orientar rampas.",
+  "url": "https://didaxislab.com/juegos/el-ultimo-pliegue",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24796649",
+    "url": "https://doi.org/10.5281/zenodo.24796649"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.24796649",
+  "image": "https://didaxislab.com/og/og-el-ultimo-pliegue.png",
+  "inLanguage": "es-CO",
+  "learningResourceType": "Juego educativo",
+  "educationalUse": [
+    "practice",
+    "assessment"
+  ],
+  "interactivityType": "active",
+  "educationalLevel": "Grados 6.º a 9.º",
+  "typicalAgeRange": "11-15",
+  "teaches": "Desarrollos planos de cubos, prismas y pirámides; ángulos de plegado y orientación espacial.",
+  "genre": "Rompecabezas",
+  "gamePlatform": "Navegador web",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Cualquiera con un navegador actual",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "creator": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "publisher": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "isPartOf": {
+    "@id": "https://didaxislab.com/juegos/#lista"
+  },
+  "version": "2.1"
+}
+</script>
+<body><div class="shell"><header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 100 100">
             <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
             <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
             <circle cx="20" cy="20" r="15" fill="#0BC0D8"/>
@@ -114,7 +167,7 @@ footer{padding:13px clamp(18px,5vw,84px);color:#bdc8bb;font-size:.78rem;border-t
 <ellipse cx="407" cy="279" rx="120" ry="21" fill="#071d20" opacity=".44" filter="url(#shadow)"/><g id="faces"></g><g id="edges"></g>
 <g id="fox" transform="translate(212 245) scale(.64)"><g id="foxArt"><ellipse cx="-15" cy="12" rx="65" ry="9" fill="#3e3528" opacity=".27"/><g id="tail"><path d="M-7 -30L-55 -12 -97 -34 -58 -39 -28 -50Z" fill="#d47634"/><path d="M-97 -34L-69 -38 -65 -24Z" fill="#f3dfb6"/><path d="M-56 -14L-28 -49 -40 -18Z" fill="#b45c2d"/></g><path id="hindPaw" d="M-40 -36L-38 8 -26 10 -21 -26Z" fill="#804525"/><path id="paw" d="M11 -37L23 6 36 8 28 -33Z" fill="#9e502a"/><path d="M-42 -39L13 -54 42 -45 12 -18 -28 -12Z" fill="#e78b41"/><path d="M-42 -39L13 -54 -22 -20Z" fill="#f2a35d"/><path d="M-28 -12L12 -18 25 -41Z" fill="#ba612f"/><path d="M13 -53L19 -86 33 -68 46 -87 52 -59 72 -55 54 -40 22 -34Z" fill="#e68a40"/><path d="M19 -86L24 -65 32 -68Z" fill="#8f4b37"/><path d="M46 -87L39 -67 48 -66Z" fill="#ae5432"/><path d="M22 -34L48 -54 68 -54 53 -40Z" fill="#f2d4a2"/><path d="M66 -57L74 -56 69 -51Z" fill="#342f29"/><circle cx="49" cy="-60" r="2.4" fill="#292c27"/></g></g></g></svg></div>
 <div class="rail"><div><h3 id="readout">Cara lateral</h3><p id="detail" role="status"></p></div><div class="actions"><button class="sub" id="a">A · Lateral</button><button class="sub" id="b">B · Tapa</button><button class="sub" id="fold">Doblar A</button><button class="sub" id="undo">Deshacer</button><button class="primary" id="test">Soltar al zorro →</button><button class="primary" hidden id="continueCube">Siguiente reto →</button><button class="sub" hidden id="again">Volver a jugar</button></div></div><div class="trailhead"><span class="hint">Arista seleccionada</span><button class="sub small" id="sound" aria-pressed="true">Sonido activado</button></div></section><section hidden id="workshop" class="stagePage"><div class="trailhead"><div><span class="eyebrow"><span id="place">Taller</span></span><h2 id="workTitle" tabindex="-1"></h2></div><button id="workHome" class="sub">← Mapa</button></div><p id="plan"></p><div class="scene bench"><svg id="model" viewBox="0 0 720 390" role="img" aria-label="Modelo tridimensional del desarrollo de papel"><defs><g id="workFox"><ellipse cx="-15" cy="12" rx="65" ry="9" fill="#3e3528" opacity=".27"/><g><path d="M-7 -30L-55 -12 -97 -34 -58 -39 -28 -50Z" fill="#d47634"/><path d="M-97 -34L-69 -38 -65 -24Z" fill="#f3dfb6"/><path d="M-56 -14L-28 -49 -40 -18Z" fill="#b45c2d"/></g><path d="M-40 -36L-38 8 -26 10 -21 -26Z" fill="#804525"/><path d="M11 -37L23 6 36 8 28 -33Z" fill="#9e502a"/><path d="M-42 -39L13 -54 42 -45 12 -18 -28 -12Z" fill="#e78b41"/><path d="M-42 -39L13 -54 -22 -20Z" fill="#f2a35d"/><path d="M-28 -12L12 -18 25 -41Z" fill="#ba612f"/><path d="M13 -53L19 -86 33 -68 46 -87 52 -59 72 -55 54 -40 22 -34Z" fill="#e68a40"/><path d="M19 -86L24 -65 32 -68Z" fill="#8f4b37"/><path d="M46 -87L39 -67 48 -66Z" fill="#ae5432"/><path d="M22 -34L48 -54 68 -54 53 -40Z" fill="#f2d4a2"/><path d="M66 -57L74 -56 69 -51Z" fill="#342f29"/><circle cx="49" cy="-60" r="2.4" fill="#292c27"/></g></defs><g id="mesh"></g></svg><span id="shopCount"></span><button class="sub" id="camera">Cámara · 0° ↻</button></div>
-<div class="workTools"><div id="foldInspector" hidden><label for="foldAngle" id="angleName">Ángulo de pliegue</label><input type="range" min="0" max="90" step="1" id="foldAngle" value="0"><span>Arrastra la cara hacia arriba para cerrar o hacia abajo para abrir. Suelta para observar.</span></div><p id="forestClue" hidden></p><div id="extraKit" class="benchControls"></div><div class="benchControls"><div id="paperPicker"><span>Plantilla</span> <button class="sub" id="net1">I</button> <button class="sub" id="net2">II</button></div><div class="chooseHinge"><span>Bisagra</span><div id="hinges"></div></div><div class="actions"><button class="sub" id="shopFold">Doblar</button><button class="sub" id="shopUndo">Deshacer</button><button class="sub" id="direction">Girar rampa 90°</button><button class="primary" id="check"></button><button class="primary" hidden id="shopNext">Siguiente reto →</button><button class="sub" hidden id="shopReplay">Volver a jugar</button></div></div><div class="benchControls" id="survey"></div><button hidden id="ledgeHint" class="sub">Pedir una pista</button></div><div class="workFeedback"><p id="reward" role="status" hidden></p><p id="routeHint" hidden></p><p id="shopStatus" role="status"></p></div></section><section id="atlas" class="stagePage" hidden><div class="trailhead"><div><span class="eyebrow">El último pliegue</span><h2 id="atlasTitle" tabindex="-1">Mapa de los faroles</h2></div><button id="returnCover" class="sub">← Portada</button></div><p>Completa cada reto para abrir el siguiente. Puedes repetir los faroles que ya encendiste.</p><p id="total"></p><div id="worlds"></div><button class="sub" id="clearBook">Reiniciar campaña</button><dialog id="clearDialog" class="guide" aria-labelledby="clearTitle"><h2 id="clearTitle">¿Reiniciar la campaña?</h2><p>Se borrarán el secreto del Bosque, los faroles y los mejores recorridos guardados en este navegador.</p><form method="dialog"><button class="primary" autofocus>Conservar progreso</button> <button class="sub" type="button" id="clearYes">Borrar progreso</button></form></dialog></section></main><footer><span>Didaxis Lab · Educación matemática</span><span class="phase">Versión 2.1</span></footer></div>
+<div class="workTools"><div id="foldInspector" hidden><label for="foldAngle" id="angleName">Ángulo de pliegue</label><input type="range" min="0" max="90" step="1" id="foldAngle" value="0"><span>Arrastra la cara hacia arriba para cerrar o hacia abajo para abrir. Suelta para observar.</span></div><p id="forestClue" hidden></p><div id="extraKit" class="benchControls"></div><div class="benchControls"><div id="paperPicker"><span>Plantilla</span> <button class="sub" id="net1">I</button> <button class="sub" id="net2">II</button></div><div class="chooseHinge"><span>Bisagra</span><div id="hinges"></div></div><div class="actions"><button class="sub" id="shopFold">Doblar</button><button class="sub" id="shopUndo">Deshacer</button><button class="sub" id="direction">Girar rampa 90°</button><button class="primary" id="check"></button><button class="primary" hidden id="shopNext">Siguiente reto →</button><button class="sub" hidden id="shopReplay">Volver a jugar</button></div></div><div class="benchControls" id="survey"></div><button hidden id="ledgeHint" class="sub">Pedir una pista</button></div><div class="workFeedback"><p id="reward" role="status" hidden></p><p id="routeHint" hidden></p><p id="shopStatus" role="status"></p></div></section><section id="atlas" class="stagePage" hidden><div class="trailhead"><div><span class="eyebrow">El último pliegue</span><h2 id="atlasTitle" tabindex="-1">Mapa de los faroles</h2></div><button id="returnCover" class="sub">← Portada</button></div><p>Completa cada reto para abrir el siguiente. Puedes repetir los faroles que ya encendiste.</p><p id="total"></p><div id="worlds"></div><button class="sub" id="clearBook">Reiniciar campaña</button><dialog id="clearDialog" class="guide" aria-labelledby="clearTitle"><h2 id="clearTitle">¿Reiniciar la campaña?</h2><p>Se borrarán el secreto del Bosque, los faroles y los mejores recorridos guardados en este navegador.</p><form method="dialog"><button class="primary" autofocus>Conservar progreso</button> <button class="sub" type="button" id="clearYes">Borrar progreso</button></form></dialog></section></main><footer><span>Didaxis Lab · El último pliegue · Héctor Banquez Buendía · CC BY 4.0</span><span class="phase">Versión 2.1</span></footer></div>
 <dialog class="guide" id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">Cómo jugar</h2><p>Levanta la cara lateral A y cierra la tapa B. Toca una arista para doblarla o arrástrala hacia arriba para cerrar y hacia abajo para abrir. Al soltar, la cara encaja en la posición más cercana.</p><p>En el taller, elige una cara por su letra y pulsa Doblar. El Cañón de tinta mantiene la vista fija para que sigas el cruce. En los demás talleres, la cámara cambia tu punto de vista; «Girar rampa» cambia la orientación de la pieza respecto a la salida. En las plantillas, E está unida a A.</p><p>Con teclado, usa Tab para elegir A o B y activa «Doblar» con Enter. Puedes deshacer y soltar al zorro en cualquier momento de la construcción.</p><form method="dialog"><button class="primary">Entendido</button></form></dialog>
 <script>const by=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 const angles=[0,0],history=[];
@@ -407,7 +460,7 @@ function populateMap(){
  const title=document.createElement('h3');title.textContent=name;section.append(title);
  worldLevels[w].forEach((i,j)=>{const l=levels[i],done=book[i]!==undefined;
  const available=canLaunch(i);
- const b=makeButton((done?'✦ ':available?'':'🔒 ')+(j+1)+'. '+l.title,()=>launch(i));
+ const b=makeButton((done?'✦ ':'')+(j+1)+'. '+l.title,()=>launch(i));if(!available&&!done){b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>');b.setAttribute('aria-label','Bloqueado: '+(j+1)+'. '+l.title)}
  b.disabled=!available;
  if(done){b.title='Mejor recorrido: '+book[i]+' pliegues';b.setAttribute('aria-label',l.title+' · completado · '+b.title);}
  else if(!available){b.title='Completa los retos anteriores para abrir este nivel';b.setAttribute('aria-label',l.title+' · bloqueado');}

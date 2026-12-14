@@ -65,7 +65,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "Rumbo Cartesiano",
-            "url": "https://didaxislab.com/juegos/rumbo-cartesiano.html",
+            "url": "https://didaxislab.com/juegos/rumbo-cartesiano",
             "identifier": "https://doi.org/10.5281/zenodo.24795021",
             "sameAs": "https://doi.org/10.5281/zenodo.24795021",
             "description": "21 misiones en 4 mundos para dominar el plano cartesiano, los cuatro cuadrantes, traslaciones por corrientes, simetría axial y deducción por sonar.",
@@ -83,7 +83,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "Guardianes del Claro",
-            "url": "https://didaxislab.com/juegos/guardianes-del-claro.html",
+            "url": "https://didaxislab.com/juegos/guardianes-del-claro",
             "identifier": "https://doi.org/10.5281/zenodo.24795635",
             "sameAs": "https://doi.org/10.5281/zenodo.24795635",
             "description": "Identificación de patrones y evaluación de funciones lineales, cuadráticas y exponenciales para defender la aldea noche a noche.",
@@ -101,7 +101,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "El último pliegue",
-            "url": "https://didaxislab.com/juegos/el-ultimo-pliegue.html",
+            "url": "https://didaxislab.com/juegos/el-ultimo-pliegue",
             "identifier": "https://doi.org/10.5281/zenodo.24796649",
             "sameAs": "https://doi.org/10.5281/zenodo.24796649",
             "description": "18 retos en 3 mundos de geometría espacial con banco de trabajo interactivo para plegar desarrollos planos de cubos, prismas y pirámides y orientar rampas.",
@@ -119,7 +119,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "La senda del arquero",
-            "url": "https://didaxislab.com/juegos/senda-del-arquero.html",
+            "url": "https://didaxislab.com/juegos/senda-del-arquero",
             "identifier": "https://doi.org/10.5281/zenodo.24797031",
             "sameAs": "https://doi.org/10.5281/zenodo.24797031",
             "description": "20 niveles en 4 actos de tiro con arco donde la flecha sigue una función cuadrática en forma de vértice, factorizada y general, con traductor algebraico en vivo e historial de tiros.",
@@ -137,7 +137,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "Guardianes del Cero",
-            "url": "https://didaxislab.com/juegos/guardianes-del-cero.html",
+            "url": "https://didaxislab.com/juegos/guardianes-del-cero",
             "identifier": "https://doi.org/10.5281/zenodo.24798572",
             "sameAs": "https://doi.org/10.5281/zenodo.24798572",
             "description": "Juego de defensa de torres de 30 oleadas con números enteros, ley de signos, potencias y jerarquía de operaciones, guía integrada e informe de sesión descargable en CSV.",
@@ -155,7 +155,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "Misión Número Secreto",
-            "url": "https://didaxislab.com/juegos/mision-numero-secreto.html",
+            "url": "https://didaxislab.com/juegos/mision-numero-secreto",
             "identifier": "https://doi.org/10.5281/zenodo.24796128",
             "sameAs": "https://doi.org/10.5281/zenodo.24796128",
             "description": "Campaña de 30 misiones en 6 sectores para trabajar propiedades numéricas, deducción en matriz de evidencias o tablero del 1 al 100 y argumentación matemática en cuatro pasos.",
@@ -306,6 +306,21 @@
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan-deep);background:var(--cyan-soft);}
   .btn-ghost svg{width:15px;height:15px;flex:0 0 auto;}
 
+  /* ── Puente a las cápsulas ── */
+  .bridge{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px;
+    background:linear-gradient(135deg,#15234A,#1B2A5A);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;}
+  .bridge:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .bridge-ico{flex:0 0 auto;width:54px;height:54px;border-radius:13px;background:rgba(11,192,216,.18);
+    display:flex;align-items:center;justify-content:center;color:#0BC0D8;}
+  .bridge-ico svg{width:28px;height:28px;}
+  .bridge-text{flex:1;min-width:240px;}
+  .bridge-text h2{color:#fff;font-size:21px;font-weight:800;}
+  .bridge-text p{color:rgba(226,236,248,.78);font-size:14.5px;margin-top:5px;}
+  .bridge-go{flex:0 0 auto;color:#fff;font-weight:700;font-size:15px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:10px;white-space:nowrap;}
+  .bridge:hover .bridge-go{background:rgba(11,192,216,.25);border-color:#0BC0D8;}
+
   /* ── Ventana con el código de incrustado ── */
   #dlg-incrustar{position:fixed;margin:auto;width:min(560px,92vw);border:1px solid var(--line);
     border-radius:var(--radius);padding:28px 28px 24px;box-shadow:var(--shadow-lg);
@@ -362,11 +377,14 @@
     .games-grid{grid-template-columns:1fr;gap:22px;}
     .game-body{padding:22px 22px 24px;}
   }
-  @media (max-width:760px){
+  /* Con «Cápsulas» el menú tiene siete enlaces: pasa a dos filas desde 900 px */
+  @media (max-width:900px){
     .topbar-inner{flex-wrap:wrap;gap:10px 0;padding:11px 18px 12px;}
     .nav{width:100%;gap:0 16px;flex-wrap:wrap;justify-content:space-between;}
     .nav a{font-size:14px;min-height:40px;display:inline-flex;align-items:center;}
     .nav .nav-cta{display:none;}
+  }
+  @media (max-width:760px){
     .page-head-inner{padding:38px 18px 34px;}
     .wrap{padding:26px 18px 40px;}
   }
@@ -403,6 +421,7 @@
     <nav class="nav" aria-label="Navegación principal">
       <a href="/recursos/">Recursos</a>
       <a href="/juegos/" aria-current="page">Juegos</a>
+      <a href="/capsulas/">Cápsulas</a>
       <a href="/#por-que">Por qué</a>
       <a href="/#fundamentacion">Fundamentación</a>
       <a href="/autor/">El autor</a>
@@ -477,6 +496,7 @@
             </dd>
           </div>
         </dl>
+        <p class="lab-pair">Antes del juego, en 4.º: la cápsula <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico? →</a></p>
         <div class="acciones">
           <a class="btn" href="rumbo-cartesiano.html">
             Jugar
@@ -718,6 +738,17 @@
     </article>
 
   </div>
+
+  <a class="bridge" href="/capsulas/">
+    <span class="bridge-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v4A2.5 2.5 0 0 1 13.5 12H8l-3.5 3v-3.2A2.5 2.5 0 0 1 3 9.5z"/><path d="M19 8.5h.5A1.5 1.5 0 0 1 21 10v4.5a1.5 1.5 0 0 1-1.5 1.5H19v3l-3.5-3h-4.5a1.5 1.5 0 0 1-1.5-1.5V15"/></svg>
+    </span>
+    <div class="bridge-text">
+      <h2>¿Y para cuarto, quinto y sexto?</h2>
+      <p>Cápsulas de unos 10 minutos: alguien dice algo que suena lógico y el estudiante lo pone a prueba, sin internet y con un diploma al final.</p>
+    </div>
+    <span class="bridge-go">Ver las cápsulas →</span>
+  </a>
 </main>
 
 <dialog id="dlg-incrustar" aria-labelledby="dlg-titulo">
@@ -774,7 +805,7 @@
         </svg>
         <span class="name">Didaxis Lab</span>
       </div>
-      <small>Simuladores y juegos interactivos de matemáticas, abiertos para toda el aula.</small>
+      <small>Simuladores, juegos y cápsulas de aprendizaje de matemáticas, abiertos para toda el aula.</small>
     </div>
     <div class="foot-links">
       <div class="foot-col">
@@ -795,6 +826,13 @@
         <a href="/juegos/senda-del-arquero.html">La senda del arquero</a>
         <a href="/juegos/guardianes-del-cero.html">Guardianes del Cero</a>
         <a href="/juegos/mision-numero-secreto.html">Misión Número Secreto</a>
+      </div>
+      <div class="foot-col">
+        <h4>Cápsulas</h4>
+        <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico?</a>
+        <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
+        <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo?</a>
+        <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
       </div>
       <div class="foot-col">
         <h4>Proyecto</h4>

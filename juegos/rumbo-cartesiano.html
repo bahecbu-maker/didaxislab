@@ -4,8 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#06161d" />
-<meta name="description" content="Rumbo Cartesiano — 20 misiones en 4 mundos para dominar el plano cartesiano, los 4 cuadrantes, sonar tipo buscaminas, corrientes de traslación y simetrías. Un juego de Didaxis Lab." />
+<meta name="description" content="Rumbo Cartesiano — 21 misiones en 4 mundos para dominar el plano cartesiano, los 4 cuadrantes, sonar tipo buscaminas, corrientes de traslación y simetrías. Un juego de Didaxis Lab." />
 <title>Rumbo Cartesiano · Didaxis Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'">
+<link rel="canonical" href="https://didaxislab.com/juegos/rumbo-cartesiano">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Didaxis Lab">
 <meta property="og:locale" content="es_CO">
@@ -687,7 +689,58 @@
   @media(prefers-reduced-motion:reduce){
     *{transition-duration:.01ms!important}
   }
+.splash-pie{margin:16px 0 0;font-size:12px;line-height:1.5;color:inherit;opacity:1;text-align:center}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "LearningResource"
+  ],
+  "@id": "https://didaxislab.com/juegos/rumbo-cartesiano#juego",
+  "name": "Rumbo Cartesiano",
+  "description": "21 misiones en 4 mundos para dominar el plano cartesiano, los cuatro cuadrantes, traslaciones por corrientes, simetría axial y deducción por sonar.",
+  "url": "https://didaxislab.com/juegos/rumbo-cartesiano",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.24795021",
+    "url": "https://doi.org/10.5281/zenodo.24795021"
+  },
+  "sameAs": "https://doi.org/10.5281/zenodo.24795021",
+  "image": "https://didaxislab.com/og/og-rumbo-cartesiano.png",
+  "inLanguage": "es-CO",
+  "learningResourceType": "Juego educativo",
+  "educationalUse": [
+    "practice",
+    "assessment"
+  ],
+  "interactivityType": "active",
+  "educationalLevel": "Grados 6.º a 9.º",
+  "typicalAgeRange": "11-15",
+  "teaches": "Plano cartesiano: los cuatro cuadrantes, pares ordenados, traslaciones y simetría axial.",
+  "genre": "Rompecabezas",
+  "gamePlatform": "Navegador web",
+  "playMode": "SinglePlayer",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Cualquiera con un navegador actual",
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "creator": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "publisher": {
+    "@id": "https://didaxislab.com/#autor"
+  },
+  "isPartOf": {
+    "@id": "https://didaxislab.com/juegos/#lista"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -870,7 +923,7 @@
     <p class="splash-sub">Traza coordenadas <b>(X, Y)</b> para llevar paquetes a través de 4 archipiélagos vivos. Esquiva arrecifes, lee boyas de sonar, aprovecha corrientes marinas y domina el plano cartesiano.</p>
     <div class="splash-kpis">
       <span>🗺️ <b>4 Mundos</b></span>
-      <span>⛳ <b id="splashMissions">20 Misiones</b></span>
+      <span>⛳ <b id="splashMissions">21 Misiones</b></span>
       <span>★ <b id="splashStars">0 / 60</b></span>
       <span>🏅 <b id="splashMedals">0 / 8</b></span>
     </div>
@@ -878,6 +931,7 @@
       <button type="button" class="btn-primary" id="btnStart">⛵ Comenzar travesía</button>
       <button type="button" class="btn-ghost" id="btnSplashAtlas">🗺️ Explorar Atlas</button>
     </div>
+    <p class="splash-pie">Didaxis Lab · Rumbo Cartesiano · Héctor Banquez Buendía · CC BY 4.0</p>
   </div>
 </div>
 
