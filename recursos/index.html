@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recursos y laboratorios interactivos — Didaxis Lab</title>
-<meta name="description" content="Directorio docente de los laboratorios interactivos de Didaxis Lab: simuladores abiertos de matemáticas con preguntas tipo Saber 11, guía docente en PDF, código para Moodle y cita APA con DOI.">
+<meta name="description" content="Directorio docente de los doce laboratorios interactivos de Didaxis Lab: simuladores abiertos de matemáticas con retos y preguntas tipo Saber 11, guías y fichas imprimibles, código para Moodle y cita APA.">
 
 <!-- ============ METADATOS Y SEO ============ -->
 <link rel="canonical" href="https://didaxislab.com/recursos/">
@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
-<meta name="keywords" content="simuladores de matemáticas, laboratorios interactivos, recursos educativos abiertos, fracciones, área y perímetro, teorema de Pitágoras, función cuadrática, círculo unitario, probabilidad, poliedros 3D, Saber 11, DBA, Moodle, Didaxis Lab">
+<meta name="keywords" content="simuladores de matemáticas, laboratorios interactivos, recursos educativos abiertos, fracciones, área y perímetro, teorema de Pitágoras, función cuadrática, círculo unitario, probabilidad, poliedros 3D, números cuadrados, escala y semejanza, teorema de Tales, estadística descriptiva, ecuaciones lineales, velocidad instantánea, razón de cambio, Saber 11, DBA, Moodle, Didaxis Lab">
 <meta name="theme-color" content="#1B2A5A">
 
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
       "@id": "https://didaxislab.com/recursos/#pagina",
       "name": "Recursos y laboratorios interactivos — Didaxis Lab",
       "url": "https://didaxislab.com/recursos/",
-      "description": "Directorio docente de los siete laboratorios interactivos de matemáticas de Didaxis Lab, con preguntas tipo Saber 11, guía docente en PDF y uso sin conexión.",
+      "description": "Directorio docente de los doce laboratorios interactivos de matemáticas de Didaxis Lab, con retos y preguntas tipo Saber 11, guías y fichas imprimibles y uso sin conexión.",
       "inLanguage": "es-CO",
       "isPartOf": { "@id": "https://didaxislab.com/#website" },
       "mainEntity": { "@id": "https://didaxislab.com/recursos/#lista" }
@@ -57,7 +57,7 @@
       "@type": "ItemList",
       "@id": "https://didaxislab.com/recursos/#lista",
       "name": "Laboratorios interactivos de Didaxis Lab",
-      "numberOfItems": 7,
+      "numberOfItems": 12,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -190,6 +190,96 @@
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "author": { "@id": "https://didaxislab.com/#autor" },
             "teaches": "Relacionar un sólido con sus desarrollos planos y reconocer que C + V − A vale 2 en los poliedros cerrados sin agujeros, y no en los demás."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "LearningResource",
+            "name": "Fábrica de Cuadrados",
+            "version": "1.1",
+            "url": "https://didaxislab.com/recursos/fabrica-de-cuadrados/",
+            "description": "Taller interactivo de primaria para armar cuadrados con baldosas por capas en L, buscar el lado desde un montón viendo sobrantes y apilar capas para formar cubos.",
+            "learningResourceType": "Simulación interactiva",
+            "educationalLevel": "Grados 3.º a 5.º",
+            "inLanguage": "es-CO",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": { "@id": "https://didaxislab.com/#autor" },
+            "teaches": "Construir números cuadrados mediante bordes en L (+3, +5, +7…), hallar el lado a partir del total y pasar de capas cuadradas a cubos."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "LearningResource",
+            "name": "Escala, Semejanza y Tales",
+            "version": "1.1",
+            "url": "https://didaxislab.com/recursos/escala-semejanza-tales/",
+            "description": "Teselación de figuras ampliadas a escala k para verificar por qué el área crece como k², contraste con la transformación aditiva y ruptura del paralelismo en el teorema de Tales.",
+            "learningResourceType": "Simulación interactiva",
+            "educationalLevel": "Grados 7.º a 9.º",
+            "inLanguage": "es-CO",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": { "@id": "https://didaxislab.com/#autor" },
+            "teaches": "Relacionar factor de escala, perímetro y área (k frente a k²), distinguir semejanza de adición y verificar la condición de paralelismo en el teorema de Tales."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "LearningResource",
+            "name": "El Peso de los Datos",
+            "version": "1.1",
+            "url": "https://didaxislab.com/recursos/el-peso-de-los-datos/",
+            "description": "Balanza numérica manipulable para explorar media, mediana, moda, desviaciones respecto al promedio y comparación de dos grupos con igual media y distinta dispersión.",
+            "learningResourceType": "Simulación interactiva",
+            "educationalLevel": "Grados 7.º a 10.º",
+            "inLanguage": "es-CO",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": { "@id": "https://didaxislab.com/#autor" },
+            "teaches": "Analizar sensibilidad de la media ante datos atípicos frente a la resistencia de la mediana y comparar distribuciones con rango, desviación estándar y diagramas de caja."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "LearningResource",
+            "name": "¿Vale el paso?",
+            "version": "1.0 RC1",
+            "url": "https://didaxislab.com/recursos/vale-el-paso/",
+            "description": "Comparación de ecuaciones lineales antes y después de una transformación algebraica y taller paso a paso para localizar y reparar pasos que alteran el conjunto solución.",
+            "learningResourceType": "Simulación interactiva",
+            "educationalLevel": "Grado 8.º",
+            "inLanguage": "es-CO",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": { "@id": "https://didaxislab.com/#autor" },
+            "teaches": "Distinguir entre un valor testigo que separa ecuaciones y una operación inversa que garantiza equivalencia, y reparar procedimientos lineales defectuosos."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "LearningResource",
+            "name": "Un instante de velocidad",
+            "version": "1.1",
+            "url": "https://didaxislab.com/recursos/un-instante-de-velocidad/",
+            "description": "Lancha en un canal sincronizada con su gráfica posición–tiempo para acortar intervalos hasta 0,01 s, comparar secante con tangente y contrastar un recorrido suave frente a uno por tramos.",
+            "learningResourceType": "Simulación interactiva",
+            "educationalLevel": "Grado 11.º",
+            "inLanguage": "es-CO",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": { "@id": "https://didaxislab.com/#autor" },
+            "teaches": "Interpretar la velocidad instantánea como razón de cambio en intervalos cada vez más cortos y pendiente de la recta tangente, contrastando trayectorias suaves y por tramos."
           }
         }
       ]
@@ -349,15 +439,20 @@
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan-deep);background:var(--cyan-soft);}
   .btn-ghost svg{width:15px;height:15px;flex:0 0 auto;}
 
-  /* ── Tarjeta editorial 8.ª (completa la rejilla 2×4 y abre canal docente) ── */
-  .card-suggest{justify-content:space-between;background:linear-gradient(155deg,#F7FBFD 0%,#FFFFFF 62%,#EEF8FA 100%);
-    border:1.5px dashed #B9DCE4;box-shadow:none;padding:28px 26px;}
+  /* ── Tarjeta editorial de cierre (ocupa todo el ancho bajo la rejilla 2×6) ── */
+  .card-suggest{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);
+    gap:18px 28px;align-items:center;
+    background:linear-gradient(155deg,#F7FBFD 0%,#FFFFFF 62%,#EEF8FA 100%);
+    border:1.5px dashed #B9DCE4;box-shadow:none;padding:26px 28px;}
   .card-suggest:hover{transform:none;border-color:var(--cyan);box-shadow:var(--shadow);}
-  .card-suggest .eyebrow{margin-bottom:12px;}
+  .card-suggest .eyebrow{margin-bottom:10px;}
   .card-suggest h2{font-size:clamp(21px,2.4vw,24px);font-weight:800;line-height:1.2;}
   .card-suggest p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.6;}
-  .suggest-list{list-style:none;margin-top:18px;padding-top:16px;border-top:1px solid #D9ECF1;
+  .card-suggest .suggest-side{display:flex;flex-direction:column;gap:16px;}
+  .suggest-list{list-style:none;margin-top:0;padding-top:0;border-top:0;
     display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--ink);}
+  .card-suggest .acciones{padding-top:4px;margin-top:0;}
+  @media (max-width:880px){ .card-suggest{grid-template-columns:1fr;padding:24px 22px;} }
   .suggest-list li{display:flex;align-items:flex-start;gap:9px;}
   .suggest-list li::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;
     background:var(--cyan);margin-top:8px;}
@@ -496,12 +591,12 @@
     <div class="page-head-inner">
       <span class="eyebrow">Directorio docente · Didaxis Lab</span>
       <h1>Recursos</h1>
-      <p>Los siete laboratorios interactivos de matemáticas con ficha curricular, código para incrustar en Moodle y cita APA con DOI lista para copiar. Cada recurso incluye preguntas tipo Saber 11 con retroalimentación y guía docente descargable en PDF.</p>
+      <p>Los doce laboratorios interactivos de matemáticas con ficha curricular, código para incrustar en Moodle y cita APA lista para copiar. Cada recurso incluye retos o preguntas tipo Saber 11 con retroalimentación y materiales docentes para el aula.</p>
       <div class="head-chips">
-        <span>7 laboratorios abiertos</span>
+        <span>12 laboratorios abiertos</span>
         <span>5 pensamientos matemáticos</span>
-        <span>Preguntas tipo Saber 11</span>
-        <span>Guía docente en PDF</span>
+        <span>Retos y preguntas Saber 11</span>
+        <span>Guías y fichas imprimibles</span>
       </div>
     </div>
   </section>
@@ -513,10 +608,10 @@
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label class="sr-only" for="buscador">Buscar laboratorio por tema o concepto</label>
-          <input id="buscador" type="search" autocomplete="off" placeholder="Buscar por tema o concepto (ej. parábola, Euler, fracciones, seno, azar…)">
+          <input id="buscador" type="search" autocomplete="off" placeholder="Buscar por tema o concepto (ej. parábola, Tales, fracciones, media, ecuaciones, velocidad…)">
           <button type="button" class="search-clear" id="btnLimpiarBusq" aria-label="Limpiar búsqueda" hidden>✕</button>
         </div>
-        <span class="fcount" id="fcount" role="status" aria-live="polite">7 de 7 laboratorios</span>
+        <span class="fcount" id="fcount" role="status" aria-live="polite">12 de 12 laboratorios</span>
       </div>
 
       <div class="filters" role="group" aria-label="Filtrar laboratorios">
@@ -932,24 +1027,327 @@
         </div>
       </article>
 
-      <!-- Tarjeta editorial 8.ª: cierra la rejilla 2×4 y abre canal de feedback docente -->
+      <!-- 8. Fábrica de Cuadrados -->
+      <article class="card" data-pensamiento="numerico metrico" data-min="3" data-max="5"
+               data-tags="fabrica de cuadrados baldosas bordes en L numeros cuadrados impares area perimetro lado monton cubos capas volumen primaria pensamiento numerico pensamiento metrico">
+        <div class="cover" data-preview="cuadrados" tabindex="0" role="slider"
+             aria-label="Vista previa de Fábrica de Cuadrados: cambia el lado del cuadrado"
+             aria-valuemin="1" aria-valuemax="6" aria-valuenow="4" aria-valuetext="lado 4, 16 baldosas">
+          <svg viewBox="0 0 300 158" aria-hidden="true">
+            <g class="pv-grid"></g>
+            <rect class="pv-frame" x="18" y="19" width="80" height="80" rx="2" fill="none" stroke="#1B2A5A" stroke-width="2.6"/>
+            <line x1="156" y1="20" x2="156" y2="138" stroke="#E6E9EF" stroke-width="1.5"/>
+            <g font-family="inherit">
+              <text x="172" y="42" font-size="10.5" fill="#5B6B82" font-weight="700">Lado del cuadrado</text>
+              <text class="pv-side" x="172" y="68" font-size="24" fill="#1B2A5A" font-weight="800">4 × 4</text>
+              <text x="172" y="94" font-size="10.5" fill="#0996AA" font-weight="700">Total de baldosas</text>
+              <text class="pv-tot" x="172" y="120" font-size="25" fill="#0996AA" font-weight="800">16</text>
+              <text class="pv-lborder" x="172" y="142" font-size="11" fill="#A84D08" font-weight="700">+7 en el borde en L</text>
+            </g>
+          </svg>
+          <span class="hint">Arrastra</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="chip">Numérico y métrico</span>
+            <span class="level-tag">3.° a 5.°</span>
+          </div>
+          <h2><a href="/recursos/fabrica-de-cuadrados/">Fábrica de Cuadrados</a></h2>
+          <p>Arma cuadrados con baldosas por capas en L, busca el lado desde un montón viendo sobrantes y en 5.° apila capas para construir cubos.</p>
+          <dl class="facts">
+            <div><dt>Foco DBA</dt><dd>Números cuadrados, bordes en L (+3, +5, +7…), relación inversa lado–total y cubos por capas</dd></div>
+            <div><dt>Incluye</dt><dd>Simulador de primaria (3.° a 5.°), 5 retos, fichas imprimibles y guía docente en PDF</dd></div>
+            <div class="fact-cite">
+              <dt>Cómo citar</dt>
+              <dd>
+                <span class="cite-txt">Banquez Buendía, H. E. (2026). <em>Fábrica de Cuadrados</em> (Versión 1.1) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/fabrica-de-cuadrados/" target="_blank" rel="noopener">https://didaxislab.com/recursos/fabrica-de-cuadrados/</a></span>
+                <button class="btn-cite-copy" type="button" data-copiar-cita aria-label="Copiar cita APA de Fábrica de Cuadrados">Copiar</button>
+              </dd>
+            </div>
+          </dl>
+          <div class="acciones">
+            <a class="btn" href="/recursos/fabrica-de-cuadrados/">
+              Abrir laboratorio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-ghost" type="button" data-incrustar="/recursos/fabrica-de-cuadrados/" data-nombre="Fábrica de Cuadrados">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Incrustar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Escala, Semejanza y Tales -->
+      <article class="card" data-pensamiento="espacial metrico" data-min="7" data-max="9"
+               data-tags="escala semejanza teorema de tales copias area perimetro factor k2 trampa aditiva paralelismo diagonal guia proporcionalidad pensamiento espacial pensamiento metrico geometria">
+        <div class="cover" data-preview="escala" tabindex="0" role="slider"
+             aria-label="Vista previa de Escala, Semejanza y Tales: cambia el factor de escala k"
+             aria-valuemin="10" aria-valuemax="30" aria-valuenow="20" aria-valuetext="escala 2,0, área por 4,0">
+          <svg viewBox="0 0 300 158" aria-hidden="true">
+            <defs><clipPath id="pvEscClip"><rect class="pv-clip" x="20" y="70" width="96" height="64"/></clipPath></defs>
+            <g stroke="#DCEDF1" stroke-width="1">
+              <path d="M20 38h160M20 70h160M20 102h160M20 134h160"/>
+              <path d="M20 22v112M68 22v112M116 22v112M164 22v112"/>
+            </g>
+            <g class="pv-tiles" clip-path="url(#pvEscClip)"></g>
+            <rect class="pv-scaled" x="20" y="70" width="96" height="64" fill="none" stroke="#0996AA" stroke-width="2.6"/>
+            <rect x="20" y="102" width="48" height="32" fill="rgba(27,42,90,.12)" stroke="#1B2A5A" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="20" y1="134" x2="178" y2="28.7" stroke="#C77B12" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <circle class="pv-corner" cx="116" cy="70" r="5.5" fill="#F59E0B" stroke="#1B2A5A" stroke-width="2"/>
+            <line x1="190" y1="20" x2="190" y2="138" stroke="#E6E9EF" stroke-width="1.5"/>
+            <g font-family="inherit">
+              <text x="204" y="42" font-size="10.5" fill="#5B6B82" font-weight="700">Escala</text>
+              <text class="pv-k" x="204" y="66" font-size="22" fill="#1B2A5A" font-weight="800">k = 2,0</text>
+              <text class="pv-kp" x="204" y="92" font-size="11.5" fill="#0996AA" font-weight="700">Perímetro × 2,0</text>
+              <text x="204" y="114" font-size="10" fill="#A84D08" font-weight="700">Área (copias)</text>
+              <text class="pv-ka" x="204" y="138" font-size="22" fill="#A84D08" font-weight="800">× 4,00</text>
+            </g>
+          </svg>
+          <span class="hint">Arrastra</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="chip">Espacial y métrico</span>
+            <span class="level-tag">7.° a 9.°</span>
+          </div>
+          <h2><a href="/recursos/escala-semejanza-tales/">Escala, Semejanza y Tales</a></h2>
+          <p>Tesela copias para ver por qué el área crece como k², contrasta multiplicar frente a sumar con la diagonal guía y rompe el paralelismo en Tales.</p>
+          <dl class="facts">
+            <div><dt>Foco DBA</dt><dd>Factor de escala en perímetro (k) y área (k²), semejanza frente a deformación aditiva y teorema de Tales</dd></div>
+            <div><dt>Incluye</dt><dd>Simulador (7.°–8.° y 9.°), 5 retos, tabla CSV, fichas imprimibles y guía docente en PDF</dd></div>
+            <div class="fact-cite">
+              <dt>Cómo citar</dt>
+              <dd>
+                <span class="cite-txt">Banquez Buendía, H. E. (2026). <em>Escala, Semejanza y Tales</em> (Versión 1.1) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/escala-semejanza-tales/" target="_blank" rel="noopener">https://didaxislab.com/recursos/escala-semejanza-tales/</a></span>
+                <button class="btn-cite-copy" type="button" data-copiar-cita aria-label="Copiar cita APA de Escala, Semejanza y Tales">Copiar</button>
+              </dd>
+            </div>
+          </dl>
+          <div class="acciones">
+            <a class="btn" href="/recursos/escala-semejanza-tales/">
+              Abrir laboratorio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-ghost" type="button" data-incrustar="/recursos/escala-semejanza-tales/" data-nombre="Escala, Semejanza y Tales">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Incrustar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. El Peso de los Datos -->
+      <article class="card" data-pensamiento="aleatorio" data-min="7" data-max="10"
+               data-tags="el peso de los datos estadistica descriptiva media promedio mediana moda rango desviacion estandar cuartiles diagrama de caja atipico dispersion balanza pensamiento aleatorio">
+        <div class="cover" data-preview="datos" tabindex="0" role="slider"
+             aria-label="Vista previa de El Peso de los Datos: mueve el dato extremo de 8 a 20"
+             aria-valuemin="8" aria-valuemax="20" aria-valuenow="17" aria-valuetext="dato extremo en 17, media 7,50, mediana 6,00">
+          <svg viewBox="0 0 300 158" aria-hidden="true">
+            <g stroke="#DCEDF1" stroke-width="1">
+              <path d="M20 28v72M72 28v72M124 28v72M176 28v72M228 28v72M280 28v72"/>
+            </g>
+            <!-- Mediana fija en 6 (x=98) -->
+            <line x1="98" y1="22" x2="98" y2="100" stroke="#0996AA" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="98,16 103,21 98,26 93,21" fill="#0996AA"/>
+            <!-- Barra de la balanza -->
+            <rect x="18" y="98" width="264" height="5" rx="2.5" fill="#1B2A5A"/>
+            <!-- Fulcro de la media -->
+            <g class="pv-mean" transform="translate(117.5,0)">
+              <polygon points="0,103 9,118 -9,118" fill="#A84D08"/>
+            </g>
+            <!-- 5 fichas fijas: 4, 5, 6, 6, 7 -->
+            <g fill="#0BC0D8" stroke="#1B2A5A" stroke-width="1.8">
+              <circle cx="72" cy="87" r="7.5"/>
+              <circle cx="85" cy="87" r="7.5"/>
+              <circle cx="98" cy="87" r="7.5"/>
+              <circle cx="98" cy="70" r="7.5"/>
+              <circle cx="111" cy="87" r="7.5"/>
+            </g>
+            <!-- 6.ª ficha arrastrable -->
+            <circle class="pv-out" cx="241" cy="87" r="8.5" fill="#F59E0B" stroke="#1B2A5A" stroke-width="2"/>
+            <g font-family="inherit" font-size="9.5" fill="#5B6B82" text-anchor="middle">
+              <text x="20" y="131">0</text><text x="72" y="131">4</text><text x="124" y="131">8</text>
+              <text x="176" y="131">12</text><text x="228" y="131">16</text><text x="280" y="131">20</text>
+            </g>
+            <text class="pv-mlab" x="18" y="150" font-family="inherit" font-size="11.5" font-weight="800" fill="#A84D08">Media 7,50</text>
+            <text class="pv-medlab" x="282" y="150" font-family="inherit" font-size="11.5" font-weight="800" fill="#0996AA" text-anchor="end">Mediana 6,00 (fija)</text>
+          </svg>
+          <span class="hint">Arrastra</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="chip">Pensamiento aleatorio</span>
+            <span class="level-tag">7.° a 10.°</span>
+          </div>
+          <h2><a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a></h2>
+          <p>Manipula fichas sobre una balanza numérica para ver cómo un atípico arrastra la media sin mover la mediana y compara dos grupos con igual promedio.</p>
+          <dl class="facts">
+            <div><dt>Foco DBA</dt><dd>Media, mediana, moda, desviaciones respecto al promedio, rango, σ y diagramas de caja</dd></div>
+            <div><dt>Incluye</dt><dd>Simulador (7.°–8.° y 9.°–10.°), 5 retos, tabla CSV, fichas imprimibles y guía docente en PDF</dd></div>
+            <div class="fact-cite">
+              <dt>Cómo citar</dt>
+              <dd>
+                <span class="cite-txt">Banquez Buendía, H. E. (2026). <em>El Peso de los Datos</em> (Versión 1.1) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/el-peso-de-los-datos/" target="_blank" rel="noopener">https://didaxislab.com/recursos/el-peso-de-los-datos/</a></span>
+                <button class="btn-cite-copy" type="button" data-copiar-cita aria-label="Copiar cita APA de El Peso de los Datos">Copiar</button>
+              </dd>
+            </div>
+          </dl>
+          <div class="acciones">
+            <a class="btn" href="/recursos/el-peso-de-los-datos/">
+              Abrir laboratorio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-ghost" type="button" data-incrustar="/recursos/el-peso-de-los-datos/" data-nombre="El Peso de los Datos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Incrustar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. ¿Vale el paso? -->
+      <article class="card" data-pensamiento="variacional" data-min="8" data-max="8"
+               data-tags="vale el paso ecuaciones lineales equivalencia conjunto solucion operaciones reversibles inversa contraejemplo signo igual cancelacion de x reparar procedimientos pensamiento variacional algebra">
+        <div class="cover" data-preview="paso" tabindex="0" role="slider"
+             aria-label="Vista previa de ¿Vale el paso?: sustituye valores de x en ambas ecuaciones"
+             aria-valuemin="-2" aria-valuemax="3" aria-valuenow="0" aria-valuetext="x igual a 0, solo la original cumple">
+          <svg viewBox="0 0 300 158" aria-hidden="true">
+            <!-- Tarjeta Antes -->
+            <rect x="14" y="18" width="124" height="94" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="14" y="18" width="124" height="5" rx="2.5" fill="#0BC0D8"/>
+            <text x="24" y="39" font-family="inherit" font-size="10" font-weight="700" fill="#5B6B82">Antes</text>
+            <text x="76" y="64" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1B2A5A" text-anchor="middle">2x = 5x</text>
+            <text class="pv-ev0" x="76" y="85" font-family="Georgia,serif" font-size="12.5" fill="#5B6B82" text-anchor="middle">0 = 0</text>
+            <text class="pv-mk0" x="76" y="103" font-family="inherit" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">✓ Cumple</text>
+            <!-- Flecha -->
+            <text x="150" y="68" font-family="inherit" font-size="16" font-weight="800" fill="#5B6B82" text-anchor="middle">→</text>
+            <!-- Tarjeta Después -->
+            <rect x="162" y="18" width="124" height="94" rx="8" fill="#E6F9FC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="162" y="18" width="124" height="5" rx="2.5" fill="#1D4ED8"/>
+            <text x="172" y="39" font-family="inherit" font-size="10" font-weight="700" fill="#5B6B82">Después (cancelar x)</text>
+            <text x="224" y="64" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1B2A5A" text-anchor="middle">2 = 5</text>
+            <text x="224" y="85" font-family="Georgia,serif" font-size="12.5" fill="#5B6B82" text-anchor="middle">2 ≠ 5</text>
+            <text x="224" y="103" font-family="inherit" font-size="11" font-weight="800" fill="#B91C1C" text-anchor="middle">× No cumple</text>
+            <!-- Barra inferior -->
+            <text class="pv-x" x="16" y="142" font-family="inherit" font-size="13" font-weight="800" fill="#1B2A5A">x = 0</text>
+            <text class="pv-rd" x="284" y="142" font-family="inherit" font-size="11" font-weight="700" fill="#047857" text-anchor="end">¡Separa ambas tarjetas!</text>
+          </svg>
+          <span class="hint">Arrastra</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="chip">Pensamiento variacional</span>
+            <span class="level-tag">Grado 8.°</span>
+          </div>
+          <h2><a href="/recursos/vale-el-paso/">¿Vale el paso?</a></h2>
+          <p>Compara ecuaciones lineales antes y después de una transformación, distingue un valor testigo de una operación inversa y repara procedimientos paso a paso.</p>
+          <dl class="facts">
+            <div><dt>Foco DBA</dt><dd>Usos del signo igual, equivalencia de ecuaciones lineales, reversibilidad y reparación de pasos</dd></div>
+            <div><dt>Incluye</dt><dd>3 expedientes, 3 misiones de reparación, traza TXT, guía docente, ficha y ticket en PDF</dd></div>
+            <div class="fact-cite">
+              <dt>Cómo citar</dt>
+              <dd>
+                <span class="cite-txt">Banquez Buendía, H. E. (2026). <em>¿Vale el paso?</em> (Versión 1.0 RC1) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/vale-el-paso/" target="_blank" rel="noopener">https://didaxislab.com/recursos/vale-el-paso/</a></span>
+                <button class="btn-cite-copy" type="button" data-copiar-cita aria-label="Copiar cita APA de ¿Vale el paso?">Copiar</button>
+              </dd>
+            </div>
+          </dl>
+          <div class="acciones">
+            <a class="btn" href="/recursos/vale-el-paso/">
+              Abrir laboratorio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-ghost" type="button" data-incrustar="/recursos/vale-el-paso/" data-nombre="¿Vale el paso?">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Incrustar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12. Un instante de velocidad -->
+      <article class="card" data-pensamiento="variacional" data-min="11" data-max="11"
+               data-tags="un instante de velocidad velocidad media instantanea razon de cambio derivada recta secante tangente posicion tiempo lancha canal recorrido por tramos calculo pensamiento variacional">
+        <div class="cover" data-preview="velocidad" tabindex="0" role="slider"
+             aria-label="Vista previa de Un instante de velocidad: acerca el punto B al segundo 3"
+             aria-valuemin="10" aria-valuemax="50" aria-valuenow="38" aria-valuetext="instante B en 3,8 segundos, velocidad media 6,80 metros por segundo">
+          <svg viewBox="0 0 300 158" aria-hidden="true">
+            <defs><clipPath id="pvVelClip"><rect x="24" y="10" width="256" height="114"/></clipPath></defs>
+            <g stroke="#DCEDF1" stroke-width="1">
+              <path d="M24 38h256M24 66h256M24 94h256M88 10v114M152 10v114M216 10v114"/>
+            </g>
+            <g stroke="#9FD9E4" stroke-width="1.8">
+              <line x1="24" y1="122" x2="282" y2="122"/><line x1="24" y1="10" x2="24" y2="122"/>
+            </g>
+            <g clip-path="url(#pvVelClip)">
+              <!-- Curva s(t)=t² para t en [0,6] mapeada a x in [24,280], y in [122,14] -->
+              <path d="M24 122 Q152 122 280 14" fill="none" stroke="#1B2A5A" stroke-width="2.6"/>
+              <!-- Tangente sutil en A(3,9) -->
+              <line x1="88" y1="122" x2="280" y2="41" stroke="#0E7888" stroke-width="2" opacity=".45"/>
+              <!-- Secante AB -->
+              <line class="pv-sec" x1="24" y1="122" x2="280" y2="14" stroke="#8E4283" stroke-width="2.2" stroke-dasharray="6 4"/>
+            </g>
+            <!-- Punto fijo A(3,9) -> x=152, y=95 -->
+            <polygon points="152,88 159,95 152,102 145,95" fill="#D97B28" stroke="#78400B" stroke-width="1.5"/>
+            <!-- Punto móvil B -->
+            <circle class="pv-b" cx="186" cy="79" r="5.5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2"/>
+            <text class="pv-tb" x="24" y="146" font-family="inherit" font-size="11.5" font-weight="800" fill="#1B2A5A">B: 3,8 s · A: 3,0 s</text>
+            <text class="pv-v" x="280" y="146" font-family="inherit" font-size="12" font-weight="800" fill="#8E4283" text-anchor="end">v̄ = 6,80 m/s</text>
+          </svg>
+          <span class="hint">Arrastra</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="chip">Pensamiento variacional</span>
+            <span class="level-tag">Grado 11.°</span>
+          </div>
+          <h2><a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a></h2>
+          <p>Acorta intervalos hasta 0,01 s en una lancha sincronizada con su gráfica posición–tiempo, compara secante y tangente y pon a prueba un recorrido por tramos.</p>
+          <dl class="facts">
+            <div><dt>Foco DBA</dt><dd>Medición con precisión creciente, razón de cambio, derivada como pendiente de la tangente y trayectorias por tramos</dd></div>
+            <div><dt>Incluye</dt><dd>Simulador sincronizado, 3 retos progresivos, bitácora de traza TXT, ficha y ticket en PDF</dd></div>
+            <div class="fact-cite">
+              <dt>Cómo citar</dt>
+              <dd>
+                <span class="cite-txt">Banquez Buendía, H. E. (2026). <em>Un instante de velocidad</em> (Versión 1.1) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/un-instante-de-velocidad/" target="_blank" rel="noopener">https://didaxislab.com/recursos/un-instante-de-velocidad/</a></span>
+                <button class="btn-cite-copy" type="button" data-copiar-cita aria-label="Copiar cita APA de Un instante de velocidad">Copiar</button>
+              </dd>
+            </div>
+          </dl>
+          <div class="acciones">
+            <a class="btn" href="/recursos/un-instante-de-velocidad/">
+              Abrir laboratorio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-ghost" type="button" data-incrustar="/recursos/un-instante-de-velocidad/" data-nombre="Un instante de velocidad">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Incrustar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta editorial de cierre: ocupa el ancho completo bajo la rejilla 2×6 -->
       <aside class="card card-suggest" id="cardSuggest" aria-label="Laboratorio en preparación y contacto docente">
         <div>
           <span class="eyebrow">En construcción</span>
           <h2>¿Necesitas otro tema para tu clase?</h2>
           <p>Didaxis Lab crece a partir de obstáculos reales del aula. Si llevaste alguno de estos laboratorios a tus estudiantes o te gustaría proponer el próximo tema, tu reporte ayuda a priorizar la siguiente publicación.</p>
+        </div>
+        <div class="suggest-side">
           <ul class="suggest-list">
             <li>Todos los laboratorios son abiertos bajo licencia CC BY 4.0.</li>
-            <li>Cada nuevo simulador pasa por el Marco de Calidad (v. 2.0) y se acompaña de guía docente en PDF.</li>
+            <li>Cada simulador sigue el Marco de Calidad de Didaxis Lab e incluye materiales docentes para clase.</li>
             <li>Reportes de uso real en colegios —incluidos errores o ajustes— son siempre bienvenidos.</li>
           </ul>
-        </div>
-        <div class="acciones">
-          <a class="btn" href="/autor/">
-            Escribir al autor
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn-ghost" href="/#fundamentacion">Ver fundamentación</a>
+          <div class="acciones">
+            <a class="btn" href="/autor/">
+              Escribir al autor
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn-ghost" href="/#fundamentacion">Ver fundamentación</a>
+          </div>
         </div>
       </aside>
 
@@ -957,7 +1355,7 @@
 
     <div class="empty" id="empty">
       <p>Ningún laboratorio coincide con esa búsqueda o combinación de filtros todavía.</p>
-      <button type="button" class="btn-ghost" id="btnResetFiltros">Mostrar los 7 laboratorios</button>
+      <button type="button" class="btn-ghost" id="btnResetFiltros">Mostrar los 12 laboratorios</button>
     </div>
 
     <a class="bridge" href="/juegos/">
@@ -1027,6 +1425,11 @@
           <a href="/recursos/funcion-cuadratica/">Función Cuadrática</a>
           <a href="/recursos/circulo-ondas/">Círculo Unitario y Ondas</a>
           <a href="/recursos/azar-probabilidad/">Azar y Probabilidad</a>
+          <a href="/recursos/fabrica-de-cuadrados/">Fábrica de Cuadrados</a>
+          <a href="/recursos/escala-semejanza-tales/">Escala, Semejanza y Tales</a>
+          <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
+          <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
+          <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
         </div>
         <div class="foot-col">
           <h4>Juegos</h4>
@@ -1325,10 +1728,158 @@
     } };
   }
 
+
+  function pvCuadrados(root) {
+    var grid = q(root, ".pv-grid"), frame = q(root, ".pv-frame");
+    var tSide = q(root, ".pv-side"), tTot = q(root, ".pv-tot"), tBorder = q(root, ".pv-lborder");
+    var MAX = 6, OX = 18, OY = 19, C = 20;
+    var cells = [], r, c;
+    for (r = 1; r <= MAX; r++) {
+      for (c = 1; c <= MAX; c++) {
+        var rect = mk("rect", {
+          x: OX + (c - 1) * C + 1, y: OY + (r - 1) * C + 1,
+          width: C - 2, height: C - 2, rx: 2.5,
+          fill: "#FFFFFF", stroke: "#DCEDF1", "stroke-width": "1.1"
+        });
+        grid.appendChild(rect);
+        cells.push({ el: rect, layer: Math.max(r, c) });
+      }
+    }
+    return { rest: 0.6, set: function (t) {
+      var n = 1 + Math.round(clamp(t, 0, 1) * (MAX - 1));
+      var tot = n * n, bord = n === 1 ? 1 : (2 * n - 1);
+      for (var i = 0; i < cells.length; i++) {
+        var k = cells[i].layer;
+        if (k > n) {
+          cells[i].el.setAttribute("fill", "#FFFFFF");
+          cells[i].el.setAttribute("stroke", "#DCEDF1");
+        } else if (k === n) {
+          cells[i].el.setAttribute("fill", n % 2 === 0 ? "#F59E0B" : "#0BC0D8");
+          cells[i].el.setAttribute("stroke", "#1B2A5A");
+        } else {
+          cells[i].el.setAttribute("fill", k % 2 === 1 ? "#8CE4F0" : "#FDE68A");
+          cells[i].el.setAttribute("stroke", "#1B2A5A");
+        }
+      }
+      frame.setAttribute("width", String(n * C));
+      frame.setAttribute("height", String(n * C));
+      tSide.textContent = n + " × " + n;
+      tTot.textContent = String(tot);
+      tBorder.textContent = n === 1 ? "1 baldosa inicial" : ("+" + bord + " en el borde en L");
+      root.setAttribute("aria-valuenow", String(n));
+      root.setAttribute("aria-valuetext", "lado " + n + ", " + tot + " baldosas");
+    } };
+  }
+
+  function pvEscala(root) {
+    var tiles = q(root, ".pv-tiles"), clip = q(root, ".pv-clip");
+    var scaled = q(root, ".pv-scaled"), corner = q(root, ".pv-corner");
+    var tk = q(root, ".pv-k"), tkp = q(root, ".pv-kp"), tka = q(root, ".pv-ka");
+    var OX = 20, OY = 134, W0 = 48, H0 = 32;
+    for (var j = 0; j < 3; j++) {
+      for (var i = 0; i < 3; i++) {
+        tiles.appendChild(mk("rect", {
+          x: OX + i * W0, y: OY - (j + 1) * H0, width: W0, height: H0,
+          fill: (i + j) % 2 === 0 ? "rgba(11,192,216,.28)" : "rgba(245,158,11,.26)",
+          stroke: "#5B6B82", "stroke-width": "1"
+        }));
+      }
+    }
+    return { rest: 0.5, set: function (t) {
+      var k = 1 + clamp(t, 0, 1) * 2;
+      k = Math.round(k * 10) / 10;
+      var w = W0 * k, h = H0 * k;
+      clip.setAttribute("y", (OY - h).toFixed(1));
+      clip.setAttribute("width", w.toFixed(1));
+      clip.setAttribute("height", h.toFixed(1));
+      scaled.setAttribute("y", (OY - h).toFixed(1));
+      scaled.setAttribute("width", w.toFixed(1));
+      scaled.setAttribute("height", h.toFixed(1));
+      corner.setAttribute("cx", (OX + w).toFixed(1));
+      corner.setAttribute("cy", (OY - h).toFixed(1));
+      tk.textContent = "k = " + n1(k);
+      tkp.textContent = "Perímetro × " + n1(k);
+      tka.textContent = "× " + n2(k * k);
+      root.setAttribute("aria-valuenow", String(Math.round(k * 10)));
+      root.setAttribute("aria-valuetext", "escala " + n1(k) + ", área por " + n2(k * k));
+    } };
+  }
+
+  function pvDatos(root) {
+    var out = q(root, ".pv-out"), meanG = q(root, ".pv-mean");
+    var tMean = q(root, ".pv-mlab"), tMed = q(root, ".pv-medlab");
+    var X0 = 20, SPAN = 260;
+    function vx(v) { return X0 + (v / 20) * SPAN; }
+    return { rest: 0.75, set: function (t) {
+      var v = Math.round((8 + clamp(t, 0, 1) * 12) * 2) / 2;
+      var mean = (4 + 5 + 6 + 6 + 7 + v) / 6;
+      out.setAttribute("cx", vx(v).toFixed(1));
+      meanG.setAttribute("transform", "translate(" + vx(mean).toFixed(1) + ",0)");
+      tMean.textContent = "Media " + n2(mean);
+      tMed.textContent = "Mediana 6,00 (fija)";
+      root.setAttribute("aria-valuenow", String(v));
+      root.setAttribute("aria-valuetext", "dato extremo en " + n1(v) + ", media " + n2(mean) + ", mediana 6,00");
+    } };
+  }
+
+  function pvPaso(root) {
+    var ev0 = q(root, ".pv-ev0"), mk0 = q(root, ".pv-mk0");
+    var tx = q(root, ".pv-x"), trd = q(root, ".pv-rd");
+    return { rest: 0.4, set: function (t) {
+      var x = -2 + Math.round(clamp(t, 0, 1) * 5);
+      var a = 2 * x, b = 5 * x, ok = (a === b);
+      var xStr = String(x).replace("-", "−");
+      ev0.textContent = String(a).replace("-", "−") + (ok ? " = " : " ≠ ") + String(b).replace("-", "−");
+      mk0.textContent = ok ? "✓ Cumple" : "× No cumple";
+      mk0.setAttribute("fill", ok ? "#047857" : "#B91C1C");
+      tx.textContent = "x = " + xStr;
+      trd.textContent = ok ? "¡Separa ambas tarjetas!" : "Ambas rechazan x = " + xStr;
+      trd.setAttribute("fill", ok ? "#047857" : "#5B6B82");
+      root.setAttribute("aria-valuenow", String(x));
+      root.setAttribute("aria-valuetext", "x igual a " + x + ", " + (ok ? "solo la original cumple" : "ambas rechazan"));
+    } };
+  }
+
+  function pvVelocidad(root) {
+    var sec = q(root, ".pv-sec"), ptB = q(root, ".pv-b");
+    var tB = q(root, ".pv-tb"), tV = q(root, ".pv-v");
+    function gx(t) { return 24 + (t / 6) * 256; }
+    function gy(s) { return 122 - (s / 36) * 108; }
+    return { rest: 0.70, set: function (u) {
+      var t = Math.round((1 + clamp(u, 0, 1) * 4) * 10) / 10;
+      var s = t * t;
+      ptB.setAttribute("cx", gx(t).toFixed(1));
+      ptB.setAttribute("cy", gy(s).toFixed(1));
+      var same = Math.abs(t - 3) < 0.01;
+      if (same) {
+        sec.setAttribute("opacity", "0");
+        tB.textContent = "B = A: 3,0 s";
+        tV.textContent = "0 ÷ 0 · indefinida";
+        tV.setAttribute("fill", "#A84D08");
+        root.setAttribute("aria-valuenow", "30");
+        root.setAttribute("aria-valuetext", "B coincide con A en 3,0 segundos, velocidad indefinida");
+      } else {
+        var v = t + 3;
+        var t1 = Math.max(0, 3 - 9 / v), t2 = Math.min(6, 3 + 27 / v);
+        sec.setAttribute("opacity", "1");
+        sec.setAttribute("x1", gx(t1).toFixed(1));
+        sec.setAttribute("y1", gy(9 + (t1 - 3) * v).toFixed(1));
+        sec.setAttribute("x2", gx(t2).toFixed(1));
+        sec.setAttribute("y2", gy(9 + (t2 - 3) * v).toFixed(1));
+        tB.textContent = "B: " + n1(t) + " s · A: 3,0 s";
+        tV.textContent = "v̄ = " + n2(v) + " m/s";
+        tV.setAttribute("fill", "#8E4283");
+        root.setAttribute("aria-valuenow", String(Math.round(t * 10)));
+        root.setAttribute("aria-valuetext", "instante B en " + n1(t) + " segundos, velocidad media " + n2(v) + " metros por segundo");
+      }
+    } };
+  }
+
   var FACTORIES = {
     fracciones: pvFracciones, area: pvArea, pitagoras: pvPitagoras,
     cuadratica: pvCuadratica, circulo: pvCirculo, azar: pvAzar,
-    poliedros: pvPoliedros
+    poliedros: pvPoliedros, cuadrados: pvCuadrados, escala: pvEscala,
+    datos: pvDatos, paso: pvPaso, velocidad: pvVelocidad
   };
 
   /* ---------- Conexión con puntero, teclado y viewport ---------- */
@@ -1435,7 +1986,8 @@
     var tokens = query ? query.split(/\s+/) : [];
 
     cards.forEach(function (card) {
-      var okP = sel.pensamiento === "todos" || card.getAttribute("data-pensamiento") === sel.pensamiento;
+      var pens = (card.getAttribute("data-pensamiento") || "").split(/\s+/);
+      var okP = sel.pensamiento === "todos" || pens.indexOf(sel.pensamiento) !== -1;
       var okG = true;
       if (sel.grado !== "todos") {
         var lo = parseInt(card.getAttribute("data-min"), 10);
