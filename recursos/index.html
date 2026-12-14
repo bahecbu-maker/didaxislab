@@ -390,6 +390,11 @@
     color:var(--navy);background:rgba(255,255,255,.9);border:1px solid var(--line);
     border-radius:999px;padding:3px 10px;pointer-events:none;transition:opacity .3s;}
   .cover[data-touched="1"] .hint{opacity:0;}
+  @keyframes pvHaloPulse{0%,100%{opacity:.28;transform:scale(1);}50%{opacity:.68;transform:scale(1.18);}}
+  @keyframes pvWaveDrift{from{stroke-dashoffset:0;}to{stroke-dashoffset:-28;}}
+  .pv-halo{transform-box:fill-box;transform-origin:center;animation:pvHaloPulse 1.9s ease-in-out infinite;}
+  .pv-ripple{animation:pvWaveDrift 2.6s linear infinite;}
+  @media (prefers-reduced-motion:reduce){.pv-halo,.pv-ripple{animation:none !important;}}
 
   .card-body{display:flex;flex-direction:column;flex:1 1 auto;padding:22px 24px 24px;}
   .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -1210,28 +1215,92 @@
       <article class="card" data-pensamiento="variacional" data-min="8" data-max="8"
                data-tags="vale el paso ecuaciones lineales equivalencia conjunto solucion operaciones reversibles inversa contraejemplo signo igual cancelacion de x reparar procedimientos pensamiento variacional algebra">
         <div class="cover" data-preview="paso" tabindex="0" role="slider"
-             aria-label="Vista previa de ¿Vale el paso?: sustituye valores de x en ambas ecuaciones"
-             aria-valuemin="-2" aria-valuemax="3" aria-valuenow="0" aria-valuetext="x igual a 0, solo la original cumple">
+             aria-label="Vista previa de ¿Vale el paso?: desliza x de −2 a 3 y compara ambas balanzas"
+             aria-valuemin="-20" aria-valuemax="30" aria-valuenow="0" aria-valuetext="x igual a 0, solo la original equilibra">
           <svg viewBox="0 0 300 158" aria-hidden="true">
-            <!-- Tarjeta Antes -->
-            <rect x="14" y="18" width="124" height="94" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="14" y="18" width="124" height="5" rx="2.5" fill="#0BC0D8"/>
-            <text x="24" y="39" font-family="inherit" font-size="10" font-weight="700" fill="#5B6B82">Antes</text>
-            <text x="76" y="64" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1B2A5A" text-anchor="middle">2x = 5x</text>
-            <text class="pv-ev0" x="76" y="85" font-family="Georgia,serif" font-size="12.5" fill="#5B6B82" text-anchor="middle">0 = 0</text>
-            <text class="pv-mk0" x="76" y="103" font-family="inherit" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">✓ Cumple</text>
-            <!-- Flecha -->
-            <text x="150" y="68" font-family="inherit" font-size="16" font-weight="800" fill="#5B6B82" text-anchor="middle">→</text>
-            <!-- Tarjeta Después -->
-            <rect x="162" y="18" width="124" height="94" rx="8" fill="#E6F9FC" stroke="#CBD5E1" stroke-width="1.5"/>
-            <rect x="162" y="18" width="124" height="5" rx="2.5" fill="#1D4ED8"/>
-            <text x="172" y="39" font-family="inherit" font-size="10" font-weight="700" fill="#5B6B82">Después (cancelar x)</text>
-            <text x="224" y="64" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#1B2A5A" text-anchor="middle">2 = 5</text>
-            <text x="224" y="85" font-family="Georgia,serif" font-size="12.5" fill="#5B6B82" text-anchor="middle">2 ≠ 5</text>
-            <text x="224" y="103" font-family="inherit" font-size="11" font-weight="800" fill="#B91C1C" text-anchor="middle">× No cumple</text>
-            <!-- Barra inferior -->
-            <text class="pv-x" x="16" y="142" font-family="inherit" font-size="13" font-weight="800" fill="#1B2A5A">x = 0</text>
-            <text class="pv-rd" x="284" y="142" font-family="inherit" font-size="11" font-weight="700" fill="#047857" text-anchor="end">¡Separa ambas tarjetas!</text>
+            <defs>
+              <linearGradient id="pvPasoBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F6FCFD"/>
+                <stop offset="100%" stop-color="#EDF6F9"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="158" fill="url(#pvPasoBg)"/>
+
+            <!-- Panel izquierdo: Antes (2x = 5x) -->
+            <rect class="pv-c0" x="10" y="9" width="128" height="106" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+            <rect class="pv-top0" x="10" y="9" width="128" height="4.5" rx="2.2" fill="#059669"/>
+            <text x="19" y="25.5" font-family="inherit" font-size="8.8" font-weight="700" fill="#5B6B82">ANTES</text>
+            <text class="pv-mk0" x="129" y="25.5" font-family="inherit" font-size="9.2" font-weight="800" fill="#047857" text-anchor="end">✓ Cumple</text>
+            <text x="74" y="41" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1B2A5A" text-anchor="middle">2x = 5x</text>
+
+            <!-- Balanza izquierda (dinámica, pivote en y=69) -->
+            <circle class="pv-halo pv-glow0" cx="74" cy="70" r="16" fill="#10B981" opacity=".28"/>
+            <polygon points="74,69 68.5,84 79.5,84" fill="#1B2A5A"/>
+            <line x1="60" y1="84" x2="88" y2="84" stroke="#1B2A5A" stroke-width="2.1" stroke-linecap="round"/>
+            <line class="pv-beam0" x1="42" y1="69" x2="106" y2="69" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+            <circle class="pv-piv0" cx="74" cy="69" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+            <!-- Platillo izquierdo (2x) -->
+            <g class="pv-panL0" transform="translate(42,69)">
+              <line x1="0" y1="0" x2="-8" y2="10" stroke="#5B6B82" stroke-width="1.1"/>
+              <line x1="0" y1="0" x2="8" y2="10" stroke="#5B6B82" stroke-width="1.1"/>
+              <path d="M-13 10 H13 A13 4.5 0 0 1 -13 10 Z" fill="#E2F7FA" stroke="#1B2A5A" stroke-width="1.2"/>
+              <text class="pv-vL0" x="0" y="8" font-family="inherit" font-size="8.2" font-weight="800" fill="#1B2A5A" text-anchor="middle">0</text>
+            </g>
+            <!-- Platillo derecho (5x) -->
+            <g class="pv-panR0" transform="translate(106,69)">
+              <line x1="0" y1="0" x2="-8" y2="10" stroke="#5B6B82" stroke-width="1.1"/>
+              <line x1="0" y1="0" x2="8" y2="10" stroke="#5B6B82" stroke-width="1.1"/>
+              <path d="M-13 10 H13 A13 4.5 0 0 1 -13 10 Z" fill="#E2F7FA" stroke="#1B2A5A" stroke-width="1.2"/>
+              <text class="pv-vR0" x="0" y="8" font-family="inherit" font-size="8.2" font-weight="800" fill="#1B2A5A" text-anchor="middle">0</text>
+            </g>
+            <text class="pv-ev0" x="74" y="108" font-family="Georgia,serif" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">0 = 0</text>
+
+            <!-- Conector central: cancelar x -->
+            <g transform="translate(150,57)">
+              <rect class="pv-opbg" x="-11" y="-11" width="22" height="22" rx="11" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+              <text class="pv-optxt" x="0" y="3.5" font-family="inherit" font-size="9.5" font-weight="800" fill="#B45309" text-anchor="middle">÷x</text>
+            </g>
+
+            <!-- Panel derecho: Después (2 = 5, atascada a +16°) -->
+            <rect class="pv-c1" x="162" y="9" width="128" height="106" rx="10" fill="#FFFDFD" stroke="#E5B4B4" stroke-width="1.6"/>
+            <rect x="162" y="9" width="128" height="4.5" rx="2.2" fill="#DC2626"/>
+            <text x="171" y="25.5" font-family="inherit" font-size="8.8" font-weight="700" fill="#5B6B82">DESPUÉS</text>
+            <text x="281" y="25.5" font-family="inherit" font-size="9.2" font-weight="800" fill="#B91C1C" text-anchor="end">× Falla</text>
+            <text x="226" y="41" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#1B2A5A" text-anchor="middle">2 = 5</text>
+
+            <!-- Balanza derecha (siempre inclinada hacia 5) -->
+            <g class="pv-scale1">
+              <polygon points="226,69 220.5,84 231.5,84" fill="#5B6B82"/>
+              <line x1="212" y1="84" x2="240" y2="84" stroke="#5B6B82" stroke-width="2.1" stroke-linecap="round"/>
+              <line x1="195.2" y1="60.2" x2="256.8" y2="77.8" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="226" cy="69" r="3.2" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+              <g transform="translate(195.2,60.2)">
+                <line x1="0" y1="0" x2="-7.5" y2="9.5" stroke="#5B6B82" stroke-width="1.1"/>
+                <line x1="0" y1="0" x2="7.5" y2="9.5" stroke="#5B6B82" stroke-width="1.1"/>
+                <path d="M-11.5 9.5 H11.5 A11.5 4.2 0 0 1 -11.5 9.5 Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.2"/>
+                <text x="0" y="7.5" font-family="inherit" font-size="8.2" font-weight="800" fill="#991B1B" text-anchor="middle">2</text>
+              </g>
+              <g transform="translate(256.8,77.8)">
+                <line x1="0" y1="0" x2="-7.5" y2="9.5" stroke="#5B6B82" stroke-width="1.1"/>
+                <line x1="0" y1="0" x2="7.5" y2="9.5" stroke="#5B6B82" stroke-width="1.1"/>
+                <path d="M-11.5 9.5 H11.5 A11.5 4.2 0 0 1 -11.5 9.5 Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.2"/>
+                <text x="0" y="7.5" font-family="inherit" font-size="8.2" font-weight="800" fill="#991B1B" text-anchor="middle">5</text>
+              </g>
+            </g>
+            <text x="226" y="108" font-family="Georgia,serif" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">2 ≠ 5 (fija)</text>
+
+            <!-- Recta numérica interactiva de x ∈ [-2, 3] -->
+            <line x1="20" y1="131" x2="178" y2="131" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="83.2" cy="131" r="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.4"/>
+            <text x="20" y="147" font-family="inherit" font-size="8.5" fill="#5B6B82" text-anchor="middle">−2</text>
+            <text x="83.2" y="147" font-family="inherit" font-size="9" font-weight="800" fill="#047857" text-anchor="middle">0</text>
+            <text x="178" y="147" font-family="inherit" font-size="8.5" fill="#5B6B82" text-anchor="middle">3</text>
+            <g class="pv-knob" transform="translate(83.2,131)">
+              <circle r="6.5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2"/>
+            </g>
+            <rect class="pv-pill" x="190" y="122" width="100" height="26" rx="13" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.2"/>
+            <text class="pv-x" x="240" y="133" font-family="inherit" font-size="9.5" font-weight="800" fill="#1B2A5A" text-anchor="middle">x = 0</text>
+            <text class="pv-rd" x="240" y="143.5" font-family="inherit" font-size="8.5" font-weight="800" fill="#047857" text-anchor="middle">¡Las separa!</text>
           </svg>
           <span class="hint">Arrastra</span>
         </div>
@@ -1270,30 +1339,99 @@
       <article class="card" data-pensamiento="variacional" data-min="11" data-max="11"
                data-tags="un instante de velocidad velocidad media instantanea razon de cambio derivada recta secante tangente posicion tiempo lancha canal recorrido por tramos calculo pensamiento variacional">
         <div class="cover" data-preview="velocidad" tabindex="0" role="slider"
-             aria-label="Vista previa de Un instante de velocidad: acerca el punto B al segundo 3"
-             aria-valuemin="10" aria-valuemax="50" aria-valuenow="38" aria-valuetext="instante B en 3,8 segundos, velocidad media 6,80 metros por segundo">
+             aria-label="Vista previa de Un instante de velocidad: mueve la lancha B y acerca la secante a la tangente en A"
+             aria-valuemin="100" aria-valuemax="500" aria-valuenow="360" aria-valuetext="instante B en 3,60 segundos, velocidad media 6,60 metros por segundo">
           <svg viewBox="0 0 300 158" aria-hidden="true">
-            <defs><clipPath id="pvVelClip"><rect x="24" y="10" width="256" height="114"/></clipPath></defs>
-            <g stroke="#DCEDF1" stroke-width="1">
-              <path d="M24 38h256M24 66h256M24 94h256M88 10v114M152 10v114M216 10v114"/>
+            <defs>
+              <linearGradient id="pvWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DBF6FB"/>
+                <stop offset="100%" stop-color="#BBEAF3"/>
+              </linearGradient>
+              <linearGradient id="pvWakeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".92"/>
+              </linearGradient>
+              <clipPath id="pvVelClip"><rect x="26" y="48" width="180" height="82"/></clipPath>
+              <clipPath id="pvCanalClip"><rect x="14" y="8" width="272" height="30" rx="8"/></clipPath>
+            </defs>
+
+            <!-- Canal animado superior -->
+            <rect x="14" y="8" width="272" height="30" rx="8" fill="url(#pvWater)" stroke="#9FD9E4" stroke-width="1.3"/>
+            <g clip-path="url(#pvCanalClip)">
+              <!-- Ondas suaves de agua -->
+              <path class="pv-ripple" d="M14 25 Q28 22 42 25 T70 25 T98 25 T126 25 T154 25 T182 25 T210 25 T238 25 T266 25 T294 25"
+                    fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.5" stroke-dasharray="18 10"/>
+              <path class="pv-ripple" d="M8 31 Q22 29 36 31 T64 31 T92 31 T120 31 T148 31 T176 31 T204 31 T232 31 T260 31 T288 31"
+                    fill="none" stroke="rgba(11,192,216,.28)" stroke-width="1.2" stroke-dasharray="14 14"/>
+              <!-- Marcas de distancia -->
+              <g stroke="#5FA8B8" stroke-width="1" opacity=".6">
+                <line x1="26" y1="32" x2="26" y2="38"/><line x1="88" y1="32" x2="88" y2="38"/>
+                <line x1="150" y1="32" x2="150" y2="38"/><line x1="212" y1="32" x2="212" y2="38"/><line x1="274" y1="32" x2="274" y2="38"/>
+              </g>
+              <!-- Boya fija A en 9 m (x=88) -->
+              <g transform="translate(88,24)">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#B45309" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <polygon points="0,-6 5,0 0,6 -5,0" fill="#F59E0B" stroke="#78400B" stroke-width="1.3"/>
+              </g>
+              <text x="88" y="16" font-family="inherit" font-size="7.5" font-weight="800" fill="#92400E" text-anchor="middle">A·9m</text>
+              <!-- Estela dinámica de la lancha -->
+              <polygon class="pv-wake" points="80,25 115,21 115,29" fill="url(#pvWakeGrad)"/>
+              <!-- Lancha B animada -->
+              <g class="pv-boat" transform="translate(115,24)">
+                <path d="M-11 2 L-8 -3 L6 -3 L12 2 L8 5 L-9 5 Z" fill="#1B2A5A"/>
+                <path d="M-4 -3 L-1 -7 L5 -7 L7 -3 Z" fill="#0BC0D8"/>
+                <circle cx="2" cy="-5" r="1.2" fill="#FFFFFF"/>
+              </g>
             </g>
-            <g stroke="#9FD9E4" stroke-width="1.8">
-              <line x1="24" y1="122" x2="282" y2="122"/><line x1="24" y1="10" x2="24" y2="122"/>
+
+            <!-- Gráfica Posición-Tiempo (izquierda) -->
+            <rect x="26" y="48" width="180" height="82" fill="#FFFFFF" stroke="#E2EEF2" stroke-width="1"/>
+            <g stroke="#E6F2F5" stroke-width="1">
+              <path d="M26 70h180M26 90h180M26 110h180M86 48v82M116 48v82M146 48v82M176 48v82"/>
+            </g>
+            <g stroke="#9FD9E4" stroke-width="1.6">
+              <line x1="26" y1="130" x2="207" y2="130"/><line x1="26" y1="48" x2="26" y2="130"/>
             </g>
             <g clip-path="url(#pvVelClip)">
-              <!-- Curva s(t)=t² para t en [0,6] mapeada a x in [24,280], y in [122,14] -->
-              <path d="M24 122 Q152 122 280 14" fill="none" stroke="#1B2A5A" stroke-width="2.6"/>
-              <!-- Tangente sutil en A(3,9) -->
-              <line x1="88" y1="122" x2="280" y2="41" stroke="#0E7888" stroke-width="2" opacity=".45"/>
+              <!-- Triángulo de pendiente Δt / Δs -->
+              <polygon class="pv-tri" points="116,110 134,110 134,101" fill="rgba(11,192,216,.18)"/>
+              <line class="pv-dt" x1="116" y1="110" x2="134" y2="110" stroke="#0BC0D8" stroke-width="2"/>
+              <line class="pv-ds" x1="134" y1="110" x2="134" y2="101" stroke="#8E4283" stroke-width="2"/>
+              <!-- Curva s(t)=t² -->
+              <path d="M26 130 Q116 130 206 50" fill="none" stroke="#1B2A5A" stroke-width="2.4"/>
+              <!-- Tangente en A(3,9) -->
+              <line class="pv-tan" x1="71" y1="130" x2="206" y2="70" stroke="#0E7888" stroke-width="2" opacity=".4"/>
               <!-- Secante AB -->
-              <line class="pv-sec" x1="24" y1="122" x2="280" y2="14" stroke="#8E4283" stroke-width="2.2" stroke-dasharray="6 4"/>
+              <line class="pv-sec" x1="70" y1="130" x2="206" y2="62" stroke="#8E4283" stroke-width="2.2" stroke-dasharray="5 3.5"/>
             </g>
-            <!-- Punto fijo A(3,9) -> x=152, y=95 -->
-            <polygon points="152,88 159,95 152,102 145,95" fill="#D97B28" stroke="#78400B" stroke-width="1.5"/>
+            <!-- Halo de alerta en A cuando B=A -->
+            <circle class="pv-halo pv-ahalo" cx="116" cy="110" r="11" fill="#F59E0B" opacity="0"/>
+            <!-- Punto fijo A(3,9) -->
+            <polygon points="116,104 122,110 116,116 110,110" fill="#F59E0B" stroke="#78400B" stroke-width="1.4"/>
             <!-- Punto móvil B -->
-            <circle class="pv-b" cx="186" cy="79" r="5.5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2"/>
-            <text class="pv-tb" x="24" y="146" font-family="inherit" font-size="11.5" font-weight="800" fill="#1B2A5A">B: 3,8 s · A: 3,0 s</text>
-            <text class="pv-v" x="280" y="146" font-family="inherit" font-size="12" font-weight="800" fill="#8E4283" text-anchor="end">v̄ = 6,80 m/s</text>
+            <circle class="pv-b" cx="134" cy="101" r="5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="1.8"/>
+            <text x="21" y="55" font-family="inherit" font-size="7.5" fill="#5B6B82" text-anchor="end">36</text>
+            <text x="21" y="113" font-family="inherit" font-size="7.5" fill="#92400E" font-weight="700" text-anchor="end">9</text>
+            <text x="116" y="140" font-family="inherit" font-size="8" font-weight="800" fill="#92400E" text-anchor="middle">3s</text>
+
+            <!-- Panel derecho: Velocímetro vivo -->
+            <rect x="214" y="48" width="76" height="82" rx="9" fill="#FFFFFF" stroke="#DCE8EE" stroke-width="1.2"/>
+            <text x="252" y="61" font-family="inherit" font-size="8" font-weight="800" fill="#5B6B82" text-anchor="middle">VELOCIDAD</text>
+            <!-- Arco base del velocímetro (0 a 12 m/s) -->
+            <path d="M226 96 A26 26 0 0 1 278 96" fill="none" stroke="#E6EEF2" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Arco dinámico -->
+            <path class="pv-arc" d="M226 96 A26 26 0 0 1 256 70.3" fill="none" stroke="#8E4283" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Marca objetivo 6 m/s (tangente) -->
+            <line x1="252" y1="65" x2="252" y2="73" stroke="#0E7888" stroke-width="2" stroke-linecap="round"/>
+            <!-- Aguja giratoria -->
+            <line class="pv-needle" x1="252" y1="96" x2="255" y2="74" stroke="#1B2A5A" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="252" cy="96" r="3.4" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="1.4"/>
+            <text class="pv-v" x="252" y="113" font-family="inherit" font-size="11" font-weight="800" fill="#8E4283" text-anchor="middle">6,60 m/s</text>
+            <text class="pv-dtlab" x="252" y="124" font-family="inherit" font-size="8" font-weight="700" fill="#5B6B82" text-anchor="middle">Δt = 0,60 s</text>
+
+            <!-- Franja inferior de lectura -->
+            <text class="pv-tb" x="16" y="151" font-family="inherit" font-size="10.5" font-weight="800" fill="#1B2A5A">B: 3,60 s · s = 13,0 m</text>
+            <text class="pv-st" x="288" y="151" font-family="inherit" font-size="9.5" font-weight="700" fill="#0E7888" text-anchor="end">secante → tangente</text>
           </svg>
           <span class="hint">Arrastra</span>
         </div>
@@ -1823,54 +1961,155 @@
   }
 
   function pvPaso(root) {
+    var c0 = q(root, ".pv-c0"), top0 = q(root, ".pv-top0"), glow0 = q(root, ".pv-glow0");
+    var beam0 = q(root, ".pv-beam0"), piv0 = q(root, ".pv-piv0");
+    var panL0 = q(root, ".pv-panL0"), panR0 = q(root, ".pv-panR0");
+    var vL0 = q(root, ".pv-vL0"), vR0 = q(root, ".pv-vR0");
     var ev0 = q(root, ".pv-ev0"), mk0 = q(root, ".pv-mk0");
+    var opbg = q(root, ".pv-opbg"), optxt = q(root, ".pv-optxt"), scale1 = q(root, ".pv-scale1");
+    var knob = q(root, ".pv-knob"), pill = q(root, ".pv-pill");
     var tx = q(root, ".pv-x"), trd = q(root, ".pv-rd");
-    return { rest: 0.4, set: function (t) {
-      var x = -2 + Math.round(clamp(t, 0, 1) * 5);
-      var a = 2 * x, b = 5 * x, ok = (a === b);
-      var xStr = String(x).replace("-", "−");
-      ev0.textContent = String(a).replace("-", "−") + (ok ? " = " : " ≠ ") + String(b).replace("-", "−");
-      mk0.textContent = ok ? "✓ Cumple" : "× No cumple";
+    var CX = 74, CY = 69, L = 32;
+
+    function fmtNum(v) {
+      if (Math.abs(v) < 0.05) { return "0"; }
+      var s = Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : n1(v);
+      return s.replace("-", "−");
+    }
+
+    return { rest: 0.40, demoDur: 3400, set: function (t) {
+      var u = clamp(t, 0, 1);
+      var rawX = -2 + u * 5;
+      var ok = Math.abs(rawX) < 0.14;
+      var x = ok ? 0 : Math.round(rawX * 10) / 10;
+      var lhs = 2 * x, rhs = 5 * x;
+      var angDeg = clamp((rhs - lhs) * 3.2, -16, 16);
+      var rad = angDeg * Math.PI / 180;
+      var lx = CX - L * Math.cos(rad), ly = CY - L * Math.sin(rad);
+      var rx = CX + L * Math.cos(rad), ry = CY + L * Math.sin(rad);
+
+      beam0.setAttribute("x1", lx.toFixed(1)); beam0.setAttribute("y1", ly.toFixed(1));
+      beam0.setAttribute("x2", rx.toFixed(1)); beam0.setAttribute("y2", ry.toFixed(1));
+      panL0.setAttribute("transform", "translate(" + lx.toFixed(1) + "," + ly.toFixed(1) + ")");
+      panR0.setAttribute("transform", "translate(" + rx.toFixed(1) + "," + ry.toFixed(1) + ")");
+      vL0.textContent = fmtNum(lhs);
+      vR0.textContent = fmtNum(rhs);
+
+      var col0 = ok ? "#059669" : "#1B2A5A";
+      c0.setAttribute("stroke", ok ? "#059669" : "#CBD5E1");
+      top0.setAttribute("fill", ok ? "#059669" : "#0BC0D8");
+      beam0.setAttribute("stroke", ok ? "#059669" : "#1B2A5A");
+      piv0.setAttribute("stroke", col0);
+      glow0.setAttribute("opacity", ok ? "0.28" : "0");
+
+      ev0.textContent = fmtNum(lhs) + (ok ? " = " : " ≠ ") + fmtNum(rhs);
+      ev0.setAttribute("fill", ok ? "#047857" : "#5B6B82");
+      mk0.textContent = ok ? "✓ Cumple" : "× Falla";
       mk0.setAttribute("fill", ok ? "#047857" : "#B91C1C");
-      tx.textContent = "x = " + xStr;
-      trd.textContent = ok ? "¡Separa ambas tarjetas!" : "Ambas rechazan x = " + xStr;
+
+      opbg.setAttribute("fill", ok ? "#FEF3C7" : "#EEF2F7");
+      opbg.setAttribute("stroke", ok ? "#D97706" : "#CBD5E1");
+      optxt.setAttribute("fill", ok ? "#B45309" : "#5B6B82");
+      scale1.setAttribute("transform", ok ? "translate(0,-1)" : "translate(0,0)");
+
+      var kx = 20 + ((x + 2) / 5) * 158;
+      knob.setAttribute("transform", "translate(" + kx.toFixed(1) + ",131)");
+      pill.setAttribute("fill", ok ? "#DCFCE7" : "#F1F5F9");
+      pill.setAttribute("stroke", ok ? "#86EFAC" : "#CBD5E1");
+      tx.textContent = "x = " + fmtNum(x);
+      trd.textContent = ok ? "¡Las separa!" : "Ambas fallan";
       trd.setAttribute("fill", ok ? "#047857" : "#5B6B82");
-      root.setAttribute("aria-valuenow", String(x));
-      root.setAttribute("aria-valuetext", "x igual a " + x + ", " + (ok ? "solo la original cumple" : "ambas rechazan"));
+
+      root.setAttribute("aria-valuenow", String(Math.round(x * 10)));
+      root.setAttribute("aria-valuetext", "x igual a " + fmtNum(x) + ", " + (ok ? "solo la original equilibra" : "ambas balanzas inclinadas"));
     } };
   }
 
   function pvVelocidad(root) {
-    var sec = q(root, ".pv-sec"), ptB = q(root, ".pv-b");
-    var tB = q(root, ".pv-tb"), tV = q(root, ".pv-v");
-    function gx(t) { return 24 + (t / 6) * 256; }
-    function gy(s) { return 122 - (s / 36) * 108; }
-    return { rest: 0.70, set: function (u) {
-      var t = Math.round((1 + clamp(u, 0, 1) * 4) * 10) / 10;
+    var boat = q(root, ".pv-boat"), wake = q(root, ".pv-wake");
+    var tri = q(root, ".pv-tri"), dtLine = q(root, ".pv-dt"), dsLine = q(root, ".pv-ds");
+    var tan = q(root, ".pv-tan"), sec = q(root, ".pv-sec"), ptB = q(root, ".pv-b");
+    var ahalo = q(root, ".pv-ahalo"), arc = q(root, ".pv-arc"), needle = q(root, ".pv-needle");
+    var tV = q(root, ".pv-v"), tDt = q(root, ".pv-dtlab"), tB = q(root, ".pv-tb"), tSt = q(root, ".pv-st");
+
+    function cx(s) { return 26 + (s / 36) * 248; }
+    function gx(t) { return 26 + (t / 6) * 180; }
+    function gy(s) { return 130 - (s / 36) * 80; }
+    var AX = gx(3), AY = gy(9);
+
+    return { rest: 0.65, demoDur: 3400, set: function (u) {
+      var rawT = 1 + clamp(u, 0, 1) * 4;
+      var same = Math.abs(rawT - 3) < 0.065;
+      var t = same ? 3 : Math.round(rawT * 20) / 20;
       var s = t * t;
-      ptB.setAttribute("cx", gx(t).toFixed(1));
-      ptB.setAttribute("cy", gy(s).toFixed(1));
-      var same = Math.abs(t - 3) < 0.01;
+      var bx = gx(t), by = gy(s);
+
+      /* Lancha + estela dinámica en el canal */
+      var boatX = cx(s);
+      var bob = Math.sin(t * 7.5) * 1.1;
+      var pitch = -(t / 5) * 4.5;
+      boat.setAttribute("transform", "translate(" + boatX.toFixed(1) + "," + (24 + bob).toFixed(1) + ") rotate(" + pitch.toFixed(1) + ")");
+      var wakeLen = 8 + t * 10.5;
+      var wx0 = Math.max(16, boatX - 9 - wakeLen);
+      var wx1 = Math.max(wx0 + 2, boatX - 9);
+      wake.setAttribute("points", wx0.toFixed(1) + ",25.5 " + wx1.toFixed(1) + ",21.5 " + wx1.toFixed(1) + ",29.2");
+
+      /* Punto B y triángulo de pendiente */
+      ptB.setAttribute("cx", bx.toFixed(1));
+      ptB.setAttribute("cy", by.toFixed(1));
+      tri.setAttribute("points", AX.toFixed(1) + "," + AY.toFixed(1) + " " + bx.toFixed(1) + "," + AY.toFixed(1) + " " + bx.toFixed(1) + "," + by.toFixed(1));
+      dtLine.setAttribute("x1", AX.toFixed(1)); dtLine.setAttribute("y1", AY.toFixed(1));
+      dtLine.setAttribute("x2", bx.toFixed(1)); dtLine.setAttribute("y2", AY.toFixed(1));
+      dsLine.setAttribute("x1", bx.toFixed(1)); dsLine.setAttribute("y1", AY.toFixed(1));
+      dsLine.setAttribute("x2", bx.toFixed(1)); dsLine.setAttribute("y2", by.toFixed(1));
+
+      var dist = Math.abs(t - 3);
+      var near = !same && dist <= 0.45;
+      tan.setAttribute("opacity", same ? "0.95" : (near ? "0.9" : "0.38"));
+      tan.setAttribute("stroke-width", (same || near) ? "2.4" : "1.8");
+
       if (same) {
         sec.setAttribute("opacity", "0");
-        tB.textContent = "B = A: 3,0 s";
-        tV.textContent = "0 ÷ 0 · indefinida";
-        tV.setAttribute("fill", "#A84D08");
-        root.setAttribute("aria-valuenow", "30");
-        root.setAttribute("aria-valuetext", "B coincide con A en 3,0 segundos, velocidad indefinida");
+        ahalo.setAttribute("opacity", "0.42");
+        arc.setAttribute("d", "M226 96 A26 26 0 0 1 252 70");
+        arc.setAttribute("stroke", "#F59E0B");
+        needle.setAttribute("x2", "252"); needle.setAttribute("y2", "73");
+        needle.setAttribute("stroke", "#D97706");
+        tV.textContent = "0 ÷ 0";
+        tV.setAttribute("fill", "#B45309");
+        tDt.textContent = "Δt = 0,00 s";
+        tB.textContent = "B = A: 3,00 s · s = 9,0 m";
+        tSt.textContent = "¡Indefinida en B = A!";
+        tSt.setAttribute("fill", "#B45309");
+        root.setAttribute("aria-valuenow", "300");
+        root.setAttribute("aria-valuetext", "B coincide con A en 3,00 segundos, velocidad indefinida");
       } else {
         var v = t + 3;
         var t1 = Math.max(0, 3 - 9 / v), t2 = Math.min(6, 3 + 27 / v);
         sec.setAttribute("opacity", "1");
-        sec.setAttribute("x1", gx(t1).toFixed(1));
-        sec.setAttribute("y1", gy(9 + (t1 - 3) * v).toFixed(1));
-        sec.setAttribute("x2", gx(t2).toFixed(1));
-        sec.setAttribute("y2", gy(9 + (t2 - 3) * v).toFixed(1));
-        tB.textContent = "B: " + n1(t) + " s · A: 3,0 s";
-        tV.textContent = "v̄ = " + n2(v) + " m/s";
-        tV.setAttribute("fill", "#8E4283");
-        root.setAttribute("aria-valuenow", String(Math.round(t * 10)));
-        root.setAttribute("aria-valuetext", "instante B en " + n1(t) + " segundos, velocidad media " + n2(v) + " metros por segundo");
+        sec.setAttribute("x1", gx(t1).toFixed(1)); sec.setAttribute("y1", gy(9 + (t1 - 3) * v).toFixed(1));
+        sec.setAttribute("x2", gx(t2).toFixed(1)); sec.setAttribute("y2", gy(9 + (t2 - 3) * v).toFixed(1));
+        ahalo.setAttribute("opacity", "0");
+
+        /* Aguja y arco del velocímetro (0 a 12 m/s) */
+        var frac = clamp(v / 12, 0.02, 0.98);
+        var ang = Math.PI * (1 - frac);
+        var ax2 = 252 + 26 * Math.cos(ang), ay2 = 96 - 26 * Math.sin(ang);
+        var nx2 = 252 + 22 * Math.cos(ang), ny2 = 96 - 22 * Math.sin(ang);
+        var accent = near ? "#0E7888" : "#8E4283";
+        arc.setAttribute("d", "M226 96 A26 26 0 0 1 " + ax2.toFixed(1) + " " + ay2.toFixed(1));
+        arc.setAttribute("stroke", accent);
+        needle.setAttribute("x2", nx2.toFixed(1)); needle.setAttribute("y2", ny2.toFixed(1));
+        needle.setAttribute("stroke", "#1B2A5A");
+
+        tV.textContent = n2(v) + " m/s";
+        tV.setAttribute("fill", accent);
+        tDt.textContent = "Δt = " + n2(dist) + " s";
+        tB.textContent = "B: " + n2(t) + " s · s = " + n1(s) + " m";
+        tSt.textContent = near ? "≈ tangente (6 m/s)" : "secante → tangente";
+        tSt.setAttribute("fill", near ? "#0E7888" : "#5B6B82");
+        root.setAttribute("aria-valuenow", String(Math.round(t * 100)));
+        root.setAttribute("aria-valuetext", "instante B en " + n2(t) + " segundos, velocidad media " + n2(v) + " metros por segundo");
       }
     } };
   }
@@ -1941,7 +2180,7 @@
       state.played = true;
       if (api.tap) { api.pulse(); return; }
       if (reduce) { apply(REST); return; }
-      var start = 0, DUR = 2600;
+      var start = 0, DUR = api.demoDur || 2600;
       function frame(ts) {
         if (!start) { start = ts; }
         var p = (ts - start) / DUR;
