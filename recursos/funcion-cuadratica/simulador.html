@@ -21,7 +21,7 @@
       --ink-blue: #0B2A4A;        /* 14,5:1 sobre blanco — Texto y titulares */
       --brand-cyan: #0BC0D8;      /* 6,6:1 con azul tinta — Rellenos y botones (siempre texto azul tinta) */
       --cyan-tint: #E6F9FC;       /* Fondo suave de selección */
-      --teal-accent: #0A7C8C;     /* 4,9:1 sobre blanco — Enlaces, líneas de gráfico e indicador de foco */
+      --teal-accent: #0E7888;     /* 5,2:1 sobre blanco y 4,6:1 sobre panel — Enlaces, líneas de gráfico e indicador de foco */
       --text-gray: #566579;       /* 5,9:1 sobre blanco — Etiquetas secundarias */
       --border-gray: #7A879B;     /* 3,6:1 sobre blanco — Bordes de controles y líneas de diagramas */
       --border-soft: #CBD5E1;     /* Divisor estructural suave */
@@ -32,7 +32,7 @@
       --ok-bg: #ECFDF5;
       --warn-red: #B91C1C;        /* 6,5:1 sobre blanco — Estado por revisar */
       --warn-bg: #FEF2F2;
-      --param-a: #0A7C8C;         /* Parámetro a (apertura/concavidad) */
+      --param-a: #0E7888;         /* Parámetro a (apertura/concavidad) */
       --param-b: #1D4ED8;         /* Parámetro b (inclinación en eje Y / lugar del vértice) */
       --param-c: #6D28D9;         /* Parámetro c (corte eje Y) */
       --amber-accent: #9A3412;    /* Proyectil y alertas físicas */
@@ -2821,7 +2821,7 @@
 
  // 7. Trazado de la parábola principal (o recta si a = 0)
     ctx.save();
-    ctx.strokeStyle = isHC ? '#00FFFF' : '#0A7C8C';
+    ctx.strokeStyle = isHC ? '#00FFFF' : '#0E7888';
     ctx.lineWidth = 3.2;
     ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -2972,7 +2972,7 @@
         ctx.restore();
       };
       if (state.ringHighlight === 'general') drawRing(0, M.c, isHC ? '#FF80FF' : '#6D28D9');
-      else if (state.ringHighlight === 'canonica') drawRing(M.h, M.k, isHC ? '#00FFFF' : '#0A7C8C');
+      else if (state.ringHighlight === 'canonica') drawRing(M.h, M.k, isHC ? '#00FFFF' : '#0E7888');
       else if (state.ringHighlight === 'factorizada') {
         M.roots.forEach(function(r) { drawRing(r, 0, isHC ? '#FF6B6B' : '#B91C1C'); });
       }
@@ -4141,7 +4141,10 @@
     let mask = 0;
     const hechos = state.retosOk;
     for (let i = 0; i < CODE_TOTAL_RETOS; i++) if (hechos[i]) mask |= (1 << i);
-    const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
+    /* Día del calendario local del estudiante (Marco v2.1, anexo D.4): se cuenta con las partes
+       locales de la fecha y el verificador lo muestra con las partes UTC, sin convertir de zona. */
+    const hoyLocal = new Date();
+    const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
     const pay = codeB36((CODE_RESOURCE_ID * 256 + mask) * 10000 + days, 5);
     return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay), mask: mask };
   }
@@ -4197,7 +4200,7 @@
     const lista = retosDeMascara(r.mask);
     out.innerHTML = '<span style="color:var(--ok-green);font-weight:700;">\u2713 Código válido</span><br>' +
       'Iniciales: <strong>' + escapeTeacher(r.ini) + '</strong> · Fecha: <strong>' +
-      escapeTeacher(r.date.toLocaleDateString('es-CO')) + '</strong><br>' +
+      escapeTeacher(r.date.toLocaleDateString('es-CO', { timeZone: 'UTC' })) + '</strong><br>' +
       'Retos resueltos: <strong>' + lista.length + ' de ' + CODE_TOTAL_RETOS + '</strong>' +
       (lista.length ? ' (R' + lista.join(', R') + ')' : '');
   }

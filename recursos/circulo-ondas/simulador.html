@@ -3718,7 +3718,10 @@
     let mask = 0;
     const hechos = state.retosVerified;
     for (let i = 0; i < CODE_TOTAL_RETOS; i++) if (hechos[i]) mask |= (1 << i);
-    const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
+    /* Día del calendario local del estudiante (Marco v2.1, anexo D.4): se cuenta con las partes
+       locales de la fecha y el verificador lo muestra con las partes UTC, sin convertir de zona. */
+    const hoyLocal = new Date();
+    const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
     const pay = codeB36((CODE_RESOURCE_ID * 256 + mask) * 10000 + days, 5);
     return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay), mask: mask };
   }
@@ -3774,7 +3777,7 @@
     const lista = retosDeMascara(r.mask);
     out.innerHTML = '<span style="color:var(--ok-green);font-weight:700;">\u2713 Código válido</span><br>' +
       'Iniciales: <strong>' + escapeTeacher(r.ini) + '</strong> · Fecha: <strong>' +
-      escapeTeacher(r.date.toLocaleDateString('es-CO')) + '</strong><br>' +
+      escapeTeacher(r.date.toLocaleDateString('es-CO', { timeZone: 'UTC' })) + '</strong><br>' +
       'Retos resueltos: <strong>' + lista.length + ' de ' + CODE_TOTAL_RETOS + '</strong>' +
       (lista.length ? ' (R' + lista.join(', R') + ')' : '');
   }

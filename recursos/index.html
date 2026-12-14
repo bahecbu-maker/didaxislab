@@ -122,7 +122,7 @@
           "item": {
             "@type": "LearningResource",
             "name": "Laboratorio de la Función Cuadrática y Parábola",
-            "version": "2.0",
+            "version": "2.1",
             "identifier": "https://doi.org/10.5281/zenodo.24399119",
             "url": "https://didaxislab.com/recursos/funcion-cuadratica/",
             "description": "Efecto de los parámetros a, b y c sobre la parábola, el vértice, las raíces y el eje de simetría.",
@@ -406,6 +406,15 @@
     border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:10px;white-space:nowrap;}
   .bridge:hover .bridge-go{background:rgba(11,192,216,.25);border-color:#0BC0D8;}
 
+  /* Variante clara para el segundo puente, el de las cápsulas */
+  .bridge + .bridge{margin-top:14px;}
+  .bridge-light{background:var(--panel);border:1px solid var(--line);}
+  .bridge-light .bridge-ico{background:var(--cyan-soft);color:var(--cyan-deep);}
+  .bridge-light .bridge-text h2{color:var(--navy);}
+  .bridge-light .bridge-text p{color:var(--muted);}
+  .bridge-light .bridge-go{color:var(--navy);background:var(--panel);border-color:var(--line);}
+  .bridge-light:hover .bridge-go{background:var(--cyan-soft);border-color:var(--cyan);color:var(--navy);}
+
   /* ── Footer completo (unificado con portada y juegos) ── */
   footer{border-top:1px solid var(--line);background:var(--panel);}
   .foot-inner{max-width:var(--maxw);margin:0 auto;padding:34px 22px;display:flex;
@@ -426,11 +435,14 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px;}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 
-  @media (max-width:760px){
+  /* Con «Cápsulas» el menú tiene siete enlaces: pasa a dos filas desde 900 px */
+  @media (max-width:900px){
     .topbar-inner{flex-wrap:wrap;gap:10px 0;padding:11px 18px 12px;}
     .nav{width:100%;gap:0 16px;flex-wrap:wrap;justify-content:space-between;}
     .nav a{font-size:14px;min-height:40px;display:inline-flex;align-items:center;}
     .nav .nav-cta{display:none;}
+  }
+  @media (max-width:760px){
     .page-head-inner{padding:38px 18px 34px;}
     .wrap{padding:24px 18px 50px;}
   }
@@ -471,6 +483,7 @@
       <nav class="nav" aria-label="Navegación principal">
         <a href="/recursos/" aria-current="page">Recursos</a>
         <a href="/juegos/">Juegos</a>
+        <a href="/capsulas/">Cápsulas</a>
         <a href="/#por-que">Por qué</a>
         <a href="/#fundamentacion">Fundamentación</a>
         <a href="/autor/">El autor</a>
@@ -573,6 +586,7 @@
               </dd>
             </div>
           </dl>
+          <p class="game-pair">Cápsulas relacionadas: <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina? →</a> · <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce? →</a></p>
           <div class="acciones">
             <a class="btn" href="/recursos/fracciones-vivas/">
               Abrir laboratorio
@@ -851,6 +865,7 @@
               </dd>
             </div>
           </dl>
+          <p class="game-pair">Cápsula relacionada: <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo? →</a></p>
           <div class="acciones">
             <a class="btn" href="/recursos/azar-probabilidad/">
               Abrir laboratorio
@@ -960,6 +975,16 @@
       </div>
       <span class="bridge-go">Ver los juegos →</span>
     </a>
+    <a class="bridge bridge-light" href="/capsulas/">
+      <span class="bridge-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v4A2.5 2.5 0 0 1 13.5 12H8l-3.5 3v-3.2A2.5 2.5 0 0 1 3 9.5z"/><path d="M19 8.5h.5A1.5 1.5 0 0 1 21 10v4.5a1.5 1.5 0 0 1-1.5 1.5H19v3l-3.5-3h-4.5a1.5 1.5 0 0 1-1.5-1.5V15"/></svg>
+      </span>
+      <div class="bridge-text">
+        <h2>¿Y si empiezan con una pregunta?</h2>
+        <p>Cápsulas de unos 10 minutos para 4.º a 6.º que terminan en un laboratorio: la chocolatina y el jugo llevan a Fracciones Vivas; el sorteo, a Azar y Probabilidad.</p>
+      </div>
+      <span class="bridge-go">Ver las cápsulas →</span>
+    </a>
   </main>
 
   <dialog id="dlg-incrustar" aria-labelledby="dlg-titulo">
@@ -990,7 +1015,7 @@
           </svg>
           <span class="name">Didaxis Lab</span>
         </div>
-        <small>Simuladores y juegos interactivos de matemáticas, abiertos para toda el aula.</small>
+        <small>Simuladores, juegos y cápsulas de aprendizaje de matemáticas, abiertos para toda el aula.</small>
       </div>
       <div class="foot-links">
         <div class="foot-col">
@@ -1011,6 +1036,13 @@
           <a href="/juegos/senda-del-arquero.html">La senda del arquero</a>
           <a href="/juegos/guardianes-del-cero.html">Guardianes del Cero</a>
           <a href="/juegos/mision-numero-secreto.html">Misión Número Secreto</a>
+        </div>
+        <div class="foot-col">
+          <h4>Cápsulas</h4>
+          <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico?</a>
+          <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
+          <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo?</a>
+          <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
         </div>
         <div class="foot-col">
           <h4>Proyecto</h4>

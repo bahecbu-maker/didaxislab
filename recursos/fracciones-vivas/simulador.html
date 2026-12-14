@@ -10,6 +10,7 @@
        se equivoque al publicar. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
   <title>Fracciones Vivas — Didaxis Lab</title>
+  <meta name="description" content="Laboratorio interactivo de las fracciones para 3.° a 7.°: la misma fracción en pizza, barra, conjunto, recta numérica y escritura, sincronizadas. Cinco significados que se abren por grado, 40 retos, detective de errores y modo docente. Funciona sin conexión.">
   <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
        Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
   <meta name="citation_title" content="Fracciones Vivas (v2.1)" />
@@ -23,7 +24,7 @@
       --white:   #FFFFFF;
       --blue:    #1B2A5A;
       --cyan:    #0BC0D8;       /* SOLO decorativo / relleno SVG, nunca texto encima */
-      --cyan-dk: #0E7C8C;       /* Cian accesible para texto sobre blanco (AA) */
+      --cyan-dk: #0E7888;       /* Cian accesible para texto sobre blanco (AA) */
       --cyan-deep: #086A7A;     /* Cian aún más oscuro para hover de texto */
       --bg:      #F4F6FA;
       --border:  #E0E4EC;
@@ -1985,7 +1986,7 @@
        como override docente en la barra de contexto, oculto por defecto.
        El modo docente se activa desde la barra de contexto, no aquí. -->
   <div class="header-controls">
-    <button id="btn-trace" type="button" onclick="traceOpen()"
+    <button id="btn-trace" type="button" data-on-click="h1"
             aria-haspopup="dialog" title="Tu traza de trabajo"
             style="display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:var(--blue);background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-btn);padding:6px 11px;min-height:44px;cursor:pointer;">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:15px;height:15px">
@@ -1993,7 +1994,7 @@
         <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
       </svg><span>Traza</span>
     </button>
-    <button id="btn-help" type="button" onclick="openOnboarding(true)"
+    <button id="btn-help" type="button" data-on-click="h2"
             aria-label="Mostrar guía rápida del simulador" title="Guía rápida">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="9"/>
@@ -2008,7 +2009,7 @@
        lateral, badge #ch-count) para evitar duplicidad. -->
 
   <!-- Fullscreen button -->
-  <button id="btn-fullscreen" type="button" onclick="toggleFullscreen()" aria-label="Activar pantalla completa" title="Pantalla completa">
+  <button id="btn-fullscreen" type="button" data-on-click="h3" aria-label="Activar pantalla completa" title="Pantalla completa">
     <svg id="fs-icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
       <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
@@ -2032,7 +2033,7 @@
   <button type="button" class="grade-chip" id="grade-chip"
           aria-haspopup="dialog" aria-expanded="false"
           aria-controls="grade-sheet-overlay"
-          onclick="openGradeSheet()"
+          data-on-click="h4"
           aria-label="Grado del curso"
           title="Elegir el grado del curso">
     <span class="chip-grade-num" id="grade-chip-num">4°</span>
@@ -2047,7 +2048,7 @@
        porque la regla que lo muestra exige estar dentro de #teacher-panel.
        Queda solo el del panel. -->
 
-  <button id="ctx-teacher-toggle" type="button" onclick="teacherOpen()"
+  <button id="ctx-teacher-toggle" type="button" data-on-click="h5"
           aria-haspopup="dialog" aria-label="Abrir el panel docente (Alt+D)"
           title="Panel para docentes (Alt+D)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -2066,18 +2067,18 @@
     <h2 id="teacher-panel-title">Modo docente · Fracciones Vivas</h2>
     <div class="teacher-head-actions">
       <button type="button" class="btn-secondary" id="btn-projection"
-              onclick="toggleTeacherMode()" aria-pressed="false"
+              data-on-click="h6" aria-pressed="false"
               title="Tipografía y controles ampliados para proyectar">Modo proyección</button>
-      <button type="button" class="btn-secondary" onclick="teacherClose()" aria-label="Cerrar el modo docente">Cerrar</button>
+      <button type="button" class="btn-secondary" data-on-click="h7" aria-label="Cerrar el modo docente">Cerrar</button>
     </div>
   </div>
 
   <div class="teacher-tabs" role="tablist" aria-label="Secciones del modo docente">
-    <button role="tab" id="ttab-res" aria-selected="true"  aria-controls="tpanel-res" onclick="teacherTab('res')">Resumen</button>
-    <button role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" onclick="teacherTab('err')" tabindex="-1">Errores frecuentes</button>
-    <button role="tab" id="ttab-cla" aria-selected="false" aria-controls="tpanel-cla" onclick="teacherTab('cla')" tabindex="-1">Clase guiada</button>
-    <button role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" onclick="teacherTab('fic')" tabindex="-1">Fichas imprimibles</button>
-    <button role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" onclick="teacherTab('ver')" tabindex="-1">Verificador</button>
+    <button role="tab" id="ttab-res" aria-selected="true"  aria-controls="tpanel-res" data-on-click="h8">Resumen</button>
+    <button role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" data-on-click="h9" tabindex="-1">Errores frecuentes</button>
+    <button role="tab" id="ttab-cla" aria-selected="false" aria-controls="tpanel-cla" data-on-click="h10" tabindex="-1">Clase guiada</button>
+    <button role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" data-on-click="h11" tabindex="-1">Fichas imprimibles</button>
+    <button role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" data-on-click="h12" tabindex="-1">Verificador</button>
   </div>
 
   <div class="teacher-body-wrap">
@@ -2095,21 +2096,21 @@
         <span class="to-label">Nivel:</span>
         <div class="seg" role="radiogroup" aria-label="Nivel de complejidad (override docente)">
           <button type="button" class="seg-btn" role="radio" aria-checked="false"
-                  data-level="beginner" onclick="setLevel('beginner',this,{teacher:true})" title="Principiante: solo lo esencial">
+                  data-level="beginner" data-on-click="h13" title="Principiante: solo lo esencial">
             <span class="seg-lbl">Principiante</span>
           </button>
           <button type="button" class="seg-btn" role="radio" aria-checked="true"
-                  data-level="intermediate" onclick="setLevel('intermediate',this,{teacher:true})" title="Intermedio">
+                  data-level="intermediate" data-on-click="h14" title="Intermedio">
             <span class="seg-lbl">Intermedio</span>
           </button>
           <button type="button" class="seg-btn" role="radio" aria-checked="false"
-                  data-level="advanced" onclick="setLevel('advanced',this,{teacher:true})" title="Avanzado">
+                  data-level="advanced" data-on-click="h15" title="Avanzado">
             <span class="seg-lbl">Avanzado</span>
           </button>
         </div>
       </div>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" onclick="resetTeacherOverrideLevel()">Restablecer nivel</button>
+        <button type="button" class="btn-secondary" data-on-click="h16">Restablecer nivel</button>
       </div>
       <div id="teacher-override-status" class="teacher-status" aria-live="polite"></div>
     </section>
@@ -2128,11 +2129,11 @@
         </table>
       </div>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" onclick="exportProgressCSV()">Exportar CSV</button>
-        <button type="button" class="btn-secondary" onclick="exportProgressPDF()">Imprimir resumen</button>
+        <button type="button" class="btn-secondary" data-on-click="h17">Exportar CSV</button>
+        <button type="button" class="btn-secondary" data-on-click="h18">Imprimir resumen</button>
         <button type="button" class="btn-secondary" data-reset-progress
                 data-rest-label="Reiniciar progreso del grado mostrado"
-                onclick="resetProgressForCurrentGrade()"><span class="reset-label">Reiniciar progreso del grado mostrado</span></button>
+                data-on-click="h19"><span class="reset-label">Reiniciar progreso del grado mostrado</span></button>
       </div>
     </section>
 
@@ -2150,9 +2151,9 @@
         <div class="guided-stage-student" id="guided-stage-student">Presenta el propósito de la clase.</div>
         <div class="guided-stage-script" id="guided-stage-script">Guion docente.</div>
         <div class="teacher-actions">
-          <button type="button" class="btn-secondary" onclick="guidedPrev()">◀ Anterior</button>
-          <button type="button" class="btn-primary" onclick="guidedNext()">Siguiente ▶</button>
-          <button type="button" class="btn-secondary" onclick="guidedReset()">Reiniciar</button>
+          <button type="button" class="btn-secondary" data-on-click="h20">◀ Anterior</button>
+          <button type="button" class="btn-primary" data-on-click="h21">Siguiente ▶</button>
+          <button type="button" class="btn-secondary" data-on-click="h22">Reiniciar</button>
         </div>
       </div>
     </section>
@@ -2161,14 +2162,14 @@
       <h3>Fichas imprimibles</h3>
       <p class="nota-menor">Cada botón imprime <strong>solo</strong> esa ficha, lista para fotocopiar, con encabezado para nombre, curso y fecha. El taller y el ticket se adaptan al grado mostrado.</p>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" onclick="printSheetFija('taller')">Imprimir taller del estudiante</button>
-        <button type="button" class="btn-secondary" onclick="printSheetFija('ticket')">Imprimir ticket de salida</button>
-        <button type="button" class="btn-secondary" onclick="printSheetFija('rubrica')">Imprimir rúbrica</button>
+        <button type="button" class="btn-secondary" data-on-click="h23">Imprimir taller del estudiante</button>
+        <button type="button" class="btn-secondary" data-on-click="h24">Imprimir ticket de salida</button>
+        <button type="button" class="btn-secondary" data-on-click="h25">Imprimir rúbrica</button>
       </div>
       <h3 style="margin-top:16px;">Hoja del estado actual</h3>
       <p class="nota-menor">Distinta de las anteriores: toma la fracción que hay ahora en pantalla y el primer reto sin resolver, para repartir lo que se acaba de trabajar.</p>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" onclick="printSheet()">Imprimir hoja del estado actual</button>
+        <button type="button" class="btn-secondary" data-on-click="h26">Imprimir hoja del estado actual</button>
       </div>
     </section>
 
@@ -2179,7 +2180,7 @@
         <label for="verify-code-input">Código:</label>
         <input type="text" id="verify-code-input" class="code-input" style="flex:1;min-width:170px;"
                placeholder="ABC-4A1C7-K9" autocomplete="off" aria-label="Código de compleción a verificar">
-        <button type="button" class="btn-primary" onclick="onVerifyCode()">Verificar</button>
+        <button type="button" class="btn-primary" data-on-click="h27">Verificar</button>
       </div>
       <output class="verify-out" id="verify-out" role="status" aria-live="polite"></output>
     </section>
@@ -2195,7 +2196,7 @@
   <div class="grade-sheet" role="document">
     <div class="grade-sheet-head">
       <h2 id="gs-title">¿De qué grado es tu curso?</h2>
-      <button type="button" class="grade-sheet-close" onclick="closeGradeSheet()" aria-label="Cerrar selector de grado">
+      <button type="button" class="grade-sheet-close" data-on-click="h28" aria-label="Cerrar selector de grado">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
         </svg>
@@ -2204,22 +2205,20 @@
     <p style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.5">
       El simulador adapta su densidad y los retos al grado elegido. Puedes cambiarlo en cualquier momento.
     </p>
-    <!-- En móvil, alternativa nativa con <select> (aria-only para teclado). -->
-    <label for="grade-select-native" class="sr-only">Grado del curso</label>
     <div class="grade-list" role="radiogroup" aria-label="Lista de grados disponibles">
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="3" onclick="selectGrade(3)">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="3" data-on-click="h29">
         <span class="gb-num">3º</span><span class="gb-sub">Grado 3</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="true" data-grade="4" onclick="selectGrade(4)">
+      <button type="button" class="grade-btn" role="radio" aria-checked="true" data-grade="4" data-on-click="h30">
         <span class="gb-num">4º</span><span class="gb-sub">Grado 4</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="5" onclick="selectGrade(5)">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="5" data-on-click="h31">
         <span class="gb-num">5º</span><span class="gb-sub">Grado 5</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="6" onclick="selectGrade(6)">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="6" data-on-click="h32">
         <span class="gb-num">6º</span><span class="gb-sub">Grado 6</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="7" onclick="selectGrade(7)">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="7" data-on-click="h33">
         <span class="gb-num">7º</span><span class="gb-sub">Grado 7</span>
       </button>
     </div>
@@ -2239,12 +2238,12 @@
 ============================================================ -->
 <!-- Pestañas de teléfono: solo cuando las tres columnas se apilan -->
 <nav class="mobile-tabs" aria-label="Vistas del laboratorio">
-  <button type="button" data-mobile-tab="sim" class="active" aria-pressed="true" onclick="setMobileTab('sim')">
+  <button type="button" data-mobile-tab="sim" class="active" aria-pressed="true" data-on-click="h34">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:16px;height:16px">
       <circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
     </svg>Simulador
   </button>
-  <button type="button" data-mobile-tab="retos" aria-pressed="false" onclick="setMobileTab('retos')">
+  <button type="button" data-mobile-tab="retos" aria-pressed="false" data-on-click="h35">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:16px;height:16px">
       <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>
       <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
@@ -2263,19 +2262,19 @@
     <div class="card" role="group" aria-labelledby="view-title">
       <h3 class="card-title" id="view-title">Representación</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;" role="radiogroup" aria-labelledby="view-title">
-        <button class="type-btn active" role="radio" aria-checked="true"  data-view="pizza" onclick="setView('pizza',this)">
+        <button class="type-btn active" role="radio" aria-checked="true"  data-view="pizza" data-on-click="h36">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="margin-right:4px">
             <circle cx="12" cy="12" r="9"/>
             <line x1="12" y1="3" x2="12" y2="21"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
           </svg>Pizza</button>
-        <button class="type-btn"        role="radio" aria-checked="false" data-view="bar"   onclick="setView('bar',this)">
+        <button class="type-btn"        role="radio" aria-checked="false" data-view="bar"   data-on-click="h37">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="margin-right:4px">
             <rect x="3" y="8" width="18" height="8" rx="2"/>
             <line x1="9" y1="8" x2="9" y2="16"/>
             <line x1="15" y1="8" x2="15" y2="16"/>
           </svg>Barra</button>
-        <button class="type-btn"        role="radio" aria-checked="false" data-view="set"   onclick="setView('set',this)">
+        <button class="type-btn"        role="radio" aria-checked="false" data-view="set"   data-on-click="h38">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="margin-right:4px">
             <circle cx="7" cy="7" r="2.5" fill="currentColor" stroke="none"/>
             <circle cx="17" cy="7" r="2.5" fill="currentColor" stroke="none"/>
@@ -2296,7 +2295,7 @@
       </div>
       <!-- v2.0b — max dinámico: se eleva por encima del denominador en grados que admiten impropias. -->
       <input type="range" id="num1-slider" min="0" max="4" value="3"
-             oninput="onNum1(+this.value)"
+             data-on-input="h39"
              aria-label="Numerador de la primera fracción"
              aria-valuemin="0" aria-valuemax="4" aria-valuenow="3">
       <div class="slider-minmax" id="num1-minmax" aria-hidden="true"><span>0</span><span id="num1-max-lbl">4</span></div>
@@ -2307,12 +2306,12 @@
         <span class="slider-val" style="background:var(--blue)" id="den1-val" aria-hidden="true">4</span>
       </div>
       <input type="range" id="den1-slider" min="2" max="12" value="4"
-             oninput="onDen1(+this.value)"
+             data-on-input="h40"
              aria-label="Denominador de la primera fracción"
              aria-valuemin="2" aria-valuemax="12" aria-valuenow="4">
       <div class="slider-minmax" aria-hidden="true"><span>2</span><span>12</span></div>
 
-      <button type="button" class="toggle-row" onclick="toggleSimplified()"
+      <button type="button" class="toggle-row" data-on-click="h41"
               id="simp-toggle-btn"
               role="switch" aria-checked="false" aria-label="Mostrar fracción simplificada">
         <span class="toggle-track" id="simp-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
@@ -2323,12 +2322,12 @@
     <!-- Second fraction -->
     <div class="card" id="add-frac2-card">
       <button type="button" class="btn-primary" id="add-frac2-btn" style="width:100%"
-              onclick="showFrac2()">+ Agregar segunda fracción</button>
+              data-on-click="h42">+ Agregar segunda fracción</button>
 
       <div id="frac2-section" role="group" aria-labelledby="frac2-title">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
           <h3 class="card-title" id="frac2-title" style="margin-bottom:0">Fracción 2</h3>
-          <button type="button" onclick="hideFrac2()" aria-label="Quitar segunda fracción"
+          <button type="button" data-on-click="h43" aria-label="Quitar segunda fracción"
                   style="background:none;border:none;color:var(--err);cursor:pointer;font-weight:700;font-size:13px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
               <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
@@ -2341,7 +2340,7 @@
           <span class="slider-val" style="background:var(--amber)" id="num2-val" aria-hidden="true">1</span>
         </div>
         <input type="range" id="num2-slider" min="0" max="2" value="1"
-               oninput="onNum2(+this.value)"
+               data-on-input="h44"
                aria-label="Numerador de la segunda fracción"
                aria-valuemin="0" aria-valuemax="2" aria-valuenow="1">
         <div class="slider-minmax" aria-hidden="true"><span>0</span><span id="num2-max-lbl">2</span></div>
@@ -2352,7 +2351,7 @@
           <span class="slider-val" style="background:var(--amber)" id="den2-val" aria-hidden="true">2</span>
         </div>
         <input type="range" id="den2-slider" min="2" max="12" value="2"
-               oninput="onDen2(+this.value)"
+               data-on-input="h45"
                aria-label="Denominador de la segunda fracción"
                aria-valuemin="2" aria-valuemax="12" aria-valuenow="2">
         <div class="slider-minmax" aria-hidden="true"><span>2</span><span>12</span></div>
@@ -2360,11 +2359,11 @@
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)" role="group" aria-labelledby="op-title">
           <h4 class="card-title" id="op-title" style="margin-bottom:8px">Operación</h4>
           <div style="display:flex;flex-wrap:wrap;gap:4px;" role="radiogroup" aria-labelledby="op-title">
-            <button class="op-btn active" role="radio" aria-checked="true"  data-op="compare"     onclick="setOp('compare',this)">Comparar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="add"         onclick="setOp('add',this)">Sumar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="subtract"    onclick="setOp('subtract',this)">Restar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="multiply"    onclick="setOp('multiply',this)">Multiplicar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="equivalents" onclick="setOp('equivalents',this)">Equivalentes</button>
+            <button class="op-btn active" role="radio" aria-checked="true"  data-op="compare"     data-on-click="h46">Comparar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="add"         data-on-click="h47">Sumar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="subtract"    data-on-click="h48">Restar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="multiply"    data-on-click="h49">Multiplicar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="equivalents" data-on-click="h50">Equivalentes</button>
           </div>
         </div>
       </div>
@@ -2374,14 +2373,14 @@
     <div class="card" role="group" aria-labelledby="share-title">
       <h3 class="card-title" id="share-title">Compartir e imprimir</h3>
       <div class="share-row">
-        <button type="button" class="btn-secondary" id="btn-share" onclick="copyShareLink()"
+        <button type="button" class="btn-secondary" id="btn-share" data-on-click="h51"
                 aria-label="Copiar enlace del estado actual del simulador" style="display:inline-flex;align-items:center;gap:5px;">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
             <circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>
             <line x1="8.5" y1="10.5" x2="15.5" y2="7"/><line x1="8.5" y1="13.5" x2="15.5" y2="17"/>
           </svg>Copiar enlace
         </button>
-        <button type="button" class="btn-secondary" id="btn-print" onclick="printSheet()"
+        <button type="button" class="btn-secondary" id="btn-print" data-on-click="h52"
                 aria-label="Imprimir hoja con la fracción actual y un reto" style="display:inline-flex;align-items:center;gap:5px;">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
             <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
@@ -2462,15 +2461,15 @@
         <div class="nl-ctl-row">
           <label for="nl-subs">Subdivisiones</label>
           <input type="range" id="nl-subs" min="2" max="24" value="12"
-                 oninput="nlSetSubs(+this.value); document.getElementById('nl-subs-val').textContent=this.value;">
+                 data-on-input="h53">
           <span class="slider-val" id="nl-subs-val" aria-hidden="true">12</span>
         </div>
         <div class="nl-ctl-row">
           <span>Rango</span>
-          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(0,1)">0 a 1</button>
-          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(0,2)">0 a 2</button>
-          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(1/3,1/2)">1/3 a 1/2</button>
-          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(0, 1/2)">0 a 1/2</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h54">0 a 1</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h55">0 a 2</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h56">1/3 a 1/2</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h57">0 a 1/2</button>
         </div>
       </div>
     </div>
@@ -2522,13 +2521,13 @@
             <div class="sig-ctl-row">
               <label for="rep-obj">Objetos (n)</label>
               <input type="range" id="rep-obj" min="1" max="12" value="3"
-                     oninput="state.reparto.objetos=+this.value; drawReparto(); document.getElementById('rep-obj-val').textContent=this.value;">
+                     data-on-input="h58">
               <span class="slider-val" id="rep-obj-val">3</span>
             </div>
             <div class="sig-ctl-row">
               <label for="rep-per">Personas (m)</label>
               <input type="range" id="rep-per" min="1" max="12" value="4"
-                     oninput="state.reparto.personas=+this.value; drawReparto(); document.getElementById('rep-per-val').textContent=this.value;">
+                     data-on-input="h59">
               <span class="slider-val" id="rep-per-val">4</span>
             </div>
             <div id="rep-result" class="sig-result" aria-live="polite">Cada persona recibe 3/4.</div>
@@ -2547,17 +2546,17 @@
             <div class="sig-ctl-row">
               <label for="rz-a">Niños</label>
               <input type="range" id="rz-a" min="1" max="6" value="2"
-                     oninput="state.razon.a=+this.value; drawRazon();">
+                     data-on-input="h60">
               <span class="slider-val" id="rz-a-val">2</span>
               <label for="rz-b">Niñas</label>
               <input type="range" id="rz-b" min="1" max="6" value="3"
-                     oninput="state.razon.b=+this.value; drawRazon();">
+                     data-on-input="h61">
               <span class="slider-val" id="rz-b-val">3</span>
             </div>
             <div class="sig-ctl-row">
               <label for="rz-scale">Escala (×)</label>
               <input type="range" id="rz-scale" min="1" max="4" value="1"
-                     oninput="state.razon.scale=+this.value; drawRazon();">
+                     data-on-input="h62">
               <span class="slider-val" id="rz-scale-val">1</span>
             </div>
             <svg id="rz-svg" viewBox="0 0 400 90" height="90" role="img" aria-label="Colecciones comparadas por la razón"></svg>
@@ -2574,13 +2573,13 @@
             <p>Tomar <strong id="op-n-txt">2</strong>/<strong id="op-d-txt">3</strong> de <strong id="op-N-txt">12</strong> = <strong id="op-res" style="color:var(--cyan-dk)">8</strong>.</p>
             <div class="sig-ctl-row">
               <label for="op-n">Numerador</label>
-              <input type="range" id="op-n" min="0" max="12" value="2" oninput="state.operador.n=+this.value; drawOperador();">
+              <input type="range" id="op-n" min="0" max="12" value="2" data-on-input="h63">
               <label for="op-d">Denominador</label>
-              <input type="range" id="op-d" min="1" max="12" value="3" oninput="state.operador.d=+this.value; drawOperador();">
+              <input type="range" id="op-d" min="1" max="12" value="3" data-on-input="h64">
             </div>
             <div class="sig-ctl-row">
               <label for="op-N">Cantidad N</label>
-              <input type="range" id="op-N" min="1" max="36" value="12" oninput="state.operador.N=+this.value; drawOperador();">
+              <input type="range" id="op-N" min="1" max="36" value="12" data-on-input="h65">
               <span class="slider-val" id="op-N-val">12</span>
             </div>
             <svg id="op-svg" viewBox="0 0 400 80" height="80" role="img" aria-label="Cantidad N con la fracción n/d resaltada"></svg>
@@ -2601,14 +2600,14 @@
             </div>
             <div class="sig-ctl-row">
               <label for="duval-n">Tu numerador</label>
-              <input type="range" id="duval-n" min="0" max="12" value="1" oninput="state.duval.userN=+this.value; drawDuval();">
+              <input type="range" id="duval-n" min="0" max="12" value="1" data-on-input="h66">
               <label for="duval-d">Tu denominador</label>
-              <input type="range" id="duval-d" min="1" max="12" value="3" oninput="state.duval.userD=+this.value; drawDuval();">
+              <input type="range" id="duval-d" min="1" max="12" value="3" data-on-input="h67">
             </div>
             <div id="duval-target-canvas" aria-live="polite"></div>
             <div class="sig-ctl-row">
-              <button type="button" class="btn-primary" onclick="duvalReveal()">Revelar</button>
-              <button type="button" class="btn-secondary" onclick="duvalNewItem()">Nuevo</button>
+              <button type="button" class="btn-primary" data-on-click="h68">Revelar</button>
+              <button type="button" class="btn-secondary" data-on-click="h69">Nuevo</button>
             </div>
             <div id="duval-feedback" class="sig-result" aria-live="polite"></div>
           </div>
@@ -2630,9 +2629,9 @@
             </div>
             <div id="step-body" class="step-body" aria-live="polite"></div>
             <div class="sig-ctl-row">
-              <button type="button" class="btn-secondary" onclick="stepPrev()">◀ Anterior</button>
-              <button type="button" class="btn-primary"   onclick="stepNext()">Siguiente ▶</button>
-              <button type="button" class="btn-secondary" onclick="stepReset()">Reiniciar</button>
+              <button type="button" class="btn-secondary" data-on-click="h70">◀ Anterior</button>
+              <button type="button" class="btn-primary"   data-on-click="h71">Siguiente ▶</button>
+              <button type="button" class="btn-secondary" data-on-click="h72">Reiniciar</button>
             </div>
           </div>
         </details>
@@ -2647,7 +2646,7 @@
             <p>Cuando el numerador supera al denominador, la fracción es <em>impropia</em>. Puede escribirse también como <em>número mixto</em>: parte entera + fracción propia.</p>
             <div class="sig-ctl-row">
               <button type="button" id="mixed-toggle-btn" class="btn-secondary"
-                      aria-pressed="false" onclick="toggleMixed()">Ver como número mixto</button>
+                      aria-pressed="false" data-on-click="h73">Ver como número mixto</button>
             </div>
             <div id="mixed-view" class="mixed-view" aria-live="polite"></div>
           </div>
@@ -2666,8 +2665,8 @@
               <div class="detective-task" id="detective-task">Consigna</div>
               <div class="detective-snapshot" id="detective-snapshot" aria-live="polite">Aún no registraste ningún contraejemplo.</div>
               <div class="detective-actions">
-                <button type="button" class="btn-secondary" onclick="recordDetectiveCounterexample()">Registrar contraejemplo actual</button>
-                <button type="button" class="btn-primary" onclick="checkDetectiveCounterexample()">Comprobar refutación</button>
+                <button type="button" class="btn-secondary" data-on-click="h74">Registrar contraejemplo actual</button>
+                <button type="button" class="btn-primary" data-on-click="h75">Comprobar refutación</button>
               </div>
               <div id="detective-feedback" class="sig-result" aria-live="polite"></div>
             </div>
@@ -2683,7 +2682,7 @@
             <div class="argument-card-wrap">
               <label class="argument-label" for="argumentation-text">Explica tu razonamiento</label>
               <p id="argumentation-prompts" class="argument-prompts">Comparé… / Observé que… / Por lo tanto…</p>
-              <textarea id="argumentation-text" class="argument-textarea" aria-describedby="argumentation-prompts argumentation-status" oninput="saveArgumentation()"></textarea>
+              <textarea id="argumentation-text" class="argument-textarea" aria-describedby="argumentation-prompts argumentation-status" data-on-input="h76"></textarea>
               <div id="argumentation-status" class="argument-status" aria-live="polite">Tu explicación se guarda automáticamente en este grado.</div>
             </div>
           </div>
@@ -2717,8 +2716,8 @@
         <div class="feedback-box" id="ch-fb-0" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-0" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(0)" aria-describedby="ch-desc-0">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-0" onclick="showHint(0)" aria-controls="ch-hint-0" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" data-on-click="h77" aria-describedby="ch-desc-0">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-0" data-on-click="h78" aria-controls="ch-hint-0" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2738,8 +2737,8 @@
         <div class="feedback-box" id="ch-fb-1" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-1" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(1)" aria-describedby="ch-desc-1">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-1" onclick="showHint(1)" aria-controls="ch-hint-1" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" data-on-click="h79" aria-describedby="ch-desc-1">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-1" data-on-click="h80" aria-controls="ch-hint-1" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2759,8 +2758,8 @@
         <div class="feedback-box" id="ch-fb-2" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-2" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(2)" aria-describedby="ch-desc-2">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-2" onclick="showHint(2)" aria-controls="ch-hint-2" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" data-on-click="h81" aria-describedby="ch-desc-2">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-2" data-on-click="h82" aria-controls="ch-hint-2" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2781,12 +2780,12 @@
         <input type="text" class="challenge-input" id="ch-input-3"
                placeholder="Ej: 1/2"
                inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false"
-               onkeydown="if(event.key==='Enter')checkChallenge(3)">
+               data-on-keydown="h83">
         <div class="feedback-box" id="ch-fb-3" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-3" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(3)" aria-describedby="ch-desc-3">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-3" onclick="showHint(3)" aria-controls="ch-hint-3" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" data-on-click="h84" aria-describedby="ch-desc-3">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-3" data-on-click="h85" aria-controls="ch-hint-3" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2825,7 +2824,7 @@
         <input type="text" id="code-initials" class="code-input" maxlength="3" style="width:86px;"
                autocomplete="off" placeholder="ABC"
                aria-label="Tus iniciales, máximo tres letras, sin datos personales">
-        <button type="button" class="btn-primary" onclick="onGenCode()">Generar mi código</button>
+        <button type="button" class="btn-primary" data-on-click="h86">Generar mi código</button>
       </div>
       <output class="code-out" id="code-out" aria-live="polite"></output>
     </div>
@@ -2833,7 +2832,7 @@
     <!-- La otra mitad de guardar el progreso: poder borrarlo. Dos pulsaciones. -->
     <button type="button" class="reset-progress" data-reset-progress
             data-rest-label="Reiniciar mi progreso"
-            onclick="resetProgressForCurrentGrade()"
+            data-on-click="h87"
             aria-label="Reiniciar mi progreso de este grado: borra retos, pistas, intentos y lo que escribiste">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
         <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
@@ -2852,7 +2851,7 @@
 ============================================================ -->
 <div id="ob-overlay" role="dialog" aria-modal="true" aria-labelledby="ob-title" aria-describedby="ob-body" hidden>
   <div class="ob-dialog">
-    <button type="button" class="ob-skip" id="ob-skip" onclick="closeOnboarding(true)" aria-label="Omitir guía">Omitir</button>
+    <button type="button" class="ob-skip" id="ob-skip" data-on-click="h88" aria-label="Omitir guía">Omitir</button>
     <div class="ob-icon" aria-hidden="true" id="ob-icon-wrap">
       <!-- Icono se inyecta dinámicamente según el paso -->
     </div>
@@ -2862,8 +2861,8 @@
       <!-- v2.0a — dots se generan dinámicamente según OB_STEPS.length -->
       <div class="ob-dots" id="ob-dots" aria-hidden="true"></div>
       <div class="ob-nav">
-        <button type="button" class="ob-btn" id="ob-prev" onclick="obStep(-1)">Anterior</button>
-        <button type="button" class="ob-btn primary" id="ob-next" onclick="obStep(1)">Siguiente</button>
+        <button type="button" class="ob-btn" id="ob-prev" data-on-click="h89">Anterior</button>
+        <button type="button" class="ob-btn primary" id="ob-next" data-on-click="h90">Siguiente</button>
       </div>
     </div>
   </div>
@@ -2876,7 +2875,7 @@
   <div class="trace-panel" role="dialog" aria-modal="true" aria-labelledby="trace-title">
     <div class="trace-head">
       <h2 id="trace-title">Tu traza de trabajo</h2>
-      <button type="button" class="btn-secondary" onclick="traceClose()" aria-label="Cerrar la traza">Cerrar</button>
+      <button type="button" class="btn-secondary" data-on-click="h91" aria-label="Cerrar la traza">Cerrar</button>
     </div>
     <div class="trace-body">
       <p class="nota-menor">Se genera en tu dispositivo y no se envía a ningún servidor. Recoge tu grado, los retos que resolviste, las pistas que pediste, los contraejemplos que registraste y lo que escribiste.</p>
@@ -2884,12 +2883,12 @@
         <label for="trace-alias">Tu nombre o alias (opcional):</label>
         <input type="text" id="trace-alias" class="code-input" maxlength="40" style="flex:1;min-width:160px;"
                autocomplete="off" placeholder="Nada sale de tu dispositivo"
-               aria-label="Tu nombre o alias para la traza" oninput="traceRefresh()">
+               aria-label="Tu nombre o alias para la traza" data-on-input="h92">
       </div>
       <pre class="trace-output" id="trace-preview"></pre>
       <div class="trace-actions">
-        <button type="button" class="btn-secondary" onclick="traceCopy()">Copiar como texto</button>
-        <button type="button" class="btn-primary" onclick="traceDownload()">Descargar archivo (.txt)</button>
+        <button type="button" class="btn-secondary" data-on-click="h93">Copiar como texto</button>
+        <button type="button" class="btn-primary" data-on-click="h94">Descargar archivo (.txt)</button>
       </div>
     </div>
   </div>
@@ -2917,6 +2916,125 @@
      JAVASCRIPT
 ============================================================ -->
 <script>
+
+/* ───────────────────────────────────────────────────────────────
+   Sin manejadores en línea (Marco de calidad v2.1, pilar 6).
+   El código de cada antiguo atributo on* vive aquí, sin cambios, y se
+   enlaza a su elemento antes que cualquier otro listener: conserva
+   `this`, `event` y el orden en que se atendía.
+──────────────────────────────────────────────────────────────── */
+const INLINE_HANDLERS = {
+  h1: function (event) { traceOpen() },
+  h2: function (event) { openOnboarding(true) },
+  h3: function (event) { toggleFullscreen() },
+  h4: function (event) { openGradeSheet() },
+  h5: function (event) { teacherOpen() },
+  h6: function (event) { toggleTeacherMode() },
+  h7: function (event) { teacherClose() },
+  h8: function (event) { teacherTab('res') },
+  h9: function (event) { teacherTab('err') },
+  h10: function (event) { teacherTab('cla') },
+  h11: function (event) { teacherTab('fic') },
+  h12: function (event) { teacherTab('ver') },
+  h13: function (event) { setLevel('beginner',this,{teacher:true}) },
+  h14: function (event) { setLevel('intermediate',this,{teacher:true}) },
+  h15: function (event) { setLevel('advanced',this,{teacher:true}) },
+  h16: function (event) { resetTeacherOverrideLevel() },
+  h17: function (event) { exportProgressCSV() },
+  h18: function (event) { exportProgressPDF() },
+  h19: function (event) { resetProgressForCurrentGrade() },
+  h20: function (event) { guidedPrev() },
+  h21: function (event) { guidedNext() },
+  h22: function (event) { guidedReset() },
+  h23: function (event) { printSheetFija('taller') },
+  h24: function (event) { printSheetFija('ticket') },
+  h25: function (event) { printSheetFija('rubrica') },
+  h26: function (event) { printSheet() },
+  h27: function (event) { onVerifyCode() },
+  h28: function (event) { closeGradeSheet() },
+  h29: function (event) { selectGrade(3) },
+  h30: function (event) { selectGrade(4) },
+  h31: function (event) { selectGrade(5) },
+  h32: function (event) { selectGrade(6) },
+  h33: function (event) { selectGrade(7) },
+  h34: function (event) { setMobileTab('sim') },
+  h35: function (event) { setMobileTab('retos') },
+  h36: function (event) { setView('pizza',this) },
+  h37: function (event) { setView('bar',this) },
+  h38: function (event) { setView('set',this) },
+  h39: function (event) { onNum1(+this.value) },
+  h40: function (event) { onDen1(+this.value) },
+  h41: function (event) { toggleSimplified() },
+  h42: function (event) { showFrac2() },
+  h43: function (event) { hideFrac2() },
+  h44: function (event) { onNum2(+this.value) },
+  h45: function (event) { onDen2(+this.value) },
+  h46: function (event) { setOp('compare',this) },
+  h47: function (event) { setOp('add',this) },
+  h48: function (event) { setOp('subtract',this) },
+  h49: function (event) { setOp('multiply',this) },
+  h50: function (event) { setOp('equivalents',this) },
+  h51: function (event) { copyShareLink() },
+  h52: function (event) { printSheet() },
+  h53: function (event) { nlSetSubs(+this.value); document.getElementById('nl-subs-val').textContent=this.value; },
+  h54: function (event) { nlSetZoom(0,1) },
+  h55: function (event) { nlSetZoom(0,2) },
+  h56: function (event) { nlSetZoom(1/3,1/2) },
+  h57: function (event) { nlSetZoom(0, 1/2) },
+  h58: function (event) { state.reparto.objetos=+this.value; drawReparto(); document.getElementById('rep-obj-val').textContent=this.value; },
+  h59: function (event) { state.reparto.personas=+this.value; drawReparto(); document.getElementById('rep-per-val').textContent=this.value; },
+  h60: function (event) { state.razon.a=+this.value; drawRazon(); },
+  h61: function (event) { state.razon.b=+this.value; drawRazon(); },
+  h62: function (event) { state.razon.scale=+this.value; drawRazon(); },
+  h63: function (event) { state.operador.n=+this.value; drawOperador(); },
+  h64: function (event) { state.operador.d=+this.value; drawOperador(); },
+  h65: function (event) { state.operador.N=+this.value; drawOperador(); },
+  h66: function (event) { state.duval.userN=+this.value; drawDuval(); },
+  h67: function (event) { state.duval.userD=+this.value; drawDuval(); },
+  h68: function (event) { duvalReveal() },
+  h69: function (event) { duvalNewItem() },
+  h70: function (event) { stepPrev() },
+  h71: function (event) { stepNext() },
+  h72: function (event) { stepReset() },
+  h73: function (event) { toggleMixed() },
+  h74: function (event) { recordDetectiveCounterexample() },
+  h75: function (event) { checkDetectiveCounterexample() },
+  h76: function (event) { saveArgumentation() },
+  h77: function (event) { checkChallenge(0) },
+  h78: function (event) { showHint(0) },
+  h79: function (event) { checkChallenge(1) },
+  h80: function (event) { showHint(1) },
+  h81: function (event) { checkChallenge(2) },
+  h82: function (event) { showHint(2) },
+  h83: function (event) { if(event.key==='Enter')checkChallenge(3) },
+  h84: function (event) { checkChallenge(3) },
+  h85: function (event) { showHint(3) },
+  h86: function (event) { onGenCode() },
+  h87: function (event) { resetProgressForCurrentGrade() },
+  h88: function (event) { closeOnboarding(true) },
+  h89: function (event) { obStep(-1) },
+  h90: function (event) { obStep(1) },
+  h91: function (event) { traceClose() },
+  h92: function (event) { traceRefresh() },
+  h93: function (event) { traceCopy() },
+  h94: function (event) { traceDownload() }
+};
+document.querySelectorAll('[data-on-click]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-click')]; if (fn) el.addEventListener('click', fn); });
+document.querySelectorAll('[data-on-input]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-input')]; if (fn) el.addEventListener('input', fn); });
+document.querySelectorAll('[data-on-keydown]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-keydown')]; if (fn) el.addEventListener('keydown', fn); });
+/* Controles que el script crea después (banco de retos, retroalimentación,
+   bienvenida por grado): un solo listener delegado. */
+document.addEventListener('click', function (ev) {
+  const el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if (!el || el.disabled) return;
+  const arg = el.getAttribute('data-arg');
+  switch (el.getAttribute('data-act')) {
+    case 'expandFeedback': expandFeedback(+arg); break;
+    case 'selectGradeOb':  selectGrade(+arg); obRender(); break;
+    case 'bankCheck':      bankCheck(arg); break;
+    case 'bankAnnotate':   bankAnnotate(arg); break;
+  }
+});
 /* ──────────────────────────────────────────────────────────────
    FULLSCREEN
 ────────────────────────────────────────────────────────────── */
@@ -3376,11 +3494,11 @@ function drawNumberLine() {
   const val1 = interactive ? state.nl.userVal : num1/den1;
   const val2 = showSecond ? (interactive ? state.nl.userVal2 : num2/den2) : 0;
   const zoomMin = state.nl.zoomMin, zoomMax = state.nl.zoomMax;
-  /* Rango visible: en interactivo respeta el zoom; en readonly mantiene
-     el viejo comportamiento (0..1 o 0..2 según impropias). */
+  /* Rango visible: en interactivo respeta el zoom; en solo lectura va de 0 al
+     primer entero que contiene la fracción (1, 2 o 3), porque las impropias llegan a 3. */
   let lo, hi;
   if (interactive) { lo = zoomMin; hi = zoomMax; }
-  else { lo = 0; hi = Math.max(val1, val2) > 1 ? 2 : 1; }
+  else { lo = 0; hi = Math.max(1, Math.ceil(Math.max(val1, val2) - 1e-9)); }
 
   const W=500, H=80, pL=28, pR=28, lineY=50;
   const lineW=W-pL-pR;
@@ -3734,8 +3852,9 @@ function _renderImmediate() {
 
   /* Sliders — usando cache $() */
   const cfgRender = getGradeCfg(state.grade);
-  /* v2.0b: numerador máximo = den (propias) o 2*den (impropias permitidas) */
-  const numMax1 = cfgRender.allowImproper ? (den1*2) : den1;
+  /* v2.1: numerador máximo = den (propias) o 3*den (impropias). Con 2*den eran imposibles
+     los retos «Mixto equivalente» (7/3) e «Impropia mayor que 2». */
+  const numMax1 = cfgRender.allowImproper ? (den1*3) : den1;
   $('den1-val').textContent = den1;
   $('num1-val').textContent = num1;
   $('num1-max-lbl').textContent = numMax1;
@@ -3749,7 +3868,7 @@ function _renderImmediate() {
   num1Slider.setAttribute('aria-valuenow', num1);
 
   if(showSecond){
-    const numMax2 = cfgRender.allowImproper ? (den2*2) : den2;
+    const numMax2 = cfgRender.allowImproper ? (den2*3) : den2;
     $('den2-val').textContent = den2;
     $('num2-val').textContent = num2;
     $('num2-max-lbl').textContent = numMax2;
@@ -3833,15 +3952,18 @@ function _renderImmediate() {
 function onDen1(v){
   state.den1=v;
   const cfg = getGradeCfg(state.grade);
-  /* v2.0b: en grados que admiten impropias el numerador NO se trunca al denominador. */
-  if (!cfg.allowImproper && state.num1>v) state.num1=v;
+  /* En grados que admiten impropias el numerador no se trunca al denominador, pero sí al
+     máximo del deslizador (3·den): así el estado nunca queda fuera de lo que se ve. */
+  const max1 = cfg.allowImproper ? v*3 : v;
+  if (state.num1>max1) state.num1=max1;
   render();
 }
 function onNum1(v){ state.num1=v; render(); }
 function onDen2(v){
   state.den2=v;
   const cfg = getGradeCfg(state.grade);
-  if (!cfg.allowImproper && state.num2>v) state.num2=v;
+  const max2 = cfg.allowImproper ? v*3 : v;
+  if (state.num2>max2) state.num2=max2;
   render();
 }
 function onNum2(v){ state.num2=v; render(); }
@@ -4489,7 +4611,7 @@ function renderTieredError(i) {
   }
   if (lvl < 3) {
     const labels = ['', 'Ver procedimiento', 'Ver explicación conceptual'];
-    html += `<button type="button" class="fb-more-btn" onclick="expandFeedback(${i})" aria-label="Mostrar siguiente nivel de retroalimentación">`
+    html += `<button type="button" class="fb-more-btn" data-act="expandFeedback" data-arg="${i}" aria-label="Mostrar siguiente nivel de retroalimentación">`
          + `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><polyline points="6 9 12 15 18 9"/></svg>`
          + `${labels[lvl]}</button>`;
   }
@@ -5084,7 +5206,7 @@ function obRender() {
         '<button type="button" class="grade-btn" role="radio" '
       + 'aria-checked="' + (on ? 'true' : 'false') + '" '
       + 'data-grade="' + g + '" '
-      + 'onclick="selectGrade(' + g + ');obRender();">'
+      + 'data-act="selectGradeOb" data-arg="' + g + '">'
       + '<span class="gb-num">' + GRADE_LABELS[g] + '</span>'
       + '<span class="gb-sub">Grado ' + g + '</span>'
       + '</button>';
@@ -5776,11 +5898,11 @@ function buildBankList() {
         </div>
         <div class="bank-body">
           <div class="bank-prompt">${escapeHtml(meta.prompt || '')}</div>
-          ${meta.validateInput ? `<input type="text" class="bank-input" id="bank-in-${meta.id}" placeholder="Tu respuesta" autocomplete="off">` : ''}
+          ${meta.validateInput ? `<input type="text" class="bank-input" id="bank-in-${meta.id}" placeholder="Tu respuesta" aria-label="Tu respuesta al reto" autocomplete="off">` : ''}
           ${meta.multi ? `<div class="bank-multi-list" id="bank-multi-${meta.id}"></div>` : ''}
           <div class="bank-actions">
-            <button type="button" class="btn-primary" onclick="bankCheck('${meta.id}')">Comprobar</button>
-            ${meta.multi ? `<button type="button" class="btn-secondary" onclick="bankAnnotate('${meta.id}')">+ Anotar</button>` : ''}
+            <button type="button" class="btn-primary" data-act="bankCheck" data-arg="${meta.id}">Comprobar</button>
+            ${meta.multi ? `<button type="button" class="btn-secondary" data-act="bankAnnotate" data-arg="${meta.id}">+ Anotar</button>` : ''}
           </div>
           <div class="bank-fb" id="bank-fb-${meta.id}"></div>
         </div>
@@ -6238,9 +6360,9 @@ const CODE_RESOURCE_ID = 4;
 const CODE_RESOURCE_NAME = 'Fracciones Vivas';
 const CODE_MAX_RETOS = 40;
 
-/* La fecha del código se guarda en días UTC. Formatearla con
-   toLocaleDateString la convierte a la zona local y, al oeste de UTC
-   —Colombia siempre—, el docente veía el día anterior. Se lee en UTC. */
+/* El código guarda el día del calendario local del estudiante, contado como
+   fecha UTC a medianoche. Se lee con las partes UTC: toLocaleDateString lo
+   convertiría a la zona local y, al oeste de UTC, mostraría el día anterior. */
 function codeFechaUTC(d) {
   const p = n => String(n).padStart(2, '0');
   return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear();
@@ -6276,7 +6398,10 @@ function generateCompletionCode(initials) {
   const g = state.grade;
   const hechos = Math.min(CODE_MAX_RETOS, retosResueltosDelGrado(g));
   const valor = (g - 3) * (CODE_MAX_RETOS + 1) + hechos;
-  const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
+  /* Día del calendario local del estudiante (Marco v2.1, anexo D.4): se cuenta con las partes
+     locales de la fecha y el verificador lo muestra con las partes UTC, sin convertir de zona. */
+  const hoyLocal = new Date();
+  const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
   const pay = codeB36((CODE_RESOURCE_ID * 256 + valor) * 10000 + days, 5);
   return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay), grado: g, hechos: hechos };
 }

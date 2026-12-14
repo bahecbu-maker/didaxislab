@@ -7,6 +7,7 @@
        impide que un CDN o una plataforma de publicación le inyecte telemetría. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
   <title>Pitágoras Interactivo — Didaxis Lab</title>
+  <meta name="description" content="Laboratorio interactivo del teorema de Pitágoras: deforma un triángulo rectángulo, mira los cuadrados sobre sus lados y escribe tu conjetura antes de que aparezca la fórmula. Dos demostraciones visuales, 8 retos progresivos y modo docente. Funciona sin conexión.">
   <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
        Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
   <meta name="citation_title" content="Pitágoras Interactivo (v2.0)" />
@@ -117,9 +118,9 @@
       --white:    #FFFFFF;
       --blue:     #1B2A5A;        /* Navy Didaxis                          */
       --cyan:     #0BC0D8;        /* Cian marca — SOLO relleno/acento      */
-      --cyan-dk:  #067D8E;        /* Cian accesible — con texto (WCAG AA)  */
+      --cyan-dk:  #0E7888;        /* Cian accesible — con texto (WCAG AA)  */
       --amber:    #F59E0B;
-      --gray:     #6B7280;
+      --gray:     #5A6275;
       --gray-lt:  #9CA3AF;
       --red:      #DC2626;
       --grid:     #E5E7EB;
@@ -2988,7 +2989,7 @@
               <path d="M 58 112 A 40 40 0 0 0 54 96" fill="none" stroke="#B45309" stroke-width="2.5"/>
               <text x="66" y="104" font-size="13" font-weight="700" fill="#B45309">30°</text>
               <text x="100" y="60" font-size="13" font-weight="700" fill="#1B2A5A" transform="rotate(-25.6 100 60)">c (hipotenusa)</text>
-              <text x="92" y="127" font-size="13" font-weight="700" fill="#067D8E">x = cateto adyacente</text>
+              <text x="92" y="127" font-size="13" font-weight="700" fill="#0E7888">x = cateto adyacente</text>
               <text x="12" y="14" font-size="12.5" font-weight="700" fill="#1B2A5A">x / c  =  cos 30°</text>
             </svg>
             <div class="challenge-input-row">
@@ -3307,7 +3308,7 @@
   // Paleta
   const C_BLUE    = '#1B2A5A';
   const C_CYAN    = '#0BC0D8';    // solo relleno/acento
-  const C_CYAN_DK = '#067D8E';    // cian accesible con texto
+  const C_CYAN_DK = '#0E7888';    // cian accesible con texto
   const C_AMBER   = '#F59E0B';
   const C_GRID    = '#E5E7EB';
   const C_WHITE   = '#FFFFFF';
@@ -7056,7 +7057,10 @@
     if (!ini) return { ok: false, err: 'Escribe entre 1 y 3 letras.' };
     let mask = 0;
     for (let i = 1; i <= TOTAL_CHALLENGES; i++) if (progressState.done[i]) mask |= (1 << (i - 1));
-    const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
+    /* Día del calendario local del estudiante (Marco v2.1, anexo D.4): se cuenta con las partes
+       locales de la fecha y el verificador lo muestra con las partes UTC, sin convertir de zona. */
+    const hoyLocal = new Date();
+    const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
     const pay = codeB36((CODE_RESOURCE_ID * 256 + mask) * 10000 + days, 5);
     return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay) };
   }
@@ -7635,7 +7639,7 @@
       </section>
 
       <!-- v2.0e: pestaña "Soluciones" retirada — el modo docente ya no incluye respuestas. -->
-      <section role="tabpanel" id="tpanel-sol" aria-labelledby="ttab-sol" hidden aria-hidden="true">
+      <section id="tpanel-sol" hidden aria-hidden="true">
         <!-- Sección vacía preservada para compatibilidad con IDs referenciados. -->
       </section>
 
