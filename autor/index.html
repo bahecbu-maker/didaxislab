@@ -261,11 +261,14 @@
     .split-head{position:static;}
     .lede{max-width:none;}
   }
-  @media (max-width:760px){
+  /* Con «Cápsulas» el menú tiene siete enlaces: pasa a dos filas desde 900 px */
+  @media (max-width:900px){
     .topbar-inner{flex-wrap:wrap;gap:10px 0;padding:11px 18px 12px;}
     .nav{width:100%;gap:0 16px;flex-wrap:wrap;justify-content:space-between;}
     .nav a{font-size:14px;min-height:40px;display:inline-flex;align-items:center;}
     .nav .nav-cta{display:none;}
+  }
+  @media (max-width:760px){
     .intro-grid{grid-template-columns:1fr;gap:22px;padding:34px 18px 36px;}
     .portrait{width:152px;height:166px;}
     .wrap{padding:40px 18px;}
@@ -307,6 +310,7 @@
       <nav class="nav" aria-label="Navegación principal">
         <a href="/recursos/">Recursos</a>
         <a href="/juegos/">Juegos</a>
+        <a href="/capsulas/">Cápsulas</a>
         <a href="/#por-que">Por qué</a>
         <a href="/#fundamentacion">Fundamentación</a>
         <a href="/autor/" aria-current="page">El autor</a>
@@ -620,12 +624,13 @@
     <div class="cta">
       <div>
         <h2>Explora Didaxis Lab</h2>
-        <p>Simuladores y juegos, abiertos y gratuitos, que funcionan sin conexión y se
+        <p>Simuladores, juegos y cápsulas de aprendizaje, abiertos y gratuitos, que funcionan sin conexión y se
            incrustan en cualquier plataforma. Úsalos, adáptalos y compártelos citando la fuente.</p>
       </div>
       <div class="cta-actions">
         <a class="btn" href="/recursos/">Ver laboratorios →</a>
         <a class="btn btn-sec" href="/juegos/">Explorar juegos</a>
+        <a class="btn btn-sec" href="/capsulas/">Ver las cápsulas</a>
       </div>
     </div>
   </section>
@@ -634,7 +639,7 @@
   <dialog id="dlg-contacto" aria-labelledby="dlg-contacto-tit">
     <form method="dialog" class="dlg-cerrar-x"><button aria-label="Cerrar">✕</button></form>
     <h3 id="dlg-contacto-tit">Escribir al autor</h3>
-    <p class="dlg-intro">Envíame un mensaje sobre los laboratorios, los juegos, adaptaciones en tu colegio o colaboraciones académicas. Te responderé al correo que indiques.</p>
+    <p class="dlg-intro">Envíame un mensaje sobre los laboratorios, los juegos, las cápsulas, adaptaciones en tu colegio o colaboraciones académicas. Te responderé al correo que indiques.</p>
 
     <form id="form-contacto" novalidate>
       <!-- Campo trampa antispam (honeypot) -->
@@ -683,7 +688,7 @@
           </svg>
           <span class="name">Didaxis Lab</span>
         </div>
-        <small>Simuladores y juegos interactivos de matemáticas, abiertos para toda el aula.</small>
+        <small>Simuladores, juegos y cápsulas de aprendizaje de matemáticas, abiertos para toda el aula.</small>
       </div>
       <div class="foot-links">
         <div class="foot-col">
@@ -704,6 +709,13 @@
           <a href="/juegos/senda-del-arquero.html">La senda del arquero</a>
           <a href="/juegos/guardianes-del-cero.html">Guardianes del Cero</a>
           <a href="/juegos/mision-numero-secreto.html">Misión Número Secreto</a>
+        </div>
+        <div class="foot-col">
+          <h4>Cápsulas</h4>
+          <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico?</a>
+          <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
+          <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo?</a>
+          <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
         </div>
         <div class="foot-col">
           <h4>Proyecto</h4>
