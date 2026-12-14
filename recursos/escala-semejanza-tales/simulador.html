@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+  <meta name="description" content="Laboratorio interactivo de escala, semejanza y teorema de Tales: tesela figuras ampliadas, contrasta multiplicar frente a sumar y pon a prueba el paralelismo. Didaxis Lab.">
+  <meta name="author" content="Héctor Enrique Banquez Buendía">
+  <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
+  <meta name="citation_title" content="Laboratorio Interactivo: Escala, Semejanza y Tales (v1.1)">
+  <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
+  <meta name="citation_publication_date" content="2026/12">
+  <title>Escala, Semejanza y Tales — Didaxis Lab</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* PALETA CANÓNICA DIDAXIS LAB (ANEXO A, MARCO DE CALIDAD v2.1) */
+    :root {
+      --ink-blue: #1B2A5A;        /* 13,77:1 blanco · 12,24:1 panel teñido */
+      --brand-cyan: #0BC0D8;      /* Relleno/acento. Texto encima SIEMPRE #1B2A5A */
+      --cyan-tint: #E6F7FA;       /* Fondo suave de selección */
+      --cyan-access: #0E7888;     /* 5,17:1 blanco · 4,60:1 panel teñido */
+      --brand-amber: #F59E0B;     /* Solo relleno/acento. NUNCA texto */
+      --amber-access: #A84D08;    /* 5,63:1 blanco · 5,00:1 panel teñido */
+      --ok-green: #047857;        /* 5,48:1 blanco · 4,87:1 panel teñido */
+      --ok-bg: #ECFDF5;
+      --warn-red: #B91C1C;        /* 6,47:1 blanco · 5,75:1 panel teñido */
+      --warn-bg: #FEF2F2;
+      --text-sec: #5A6275;        /* 6,11:1 blanco · 5,43:1 panel teñido */
+      --surface-bg: #F4F6FA;      /* Fondo de aplicación */
+      --surface-card: #FFFFFF;    /* Tarjetas */
+      --surface-muted: #EEF2F6;   /* Panel teñido de referencia */
+      --border-soft: #C9CFDC;     /* Bordes de tarjeta */
+      --border-ctrl: #7A879B;     /* Bordes perceptibles en proyector */
+
+      /* Codificación semántica del lienzo SVG (alcanzada por alto contraste) */
+      --stage-bg: #FFFFFF;
+      --stage-grid: #DDE4F0;
+      --stage-axis: #1B2A5A;
+      --tile-a: rgba(11, 192, 216, 0.30);
+      --tile-b: rgba(245, 158, 11, 0.28);
+      --tile-stroke: #5A6275;
+      --orig-fill: rgba(27, 42, 90, 0.14);
+      --orig-stroke: #1B2A5A;
+      --scaled-stroke: #0E7888;
+      --diag-color: #A84D08;
+      --handle-fill: #F59E0B;
+      --handle-stroke: #1B2A5A;
+      --handle-d-fill: #0E7888;
+      --handle-d-stroke: #FFFFFF;
+
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+      --fs-body: 16px;
+      --fs-label: 13px;
+      --fs-small: 12px;
+      --fs-kpi: 21px;
+      --fs-h1: 18px;
+      --fs-h2: 16px;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+    }
+
+    /* MODO PROYECCIÓN */
+    body.projection-mode {
+      --fs-body: 18px;
+      --fs-label: 15px;
+      --fs-small: 14px;
+      --fs-kpi: 25px;
+      --fs-h1: 21px;
+      --fs-h2: 18px;
+    }
+
+    /* MODO ALTO CONTRASTE (INTERFAZ + AMBOS LIENZOS SVG) */
+    body.high-contrast {
+      --ink-blue: #FFFFFF;
+      --brand-cyan: #FFFF00;
+      --cyan-tint: #262600;
+      --cyan-access: #00FFFF;
+      --brand-amber: #FFA500;
+      --amber-access: #FFA500;
+      --ok-green: #00FF7F;
+      --ok-bg: #002B15;
+      --warn-red: #FF6B6B;
+      --warn-bg: #330000;
+      --text-sec: #E2E8F0;
+      --surface-bg: #000000;
+      --surface-card: #080808;
+      --surface-muted: #161616;
+      --border-soft: #94A3B8;
+      --border-ctrl: #FFFF00;
+
+      --stage-bg: #000000;
+      --stage-grid: #3A3A3A;
+      --stage-axis: #FFFFFF;
+      --tile-a: rgba(0, 255, 255, 0.28);
+      --tile-b: rgba(255, 165, 0, 0.30);
+      --tile-stroke: #FFFFFF;
+      --orig-fill: rgba(255, 255, 255, 0.18);
+      --orig-stroke: #FFFFFF;
+      --scaled-stroke: #00FFFF;
+      --diag-color: #FFFF00;
+      --handle-fill: #FFFF00;
+      --handle-stroke: #000000;
+      --handle-d-fill: #00FFFF;
+      --handle-d-stroke: #000000;
+    }
+
+    body.board-mode main.lab-workspace { grid-template-columns: minmax(0, 1fr); }
+    body.board-mode .col-script { display: none !important; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      background: var(--surface-bg);
+      color: var(--ink-blue);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    :focus-visible { outline: 3px solid var(--cyan-access); outline-offset: 2px; }
+    .tabular-nums { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .svg-icon {
+      width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ENCABEZADO CANÓNICO (ANEXO B) */
+    header.lab-header {
+      background: var(--surface-card);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink-blue);
+      font-weight: 800; font-size: var(--fs-h1);
+      min-height: 44px; padding: 4px 6px; border-radius: var(--radius-sm);
+      touch-action: manipulation;
+    }
+    .brand-link svg.brand-logo { width: 32px; height: 32px; flex-shrink: 0; }
+    .header-sep { width: 1.5px; height: 26px; background: var(--border-soft); }
+    .lab-main-title { font-size: var(--fs-h1); font-weight: 800; color: var(--ink-blue); line-height: 1.2; }
+    .lab-subtitle { font-size: var(--fs-small); color: var(--text-sec); font-weight: 600; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* BOTONES Y CONTROLES (>= 44x44 PX, SIN RETARDO TÁCTIL) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; min-width: 44px; padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 700;
+      cursor: pointer; touch-action: manipulation;
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      transition: background-color 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-cyan { background: var(--brand-cyan); color: #1B2A5A; border-color: #1B2A5A; }
+    .btn-cyan:hover:not(:disabled) { background: #09B0C6; border-color: #1B2A5A; }
+    body.high-contrast .btn-cyan { background: #FFFF00; color: #000000; border-color: #000000; }
+    body.high-contrast .btn-cyan:hover:not(:disabled) { background: #00FFFF; color: #000000; border-color: #000000; }
+    .btn.active-toggle {
+      background: var(--cyan-tint); border-color: var(--ink-blue);
+      box-shadow: inset 0 0 0 1px var(--ink-blue);
+    }
+    .btn-icon-only { padding: 8px; }
+    .badge-count {
+      background: var(--brand-cyan); color: #1B2A5A;
+      font-size: var(--fs-small); font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; border: 1px solid #1B2A5A;
+    }
+    body.high-contrast .badge-count { background: #000000; color: #FFFF00; border-color: #FFFF00; }
+
+    /* CINTA DE PREGUNTA ORIENTADORA Y SELECTOR DE GRADO */
+    .guiding-banner {
+      background: #1B2A5A; color: #FFFFFF; padding: 9px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    body.high-contrast .guiding-banner { background: #161616; border-bottom: 1.5px solid #FFFF00; }
+    .guiding-text { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body); flex-wrap: wrap; }
+    .guiding-chip {
+      background: var(--brand-cyan); color: #1B2A5A;
+      font-size: var(--fs-small); font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px; flex-shrink: 0;
+    }
+    body.high-contrast .guiding-chip { background: #FFFF00; color: #000000; }
+
+    .context-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grade-switch {
+      display: inline-flex; gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px; border-radius: var(--radius-sm);
+    }
+    .grade-btn {
+      min-height: 44px; min-width: 44px; padding: 6px 10px;
+      border-radius: 4px; border: 1.5px solid transparent;
+      background: transparent; color: #FFFFFF;
+      font-family: var(--font-sans); font-size: var(--fs-small); font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .grade-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .grade-btn.active { background: var(--brand-cyan); color: #1B2A5A; border-color: #1B2A5A; }
+    body.high-contrast .grade-btn.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    .grade-hint-text { font-size: var(--fs-small); color: #E6F7FA; font-weight: 600; }
+    body.high-contrast .grade-hint-text { color: #FFFFFF; }
+
+    /* PESTAÑAS MÓVILES */
+    .mobile-tabs { display: none; }
+    @media (max-width: 1020px) {
+      .mobile-tabs {
+        display: flex; position: sticky; top: 0; z-index: 90; gap: 6px;
+        padding: 6px 10px; background: var(--surface-card);
+        border-bottom: 1.5px solid var(--border-soft);
+      }
+      body.mtab-retos .col-stage { display: none; }
+      body.mtab-sim .col-script { display: none; }
+    }
+    .mobile-tabs button {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 8px 10px; font-family: inherit;
+      font-size: var(--fs-label); font-weight: 800;
+      color: var(--text-sec); background: var(--surface-muted);
+      border: 1.5px solid transparent; border-radius: var(--radius-md);
+      cursor: pointer; touch-action: manipulation;
+    }
+    .mobile-tabs button.active { color: #1B2A5A; background: var(--brand-cyan); border-color: #1B2A5A; }
+    body.high-contrast .mobile-tabs button.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    .mtab-pill {
+      font-size: var(--fs-small); font-weight: 800; padding: 1px 7px;
+      border-radius: 999px; background: var(--surface-card);
+      color: var(--ink-blue); border: 1px solid var(--border-soft);
+    }
+
+    /* DISPOSICIÓN EN DOS COLUMNAS */
+    main.lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.92fr);
+      gap: 16px; padding: 14px 16px 24px;
+      max-width: 1580px; margin: 0 auto; width: 100%; align-items: start;
+    }
+    @media (max-width: 1020px) {
+      main.lab-workspace { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 32px; }
+    }
+    @media (max-width: 720px) {
+      .header-sep { display: none; }
+      header.lab-header { padding: 6px 10px; }
+      .guiding-banner { padding: 7px 10px; font-size: var(--fs-label); }
+    }
+
+    .col-stage, .col-script { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md);
+      padding: 14px; min-width: 0;
+    }
+    @media (max-width: 720px) { .card { padding: 10px; } }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .card-title { font-size: var(--fs-h2); font-weight: 800; color: var(--ink-blue); display: flex; align-items: center; gap: 6px; }
+
+    /* PANEL DE MAGNITUDES EN TIEMPO REAL */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px; background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .kpi-box {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .kpi-label { font-size: var(--fs-label); color: var(--text-sec); font-weight: 700; margin-bottom: 2px; }
+    .kpi-num { font-size: var(--fs-kpi); font-weight: 800; color: var(--ink-blue); line-height: 1.2; }
+    .kpi-sub { font-size: var(--fs-small); color: var(--text-sec); font-weight: 600; margin-top: 2px; }
+    .kpi-cyan { color: var(--cyan-access); }
+    .kpi-amber { color: var(--amber-access); }
+
+    /* SELECTOR DE ESTACIONES Y CANDADOS (SIN OPACITY PARA CONSERVAR CONTRASTE >= 4,5:1) */
+    .station-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border-soft);
+    }
+    .btn.is-locked {
+      background: var(--surface-muted);
+      border-style: dashed;
+      color: var(--text-sec);
+    }
+    .lock-notice {
+      margin-bottom: 8px; padding: 8px 10px;
+      border-radius: var(--radius-sm); background: var(--surface-muted);
+      border-left: 4px solid var(--cyan-access);
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+      display: none;
+    }
+    .lock-notice.visible { display: block; }
+
+    #colStage[data-station="2"] .st1-only { display: none !important; }
+    #colStage[data-station="1"] .st2-only { display: none !important; }
+
+    /* CONTROLES DE ESTACIÓN 1 */
+    .controls-top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .mode-switch {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px; margin-bottom: 10px;
+    }
+    .mode-opt {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 7px 10px;
+      border-radius: var(--radius-sm); border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 800;
+      cursor: pointer; touch-action: manipulation; text-align: center;
+    }
+    .mode-opt:hover { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .mode-opt.active {
+      background: var(--brand-cyan); color: #1B2A5A;
+      border-color: #1B2A5A; box-shadow: inset 0 0 0 1px #1B2A5A;
+    }
+    body.high-contrast .mode-opt.active { background: #FFFF00; color: #000000; border-color: #000000; }
+
+    /* ESTADO DE SEMEJANZA / TALES (ICONO + TEXTO) */
+    .sim-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+      padding: 7px 10px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); font-weight: 700;
+      border: 1.5px solid var(--border-soft); background: var(--surface-muted);
+    }
+    .sim-banner.is-similar { background: var(--ok-bg); border-color: var(--ok-green); color: var(--ink-blue); }
+    .sim-banner.is-broken { background: var(--warn-bg); border-color: var(--warn-red); color: var(--ink-blue); }
+    .sim-lead { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+    .sim-banner.is-similar .sim-lead { color: var(--ok-green); }
+    .sim-banner.is-broken .sim-lead { color: var(--warn-red); }
+
+    /* LIENZOS SVG COMPACTOS (500px -> >= 44px TÁCTILES EN 360px) */
+    .stage-wrap {
+      position: relative; width: 100%;
+      background: var(--stage-bg);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md);
+      overflow: hidden; touch-action: none; user-select: none;
+    }
+    #scaleSvg, #talesSvg { display: block; width: 100%; height: auto; min-height: 230px; }
+    .svg-axis-label {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+      fill: var(--text-sec); text-anchor: middle; pointer-events: none;
+    }
+    .svg-dim-label {
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 800;
+      fill: var(--ink-blue); pointer-events: none;
+    }
+    .svg-copy-num {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+      fill: var(--ink-blue); text-anchor: middle; dominant-baseline: central;
+      pointer-events: none;
+    }
+    .tales-v-label {
+      font-family: var(--font-sans); font-size: 14px; font-weight: 800;
+      fill: var(--ink-blue); pointer-events: none;
+    }
+    .tales-seg-label {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 800;
+      pointer-events: none;
+    }
+    .tales-ang-label {
+      font-family: var(--font-sans); font-size: 11.5px; font-weight: 800;
+      fill: var(--ink-blue); pointer-events: none;
+    }
+    .drag-handle { cursor: grab; outline: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .drag-handle:focus-visible .handle-focus { opacity: 1; }
+    .handle-focus {
+      fill: none; stroke: var(--cyan-access); stroke-width: 3;
+      stroke-dasharray: 4 2; opacity: 0; pointer-events: none;
+    }
+
+    /* DESLIZADORES Y BARRAS DE RAZONES */
+    .slider-panel {
+      margin-top: 10px; padding: 10px 12px;
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+    .slider-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: var(--fs-label); font-weight: 800;
+    }
+    .range-wrap { min-height: 44px; display: flex; align-items: center; }
+    .range-input {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      background: var(--border-soft); border-radius: 999px; cursor: pointer;
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 26px; height: 26px;
+      border-radius: 50%; background: var(--brand-cyan); border: 3px solid #1B2A5A; cursor: grab;
+    }
+    .range-input::-moz-range-thumb {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--brand-cyan); border: 3px solid #1B2A5A; cursor: grab;
+    }
+    .slider-desc { font-size: var(--fs-small); color: var(--text-sec); margin-top: 2px; line-height: 1.4; }
+
+    .ratio-compare-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .ratio-card {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 8px 10px; font-size: var(--fs-label);
+    }
+    .ratio-card-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 6px; font-weight: 800; margin-bottom: 5px;
+    }
+    .ratio-bar-track {
+      width: 100%; height: 10px; background: var(--surface-card);
+      border: 1px solid var(--border-ctrl); border-radius: 999px; overflow: hidden;
+    }
+    .ratio-bar-fill { height: 100%; border-radius: 999px; transition: width 0.12s; }
+    .ratio-bar-left { background: var(--cyan-access); }
+    .ratio-bar-right { background: var(--amber-access); }
+    .ratio-card-sub { font-size: var(--fs-small); color: var(--text-sec); margin-top: 4px; font-weight: 600; }
+
+    .tales-sliders {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px; margin-top: 10px;
+    }
+
+    .stage-alert {
+      margin-top: 8px; padding: 7px 10px; border-radius: var(--radius-sm);
+      background: var(--surface-muted); border-left: 4px solid var(--amber-access);
+      font-size: var(--fs-label); font-weight: 700; color: var(--ink-blue);
+      display: none;
+    }
+    .stage-alert.visible { display: block; }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-top: 10px;
+    }
+    .stage-hint { font-size: var(--fs-small); color: var(--text-sec); margin-top: 8px; line-height: 1.4; }
+
+    /* TABLA SINCRONIZADA Y DESPLEGABLES */
+    details.collapsible-panel {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md); overflow: hidden;
+    }
+    details.collapsible-panel > summary {
+      min-height: 48px; padding: 10px 14px;
+      font-size: var(--fs-body); font-weight: 800; color: var(--ink-blue);
+      cursor: pointer; touch-action: manipulation;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-muted); list-style: none;
+    }
+    details.collapsible-panel > summary::-webkit-details-marker { display: none; }
+    .collapsible-body { padding: 12px 14px; border-top: 1px solid var(--border-soft); }
+    .table-tools {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.data-table {
+      width: 100%; border-collapse: collapse;
+      font-size: var(--fs-label); text-align: center;
+    }
+    table.data-table th, table.data-table td { padding: 7px 8px; border: 1px solid var(--border-soft); }
+    table.data-table th { background: var(--surface-muted); font-weight: 800; color: var(--ink-blue); }
+
+    /* GUION DIDÁCTICO (PASO 1, 2 Y 3) */
+    .moment-stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .moment-tab {
+      min-height: 48px; padding: 7px 6px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 800;
+      cursor: pointer; touch-action: manipulation; text-align: center; line-height: 1.25;
+    }
+    .moment-tab .m-step {
+      display: block; font-size: var(--fs-small);
+      color: var(--text-sec); text-transform: uppercase;
+    }
+    .moment-tab.active {
+      background: var(--brand-cyan); color: #1B2A5A;
+      border-color: #1B2A5A; box-shadow: inset 0 0 0 1px #1B2A5A;
+    }
+    .moment-tab.active .m-step { color: #1B2A5A; }
+    body.high-contrast .moment-tab.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    body.high-contrast .moment-tab.active .m-step { color: #000000; }
+
+    .gate-banner {
+      background: var(--surface-muted); border-left: 4px solid var(--cyan-access);
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); color: var(--ink-blue); margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .gate-banner .svg-icon { margin-top: 2px; color: var(--cyan-access); }
+
+    .option-stack { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .opt-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      min-height: 44px; padding: 9px 11px;
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); cursor: pointer; touch-action: manipulation;
+      font-size: var(--fs-label); color: var(--ink-blue); line-height: 1.4;
+    }
+    .opt-card:hover { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .opt-card input[type=radio] {
+      width: 20px; height: 20px; margin-top: 1px;
+      accent-color: var(--ink-blue); flex-shrink: 0;
+    }
+
+    textarea.justif-input {
+      width: 100%; min-height: 68px; padding: 8px 10px;
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-label);
+      color: var(--ink-blue); background: var(--surface-card); resize: vertical;
+    }
+    .text-field {
+      min-height: 44px; padding: 8px 10px;
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-body);
+      color: var(--ink-blue); background: var(--surface-card);
+    }
+    .ctrl-box {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 11px 12px;
+    }
+
+    .status-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); line-height: 1.48; display: none;
+    }
+    .status-box.visible { display: block; }
+    .status-box.state-ok { background: var(--ok-bg); border: 1.5px solid var(--ok-green); color: var(--ink-blue); }
+    .status-box.state-review { background: var(--warn-bg); border: 1.5px solid var(--warn-red); color: var(--ink-blue); }
+    .status-box.state-info { background: var(--surface-muted); border: 1.5px solid var(--cyan-access); color: var(--ink-blue); }
+    .status-lead { display: flex; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 4px; }
+    .status-box.state-ok .status-lead { color: var(--ok-green); }
+    .status-box.state-review .status-lead { color: var(--warn-red); }
+    .status-box.state-info .status-lead { color: var(--cyan-access); }
+
+    .mission-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .mission-item {
+      background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 10px 11px; font-size: var(--fs-label);
+    }
+    .mission-item.is-done { border-color: var(--ok-green); background: var(--ok-bg); }
+    .mission-item.is-locked { background: var(--surface-muted); border-style: dashed; }
+    .mission-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; font-weight: 800; margin-bottom: 4px; flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-size: var(--fs-small); font-weight: 800; padding: 2px 8px;
+      border-radius: 999px; background: var(--surface-muted);
+      color: var(--text-sec); border: 1px solid var(--border-soft);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-tag.ok { background: var(--ok-bg); color: var(--ok-green); border-color: var(--ok-green); }
+
+    .reto-progress-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    .reto-seg { height: 7px; border-radius: 999px; background: var(--border-soft); }
+    .reto-seg.done { background: var(--ok-green); }
+
+    .reto-stack { display: flex; flex-direction: column; gap: 10px; }
+    .reto-card {
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); padding: 12px;
+    }
+    .reto-card.locked { background: var(--surface-muted); border-style: dashed; }
+    .reto-card.solved { border-color: var(--ok-green); }
+    .reto-head-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .reto-title { font-size: var(--fs-label); font-weight: 800; color: var(--ink-blue); }
+    .reto-stem { font-size: var(--fs-label); color: var(--ink-blue); line-height: 1.48; margin-bottom: 8px; }
+    .reto-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+    .hints-box {
+      margin-top: 8px; padding: 8px 10px;
+      background: var(--surface-muted); border-left: 3px solid var(--amber-access);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: var(--fs-small); color: var(--ink-blue); display: none;
+    }
+    .hints-box.visible { display: block; }
+    .hints-box ol { margin: 4px 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    .formula-pill {
+      display: inline-block; margin-top: 4px; padding: 3px 8px;
+      background: var(--surface-card); border: 1px solid var(--border-soft);
+      border-radius: 4px; font-family: var(--font-mono);
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+    }
+
+    /* CÓDIGO DE COMPLECIÓN Y REINICIO */
+    .completion-code {
+      margin-top: 12px; padding: 12px;
+      border: 1.5px dashed var(--cyan-access);
+      border-radius: var(--radius-md); background: var(--cyan-tint);
+    }
+    .completion-code > strong { font-size: var(--fs-label); color: var(--ink-blue); }
+    .code-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+    .code-out, .verify-out { display: block; margin-top: 6px; font-size: var(--fs-label); line-height: 1.5; }
+    .code-value {
+      font-family: var(--font-mono); font-size: 20px; font-weight: 800;
+      letter-spacing: 0.08em; color: var(--ink-blue);
+      background: var(--surface-card); border: 1.5px solid var(--cyan-access);
+      border-radius: var(--radius-sm); padding: 7px 12px; display: inline-block; margin-top: 4px;
+    }
+
+    .reset-progress {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; min-height: 44px; margin-top: 12px; padding: 9px 12px;
+      font-family: inherit; font-size: var(--fs-small); font-weight: 700;
+      color: var(--text-sec); background: transparent;
+      border: 1.5px dashed var(--border-ctrl); border-radius: var(--radius-md);
+      cursor: pointer; touch-action: manipulation;
+    }
+    .reset-progress:hover, .reset-progress.armed {
+      color: var(--warn-red); border-color: var(--warn-red); background: var(--warn-bg);
+    }
+    .reset-progress.armed { border-style: solid; font-weight: 800; }
+
+    /* PANEL DOCENTE Y MODAL DE TRAZA */
+    .teacher-overlay, .modal-overlay {
+      position: fixed; inset: 0; background: rgba(27, 42, 90, 0.72);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 1100;
+    }
+    .teacher-overlay[hidden], .modal-overlay[hidden] { display: none; }
+    .teacher-panel, .modal-window {
+      background: var(--surface-card); border: 2px solid var(--ink-blue);
+      border-radius: var(--radius-lg); width: min(780px, 100%);
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .teacher-head, .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding: 11px 16px;
+      background: #1B2A5A; color: #FFFFFF;
+    }
+    body.high-contrast .teacher-head, body.high-contrast .modal-head {
+      background: #161616; color: #FFFFFF; border-bottom: 1.5px solid #FFFF00;
+    }
+    .teacher-head h2, .modal-head h2 { margin: 0; font-size: var(--fs-h2); color: #FFFFFF; }
+    .teacher-head-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .teacher-head .btn, .modal-head .btn {
+      background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.55);
+    }
+    .teacher-head .btn:hover, .modal-head .btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .teacher-head .btn.active-toggle {
+      background: var(--brand-cyan); color: #1B2A5A; border-color: var(--brand-cyan);
+    }
+    .teacher-tabs {
+      display: flex; gap: 2px; padding: 8px 12px 0;
+      background: var(--surface-muted); flex-wrap: wrap;
+    }
+    .teacher-tabs [role="tab"] {
+      font-family: inherit; font-size: var(--fs-label); font-weight: 800;
+      color: var(--text-sec); background: transparent; border: 0;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 9px 12px; min-height: 44px; cursor: pointer; touch-action: manipulation;
+    }
+    .teacher-tabs [role="tab"][aria-selected="true"] {
+      background: var(--surface-card); color: var(--ink-blue);
+    }
+    .teacher-body, .modal-body { padding: 14px 16px 18px; overflow-y: auto; }
+    .teacher-body h3 { margin: 2px 0 8px; font-size: var(--fs-h2); color: var(--ink-blue); }
+    .teacher-body p { font-size: var(--fs-label); line-height: 1.52; margin-bottom: 8px; }
+    .dba-list { margin: 0 0 8px 18px; display: flex; flex-direction: column; gap: 5px; }
+    .dba-list li { font-size: var(--fs-label); line-height: 1.5; }
+    .teacher-note { color: var(--text-sec); font-size: var(--fs-small); }
+    .modal-foot {
+      padding: 10px 16px; background: var(--surface-muted);
+      border-top: 1px solid var(--border-soft);
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+    pre.trace-output {
+      background: var(--surface-muted); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      font-family: var(--font-mono); font-size: var(--fs-small);
+      color: var(--ink-blue); white-space: pre-wrap;
+      max-height: 320px; overflow-y: auto;
+    }
+    .err-row {
+      display: flex; gap: 10px; padding: 8px 0;
+      border-top: 1px solid var(--border-soft); font-size: var(--fs-label);
+    }
+    .err-row:first-child { border-top: 0; }
+    .err-k { flex: 0 0 84px; font-weight: 800; color: var(--ink-blue); }
+    .err-v { flex: 1; min-width: 0; }
+    .err-tag {
+      display: inline-block; font-size: var(--fs-small); font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; margin-bottom: 3px;
+    }
+    .err-tag.ok { background: var(--ok-bg); color: var(--ok-green); }
+    .err-tag.no { background: var(--warn-bg); color: var(--warn-red); }
+    .err-tag.na { background: var(--surface-muted); color: var(--text-sec); }
+
+    /* PIE DE IDENTIDAD ÚNICO (PILAR 12) */
+    footer.identity-footer {
+      background: var(--surface-card);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 10px 16px 16px;
+      font-size: var(--fs-small); color: var(--text-sec); text-align: center;
+    }
+    footer.identity-footer a { color: var(--cyan-access); font-weight: 700; }
+
+    /* FICHAS IMPRIMIBLES (1 PÁGINA CADA UNA · SIN <h1> EXTRA) */
+    .print-sheet { display: none; }
+    @page { size: letter; margin: 12mm; }
+    @media print {
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; color: #000000 !important; }
+      body.printing > *:not(.print-sheet) { display: none !important; }
+      body.printing .print-sheet { display: none !important; }
+      body.print-taller  #sheetTaller,
+      body.print-ticket  #sheetTicket,
+      body.print-rubrica #sheetRubrica { display: block !important; }
+      .print-sheet { font-size: 10.5pt; line-height: 1.38; color: #000000; }
+      .ps-head { border-bottom: 2px solid #000000; margin-bottom: 8px; padding-bottom: 5px; }
+      .ps-brand { font-size: 8.5pt; font-weight: 800; letter-spacing: 0.12em; }
+      .ps-head .ps-title { font-size: 14pt; font-weight: 800; margin: 2px 0 3px; }
+      .ps-meta { font-size: 9.5pt; }
+      .ps-list { margin: 0 0 6px 18px; }
+      .ps-list li { margin-bottom: 6px; }
+      .ps-space { border-bottom: 1px solid #888888; height: 28px; margin-top: 4px; }
+      .ps-space.tall { height: 50px; }
+      .ps-table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 4px; }
+      .ps-table th, .ps-table td { border: 1px solid #000000; padding: 4px 5px; text-align: left; vertical-align: top; }
+      .ps-self { margin: 8px 0; font-size: 9.5pt; }
+      .ps-foot { margin-top: 8px; font-size: 8pt; border-top: 1px solid #888888; padding-top: 4px; }
+      header.lab-header, .guiding-banner, .mobile-tabs, .reset-progress, .modal-foot { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== BARRA DE MARCA Y UTILITARIOS (ANEXO B) ===== -->
+  <header class="lab-header">
+    <div class="brand-group">
+      <a class="brand-link" href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo Didaxis Lab">
+          <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="80" cy="20" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="80" cy="80" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="20" cy="80" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+        </svg>
+        <span>Didaxis Lab</span>
+      </a>
+      <div class="header-sep" aria-hidden="true"></div>
+      <div>
+        <h1 class="lab-main-title">Escala, Semejanza y Tales</h1>
+        <p class="lab-subtitle">Copias de área, trampa aditiva y paralelismo</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" class="btn btn-icon-only" id="btnHighContrast" data-action="toggle-hc"
+              aria-pressed="false" aria-label="Activar alto contraste" title="Alto contraste">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="btn btn-icon-only" id="btnFullscreen" data-action="toggle-fs"
+              style="display:none;" aria-label="Entrar en pantalla completa" title="Pantalla completa">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button type="button" class="btn" data-action="teacher-open" aria-haspopup="dialog" title="Panel para docentes (Alt+D)">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        <span>Docente</span>
+      </button>
+      <button type="button" class="btn btn-cyan" data-action="trace-open" aria-haspopup="dialog">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Traza</span>
+        <span class="badge-count tabular-nums" id="traceBadgeCount">1</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== PREGUNTA ORIENTADORA Y CONTEXTO DE GRADO ===== -->
+  <div class="guiding-banner" role="region" aria-label="Pregunta orientadora y grado">
+    <div class="guiding-text">
+      <span class="guiding-chip">Pregunta</span>
+      <strong>Si duplicas todos los lados de una figura, ¿qué le ocurre a su área?</strong>
+    </div>
+    <div class="context-bar" aria-label="Selector de grado">
+      <div class="grade-switch" role="group" aria-label="Grado escolar activo">
+        <button type="button" class="grade-btn active" data-action="set-grade" data-grade="7-8" aria-pressed="true">7.º–8.º</button>
+        <button type="button" class="grade-btn" data-action="set-grade" data-grade="9" aria-pressed="false">9.º</button>
+      </div>
+      <span class="grade-hint-text" id="gradeHintText">Escala, copias de área y semejanza</span>
+    </div>
+  </div>
+
+  <!-- ===== PESTAÑAS MÓVILES ===== -->
+  <nav class="mobile-tabs" aria-label="Vistas del laboratorio en pantalla estrecha">
+    <button type="button" data-action="mobile-tab" data-view="sim" class="active" aria-pressed="true">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+      <span>Simulador</span>
+    </button>
+    <button type="button" data-action="mobile-tab" data-view="retos" aria-pressed="false">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Retos</span>
+      <span class="mtab-pill tabular-nums" id="mtabRetosPill">Predice</span>
+    </button>
+  </nav>
+
+  <!-- ===== ESPACIO DE TRABAJO ===== -->
+  <main class="lab-workspace">
+
+    <!-- COLUMNA IZQUIERDA: MAGNITUDES, ESCENARIO Y TABLA -->
+    <section class="col-stage" id="colStage" data-station="1" aria-label="Escenario manipulable de escala, semejanza y Tales">
+
+      <!-- PANEL DE MAGNITUDES EN TIEMPO REAL -->
+      <div class="kpi-strip" aria-live="polite">
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiDimLabel">Rectángulo</span>
+          <span class="kpi-num tabular-nums" id="kpiDims">6,0 × 4,0</span>
+          <span class="kpi-sub tabular-nums" id="kpiOrigDims">Original: 3,0 × 2,0</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiLbl2">Perímetro nuevo</span>
+          <span class="kpi-num kpi-cyan tabular-nums" id="kpiPerim">20,00</span>
+          <span class="kpi-sub tabular-nums" id="kpiPerimSub">Original: 10,00 (× 2,00)</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiLbl3">Área nueva</span>
+          <span class="kpi-num kpi-amber tabular-nums" id="kpiArea">? u²</span>
+          <span class="kpi-sub tabular-nums" id="kpiAreaSub">Registra tu predicción</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiLbl4">Copias que caben</span>
+          <span class="kpi-num kpi-amber tabular-nums" id="kpiCopies">? copias</span>
+          <span class="kpi-sub tabular-nums" id="kpiRatioSub">Razón lados: 1,50</span>
+        </div>
+      </div>
+
+      <!-- TARJETA DEL ESCENARIO PRINCIPAL -->
+      <div class="card">
+
+        <!-- SELECTOR DE ESTACIONES (GATING CON CANDADO EN 7.º–8.º) -->
+        <div class="station-bar">
+          <div class="btn-group" role="group" aria-label="Estaciones del laboratorio">
+            <button type="button" class="btn active-toggle" id="btnSt1" data-action="set-station" data-station="1" aria-pressed="true">
+              Estación 1 · Escala y copias
+            </button>
+            <button type="button" class="btn is-locked" id="btnSt2" data-action="set-station" data-station="2" aria-pressed="false" aria-disabled="true">
+              <svg class="svg-icon" id="lockIconSt2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Estación 2 · Teorema de Tales</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lock-notice" id="gradeLockNotice" role="status" aria-live="polite"></div>
+
+        <!-- ===== ESTACIÓN 2: TEOREMA DE TALES CON RUPTURA DEL PARALELISMO ===== -->
+        <div class="st2-only" id="station2Block">
+          <div class="sim-banner is-similar" id="talesBanner" aria-live="polite">
+            <span class="sim-lead" id="talesLead"></span>
+            <span class="tabular-nums" id="talesDetail">DE ∥ BC · Las razones sobre ambos lados coinciden exactamente.</span>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="talesSvg" viewBox="0 0 500 300" role="img"
+                 aria-label="Triángulo ABC cortado por el segmento DE. Arrastra D para cambiar la altura del corte y E para mantener o romper el paralelismo respecto a la base BC">
+              <polygon id="talesTriPoly" points="209.1,39.6 68,258 432,258" fill="var(--orig-fill)" stroke="var(--orig-stroke)" stroke-width="2" stroke-linejoin="round"/>
+              <polygon id="talesSubPoly" fill="var(--tile-a)" stroke="none"/>
+              <line id="segAD" stroke="var(--cyan-access)" stroke-width="4" stroke-linecap="round"/>
+              <line id="segDB" stroke="var(--ink-blue)" stroke-width="2.6" stroke-dasharray="5 3"/>
+              <line id="segAE" stroke="var(--amber-access)" stroke-width="4" stroke-linecap="round"/>
+              <line id="segEC" stroke="var(--ink-blue)" stroke-width="2.6" stroke-dasharray="5 3"/>
+              <line id="segBC" x1="68" y1="258" x2="432" y2="258" stroke="var(--orig-stroke)" stroke-width="3"/>
+              <g id="talesMarksLayer"></g>
+              <line id="segDE" stroke="var(--ok-green)" stroke-width="3.5" stroke-linecap="round"/>
+              <g id="talesLabelsLayer"></g>
+              <g id="handleD" class="drag-handle" tabindex="0" role="slider"
+                 aria-label="Punto D sobre el lado AB: mueve la altura del corte" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50">
+                <circle cx="0" cy="0" r="36" fill="transparent"/>
+                <circle cx="0" cy="0" r="17" class="handle-focus"/>
+                <circle cx="0" cy="0" r="10" fill="var(--handle-d-fill)" stroke="var(--handle-d-stroke)" stroke-width="2.5"/>
+              </g>
+              <g id="handleE" class="drag-handle" tabindex="0" role="slider"
+                 aria-label="Punto E sobre el lado AC: inclina el segmento DE para mantener o romper el paralelismo" aria-valuemin="-25" aria-valuemax="25" aria-valuenow="0">
+                <circle cx="0" cy="0" r="36" fill="transparent"/>
+                <circle cx="0" cy="0" r="17" class="handle-focus"/>
+                <circle cx="0" cy="0" r="10" fill="var(--handle-fill)" stroke="var(--handle-stroke)" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="ratio-compare-grid tabular-nums">
+            <div class="ratio-card">
+              <div class="ratio-card-head">
+                <span style="color:var(--cyan-access);">Lado izquierdo (AD / DB)</span>
+                <span id="talesRatioLeftVal" style="color:var(--cyan-access);">1,00</span>
+              </div>
+              <div class="ratio-bar-track"><div class="ratio-bar-fill ratio-bar-left" id="talesBarLeft" style="width:25%;"></div></div>
+              <div class="ratio-card-sub" id="talesLeftCalc">5,00 / 5,00 = 1,00</div>
+            </div>
+            <div class="ratio-card">
+              <div class="ratio-card-head">
+                <span style="color:var(--amber-access);">Lado derecho (AE / EC)</span>
+                <span id="talesRatioRightVal" style="color:var(--amber-access);">1,00</span>
+              </div>
+              <div class="ratio-bar-track"><div class="ratio-bar-fill ratio-bar-right" id="talesBarRight" style="width:25%;"></div></div>
+              <div class="ratio-card-sub" id="talesRightCalc">6,00 / 6,00 = 1,00</div>
+            </div>
+          </div>
+
+          <div class="tales-sliders">
+            <div class="slider-panel" style="margin-top:0;">
+              <div class="slider-head">
+                <label for="slTalesCut">Posición del corte (D sobre AB)</label>
+                <span class="tabular-nums" id="valTalesCut" style="color:var(--cyan-access);">50 %</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="slTalesCut" class="range-input" min="20" max="80" step="5" value="50">
+              </div>
+            </div>
+            <div class="slider-panel" style="margin-top:0;">
+              <div class="slider-head">
+                <label for="slTalesTilt">Inclinación de DE (romper paralelismo)</label>
+                <span class="tabular-nums" id="valTalesTilt" style="color:var(--amber-access);">0 % (paralelo)</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="slTalesTilt" class="range-input" min="-25" max="25" step="5" value="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-toolbar">
+            <div class="btn-group" role="group" aria-label="Acciones rápidas de Tales">
+              <button type="button" class="btn btn-cyan" data-action="tales-preset" data-tales="parallel">Alinear paralelo (DE ∥ BC)</button>
+              <button type="button" class="btn" data-action="tales-preset" data-tales="break">Romper paralelismo</button>
+              <button type="button" class="btn" data-action="tales-preset" data-tales="half">Mitad exacta (50 %)</button>
+            </div>
+          </div>
+
+          <p class="stage-hint">
+            Arrastra <strong>D</strong> (cian) para desplazar el corte y <strong>E</strong> (naranja) para inclinar la transversal y comprobar qué pasa cuando <strong>DE</strong> deja de ser paralelo a <strong>BC</strong>.
+          </p>
+        </div>
+
+        <!-- ===== ESTACIÓN 1: ESCALA, COPIAS TESELADAS Y TRAMPA ADITIVA ===== -->
+        <div class="controls-top-row st1-only">
+          <div class="btn-group" role="group" aria-label="Figura geométrica base">
+            <button type="button" class="btn active-toggle" data-action="set-shape" data-shape="rect" aria-pressed="true">Rectángulo</button>
+            <button type="button" class="btn" data-action="set-shape" data-shape="tri" aria-pressed="false">Triángulo rect.</button>
+            <button type="button" class="btn" data-action="set-shape" data-shape="para" aria-pressed="false">Paralelogramo</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn active-toggle" id="btnToggleTiles" data-action="toggle-tiles" aria-pressed="true" disabled title="Disponible al registrar tu predicción en Paso 1">Teselar copias</button>
+            <button type="button" class="btn active-toggle" id="btnToggleDiag" data-action="toggle-diag" aria-pressed="true">Diagonal guía</button>
+            <button type="button" class="btn" data-action="reset-st1">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="mode-switch st1-only" role="group" aria-label="Tipo de transformación sobre los lados">
+          <button type="button" class="mode-opt active" data-action="set-mode" data-mode="scale" aria-pressed="true">
+            <span>Escalar lados (× k)</span>
+          </button>
+          <button type="button" class="mode-opt" data-action="set-mode" data-mode="add" aria-pressed="false">
+            <span>Sumar a cada lado (+ u)</span>
+          </button>
+        </div>
+
+        <div class="sim-banner is-similar st1-only" id="simStatusBanner" aria-live="polite">
+          <span class="sim-lead" id="simLead"></span>
+          <span class="tabular-nums" id="simDetail">El vértice permanece sobre la diagonal guía.</span>
+        </div>
+
+        <div class="stage-wrap st1-only" id="stageWrap">
+          <svg id="scaleSvg" viewBox="0 0 500 320" role="img"
+               aria-label="Plano con la figura original, la figura transformada, la teselación de copias y la diagonal de referencia">
+            <defs>
+              <clipPath id="transformedClip">
+                <polygon id="clipPoly" points="46,278 136,278 136,218 46,218"/>
+              </clipPath>
+            </defs>
+            <g id="svgGrid"></g>
+            <g id="svgTilesLayer" clip-path="url(#transformedClip)"></g>
+            <polygon id="scaledPoly" fill="none" stroke="var(--scaled-stroke)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon id="origPoly" fill="var(--orig-fill)" stroke="var(--orig-stroke)" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>
+            <line id="diagRay" stroke="var(--diag-color)" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <g id="svgLabelsLayer"></g>
+            <g id="cornerHandle" class="drag-handle" tabindex="0" role="slider"
+               aria-label="Vértice arrastrable para cambiar la escala" aria-valuemin="0.5" aria-valuemax="4" aria-valuenow="2">
+              <circle cx="0" cy="0" r="36" fill="transparent"/>
+              <circle cx="0" cy="0" r="17" class="handle-focus"/>
+              <circle cx="0" cy="0" r="11" fill="var(--handle-fill)" stroke="var(--handle-stroke)" stroke-width="2.6"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="stage-alert st1-only" id="stageLimitAlert" role="status" aria-live="polite"></div>
+
+        <div class="slider-panel st1-only">
+          <div class="slider-head">
+            <label for="slTransform" id="slTransformLabel">Factor de escala (k): multiplica cada lado</label>
+            <span class="tabular-nums" id="slTransformVal" style="color:var(--cyan-access);">k = 2,0</span>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="slTransform" class="range-input" min="0.5" max="4" step="0.5" value="2">
+          </div>
+          <p class="slider-desc" id="slTransformDesc"></p>
+        </div>
+
+        <div class="stage-toolbar st1-only">
+          <div class="btn-group" role="group" aria-label="Valores rápidos de prueba">
+            <button type="button" class="btn" data-action="quick-val" data-val="1">Original (1)</button>
+            <button type="button" class="btn" data-action="quick-val" data-val="1.5">1,5</button>
+            <button type="button" class="btn" data-action="quick-val" data-val="2">Doble (2)</button>
+            <button type="button" class="btn" data-action="quick-val" data-val="3">Triple (3)</button>
+            <button type="button" class="btn" data-action="quick-val" data-val="4">Cuádruple (4)</button>
+          </div>
+        </div>
+
+        <p class="stage-hint st1-only">
+          Arrastra el <strong>vértice naranja</strong> sobre el plano, usa el deslizador o selecciona el vértice con <strong>Tab</strong> y muévelo con las flechas (<strong>←</strong> / <strong>→</strong> en pasos de 0,5).
+        </p>
+      </div>
+
+      <!-- TABLA SINCRONIZADA Y EXPORTACIÓN CSV -->
+      <details class="collapsible-panel" id="measureTablePanel" open>
+        <summary>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span id="measureTableTitle">Tabla de medidas y razones</span>
+          </span>
+          <span style="font-size:var(--fs-label);color:var(--cyan-access);" aria-hidden="true">▼</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="table-tools">
+            <span style="font-size:var(--fs-small);color:var(--text-sec);" id="measureTableHint">
+              Compara las razones entre lados, perímetros y áreas en tiempo real.
+            </span>
+            <button type="button" class="btn" id="btnExportCsv" data-action="export-csv" disabled title="Disponible al registrar tu predicción en Paso 1">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Exportar CSV</span>
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table tabular-nums" aria-label="Tabla sincronizada de medidas y razones geométricas">
+              <thead id="measureTableHead"></thead>
+              <tbody id="measureTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- COLUMNA DERECHA: GUION EN 3 MOMENTOS -->
+    <aside class="col-script" id="colScript" aria-label="Guion estructurado de la actividad">
+
+      <div class="moment-stepper" role="tablist" aria-label="Momentos de la secuencia didáctica">
+        <button type="button" class="moment-tab active" id="tabMoment1" data-action="switch-moment" data-moment="1" role="tab" aria-selected="true" aria-controls="panelMoment1">
+          <span class="m-step">Paso 1</span>Predice
+        </button>
+        <button type="button" class="moment-tab" id="tabMoment2" data-action="switch-moment" data-moment="2" role="tab" aria-selected="false" aria-controls="panelMoment2" tabindex="-1">
+          <span class="m-step">Paso 2</span>Explora
+        </button>
+        <button type="button" class="moment-tab" id="tabMoment3" data-action="switch-moment" data-moment="3" role="tab" aria-selected="false" aria-controls="panelMoment3" tabindex="-1">
+          <span class="m-step">Paso 3</span>Retos <span class="tabular-nums" id="tabRetosCount">0/5</span>
+        </button>
+      </div>
+
+      <!-- PASO 1: COMPUERTA DE ANTICIPACIÓN (POE) -->
+      <section class="card" id="panelMoment1" role="tabpanel" aria-labelledby="tabMoment1">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Predice antes de ver las copias</span>
+          </h2>
+        </div>
+
+        <div class="gate-banner" id="poeGateNotice">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            La teselación de copias y el área nueva permanecen ocultos hasta que registres tu predicción: es justo lo que esta pregunta te pide anticipar.
+          </div>
+        </div>
+
+        <p class="reto-stem">
+          El rectángulo original mide <strong>3,0 × 2,0</strong> (área <strong>6,00 u²</strong>). Si duplicas todos sus lados con escala <strong>k = 2,0</strong> (lados <strong>6,0 × 4,0</strong>), ¿cuántas copias exactas del rectángulo original caben adentro y cuánto mide el área nueva?
+        </p>
+
+        <div class="option-stack" role="radiogroup" aria-label="Opciones de predicción inicial">
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="doble">
+            <span><strong>A.</strong> Caben 2 copias (12,00 u²), porque si se duplican los lados también se duplica el área.</span>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="cuadruple">
+            <span><strong>B.</strong> Caben 4 copias (24,00 u²), porque se duplica tanto la base como la altura (2 × 2 = 4).</span>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="seis">
+            <span><strong>C.</strong> Caben 6 copias (36,00 u²), porque el perímetro aumentó en 10 unidades.</span>
+          </label>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label for="poeJustifInput" style="display:block;font-size:var(--fs-label);font-weight:700;margin-bottom:4px;">
+            ¿Por qué piensas eso? (Queda guardado en tu traza)
+          </label>
+          <textarea id="poeJustifInput" class="justif-input" placeholder="Explica brevemente cuántas copias esperas contar y por qué..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-cyan" id="btnSubmitPoe" data-action="submit-poe" style="width:100%;">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Registrar mi predicción y revelar copias</span>
+        </button>
+
+        <div class="status-box" id="poeResultBox" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- PASO 2: EXPLORA, MISIONES Y SÍNTESIS FINAL -->
+      <section class="card" id="panelMoment2" role="tabpanel" aria-labelledby="tabMoment2" hidden>
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Explora y construye</span>
+          </h2>
+        </div>
+
+        <div class="ctrl-box" style="margin-bottom:10px;">
+          <strong style="display:block;font-size:var(--fs-label);margin-bottom:4px;">Qué está ocurriendo ahora en el lienzo:</strong>
+          <p id="liveExploreReading" style="font-size:var(--fs-label);color:var(--ink-blue);line-height:1.45;"></p>
+        </div>
+
+        <strong style="font-size:var(--fs-label);display:block;margin-bottom:4px;">Misiones de exploración y contraejemplo:</strong>
+        <div class="mission-list">
+          <div class="mission-item" id="missionCard0">
+            <div class="mission-head">
+              <span>Misión 1 · Triple de lados en triángulo</span>
+              <span class="pill-tag" id="missionPill0">Pendiente</span>
+            </div>
+            <p>En Estación 1, cambia a <strong>Triángulo rect.</strong> en modo <strong>Escalar (× k)</strong> y lleva la escala a <strong>k = 3,0</strong> para contar las 9 copias teseladas.</p>
+          </div>
+          <div class="mission-item" id="missionCard1">
+            <div class="mission-head">
+              <span>Misión 2 · Contraejemplo de la trampa aditiva</span>
+              <span class="pill-tag" id="missionPill1">Pendiente</span>
+            </div>
+            <p>Cambia al modo <strong>Sumar a cada lado (+ u)</strong> con <strong>+2,0 u o más</strong> y observa cómo el vértice se sale de la diagonal guía.</p>
+          </div>
+          <div class="mission-item is-locked" id="missionCard2">
+            <div class="mission-head">
+              <span style="display:inline-flex;align-items:center;gap:5px;">
+                <svg class="svg-icon" id="missionLock2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Misión 3 · Romper la hipótesis de Tales</span>
+              </span>
+              <span class="pill-tag" id="missionPill2">Bloqueada (9.º)</span>
+            </div>
+            <p id="missionDesc2">Bloqueada en 7.º–8.º. Selecciona 9.º arriba para explorar el teorema de Tales.</p>
+          </div>
+        </div>
+
+        <!-- FORMALIZACIÓN AL FINAL -->
+        <details class="collapsible-panel" style="margin-top:12px;">
+          <summary>
+            <span>Qué deberías poder explicar al final</span>
+            <span style="font-size:var(--fs-label);color:var(--cyan-access);" aria-hidden="true">▼</span>
+          </summary>
+          <div class="collapsible-body" style="display:flex;flex-direction:column;gap:8px;font-size:var(--fs-label);">
+            <div class="ctrl-box">
+              <strong>1. Por qué el área crece como k² y no como k</strong>
+              <p style="margin-top:3px;">Al multiplicar por <em>k</em> todas las longitudes, el perímetro (una dimensión) se multiplica por <em>k</em>, pero el área (dos dimensiones: largo × ancho) se multiplica por <em>k · k = k²</em>.</p>
+              <span class="formula-pill">P' = k · P &nbsp; | &nbsp; A' = k² · A</span>
+            </div>
+            <div class="ctrl-box">
+              <strong>2. Multiplicar conserva la forma; sumar la deforma</strong>
+              <p style="margin-top:3px;">Dos figuras son semejantes cuando conservan sus ángulos y la <em>razón</em> entre lados correspondientes. Sumar una misma constante cambia esa razón y saca el vértice de la diagonal.</p>
+            </div>
+            <div class="ctrl-box" id="synthTalesBox" hidden>
+              <strong>3. Teorema de Tales: la condición que lo sostiene</strong>
+              <p style="margin-top:3px;">Si una recta corta dos lados de un triángulo de forma <strong>paralela</strong> al tercer lado (DE ∥ BC), los segmentos son proporcionales. Si se pierde el paralelismo, la igualdad de razones se rompe.</p>
+              <span class="formula-pill">Si DE ∥ BC ⇒ AD / DB = AE / EC</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PASO 3: 5 RETOS PROGRESIVOS Y DIAGNÓSTICOS -->
+      <section class="card" id="panelMoment3" role="tabpanel" aria-labelledby="tabMoment3" hidden>
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Retos</span>
+          </h2>
+          <span class="pill-tag tabular-nums" id="retosProgressText">0 / 5</span>
+        </div>
+
+        <div class="reto-progress-strip" role="progressbar" aria-label="Progreso en los 5 retos" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="retoProgressBar">
+          <div class="reto-seg" data-rseg="1"></div>
+          <div class="reto-seg" data-rseg="2"></div>
+          <div class="reto-seg" data-rseg="3"></div>
+          <div class="reto-seg" data-rseg="4"></div>
+          <div class="reto-seg" data-rseg="5"></div>
+        </div>
+
+        <div class="reto-stack">
+
+          <article class="reto-card" id="retoCard1">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 1 · Nueve copias en otra figura</span>
+              <span class="pill-tag tabular-nums" id="triesBadge1">0 intentos</span>
+            </div>
+            <p class="reto-stem">
+              En la Estación 1, elige el <strong>Triángulo rectángulo</strong> o el <strong>Paralelogramo</strong> en modo <strong>Escalar (× k)</strong> y construye una ampliación donde quepan exactamente <strong>9,00 copias</strong> de la figura original.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR1" data-action="check-reto" data-reto="1">Comprobar mi figura</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="1" id="btnHint1">Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox1" aria-live="polite"></div>
+            <div class="status-box" id="fbBox1" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard2" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 2 · Refutar la trampa aditiva</span>
+              <span class="pill-tag tabular-nums" id="triesBadge2">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Un estudiante dice: <em>«Si le sumo lo mismo a la base y a la altura del rectángulo, sigue siendo semejante»</em>. Construye en la Estación 1 un <strong>contraejemplo con el Rectángulo</strong> en modo <strong>Sumar (+ u)</strong> donde la razón base/altura baje por debajo de <strong>1,30</strong> (original: 1,50).
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR2" data-action="check-reto" data-reto="2" disabled>Comprobar contraejemplo</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="2" id="btnHint2" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox2" aria-live="polite"></div>
+            <div class="status-box" id="fbBox2" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard3" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 3 · Maqueta a escala (sin graficar)</span>
+              <span class="pill-tag tabular-nums" id="triesBadge3">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Sin llevarlo al plano, resuelve: una maqueta de una plaza está construida a escala <strong>1 : 5</strong> (cada lado real mide 5 veces el de la maqueta). Si la maqueta usa <strong>4,00 m²</strong> de cartón para el piso, ¿cuánta baldosa necesita la plaza real?
+            </p>
+            <div class="option-stack" role="radiogroup" aria-label="Opciones del Reto 3">
+              <label class="opt-card"><input type="radio" name="r3Opt" value="A" disabled><span><strong>A.</strong> 20,00 m², porque se multiplica el área de la maqueta por el factor 5.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="B" disabled><span><strong>B.</strong> 40,00 m², porque se suma 5 + 5 = 10 al tener largo y ancho.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="C" disabled><span><strong>C.</strong> 100,00 m², porque al multiplicar largo y ancho por 5, el área crece 5 × 5 = 25 veces.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="D" disabled><span><strong>D.</strong> 16,00 m², porque se eleva al cuadrado el área original (4²).</span></label>
+            </div>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR3" data-action="check-reto" data-reto="3" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="3" id="btnHint3" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox3" aria-live="polite"></div>
+            <div class="status-box" id="fbBox3" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard4" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title" id="retoTitle4">Reto 4 · Escala decimal y área</span>
+              <span class="pill-tag tabular-nums" id="triesBadge4">Bloqueado</span>
+            </div>
+            <p class="reto-stem" id="retoStem4">
+              En la Estación 1, elige cualquier figura en modo <strong>Escalar (× k)</strong> y logra que quepan exactamente <strong>2,25 copias</strong> de la figura original.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR4" data-action="check-reto" data-reto="4" disabled>Comprobar construcción</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="4" id="btnHint4" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox4" aria-live="polite"></div>
+            <div class="status-box" id="fbBox4" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard5" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 5 · Qué garantiza la proporción</span>
+              <span class="pill-tag tabular-nums" id="triesBadge5">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              A las 10:00 a. m., un estudiante mide la sombra de un árbol (<strong>6,0 m</strong>) y la sombra de una estaca vertical de <strong>1,5 m</strong> de altura (<strong>2,0 m</strong>). Plantea <em>h</em> / 1,5 = 6,0 / 2,0 y concluye que el árbol mide <strong>4,5 m</strong>. ¿Qué condición geométrica <strong>garantiza</strong> que esa proporción sea válida?
+            </p>
+            <div class="option-stack" role="radiogroup" aria-label="Opciones del Reto 5">
+              <label class="opt-card"><input type="radio" name="r5Opt" value="A" disabled><span><strong>A.</strong> Que la estaca y el árbol estén sobre el mismo tipo de terreno y tengan el mismo color.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="B" disabled><span><strong>B.</strong> Que los rayos del sol lleguen paralelos y ambos formen ángulo recto con el suelo plano, generando triángulos semejantes.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="C" disabled><span><strong>C.</strong> Que la sombra del árbol mida exactamente el triple de la sombra de la estaca.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="D" disabled><span><strong>D.</strong> Que el área del triángulo formado por el árbol sea exactamente el triple del formado por la estaca.</span></label>
+            </div>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR5" data-action="check-reto" data-reto="5" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="5" id="btnHint5" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox5" aria-live="polite"></div>
+            <div class="status-box" id="fbBox5" role="status" aria-live="polite"></div>
+          </article>
+
+        </div>
+
+        <!-- CONCLUSIÓN ESCRITA -->
+        <div class="ctrl-box" style="margin-top:12px;">
+          <label for="closingArgInput" style="display:block;font-size:var(--fs-label);font-weight:800;margin-bottom:4px;">
+            Tu conclusión para la puesta en común:
+          </label>
+          <textarea id="closingArgInput" class="justif-input" placeholder="¿Por qué multiplicar los lados por k multiplica el área por k², y qué ocurre si sumas en lugar de multiplicar?"></textarea>
+          <div class="reto-actions">
+            <button type="button" class="btn" data-action="save-conclusion" style="flex:1;">Guardar conclusión</button>
+          </div>
+          <div class="status-box" id="argSavedBox" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- CÓDIGO DE COMPLECIÓN (ANEXO D · ID 12) -->
+        <div class="completion-code">
+          <strong>Genera tu código de compleción</strong>
+          <p class="teacher-note" style="margin-top:3px;">Entrégaselo a tu docente. Resume tus retos y misiones en la fecha local de hoy.</p>
+          <div class="code-row">
+            <label for="codeInitials" style="font-size:var(--fs-label);font-weight:700;">Tus iniciales:</label>
+            <input type="text" id="codeInitials" class="text-field" maxlength="3" style="width:92px;"
+                   autocomplete="off" placeholder="ABC" aria-label="Tus iniciales, máximo tres letras">
+            <button type="button" class="btn btn-cyan" data-action="gen-code">Generar código</button>
+          </div>
+          <output class="code-out" id="codeOut" aria-live="polite"></output>
+        </div>
+
+        <!-- REINICIO VISIBLE Y PROTEGIDO EN DOS PULSACIONES -->
+        <button type="button" class="reset-progress" data-action="reset-progress"
+                aria-label="Reiniciar mi progreso: borra predicción, misiones, retos y traza">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="reset-label">Reiniciar mi progreso</span>
+        </button>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- ===== PIE DE IDENTIDAD ÚNICO (SIN DOI) ===== -->
+  <footer class="identity-footer" role="contentinfo">
+    <a href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Escala, Semejanza y Tales v1.1 ·
+    Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+  </footer>
+
+  <!-- ===== PANEL DOCENTE (Alt+D · SIN PESTAÑA DE RESPUESTAS) ===== -->
+  <div class="teacher-overlay" id="teacherOverlay" hidden>
+    <div class="teacher-panel" role="dialog" aria-modal="true" aria-labelledby="teacherTitle">
+      <div class="teacher-head">
+        <h2 id="teacherTitle">Modo docente · Escala, Semejanza y Tales</h2>
+        <div class="teacher-head-actions">
+          <button type="button" class="btn" id="btnProjection" data-action="toggle-projection" aria-pressed="false">Proyección</button>
+          <button type="button" class="btn" id="btnBoardMode" data-action="toggle-board" aria-pressed="false">
+            <span id="boardModeText">Enfocar</span>
+          </button>
+          <button type="button" class="btn" data-action="teacher-close" aria-label="Cerrar panel docente">Cerrar</button>
+        </div>
+      </div>
+
+      <div class="teacher-tabs" role="tablist" aria-label="Secciones del panel docente">
+        <button type="button" role="tab" id="ttab-res" aria-selected="true" aria-controls="tpanel-res" data-action="teacher-tab" data-tab="res">Resumen</button>
+        <button type="button" role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" data-action="teacher-tab" data-tab="err" tabindex="-1">Errores frecuentes</button>
+        <button type="button" role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" data-action="teacher-tab" data-tab="fic" tabindex="-1">Fichas imprimibles</button>
+        <button type="button" role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" data-action="teacher-tab" data-tab="ver" tabindex="-1">Verificador</button>
+      </div>
+
+      <div class="teacher-body">
+        <section role="tabpanel" id="tpanel-res" aria-labelledby="ttab-res">
+          <h3>Ficha curricular del recurso</h3>
+          <p><strong>Escala, Semejanza y Tales</strong> · Pensamientos espacial y métrico · Grados 7.º a 9.º · Duración sugerida: 55–80 min.</p>
+          <p><strong>Alineación con los Derechos Básicos de Aprendizaje (MEN, 2016, v. 2)</strong></p><ul class="dba-list"><li><strong>7.º · DBA 6</strong> — Representa en el plano cartesiano la variación de magnitudes como el área y el perímetro, relacionando mediante un factor de escala los lados, los perímetros y las áreas de dos rectángulos. <em>Dónde se trabaja:</em> toda la Estación 1 y la exportación CSV, que entrega la tabla de factor, perímetro y área que este DBA pide construir a mano cuando no hay software dinámico.</li><li><strong>7.º · DBA 4</strong> — Utiliza escalas apropiadas para representar e interpretar planos, mapas y maquetas. <em>Dónde se trabaja:</em> el Reto 3, sobre una maqueta a escala 1 : 5.</li><li><strong>8.º · DBA 6</strong> — Identifica figuras congruentes y semejantes y usa criterios para argumentar semejanza y congruencia de triángulos. <em>Dónde se trabaja:</em> la diagonal guía, que mantiene la semejanza, y el contraste con el modo Sumar (+ u), que la rompe.</li><li><strong>8.º · DBA 7</strong> — Argumenta propiedades de figuras geométricas a partir de teoremas, entre ellos los de Pitágoras y Tales. <em>Dónde se trabaja:</em> la Estación 2 y el Reto 5.</li><li><strong>9.º · DBA 5</strong> — Justifica procedimientos de medición de longitudes con los teoremas de Tales y Pitágoras y valora la precisión del instrumento. <em>Dónde se trabaja:</em> el Reto 5, sobre la altura de un árbol medida por su sombra.</li><li><strong>9.º · DBA 6</strong> — Conjetura sobre regularidades de las formas y explica los criterios de semejanza y congruencia usando el teorema de Tales. <em>Dónde se trabaja:</em> la Misión 3, que rompe el paralelismo de DE para ver cómo se separan las razones AD/DB y AE/EC.</li></ul>
+          <p><strong>Competencias Saber 11:</strong> Interpretación y representación (teselación de copias, diagonal guía y tabla de razones) · Formulación y ejecución (Retos 1, 3 y 4) · Argumentación (compuerta POE, Reto 2 de contraejemplo aditivo, Reto 5 de garantía y ruptura del paralelismo en Tales).</p>
+          <p><strong>Compuerta y gating:</strong> Las copias teseladas, el área nueva y el CSV en Estación 1 permanecen bloqueados hasta registrar la predicción POE sobre k = 2. En 7.º–8.º, Estación 2 (Tales) y Misión 3 aparecen bloqueadas con candado hasta seleccionar 9.º.</p>
+          <p class="teacher-note"><strong>Atajos:</strong> Alt+D abre o cierra este panel; Escape lo cierra. «Proyección» amplía la tipografía y «Enfocar» oculta el guion lateral.</p>
+        </section>
+
+        <section role="tabpanel" id="tpanel-err" aria-labelledby="ttab-err" hidden>
+          <h3>Diagnóstico local en este dispositivo</h3>
+          <p class="teacher-note">Registra la primera respuesta de cada reto y las revisiones acumuladas en este navegador. Ningún dato sale del equipo.</p>
+          <div id="errStatsBox"></div>
+        </section>
+
+        <section role="tabpanel" id="tpanel-fic" aria-labelledby="ttab-fic" hidden>
+          <h3>Fichas imprimibles (una página cada una)</h3>
+          <p class="teacher-note">Cada botón imprime únicamente esa ficha en blanco y negro, lista para fotocopiar.</p>
+          <div class="btn-group" style="margin-top:10px;">
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="taller">Taller del estudiante</button>
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="ticket">Ticket de salida</button>
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="rubrica">Rúbrica de evaluación</button>
+          </div>
+        </section>
+
+        <section role="tabpanel" id="tpanel-ver" aria-labelledby="ttab-ver" hidden>
+          <h3>Verificador de códigos de compleción</h3>
+          <p class="teacher-note">Pega el código entregado por el estudiante. Valida la suma de verificación, la fecha local certificada, los retos resueltos y las misiones logradas.</p>
+          <div class="code-row">
+            <label for="verifyCodeInput" style="font-size:var(--fs-label);font-weight:700;">Código:</label>
+            <input type="text" id="verifyCodeInput" class="text-field" style="flex:1;min-width:170px;"
+                   placeholder="ABC-00000-XX" autocomplete="off" aria-label="Código de compleción a verificar">
+            <button type="button" class="btn btn-cyan" data-action="verify-code">Verificar</button>
+          </div>
+          <output class="verify-out" id="verifyOut" role="status" aria-live="polite"></output>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE TRAZA LOCAL EXPORTABLE (.TXT) ===== -->
+  <div class="modal-overlay" id="modalTrace" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTraceTitle">
+      <div class="modal-head">
+        <h2 id="modalTraceTitle">Tu traza de trabajo</h2>
+        <button type="button" class="btn" data-action="trace-close" aria-label="Cerrar ventana de traza">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p class="teacher-note" style="margin-bottom:10px;">Se genera localmente en tu dispositivo. Nada se envía a internet.</p>
+        <div style="margin-bottom:10px;">
+          <label for="studentAliasInput" style="display:block;font-size:var(--fs-label);font-weight:700;margin-bottom:4px;">
+            Alias o nombre (opcional):
+          </label>
+          <input type="text" id="studentAliasInput" class="text-field" style="width:100%;" placeholder="Opcional — no sale de este equipo">
+        </div>
+        <pre class="trace-output tabular-nums" id="tracePreviewPre"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-action="trace-copy">Copiar texto</button>
+        <button type="button" class="btn btn-cyan" data-action="trace-download">Descargar (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3 FICHAS IMPRIMIBLES (1 PÁGINA CADA UNA · SIN <h1> EXTRA) ===== -->
+  <section class="print-sheet" id="sheetTaller" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Taller — Escala, Semejanza y Tales</p>
+      <div class="ps-meta">Nombre: ______________________________ &nbsp; Curso: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <ol class="ps-list">
+      <li><strong>Antes de ver las copias.</strong> Un rectángulo mide 3,0 × 2,0 (área 6,00 u²). Si duplicas sus lados (k = 2,0), ¿cuántas copias caben adentro y por qué? <div class="ps-space"></div></li>
+      <li><strong>Del perímetro al área.</strong> Registra los valores del Rectángulo 3,0 × 2,0 al escalar por k:
+        <table class="ps-table">
+          <thead><tr><th>Factor k</th><th>Dimensiones</th><th>Perímetro (× veces)</th><th>Área u²</th><th>Copias que caben</th></tr></thead>
+          <tbody>
+            <tr><td>1,0</td><td>3,0 × 2,0</td><td>10,00 (× 1,00)</td><td>6,00</td><td>1,00</td></tr>
+            <tr><td>1,5</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>2,0</td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>3,0</td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Multiplicar vs. sumar.</strong> Activa «Sumar a cada lado (+ u)» en el Rectángulo con +2,0 u y +3,0 u. ¿Qué le ocurre al vértice respecto a la diagonal guía y a la razón base/altura? <div class="ps-space"></div></li>
+      <li><strong>Teorema de Tales (9.º).</strong> En la Estación 2, prueba dos cortes paralelos (DE ∥ BC) y uno inclinado:
+        <table class="ps-table">
+          <thead><tr><th>Posición D · Inclinación</th><th>¿DE ∥ BC?</th><th>AD / DB</th><th>AE / EC</th><th>¿Coinciden?</th></tr></thead>
+          <tbody>
+            <tr><td>40 % · 0 %</td><td>Sí</td><td></td><td></td><td></td></tr>
+            <tr><td>60 % · 0 %</td><td>Sí</td><td></td><td></td><td></td></tr>
+            <tr><td>50 % · +20 %</td><td>No</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Síntesis.</strong> Explica en dos frases qué hipótesis sostiene el teorema de Tales y por qué duplicar una figura cuadruplica su área. <div class="ps-space tall"></div></li>
+    </ol>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <section class="print-sheet" id="sheetTicket" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Ticket de salida — Escala, Semejanza y Tales</p>
+      <div class="ps-meta">Nombre: ______________________________ &nbsp; Curso: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <ol class="ps-list">
+      <li>Un compañero dice: <em>«Si triplico los lados de una cancha, necesito el triple de pintura para cubrir todo el piso»</em>. ¿Tiene razón? Explica cuánta pintura se necesita realmente y por qué. <div class="ps-space tall"></div></li>
+      <li>Otro compañero agrega 4 cm a la base y 4 cm a la altura de una foto de 6 cm × 4 cm asegurando que «mantiene la misma forma». Usa una razón para refutarlo. <div class="ps-space tall"></div></li>
+      <li>En un triángulo ABC se traza un segmento DE entre AB y AC. ¿Qué condición debe cumplir DE para poder asegurar que AD/DB = AE/EC? <div class="ps-space"></div></li>
+    </ol>
+    <p class="ps-self">Autoevaluación — hoy mi comprensión de escala, semejanza y Tales quedó: &nbsp; ☐ Sólida &nbsp; ☐ En construcción &nbsp; ☐ Necesito repaso</p>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <section class="print-sheet" id="sheetRubrica" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Rúbrica de evaluación — Escala, Semejanza y Tales</p>
+      <div class="ps-meta">Estudiante: ______________________________ &nbsp; Curso: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <table class="ps-table">
+      <thead>
+        <tr><th>Criterio</th><th>Superior</th><th>Alto</th><th>Básico</th><th>Bajo</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Escala y área (k vs. k²)</th>
+          <td>Distingue con precisión el factor lineal k en perímetros del factor cuadrático k² en áreas, incluso con escalas decimales y sin dibujo.</td>
+          <td>Relaciona k con el perímetro y k² con el conteo de copias en figuras enteras.</td>
+          <td>Identifica 4 copias en k = 2, pero recae en multiplicar el área por k en problemas nuevos.</td>
+          <td>Asume que duplicar o triplicar lados duplica o triplica el área.</td></tr>
+        <tr><th>Semejanza vs. adición</th>
+          <td>Refuta la semejanza aditiva mediante contraejemplos, razones de lados y la diagonal guía en distintas figuras.</td>
+          <td>Reconoce que sumar +u cambia la razón entre lados y deforma la figura.</td>
+          <td>Percibe deformación visual pero no la respalda con razones entre lados.</td>
+          <td>Cree que sumar la misma constante a todos los lados conserva la forma.</td></tr>
+        <tr><th>Teorema de Tales y garantías</th>
+          <td>Explicita el paralelismo como hipótesis necesaria, comprueba su ruptura y justifica mediciones indirectas con garantías geométricas.</td>
+          <td>Aplica AD/DB = AE/EC cuando DE ∥ BC y detecta que falla al inclinar DE.</td>
+          <td>Calcula proporciones de forma mecánica sin verificar el paralelismo ni los ángulos.</td>
+          <td>Iguala longitudes absolutas (AD = AE) en lugar de razones.</td></tr>
+        <tr><th>Uso del laboratorio</th>
+          <td>Registra predicción, construye contraejemplos propios y entrega traza y código coherentes.</td>
+          <td>Completa misiones y retos con uso selectivo de las pistas escalonadas.</td>
+          <td>Avanza por ensayo y error sin conectar la teselación con la tabla de razones.</td>
+          <td>Mueve controles al azar sin registrar predicción ni conclusión.</td></tr>
+      </tbody>
+    </table>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <div id="srLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===================== CONSTANTES Y FORMATO COLOMBIANO =====================
+  const RESOURCE_ID = 12;
+  const RESOURCE_NAME = 'Escala, Semejanza y Tales';
+  const RESOURCE_VERSION = '1.1';
+  const PROGRESS_KEY = 'didaxis_escala_tales_v1_progress';
+  const CODE_A36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const CODE_EPOCH = Date.UTC(2024, 0, 1);
+
+  const SVG_W = 500;
+  const SVG_H = 320;
+  const OX = 46;
+  const OY = 278;
+  const UNIT = 30;
+  const GRID_X_MAX = 14;
+  const GRID_Y_MAX = 8;
+
+  // Triángulo exacto de lados AB = 10, AC = 12, BC = 14 (AB ≠ AC evita confundir igualdad con razón)
+  const TALES_LEN_AB = 10;
+  const TALES_LEN_AC = 12;
+  const TALES_LEN_BC = 14;
+  const TALES_A = { x: 209.1, y: 39.6 };
+  const TALES_B = { x: 68.0, y: 258.0 };
+  const TALES_C = { x: 432.0, y: 258.0 };
+
+  const GRADE_CONFIG = {
+    '7-8': { label: '7.º y 8.º', hint: 'Escala, copias de área y semejanza', allowTales: false },
+    '9':   { label: '9.º',       hint: 'Escala, semejanza y teorema de Tales', allowTales: true }
+  };
+
+  const SVG_OK = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  const SVG_WARN = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  const SVG_INFO = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+
+  const SHAPES = {
+    rect: { name: 'Rectángulo', w: 3, h: 2, origArea: 6, origPerim: 10, origRatio: 1.5, origDimsLabel: '3,0 × 2,0', diagDx: 3, diagDy: 2 },
+    tri:  { name: 'Triángulo rectángulo', w: 3, h: 2, origArea: 3, origPerim: 3 + 2 + Math.hypot(3, 2), origRatio: 1.5, origDimsLabel: 'catetos 3,0 y 2,0', diagDx: 3, diagDy: 2 },
+    para: { name: 'Paralelogramo', w: 3, dx: 0.5, h: 1.5, slant: Math.hypot(0.5, 1.5), origArea: 4.5, origPerim: 2 * (3 + Math.hypot(0.5, 1.5)), origRatio: 3 / Math.hypot(0.5, 1.5), origDimsLabel: 'base 3,0 · lado 1,58', diagDx: 3.5, diagDy: 1.5 }
+  };
+
+  const RETOS_META = {
+    1: {
+      concepto: 'Relación cuadrática entre escala y copias de área (k² = 9)',
+      hints: [
+        'Obstáculo común: si eliges k = 4,5 o k = 9 pensando que las copias son iguales a k, el área se dispara.',
+        'Recuerda que necesitas salir del Rectángulo: selecciona Triángulo rect. o Paralelogramo arriba.',
+        'Busca qué número multiplicado por sí mismo da 9 copias (k · k = 9) y ajusta el deslizador a ese valor.'
+      ]
+    },
+    2: {
+      concepto: 'Refutación de la semejanza aditiva (+u frente a ×k)',
+      hints: [
+        'Obstáculo común: en modo Escalar (×k) la razón base/altura jamás cambia de 1,50. Debes cambiar a Sumar (+u).',
+        'Selecciona la figura Rectángulo y activa el botón «Sumar a cada lado (+ u)».',
+        'Aumenta la cantidad sumada (+u) hasta 1,5 o más y mira cómo la razón base/altura cae por debajo de 1,30.'
+      ]
+    },
+    3: {
+      concepto: 'Transferencia sin gráfica: escala 1 : 5 en área (control de ilusión de linealidad)',
+      hints: [
+        'Obstáculo común: multiplicar el área por el mismo número que multiplica los lados. El piso tiene dos dimensiones, no una.',
+        'Si cada lado real mide 5 veces el de la maqueta, el largo se multiplica por 5 y el ancho también se multiplica por 5.',
+        'Multiplica el área de la maqueta por el factor de los lados multiplicado por sí mismo, no por el factor solo.'
+      ],
+      optionsFb: {
+        A: { ok: false, lead: 'Ilusión de linealidad', text: 'Multiplicaste el área por 5 como si fuera una longitud. Pero la plaza crece 5 veces a lo largo y también 5 veces a lo ancho: ¿cuántas copias de la maqueta caben?' },
+        B: { ok: false, lead: 'Sumaste los factores en vez de multiplicarlos', text: 'Al ampliar largo por 5 y ancho por 5 se forma una cuadrícula de 5 × 5 copias, no de 5 + 5. Recalcula cuántas copias de 4,00 m² caben.' },
+        C: { ok: true,  lead: 'Correcto', text: 'Como cada dimensión se multiplica por 5, el área se multiplica por 5² = 25. Así, 4,00 m² × 25 = 100,00 m².' },
+        D: { ok: false, lead: 'Se eleva al cuadrado la escala, no el área', text: 'Elevaste al cuadrado el área original (4² = 16) en lugar del factor de escala (5² = 25). Multiplica el área original (4,00 m²) por k².' }
+      }
+    },
+    4: {
+      concepto: 'Escala decimal (k² = 2,25) / Construcción proporcional en Tales',
+      hints78: [
+        'Obstáculo común: buscar un número entero para k. Entre k = 1 (1 copia) y k = 2 (4 copias) hay escalas decimales.',
+        'Activa cualquier figura en modo Escalar (× k) y prueba valores entre 1,0 y 2,0.',
+        'Comprueba cuánto da 1,5 × 1,5 y lleva el deslizador exactamente a ese valor.'
+      ],
+      hints9: [
+        'Obstáculo común: mover E sin mover D inclina la transversal y rompe el paralelismo.',
+        'Entra a la Estación 2 (Teorema de Tales) y asegúrate de que DE sea paralelo a BC (inclinación 0 %).',
+        'Desplaza el punto D hacia abajo (60 % o más) manteniendo la inclinación en 0 % para que AD sea mayor que DB.'
+      ]
+    },
+    5: {
+      concepto: 'Argumentación: garantía geométrica en medición indirecta (Toulmin / Saber 11)',
+      hints: [
+        'La proporción compara dos triángulos: el que forman el árbol con su sombra y el que forma la estaca con la suya.',
+        'Dos triángulos son semejantes cuando sus ángulos coinciden, no cuando sus medidas guardan una relación cómoda.',
+        'Pregúntate qué tendría que cumplir la luz del sol, y qué tendría que cumplir el suelo, para que los dos triángulos tengan los mismos ángulos.'
+      ],
+      optionsFb: {
+        A: { ok: false, lead: 'Propiedad no geométrica', text: 'El color o el material no intervienen en la proporción de lados. Busca qué condición asegura que los dos triángulos tengan exactamente los mismos ángulos.' },
+        B: { ok: true,  lead: 'Garantía válida', text: 'Los rayos paralelos del sol y la perpendicularidad con el suelo plano garantizan ángulos correspondientes iguales, por lo que ambos triángulos son semejantes y sus lados son proporcionales.' },
+        C: { ok: false, lead: 'Eso es un dato, no la garantía', text: 'Que 6,0 sea el triple de 2,0 es una medición observada, pero por sí sola no autoriza a afirmar que la altura también sea el triple sin demostrar semejanza.' },
+        D: { ok: false, lead: 'Afirmación falsa sobre áreas', text: 'Si los lados están en razón 3 : 1, el área es 3² = 9 veces mayor, no el triple. Además, la garantía que autoriza la proporción proviene de los ángulos y el paralelismo.' }
+      }
+    }
+  };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function localDateStamp(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function localTimeStamp(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function localDateTimeStr(d) { return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + localTimeStamp(d); }
+  function escapeHtml(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function fmtDec(num, digits) {
+    if (num === null || num === undefined || !isFinite(num)) return '—';
+    const d = typeof digits === 'number' ? digits : 2;
+    let s = num.toFixed(d);
+    if (Number(s) === 0) s = Math.abs(Number(s)).toFixed(d);
+    return s.replace('-', '\u2212').replace('.', ',');
+  }
+  function fmtNice(num) {
+    if (!isFinite(num)) return '—';
+    let s = (Math.round(num * 100) / 100).toFixed(2).replace(/\.?0+$/, '');
+    if (s === '-0') s = '0';
+    return s.replace('-', '\u2212').replace('.', ',');
+  }
+  function wToX(wx) { return OX + wx * UNIT; }
+  function wToY(wy) { return OY - wy * UNIT; }
+  function ptsStr(pts) { return pts.map(function(p) { return wToX(p[0]).toFixed(1) + ',' + wToY(p[1]).toFixed(1); }).join(' '); }
+  function lerpPt(p1, p2, t) { return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t }; }
+
+  // ===================== ESTADO CENTRALIZADO =====================
+  const state = {
+    shape: 'rect',
+    mode: 'scale',
+    k: 2.0,
+    addU: 2.0,
+    showTiles: true,
+    showDiag: true,
+    highContrast: false,
+    gradeBand: '7-8',
+    station: 1,
+    talesD: 0.50,
+    talesTilt: 0.00,
+    moment: 1,
+    poeUnlocked: false,
+    poeChoice: null,
+    poeJustification: '',
+    closingArgument: '',
+    studentAlias: '',
+    missionsDone: [false, false, false],
+    retosOk: [false, false, false, false, false],
+    intentos: [0, 0, 0, 0, 0],
+    hintsShown: [0, 0, 0, 0, 0],
+    firstResponses: [null, null, null, null, null],
+    savedMcChoices: { 3: null, 5: null },
+    traceEvents: []
+  };
+
+  let progressReady = false;
+  function getGradeCfg() { return GRADE_CONFIG[state.gradeBand] || GRADE_CONFIG['7-8']; }
+  function announce(msg) { const el = document.getElementById('srLiveRegion'); if (el) el.textContent = msg; }
+
+  // ===================== CÁLCULOS GEOMÉTRICOS (ESTACIÓN 1 Y 2) =====================
+  function computeGeom() {
+    const sh = SHAPES[state.shape];
+    const isScale = state.mode === 'scale';
+    const k = state.k, u = state.addU;
+
+    if (state.shape === 'rect') {
+      const w = isScale ? sh.w * k : sh.w + u;
+      const h = isScale ? sh.h * k : sh.h + u;
+      const area = w * h, perim = 2 * (w + h), ratio = w / h;
+      return {
+        origPts: [[0, 0], [sh.w, 0], [sh.w, sh.h], [0, sh.h]],
+        newPts: [[0, 0], [w, 0], [w, h], [0, h]],
+        handle: [w, h], w: w, h: h, area: area, perim: perim, copies: area / sh.origArea,
+        ratio: ratio, origArea: sh.origArea, origPerim: sh.origPerim, origRatio: sh.origRatio,
+        dimsText: fmtDec(w, 1) + ' × ' + fmtDec(h, 1), origDimsText: 'Original: ' + sh.origDimsLabel,
+        similar: Math.abs(ratio - sh.origRatio) < 1e-4, angleNote: 'Todos los ángulos son de 90°'
+      };
+    }
+    if (state.shape === 'tri') {
+      const w = isScale ? sh.w * k : sh.w + u;
+      const h = isScale ? sh.h * k : sh.h + u;
+      const hyp = Math.hypot(w, h), area = (w * h) / 2, perim = w + h + hyp, ratio = w / h;
+      const angDeg = Math.atan2(h, w) * 180 / Math.PI, origDeg = Math.atan2(sh.h, sh.w) * 180 / Math.PI;
+      return {
+        origPts: [[0, 0], [sh.w, 0], [0, sh.h]],
+        newPts: [[0, 0], [w, 0], [0, h]],
+        handle: [w, h], w: w, h: h, hyp: hyp, area: area, perim: perim, copies: area / sh.origArea,
+        ratio: ratio, origArea: sh.origArea, origPerim: sh.origPerim, origRatio: sh.origRatio,
+        dimsText: fmtDec(w, 1) + ' y ' + fmtDec(h, 1), origDimsText: 'Original: ' + sh.origDimsLabel,
+        similar: Math.abs(ratio - sh.origRatio) < 1e-4,
+        angleNote: 'Ángulo base: ' + fmtDec(angDeg, 1) + '° (original ' + fmtDec(origDeg, 1) + '°)'
+      };
+    }
+    const w = isScale ? sh.w * k : sh.w + u;
+    const slant = isScale ? sh.slant * k : sh.slant + u;
+    const sSlant = slant / sh.slant;
+    const dx = sh.dx * sSlant, h = sh.h * sSlant;
+    const area = w * h, perim = 2 * (w + slant), ratio = w / slant;
+    return {
+      origPts: [[0, 0], [sh.w, 0], [sh.w + sh.dx, sh.h], [sh.dx, sh.h]],
+      newPts: [[0, 0], [w, 0], [w + dx, h], [dx, h]],
+      handle: [w + dx, h], w: w, h: h, dx: dx, slant: slant, area: area, perim: perim, copies: area / sh.origArea,
+      ratio: ratio, origArea: sh.origArea, origPerim: sh.origPerim, origRatio: sh.origRatio,
+      dimsText: fmtDec(w, 1) + ' y ' + fmtDec(slant, 2), origDimsText: 'Original: ' + sh.origDimsLabel,
+      similar: Math.abs(ratio - sh.origRatio) < 1e-4,
+      angleNote: 'Ángulos fijos (71,6° y 108,4°), razón base/lado = ' + fmtDec(ratio, 2)
+    };
+  }
+
+  function computeTales() {
+    const tD = Math.max(0.20, Math.min(0.80, Math.round(state.talesD * 20) / 20));
+    const tE = Math.max(0.15, Math.min(0.85, Math.round((tD + state.talesTilt) * 20) / 20));
+    const tiltEff = tE - tD;
+    const isParallel = Math.abs(tiltEff) < 1e-4;
+    const D = lerpPt(TALES_A, TALES_B, tD), E = lerpPt(TALES_A, TALES_C, tE);
+    const AD = TALES_LEN_AB * tD, DB = TALES_LEN_AB * (1 - tD);
+    const AE = TALES_LEN_AC * tE, EC = TALES_LEN_AC * (1 - tE);
+    const angB = Math.atan2(TALES_B.y - TALES_A.y, TALES_A.x - TALES_B.x) * 180 / Math.PI;
+    const vDAx = TALES_A.x - D.x, vDAy = -(TALES_A.y - D.y);
+    const vDEx = E.x - D.x, vDEy = -(E.y - D.y);
+    const mag = Math.hypot(vDAx, vDAy) * Math.hypot(vDEx, vDEy) || 1;
+    const angD = Math.acos(Math.max(-1, Math.min(1, (vDAx * vDEx + vDAy * vDEy) / mag))) * 180 / Math.PI;
+    return {
+      tD: tD, tE: tE, tiltEff: tiltEff, isParallel: isParallel, D: D, E: E,
+      AD: AD, DB: DB, AE: AE, EC: EC,
+      rLeft: AD / DB, rRight: AE / EC, rTopLeft: AD / TALES_LEN_AB, rTopRight: AE / TALES_LEN_AC,
+      angB: angB, angD: angD
+    };
+  }
+
+  // ===================== REFERENCIAS CACHEADAS =====================
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const dom = {
+    colStage: document.getElementById('colStage'),
+    svg: document.getElementById('scaleSvg'),
+    grid: document.getElementById('svgGrid'),
+    tilesLayer: document.getElementById('svgTilesLayer'),
+    clipPoly: document.getElementById('clipPoly'),
+    scaledPoly: document.getElementById('scaledPoly'),
+    origPoly: document.getElementById('origPoly'),
+    diagRay: document.getElementById('diagRay'),
+    labelsLayer: document.getElementById('svgLabelsLayer'),
+    handle: document.getElementById('cornerHandle'),
+    kpiDimLabel: document.getElementById('kpiDimLabel'),
+    kpiLbl2: document.getElementById('kpiLbl2'),
+    kpiLbl3: document.getElementById('kpiLbl3'),
+    kpiLbl4: document.getElementById('kpiLbl4'),
+    kpiDims: document.getElementById('kpiDims'),
+    kpiOrigDims: document.getElementById('kpiOrigDims'),
+    kpiPerim: document.getElementById('kpiPerim'),
+    kpiPerimSub: document.getElementById('kpiPerimSub'),
+    kpiArea: document.getElementById('kpiArea'),
+    kpiAreaSub: document.getElementById('kpiAreaSub'),
+    kpiCopies: document.getElementById('kpiCopies'),
+    kpiRatioSub: document.getElementById('kpiRatioSub'),
+    simBanner: document.getElementById('simStatusBanner'),
+    simLead: document.getElementById('simLead'),
+    simDetail: document.getElementById('simDetail'),
+    slLabel: document.getElementById('slTransformLabel'),
+    slVal: document.getElementById('slTransformVal'),
+    slInput: document.getElementById('slTransform'),
+    slDesc: document.getElementById('slTransformDesc'),
+    limitAlert: document.getElementById('stageLimitAlert'),
+    gradeHint: document.getElementById('gradeHintText'),
+    lockNotice: document.getElementById('gradeLockNotice'),
+    btnSt1: document.getElementById('btnSt1'),
+    btnSt2: document.getElementById('btnSt2'),
+    lockIconSt2: document.getElementById('lockIconSt2'),
+    btnTiles: document.getElementById('btnToggleTiles'),
+    btnDiag: document.getElementById('btnToggleDiag'),
+    btnCsv: document.getElementById('btnExportCsv'),
+    talesSvg: document.getElementById('talesSvg'),
+    talesBanner: document.getElementById('talesBanner'),
+    talesLead: document.getElementById('talesLead'),
+    talesDetail: document.getElementById('talesDetail'),
+    talesSubPoly: document.getElementById('talesSubPoly'),
+    segAD: document.getElementById('segAD'),
+    segDB: document.getElementById('segDB'),
+    segAE: document.getElementById('segAE'),
+    segEC: document.getElementById('segEC'),
+    segDE: document.getElementById('segDE'),
+    talesMarks: document.getElementById('talesMarksLayer'),
+    talesLabels: document.getElementById('talesLabelsLayer'),
+    handleD: document.getElementById('handleD'),
+    handleE: document.getElementById('handleE'),
+    ratioLeftVal: document.getElementById('talesRatioLeftVal'),
+    ratioRightVal: document.getElementById('talesRatioRightVal'),
+    barLeft: document.getElementById('talesBarLeft'),
+    barRight: document.getElementById('talesBarRight'),
+    leftCalc: document.getElementById('talesLeftCalc'),
+    rightCalc: document.getElementById('talesRightCalc'),
+    slCut: document.getElementById('slTalesCut'),
+    valCut: document.getElementById('valTalesCut'),
+    slTilt: document.getElementById('slTalesTilt'),
+    valTilt: document.getElementById('valTalesTilt'),
+    tblTitle: document.getElementById('measureTableTitle'),
+    tblHint: document.getElementById('measureTableHint'),
+    tblHead: document.getElementById('measureTableHead'),
+    tblBody: document.getElementById('measureTableBody')
+  };
+
+  function createSvgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, String(attrs[k])); });
+    return el;
+  }
+
+  function buildGridOnce() {
+    const frag = document.createDocumentFragment();
+    for (let x = 0; x <= GRID_X_MAX; x++) {
+      const px = wToX(x), major = (x % 2 === 0);
+      frag.appendChild(createSvgEl('line', { x1: px, y1: wToY(GRID_Y_MAX), x2: px, y2: OY, stroke: 'var(--stage-grid)', 'stroke-width': major ? 1.1 : 0.65 }));
+      if (major) { const t = createSvgEl('text', { x: px, y: OY + 18, class: 'svg-axis-label' }); t.textContent = String(x); frag.appendChild(t); }
+    }
+    for (let y = 0; y <= GRID_Y_MAX; y++) {
+      const py = wToY(y), major = (y % 2 === 0);
+      frag.appendChild(createSvgEl('line', { x1: OX, y1: py, x2: wToX(GRID_X_MAX), y2: py, stroke: 'var(--stage-grid)', 'stroke-width': major ? 1.1 : 0.65 }));
+      if (major && y > 0) { const t = createSvgEl('text', { x: OX - 14, y: py + 4, class: 'svg-axis-label' }); t.textContent = String(y); frag.appendChild(t); }
+    }
+    frag.appendChild(createSvgEl('line', { x1: OX, y1: OY, x2: wToX(GRID_X_MAX), y2: OY, stroke: 'var(--stage-axis)', 'stroke-width': 1.8 }));
+    frag.appendChild(createSvgEl('line', { x1: OX, y1: wToY(GRID_Y_MAX), x2: OX, y2: OY, stroke: 'var(--stage-axis)', 'stroke-width': 1.8 }));
+    dom.grid.appendChild(frag);
+  }
+
+  function appendChevron(parent, mx, my, angleRad, color) {
+    const g = createSvgEl('g', { transform: 'translate(' + mx.toFixed(1) + ',' + my.toFixed(1) + ') rotate(' + (angleRad * 180 / Math.PI).toFixed(1) + ')' });
+    g.appendChild(createSvgEl('polyline', { points: '-7,-5 -1,0 -7,5', fill: 'none', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    g.appendChild(createSvgEl('polyline', { points: '-1,-5 5,0 -1,5', fill: 'none', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    parent.appendChild(g);
+  }
+
+  function appendAngleArc(parent, cx, cy, r, p1, p2, strokeCol) {
+    const a1 = Math.atan2(p1.y - cy, p1.x - cx), a2 = Math.atan2(p2.y - cy, p2.x - cx);
+    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+    const sweep = ((p1.x - cx) * (p2.y - cy) - (p1.y - cy) * (p2.x - cx)) >= 0 ? 1 : 0;
+    parent.appendChild(createSvgEl('path', {
+      d: 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 ' + sweep + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1),
+      fill: 'none', stroke: strokeCol, 'stroke-width': 2.4
+    }));
+  }
+
+  function renderTiling(G) {
+    dom.tilesLayer.textContent = '';
+    if (!state.showTiles || !state.poeUnlocked) return;
+    const sh = SHAPES[state.shape];
+    const frag = document.createDocumentFragment();
+    const isIntScale = state.mode === 'scale' && Math.abs(state.k - Math.round(state.k)) < 1e-6;
+    const intK = Math.round(state.k);
+    let copyIdx = 0;
+
+    if (state.shape === 'rect') {
+      const cols = Math.ceil(G.w / sh.w) + 1, rows = Math.ceil(G.h / sh.h) + 1;
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          const x0 = i * sh.w, y0 = j * sh.h;
+          frag.appendChild(createSvgEl('polygon', {
+            points: ptsStr([[x0, y0], [x0 + sh.w, y0], [x0 + sh.w, y0 + sh.h], [x0, y0 + sh.h]]),
+            fill: (i + j) % 2 === 0 ? 'var(--tile-a)' : 'var(--tile-b)', stroke: 'var(--tile-stroke)', 'stroke-width': 1
+          }));
+          if (isIntScale && i < intK && j < intK) {
+            copyIdx++;
+            const txt = createSvgEl('text', { x: wToX(x0 + sh.w / 2), y: wToY(y0 + sh.h / 2), class: 'svg-copy-num' });
+            txt.textContent = String(copyIdx); frag.appendChild(txt);
+          }
+        }
+      }
+    } else if (state.shape === 'tri') {
+      const lim = Math.ceil(Math.max(G.w / sh.w, G.h / sh.h)) + 1;
+      for (let j = 0; j < lim; j++) {
+        for (let i = 0; i < lim; i++) {
+          if (i + j >= lim) continue;
+          const x0 = i * sh.w, y0 = j * sh.h;
+          frag.appendChild(createSvgEl('polygon', { points: ptsStr([[x0, y0], [x0 + sh.w, y0], [x0, y0 + sh.h]]), fill: 'var(--tile-a)', stroke: 'var(--tile-stroke)', 'stroke-width': 1 }));
+          if (isIntScale && i + j < intK) {
+            copyIdx++;
+            const t1 = createSvgEl('text', { x: wToX(x0 + sh.w * 0.34), y: wToY(y0 + sh.h * 0.32), class: 'svg-copy-num' });
+            t1.textContent = String(copyIdx); frag.appendChild(t1);
+          }
+          frag.appendChild(createSvgEl('polygon', { points: ptsStr([[x0 + sh.w, y0], [x0 + sh.w, y0 + sh.h], [x0, y0 + sh.h]]), fill: 'var(--tile-b)', stroke: 'var(--tile-stroke)', 'stroke-width': 1 }));
+          if (isIntScale && i + j < intK - 1) {
+            copyIdx++;
+            const t2 = createSvgEl('text', { x: wToX(x0 + sh.w * 0.68), y: wToY(y0 + sh.h * 0.68), class: 'svg-copy-num' });
+            t2.textContent = String(copyIdx); frag.appendChild(t2);
+          }
+        }
+      }
+    } else {
+      const cols = Math.ceil(G.w / sh.w) + 1, rows = Math.ceil(G.h / sh.h) + 1;
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          const x0 = i * sh.w + j * sh.dx, y0 = j * sh.h;
+          frag.appendChild(createSvgEl('polygon', {
+            points: ptsStr([[x0, y0], [x0 + sh.w, y0], [x0 + sh.w + sh.dx, y0 + sh.h], [x0 + sh.dx, y0 + sh.h]]),
+            fill: (i + j) % 2 === 0 ? 'var(--tile-a)' : 'var(--tile-b)', stroke: 'var(--tile-stroke)', 'stroke-width': 1
+          }));
+          if (isIntScale && i < intK && j < intK) {
+            copyIdx++;
+            const txt = createSvgEl('text', { x: wToX(x0 + (sh.w + sh.dx) / 2), y: wToY(y0 + sh.h / 2), class: 'svg-copy-num' });
+            txt.textContent = String(copyIdx); frag.appendChild(txt);
+          }
+        }
+      }
+    }
+    dom.tilesLayer.appendChild(frag);
+  }
+
+  // ===================== PERSISTENCIA Y TRAZA =====================
+  function updateTraceBadge() { const b = document.getElementById('traceBadgeCount'); if (b) b.textContent = String(state.traceEvents.length); }
+
+  function saveSession() {
+    if (!progressReady) return;
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        shape: state.shape, mode: state.mode, k: state.k, addU: state.addU,
+        showTiles: state.showTiles, showDiag: state.showDiag,
+        gradeBand: state.gradeBand, station: state.station,
+        talesD: state.talesD, talesTilt: state.talesTilt,
+        poeUnlocked: state.poeUnlocked, poeChoice: state.poeChoice, poeJustification: state.poeJustification,
+        closingArgument: state.closingArgument, studentAlias: state.studentAlias,
+        missionsDone: state.missionsDone, retosOk: state.retosOk,
+        intentos: state.intentos, hintsShown: state.hintsShown,
+        firstResponses: state.firstResponses, savedMcChoices: state.savedMcChoices,
+        traceEvents: state.traceEvents.slice(-80)
+      }));
+    } catch (_) {}
+  }
+
+  function recordTrace(category, description) {
+    state.traceEvents.push({ time: localTimeStamp(new Date()), category: category, description: description });
+    updateTraceBadge();
+    saveSession();
+  }
+
+  function showLimitNotice(msg) { dom.limitAlert.textContent = msg || ''; dom.limitAlert.classList.toggle('visible', !!msg); }
+  function showLockNotice(msg) { dom.lockNotice.textContent = msg || ''; dom.lockNotice.classList.toggle('visible', !!msg); if (msg) announce(msg); }
+
+  function setStatusBox(id, kind, lead, text) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const icon = kind === 'ok' ? SVG_OK : (kind === 'review' ? SVG_WARN : SVG_INFO);
+    box.className = 'status-box visible state-' + kind;
+    box.innerHTML = '<div class="status-lead">' + icon + '<span>' + lead + '</span></div><span>' + text + '</span>';
+  }
+
+  // ===================== RENDERIZADO INCREMENTAL =====================
+  let rafScheduled = false;
+  function requestRender() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    window.requestAnimationFrame(function() { rafScheduled = false; renderAll(); });
+  }
+
+  function getHintsForReto(id) {
+    const meta = RETOS_META[id];
+    if (!meta) return null;
+    return id === 4 ? (state.gradeBand === '9' ? meta.hints9 : meta.hints78) : (meta.hints || null);
+  }
+
+  function renderHintsBox(id) {
+    const hints = getHintsForReto(id), box = document.getElementById('hintsBox' + id), btn = document.getElementById('btnHint' + id);
+    if (!box || !hints) return;
+    const count = state.hintsShown[id - 1];
+    if (btn) btn.textContent = 'Pista (' + count + '/3)';
+    if (count <= 0) { box.classList.remove('visible'); box.textContent = ''; return; }
+    box.innerHTML = '<strong>Pistas desbloqueadas (releíbles):</strong><ol>' + hints.slice(0, count).map(function(h) { return '<li>' + h + '</li>'; }).join('') + '</ol>';
+    box.classList.add('visible');
+  }
+
+  function unlockReto(id) {
+    const card = document.getElementById('retoCard' + id);
+    if (!card) return;
+    card.classList.remove('locked'); card.removeAttribute('aria-disabled');
+    if (!state.retosOk[id - 1]) card.querySelectorAll('button, input').forEach(function(el) { el.disabled = false; });
+    const badge = document.getElementById('triesBadge' + id);
+    if (badge && badge.textContent === 'Bloqueado') badge.textContent = '0 intentos';
+  }
+
+  function syncRetosUI() {
+    const doneCount = state.retosOk.filter(Boolean).length;
+    document.getElementById('retosProgressText').textContent = doneCount + ' / 5';
+    document.getElementById('tabRetosCount').textContent = doneCount + '/5';
+    document.getElementById('retoProgressBar').setAttribute('aria-valuenow', String(doneCount));
+
+    for (let i = 1; i <= 5; i++) {
+      const seg = document.querySelector('[data-rseg="' + i + '"]');
+      if (seg) seg.classList.toggle('done', !!state.retosOk[i - 1]);
+      const card = document.getElementById('retoCard' + i);
+      const badge = document.getElementById('triesBadge' + i);
+      const chkBtn = document.getElementById('btnCheckR' + i);
+      if (state.retosOk[i - 1]) {
+        card.classList.remove('locked'); card.classList.add('solved'); card.removeAttribute('aria-disabled');
+        badge.textContent = state.intentos[i - 1] === 0 ? 'Superado (1.er intento)' : 'Superado (' + (state.intentos[i - 1] + 1) + ' int.)';
+        if (chkBtn) { chkBtn.disabled = true; chkBtn.textContent = 'Superado'; }
+        if (i === 3 || i === 5) {
+          card.querySelectorAll('input[type="radio"]').forEach(function(r) {
+            r.disabled = true;
+            if (state.savedMcChoices[i] && r.value === state.savedMcChoices[i]) r.checked = true;
+          });
+        }
+        if (i < 5) unlockReto(i + 1);
+      } else if (i === 1 || state.retosOk[i - 2]) {
+        unlockReto(i);
+        if (state.intentos[i - 1] > 0) badge.textContent = state.intentos[i - 1] + (state.intentos[i - 1] === 1 ? ' intento' : ' intentos');
+      }
+      renderHintsBox(i);
+    }
+
+    const allowTales = getGradeCfg().allowTales;
+    const t4 = document.getElementById('retoTitle4'), s4 = document.getElementById('retoStem4');
+    if (allowTales) {
+      t4.textContent = 'Reto 4 · Construcción proporcional (Tales)';
+      s4.innerHTML = 'En la <strong>Estación 2 (Teorema de Tales)</strong>, ajusta <strong>D</strong> y <strong>E</strong> para que <strong>DE sea paralelo a BC</strong> y la razón <strong>AD / DB</strong> sea <strong>mayor o igual a 1,50</strong>.';
+    } else {
+      t4.textContent = 'Reto 4 · Escala decimal y área';
+      s4.innerHTML = 'En la Estación 1, elige cualquier figura en modo <strong>Escalar (× k)</strong> y logra que quepan exactamente <strong>2,25 copias</strong> de la figura original.';
+    }
+    document.getElementById('synthTalesBox').hidden = !allowTales;
+    const pill = document.getElementById('mtabRetosPill');
+    if (pill) pill.textContent = state.poeUnlocked ? (doneCount + ' / 5') : 'Predice';
+  }
+
+  function renderAll() {
+    const cfg = getGradeCfg(), sh = SHAPES[state.shape];
+    const G = computeGeom(), T = computeTales();
+    const isScale = state.mode === 'scale', unlocked = state.poeUnlocked;
+
+    // 1. Cabecera de grado y estaciones
+    document.querySelectorAll('[data-action="set-grade"]').forEach(function(b) {
+      const on = b.getAttribute('data-grade') === state.gradeBand;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    dom.gradeHint.textContent = cfg.hint;
+    dom.btnSt2.classList.toggle('is-locked', !cfg.allowTales);
+    dom.btnSt2.setAttribute('aria-disabled', cfg.allowTales ? 'false' : 'true');
+    dom.lockIconSt2.style.display = cfg.allowTales ? 'none' : '';
+    dom.colStage.setAttribute('data-station', String(state.station));
+    dom.btnSt1.classList.toggle('active-toggle', state.station === 1);
+    dom.btnSt1.setAttribute('aria-pressed', state.station === 1 ? 'true' : 'false');
+    dom.btnSt2.classList.toggle('active-toggle', state.station === 2);
+    dom.btnSt2.setAttribute('aria-pressed', state.station === 2 ? 'true' : 'false');
+
+    dom.btnTiles.disabled = !unlocked;
+    dom.btnTiles.title = unlocked ? 'Mostrar u ocultar copias teseladas' : 'Disponible al registrar tu predicción en Paso 1';
+    dom.btnTiles.classList.toggle('active-toggle', unlocked && state.showTiles);
+    dom.btnTiles.setAttribute('aria-pressed', (unlocked && state.showTiles) ? 'true' : 'false');
+    dom.btnDiag.classList.toggle('active-toggle', state.showDiag);
+    dom.btnDiag.setAttribute('aria-pressed', state.showDiag ? 'true' : 'false');
+    dom.btnCsv.disabled = !unlocked && state.station === 1;
+    dom.btnCsv.title = (!unlocked && state.station === 1) ? 'Disponible al registrar tu predicción en Paso 1' : 'Exportar tabla de medidas en CSV';
+
+    // 2. Estación 1: SVG y controles honestos
+    const newPtsAttr = ptsStr(G.newPts);
+    dom.clipPoly.setAttribute('points', newPtsAttr);
+    dom.scaledPoly.setAttribute('points', newPtsAttr);
+    dom.origPoly.setAttribute('points', ptsStr(G.origPts));
+    renderTiling(G);
+
+    dom.diagRay.style.display = state.showDiag ? '' : 'none';
+    if (state.showDiag) {
+      const tMax = Math.min(GRID_X_MAX / sh.diagDx, GRID_Y_MAX / sh.diagDy);
+      dom.diagRay.setAttribute('x1', wToX(0)); dom.diagRay.setAttribute('y1', wToY(0));
+      dom.diagRay.setAttribute('x2', wToX(sh.diagDx * tMax)); dom.diagRay.setAttribute('y2', wToY(sh.diagDy * tMax));
+    }
+
+    dom.labelsLayer.textContent = '';
+    const bTxt = createSvgEl('text', { x: wToX(G.w / 2), y: OY + 33, class: 'svg-dim-label', 'text-anchor': 'middle' });
+    bTxt.textContent = 'base = ' + fmtNice(G.w); dom.labelsLayer.appendChild(bTxt);
+    const hMid = G.h / 2;
+    // El rotulo de altura comparte franja con las marcas del eje, que van cada
+    // 2 unidades. Si cae a menos de un alto de texto de la marca mas cercana, se
+    // aparta 20 unidades: suficiente para separarse de ella y lejos de la siguiente.
+    const yBase = wToY(hMid);
+    const yMarca = wToY(2 * Math.round(hMid / 2)) + 4;
+    let yAltura = yBase;
+    if (Math.abs(yBase - yMarca) < 16) {
+      const arriba = yBase - 20, abajo = yBase + 20;
+      yAltura = (abajo > OY - 14 || yBase <= yMarca) ? arriba : abajo;
+    }
+    const hTxt = createSvgEl('text', { x: Math.max(24, OX - 8), y: yAltura, class: 'svg-dim-label', 'text-anchor': 'end', 'dominant-baseline': 'central' });
+    hTxt.textContent = state.shape === 'para' ? 'h=' + fmtNice(G.h) : fmtNice(G.h); dom.labelsLayer.appendChild(hTxt);
+    if (state.shape === 'tri') {
+      dom.labelsLayer.appendChild(createSvgEl('line', { x1: wToX(G.w), y1: wToY(0), x2: wToX(G.w), y2: wToY(G.h), stroke: 'var(--border-ctrl)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+      dom.labelsLayer.appendChild(createSvgEl('line', { x1: wToX(0), y1: wToY(G.h), x2: wToX(G.w), y2: wToY(G.h), stroke: 'var(--border-ctrl)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+    }
+
+    dom.handle.setAttribute('transform', 'translate(' + wToX(G.handle[0]).toFixed(1) + ',' + wToY(G.handle[1]).toFixed(1) + ')');
+    dom.handle.setAttribute('aria-valuemin', isScale ? '0.5' : '0');
+    dom.handle.setAttribute('aria-valuenow', String(isScale ? state.k : state.addU));
+    dom.handle.setAttribute('aria-valuetext', isScale ? ('escala ' + fmtDec(state.k, 1)) : ('sumar ' + fmtDec(state.addU, 1)));
+
+    dom.simBanner.classList.toggle('is-similar', G.similar);
+    dom.simBanner.classList.toggle('is-broken', !G.similar);
+    dom.simLead.innerHTML = G.similar ? (SVG_OK + '<span>Figuras semejantes</span>') : (SVG_WARN + '<span>NO son semejantes (se deformó)</span>');
+    dom.simDetail.textContent = G.similar
+      ? (isScale ? ('El vértice sigue sobre la diagonal guía · ' + G.angleNote) : 'Al sumar 0,0 la figura no cambió.')
+      : ('El vértice se salió de la diagonal · ' + G.angleNote);
+
+    dom.slInput.min = isScale ? '0.5' : '0'; dom.slInput.max = '4'; dom.slInput.step = '0.5';
+    dom.slInput.value = String(isScale ? state.k : state.addU);
+    if (isScale) {
+      dom.slLabel.textContent = 'Factor de escala (k): multiplica cada lado';
+      dom.slVal.textContent = 'k = ' + fmtDec(state.k, 1);
+      dom.slDesc.textContent = 'Todos los lados se multiplican por ' + fmtDec(state.k, 1) + '. La figura conserva su forma y ángulos originales.';
+    } else {
+      dom.slLabel.textContent = 'Cantidad sumada (+ u): suma lo mismo a cada lado';
+      dom.slVal.textContent = '+ ' + fmtDec(state.addU, 1) + ' u';
+      dom.slDesc.textContent = 'Se suman ' + fmtDec(state.addU, 1) + ' unidades a cada lado en vez de multiplicar. Observa si la razón entre lados se mantiene.';
+    }
+    document.querySelectorAll('[data-action="set-shape"]').forEach(function(b) {
+      const on = b.getAttribute('data-shape') === state.shape;
+      b.classList.toggle('active-toggle', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-action="set-mode"]').forEach(function(b) {
+      const on = b.getAttribute('data-mode') === state.mode;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    // 3. Estación 2: SVG de Tales y barras de razones
+    if (state.station === 2) {
+      const colDE = T.isParallel ? 'var(--ok-green)' : 'var(--warn-red)';
+      dom.talesSubPoly.setAttribute('points', TALES_A.x + ',' + TALES_A.y + ' ' + T.D.x.toFixed(1) + ',' + T.D.y.toFixed(1) + ' ' + T.E.x.toFixed(1) + ',' + T.E.y.toFixed(1));
+      dom.segAD.setAttribute('x1', TALES_A.x); dom.segAD.setAttribute('y1', TALES_A.y); dom.segAD.setAttribute('x2', T.D.x.toFixed(1)); dom.segAD.setAttribute('y2', T.D.y.toFixed(1));
+      dom.segDB.setAttribute('x1', T.D.x.toFixed(1)); dom.segDB.setAttribute('y1', T.D.y.toFixed(1)); dom.segDB.setAttribute('x2', TALES_B.x); dom.segDB.setAttribute('y2', TALES_B.y);
+      dom.segAE.setAttribute('x1', TALES_A.x); dom.segAE.setAttribute('y1', TALES_A.y); dom.segAE.setAttribute('x2', T.E.x.toFixed(1)); dom.segAE.setAttribute('y2', T.E.y.toFixed(1));
+      dom.segEC.setAttribute('x1', T.E.x.toFixed(1)); dom.segEC.setAttribute('y1', T.E.y.toFixed(1)); dom.segEC.setAttribute('x2', TALES_C.x); dom.segEC.setAttribute('y2', TALES_C.y);
+      dom.segDE.setAttribute('x1', T.D.x.toFixed(1)); dom.segDE.setAttribute('y1', T.D.y.toFixed(1)); dom.segDE.setAttribute('x2', T.E.x.toFixed(1)); dom.segDE.setAttribute('y2', T.E.y.toFixed(1));
+      dom.segDE.setAttribute('stroke', colDE);
+
+      dom.handleD.setAttribute('transform', 'translate(' + T.D.x.toFixed(1) + ',' + T.D.y.toFixed(1) + ')');
+      dom.handleD.setAttribute('aria-valuenow', String(Math.round(T.tD * 100)));
+      dom.handleE.setAttribute('transform', 'translate(' + T.E.x.toFixed(1) + ',' + T.E.y.toFixed(1) + ')');
+      dom.handleE.setAttribute('aria-valuenow', String(Math.round(T.tiltEff * 100)));
+
+      dom.talesMarks.textContent = '';
+      appendAngleArc(dom.talesMarks, TALES_B.x, TALES_B.y, 26, TALES_A, TALES_C, colDE);
+      appendAngleArc(dom.talesMarks, T.D.x, T.D.y, 24, TALES_A, T.E, colDE);
+      if (T.isParallel) {
+        appendChevron(dom.talesMarks, (T.D.x + T.E.x) / 2, (T.D.y + T.E.y) / 2, 0, colDE);
+        appendChevron(dom.talesMarks, (TALES_B.x + TALES_C.x) / 2, TALES_B.y, 0, colDE);
+      }
+
+      dom.talesLabels.textContent = '';
+      const addTxt = function(x, y, txt, cls, fill, anchor) {
+        const el = createSvgEl('text', { x: x, y: y, class: cls, 'text-anchor': anchor || 'middle' });
+        if (fill) el.setAttribute('fill', fill);
+        el.textContent = txt; dom.talesLabels.appendChild(el);
+      };
+      addTxt(TALES_A.x, TALES_A.y - 12, 'A', 'tales-v-label');
+      addTxt(TALES_B.x - 14, TALES_B.y + 14, 'B', 'tales-v-label');
+      addTxt(TALES_C.x + 14, TALES_C.y + 14, 'C', 'tales-v-label');
+      addTxt(T.D.x - 18, T.D.y + 4, 'D', 'tales-v-label', 'var(--cyan-access)');
+      addTxt(T.E.x + 18, T.E.y + 4, 'E', 'tales-v-label', 'var(--amber-access)');
+      addTxt((TALES_A.x + T.D.x) / 2 - 22, (TALES_A.y + T.D.y) / 2, 'AD=' + fmtDec(T.AD, 1), 'tales-seg-label', 'var(--cyan-access)', 'end');
+      addTxt((T.D.x + TALES_B.x) / 2 - 20, (T.D.y + TALES_B.y) / 2 + 6, 'DB=' + fmtDec(T.DB, 1), 'tales-seg-label', 'var(--ink-blue)', 'end');
+      addTxt((TALES_A.x + T.E.x) / 2 + 22, (TALES_A.y + T.E.y) / 2, 'AE=' + fmtDec(T.AE, 1), 'tales-seg-label', 'var(--amber-access)', 'start');
+      addTxt((T.E.x + TALES_C.x) / 2 + 20, (T.E.y + TALES_C.y) / 2 + 6, 'EC=' + fmtDec(T.EC, 1), 'tales-seg-label', 'var(--ink-blue)', 'start');
+      addTxt(TALES_B.x + 36, TALES_B.y - 10, fmtDec(T.angB, 1) + '°', 'tales-ang-label', colDE, 'start');
+      addTxt(T.D.x + 28, T.D.y - 10, fmtDec(T.angD, 1) + '°', 'tales-ang-label', colDE, 'start');
+
+      dom.talesBanner.classList.toggle('is-similar', T.isParallel);
+      dom.talesBanner.classList.toggle('is-broken', !T.isParallel);
+      dom.talesLead.innerHTML = T.isParallel ? (SVG_OK + '<span>DE ∥ BC · Se cumple Tales</span>') : (SVG_WARN + '<span>DE NO es paralelo a BC · Se rompe Tales</span>');
+      dom.talesDetail.textContent = T.isParallel
+        ? ('Razones idénticas (' + fmtDec(T.rLeft, 2) + ' = ' + fmtDec(T.rRight, 2) + ') aunque AD ≠ AE.')
+        : ('Al inclinar DE, las razones se separan: ' + fmtDec(T.rLeft, 2) + ' ≠ ' + fmtDec(T.rRight, 2) + '.');
+
+      const maxBar = Math.max(4, T.rLeft, T.rRight);
+      dom.ratioLeftVal.textContent = fmtDec(T.rLeft, 2);
+      dom.ratioRightVal.textContent = fmtDec(T.rRight, 2);
+      dom.barLeft.style.width = Math.min(100, (T.rLeft / maxBar) * 100).toFixed(1) + '%';
+      dom.barRight.style.width = Math.min(100, (T.rRight / maxBar) * 100).toFixed(1) + '%';
+      dom.leftCalc.textContent = fmtDec(T.AD, 2) + ' / ' + fmtDec(T.DB, 2) + ' = ' + fmtDec(T.rLeft, 2);
+      dom.rightCalc.textContent = fmtDec(T.AE, 2) + ' / ' + fmtDec(T.EC, 2) + ' = ' + fmtDec(T.rRight, 2);
+      dom.slCut.value = String(Math.round(T.tD * 100));
+      dom.valCut.textContent = Math.round(T.tD * 100) + ' %';
+      const tiltPct = Math.round(T.tiltEff * 100);
+      dom.slTilt.value = String(Math.max(-25, Math.min(25, tiltPct)));
+      dom.valTilt.textContent = T.isParallel ? '0 % (paralelo)' : ((tiltPct > 0 ? '+' : '\u2212') + Math.abs(tiltPct) + ' % (inclinado)');
+    }
+
+    // 4. Panel KPI (Estación 1 vs Estación 2)
+    if (state.station === 1) {
+      dom.kpiDimLabel.textContent = sh.name;
+      dom.kpiLbl2.textContent = 'Perímetro nuevo';
+      dom.kpiLbl3.textContent = 'Área nueva';
+      dom.kpiLbl4.textContent = 'Copias que caben';
+      dom.kpiDims.textContent = G.dimsText;
+      dom.kpiOrigDims.textContent = G.origDimsText;
+      dom.kpiPerim.textContent = fmtDec(G.perim, 2);
+      dom.kpiPerimSub.textContent = 'Original: ' + fmtDec(G.origPerim, 2) + ' (× ' + fmtDec(G.perim / G.origPerim, 2) + ')';
+      if (unlocked) {
+        dom.kpiArea.textContent = fmtDec(G.area, 2) + ' u²';
+        dom.kpiAreaSub.textContent = 'Original: ' + fmtDec(G.origArea, 2) + ' u²';
+        dom.kpiCopies.textContent = fmtDec(G.copies, 2) + ' copias';
+      } else {
+        dom.kpiArea.textContent = '? u²'; dom.kpiAreaSub.textContent = 'Registra tu predicción';
+        dom.kpiCopies.textContent = '? copias';
+      }
+      dom.kpiRatioSub.textContent = 'Razón lados: ' + fmtDec(G.ratio, 2) + ' (orig. ' + fmtDec(G.origRatio, 2) + ')';
+    } else {
+      dom.kpiDimLabel.textContent = 'Razón izquierda';
+      dom.kpiLbl2.textContent = 'Razón derecha';
+      dom.kpiLbl3.textContent = 'Ángulos ∠D vs ∠B';
+      dom.kpiLbl4.textContent = 'Teorema de Tales';
+      dom.kpiDims.textContent = 'AD/DB = ' + fmtDec(T.rLeft, 2);
+      dom.kpiOrigDims.textContent = fmtDec(T.AD, 2) + ' / ' + fmtDec(T.DB, 2);
+      dom.kpiPerim.textContent = 'AE/EC = ' + fmtDec(T.rRight, 2);
+      dom.kpiPerimSub.textContent = fmtDec(T.AE, 2) + ' / ' + fmtDec(T.EC, 2);
+      dom.kpiArea.textContent = fmtDec(T.angD, 1) + '° vs ' + fmtDec(T.angB, 1) + '°';
+      dom.kpiAreaSub.textContent = T.isParallel ? 'Ángulos correspondientes iguales' : 'Ángulos desiguales';
+      dom.kpiCopies.textContent = T.isParallel ? 'Se cumple' : 'Se rompe';
+      dom.kpiRatioSub.textContent = T.isParallel ? 'Hipótesis DE ∥ BC activa' : 'Sin paralelismo';
+    }
+
+    // 5. Tabla sincronizada
+    dom.tblHead.textContent = ''; dom.tblBody.textContent = '';
+    const mkRow = function(cells, isHead) {
+      const tr = document.createElement('tr');
+      cells.forEach(function(txt) {
+        const c = document.createElement(isHead ? 'th' : 'td');
+        if (isHead) c.setAttribute('scope', 'col');
+        c.textContent = txt; tr.appendChild(c);
+      });
+      return tr;
+    };
+    if (state.station === 1) {
+      dom.tblTitle.textContent = 'Tabla de medidas y razones — Estación 1';
+      dom.tblHint.textContent = 'Compara cómo cambian lados, perímetro y área respecto a la figura original.';
+      dom.tblHead.appendChild(mkRow(['Magnitud', 'Original', 'Transformada', 'Razón (Nueva / Orig.)'], true));
+      const s2o = state.shape === 'para' ? sh.slant : sh.h, s2n = state.shape === 'para' ? G.slant : G.h;
+      [
+        ['Base', fmtDec(sh.w, 2), fmtDec(G.w, 2), '× ' + fmtDec(G.w / sh.w, 2)],
+        [state.shape === 'para' ? 'Lado oblicuo' : 'Altura', fmtDec(s2o, 2), fmtDec(s2n, 2), '× ' + fmtDec(s2n / s2o, 2)],
+        ['Perímetro', fmtDec(G.origPerim, 2), fmtDec(G.perim, 2), '× ' + fmtDec(G.perim / G.origPerim, 2)],
+        ['Área (u²)', fmtDec(G.origArea, 2), unlocked ? fmtDec(G.area, 2) : '?', unlocked ? ('× ' + fmtDec(G.copies, 2)) : '?']
+      ].forEach(function(r) { dom.tblBody.appendChild(mkRow(r, false)); });
+    } else {
+      dom.tblTitle.textContent = 'Tabla de segmentos y razones — Teorema de Tales';
+      dom.tblHint.textContent = 'Observa que AD ≠ AE, pero sus razones coinciden únicamente cuando DE ∥ BC.';
+      dom.tblHead.appendChild(mkRow(['Lado', 'Tramo superior', 'Tramo inferior', 'Razón (sup / inf)', 'Razón (sup / total)'], true));
+      dom.tblBody.appendChild(mkRow(['Izquierdo (AB = 10)', 'AD = ' + fmtDec(T.AD, 2), 'DB = ' + fmtDec(T.DB, 2), fmtDec(T.rLeft, 2), fmtDec(T.rTopLeft, 2)], false));
+      dom.tblBody.appendChild(mkRow(['Derecho (AC = 12)', 'AE = ' + fmtDec(T.AE, 2), 'EC = ' + fmtDec(T.EC, 2), fmtDec(T.rRight, 2), fmtDec(T.rTopRight, 2)], false));
+    }
+
+    // 6. Lectura viva y misiones (Paso 2)
+    const liveEl = document.getElementById('liveExploreReading');
+    if (state.station === 2) {
+      liveEl.textContent = T.isParallel
+        ? 'DE es paralelo a BC: aunque AD (' + fmtDec(T.AD, 2) + ') y AE (' + fmtDec(T.AE, 2) + ') miden distinto, las razones AD/DB y AE/EC coinciden en ' + fmtDec(T.rLeft, 2) + '.'
+        : 'Al inclinar DE se perdió el paralelismo: los ángulos correspondientes no coinciden (' + fmtDec(T.angD, 1) + '° ≠ ' + fmtDec(T.angB, 1) + '°) y las razones se separaron (' + fmtDec(T.rLeft, 2) + ' frente a ' + fmtDec(T.rRight, 2) + ').';
+    } else if (!unlocked) {
+      liveEl.textContent = 'Registra tu predicción en el Paso 1 para ver cuántas copias originales caben dentro de la figura ampliada.';
+    } else if (isScale) {
+      liveEl.textContent = 'Escala k = ' + fmtDec(state.k, 1) + ' sobre el ' + sh.name + ': el perímetro se multiplicó por ' + fmtDec(state.k, 2) + ' y el área por ' + fmtDec(G.copies, 2) + ' (' + fmtDec(state.k, 1) + '²).';
+    } else {
+      liveEl.textContent = G.similar
+        ? 'Con +0,0 u la figura no ha cambiado. Aumenta +u para ver cómo se deforma.'
+        : 'Al sumar +' + fmtDec(state.addU, 1) + ' u a cada lado, la razón cambió de ' + fmtDec(G.origRatio, 2) + ' a ' + fmtDec(G.ratio, 2) + ': las figuras ya no son semejantes.';
+    }
+
+    if (unlocked) {
+      if (!state.missionsDone[0] && state.station === 1 && state.shape === 'tri' && state.mode === 'scale' && Math.abs(state.k - 3.0) < 1e-4) {
+        state.missionsDone[0] = true; recordTrace('MISIÓN', 'Misión 1 lograda (9 copias en triángulo)');
+      }
+      if (!state.missionsDone[1] && state.station === 1 && state.mode === 'add' && state.addU >= 2.0 - 1e-4 && !G.similar) {
+        state.missionsDone[1] = true; recordTrace('MISIÓN', 'Misión 2 lograda (contraejemplo aditivo)');
+      }
+      if (!state.missionsDone[2] && cfg.allowTales && state.station === 2 && !T.isParallel && Math.abs(T.tiltEff) >= 0.15 - 1e-4) {
+        state.missionsDone[2] = true; recordTrace('MISIÓN', 'Misión 3 lograda (ruptura de paralelismo en Tales)');
+      }
+    }
+    for (let m = 0; m < 2; m++) {
+      document.getElementById('missionCard' + m).classList.toggle('is-done', !!state.missionsDone[m]);
+      const p = document.getElementById('missionPill' + m);
+      p.textContent = state.missionsDone[m] ? 'Lograda' : 'Pendiente';
+      p.classList.toggle('ok', !!state.missionsDone[m]);
+    }
+    const mCard2 = document.getElementById('missionCard2'), mLock2 = document.getElementById('missionLock2');
+    const mDesc2 = document.getElementById('missionDesc2'), mPill2 = document.getElementById('missionPill2');
+    mCard2.classList.toggle('is-locked', !cfg.allowTales);
+    mCard2.classList.toggle('is-done', cfg.allowTales && !!state.missionsDone[2]);
+    mLock2.style.display = cfg.allowTales ? 'none' : '';
+    if (!cfg.allowTales) {
+      mDesc2.textContent = 'Bloqueada en 7.º–8.º. Selecciona 9.º arriba para explorar el teorema de Tales.';
+      mPill2.textContent = 'Bloqueada (9.º)'; mPill2.classList.remove('ok');
+    } else {
+      mDesc2.textContent = 'En Estación 2, inclina el segmento DE (±15 % o más) para romper el paralelismo y ver cómo se separan AD/DB y AE/EC.';
+      mPill2.textContent = state.missionsDone[2] ? 'Lograda' : 'Pendiente';
+      mPill2.classList.toggle('ok', !!state.missionsDone[2]);
+    }
+
+    syncRetosUI();
+  }
+
+  // ===================== ACCIONES DEL SIMULADOR =====================
+  function setTransformVal(raw, commit) {
+    const isScale = state.mode === 'scale', minV = isScale ? 0.5 : 0, maxV = 4.0;
+    let notice = '';
+    if (raw < minV) notice = 'Límite mínimo alcanzado (' + fmtDec(minV, 1) + ').';
+    else if (raw > maxV) notice = 'Límite máximo alcanzado (' + fmtDec(maxV, 1) + ').';
+    const next = Math.max(minV, Math.min(maxV, Math.round(raw * 2) / 2));
+    showLimitNotice(notice);
+    if (isScale) state.k = next; else state.addU = next;
+    requestRender();
+    if (commit) {
+      const msg = isScale ? ('Escala k = ' + fmtDec(next, 1)) : ('Sumar +' + fmtDec(next, 1) + ' u');
+      announce(msg); recordTrace('ESCALA', msg);
+    }
+  }
+
+  function setTalesParams(cutFrac, tiltFrac, commit) {
+    state.talesD = Math.max(0.20, Math.min(0.80, Math.round(cutFrac * 20) / 20));
+    state.talesTilt = Math.max(-0.25, Math.min(0.25, Math.round(tiltFrac * 20) / 20));
+    requestRender();
+    if (commit) {
+      const T = computeTales();
+      const msg = 'Tales D=' + Math.round(T.tD * 100) + '% · ' + (T.isParallel ? 'DE paralelo a BC' : 'paralelismo roto');
+      announce(msg); recordTrace('TALES', msg);
+    }
+  }
+
+  function setGradeBand(band, silent) {
+    if (!GRADE_CONFIG[band]) return;
+    state.gradeBand = band;
+    if (!getGradeCfg().allowTales && state.station === 2) state.station = 1;
+    showLockNotice('');
+    requestRender();
+    if (!silent) { announce('Grado activo: ' + getGradeCfg().label); recordTrace('GRADO', getGradeCfg().label); }
+  }
+
+  function setStation(stNum, silent) {
+    if (stNum === 2 && !getGradeCfg().allowTales) {
+      showLockNotice('Estación 2 (Teorema de Tales) bloqueada en 7.º–8.º. Selecciona 9.º arriba para desbloquearla.');
+      return;
+    }
+    state.station = stNum === 2 ? 2 : 1;
+    showLockNotice('');
+    requestRender();
+    if (!silent) { announce(state.station === 2 ? 'Estación 2: Teorema de Tales' : 'Estación 1: Escala y copias'); recordTrace('ESTACIÓN', 'Estación ' + state.station); }
+  }
+
+  function switchMoment(mNum) {
+    state.moment = mNum;
+    [1, 2, 3].forEach(function(n) {
+      const tab = document.getElementById('tabMoment' + n), panel = document.getElementById('panelMoment' + n);
+      const on = n === mNum;
+      tab.classList.toggle('active', on); tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1; panel.hidden = !on;
+    });
+  }
+
+  function submitPoePrediction() {
+    const sel = document.querySelector('input[name="poeOpt"]:checked');
+    if (!sel) { setStatusBox('poeResultBox', 'review', 'Falta elegir una opción', 'Selecciona A, B o C antes de revelar las copias.'); return; }
+    const just = (document.getElementById('poeJustifInput').value || '').trim();
+    state.poeChoice = sel.value; state.poeJustification = just; state.poeUnlocked = true;
+    state.station = 1; state.shape = 'rect'; state.mode = 'scale'; state.k = 2.0; state.showTiles = true;
+    document.getElementById('poeGateNotice').style.display = 'none';
+    requestRender();
+
+    if (sel.value === 'cuadruple') {
+      setStatusBox('poeResultBox', 'ok', 'Predicción registrada — acertaste',
+        'Cuenta las copias numeradas en el lienzo: al duplicar la base (de 3 a 6) y también la altura (de 2 a 4), caben 2 × 2 = 4 copias exactas (24,00 u²).');
+    } else if (sel.value === 'doble') {
+      setStatusBox('poeResultBox', 'info', 'Predicción registrada — contrasta en el lienzo',
+        'Mira la teselación numerada: no caben 2 copias sino 4 (24,00 u²). Duplicar una figura en dos dimensiones duplica el largo y también el ancho.');
+    } else {
+      setStatusBox('poeResultBox', 'info', 'Predicción registrada — contrasta en el lienzo',
+        'Cuenta las copias dentro del rectángulo ampliado: caben exactamente 4 copias (24,00 u²), no 6. El perímetro y el área no crecen con la misma regla.');
+    }
+    recordTrace('POE', 'Opción ' + sel.value + (just ? ' | ' + just : ''));
+  }
+
+  function recordAttempt(id, ok, summary, diagLead, diagText, mcVal) {
+    if (state.firstResponses[id - 1] === null) state.firstResponses[id - 1] = { choice: summary, ok: ok };
+    if (ok) {
+      state.retosOk[id - 1] = true;
+      if (mcVal) state.savedMcChoices[id] = mcVal;
+      setStatusBox('fbBox' + id, 'ok', diagLead, diagText);
+      syncRetosUI(); recordTrace('RETO_' + id, 'Superado (' + summary + ')');
+      return;
+    }
+    state.intentos[id - 1]++;
+    if (getHintsForReto(id) && state.hintsShown[id - 1] < 3) state.hintsShown[id - 1] = Math.min(3, state.intentos[id - 1]);
+    setStatusBox('fbBox' + id, 'review', diagLead, diagText);
+    syncRetosUI(); recordTrace('RETO_' + id, 'En revisión (' + summary + ')');
+  }
+
+  function checkReto(id) {
+    if (state.retosOk[id - 1]) return;
+    if (!state.poeUnlocked && (id === 1 || id === 2 || (id === 4 && state.gradeBand !== '9'))) {
+      setStatusBox('fbBox' + id, 'info', 'Primero registra tu predicción', 'Vuelve al Paso 1 (Predice) para revelar las copias y el área antes de comprobar tu construcción.');
+      return;
+    }
+    const G = computeGeom();
+    if (id === 1) {
+      if (state.station !== 1) { setStatusBox('fbBox1', 'info', 'Cambia a Estación 1', 'Este reto se construye en Estación 1 · Escala y copias.'); return; }
+      const summary = SHAPES[state.shape].name + ', ' + (state.mode === 'scale' ? ('k=' + fmtDec(state.k, 1)) : ('+' + fmtDec(state.addU, 1))) + ', copias=' + fmtDec(G.copies, 2);
+      if (state.shape === 'rect') {
+        recordAttempt(1, false, summary, 'Cambia de figura', 'Todavía estás en el Rectángulo. Selecciona Triángulo rect. o Paralelogramo arriba para comprobar que la regla k² vale más allá del rectángulo.'); return;
+      }
+      if (state.mode !== 'scale') {
+        recordAttempt(1, false, summary, 'Usa el modo Escalar (× k)', 'Estás en modo Sumar (+ u), que deforma la figura. Activa «Escalar lados (× k)» para mantener la semejanza.'); return;
+      }
+      if (Math.abs(G.copies - 9.0) <= 0.05) {
+        recordAttempt(1, true, summary, 'Nueve copias verificadas', 'Con k = 3,0 sobre el ' + SHAPES[state.shape].name + ', caben exactamente 3² = 9,00 copias exactas de la figura original.');
+      } else {
+        recordAttempt(1, false, summary, 'Aún no son 9,00 copias', 'Ahora caben ' + fmtDec(G.copies, 2) + ' copias con k = ' + fmtDec(state.k, 1) + '. Pregúntate qué factor k multiplicado por sí mismo da 9.');
+      }
+    } else if (id === 2) {
+      if (state.station !== 1) { setStatusBox('fbBox2', 'info', 'Cambia a Estación 1', 'Este reto se construye en Estación 1 · Escala y copias.'); return; }
+      const summary = SHAPES[state.shape].name + ', modo=' + state.mode + ', razón=' + fmtDec(G.ratio, 2);
+      if (state.shape !== 'rect' || state.mode !== 'add') {
+        recordAttempt(2, false, summary, 'Activa Rectángulo y modo Sumar (+ u)', 'Para refutar la afirmación sobre el rectángulo, selecciona «Rectángulo» y activa «Sumar a cada lado (+ u)».'); return;
+      }
+      if (!G.similar && G.ratio < 1.30) {
+        recordAttempt(2, true, summary, 'Contraejemplo válido', 'Al sumar +' + fmtDec(state.addU, 1) + ' u a cada lado, el rectángulo pasó a ' + G.dimsText + ' y su razón base/altura cayó de 1,50 a ' + fmtDec(G.ratio, 2) + '. Un solo caso basta para refutar la afirmación.');
+      } else {
+        recordAttempt(2, false, summary, 'La razón aún no baja de 1,30', 'Ahora la razón base/altura es ' + fmtDec(G.ratio, 2) + '. Aumenta un poco más la cantidad sumada (+ u) para que la deformación sea más clara.');
+      }
+    } else if (id === 3) {
+      const sel = document.querySelector('input[name="r3Opt"]:checked');
+      if (!sel) { setStatusBox('fbBox3', 'review', 'Elige una opción', 'Selecciona A, B, C o D antes de comprobar.'); return; }
+      const fb = RETOS_META[3].optionsFb[sel.value];
+      recordAttempt(3, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
+    } else if (id === 4) {
+      if (getGradeCfg().allowTales) {
+        if (state.station !== 2) { setStatusBox('fbBox4', 'info', 'Abre la Estación 2', 'En 9.º este reto se construye en Estación 2 · Teorema de Tales.'); return; }
+        const T = computeTales();
+        const summary = 'DE∥BC:' + (T.isParallel ? 'sí' : 'no') + ', AD/DB=' + fmtDec(T.rLeft, 2) + ', AE/EC=' + fmtDec(T.rRight, 2);
+        if (!T.isParallel) {
+          recordAttempt(4, false, summary, 'Falta alinear paralelo (DE ∥ BC)', 'Ahora el segmento DE está inclinado y las razones no coinciden (' + fmtDec(T.rLeft, 2) + ' ≠ ' + fmtDec(T.rRight, 2) + '). Ajusta la inclinación a 0 %.'); return;
+        }
+        if (T.rLeft >= 1.50 - 1e-4) {
+          recordAttempt(4, true, summary, 'Proporción de Tales lograda', 'Con DE ∥ BC en corte ' + Math.round(T.tD * 100) + ' %, ambos lados mantienen exactamente la misma razón: AD/DB = AE/EC = ' + fmtDec(T.rLeft, 2) + '.');
+        } else {
+          recordAttempt(4, false, summary, 'La razón aún es menor que 1,50', 'Ahora AD/DB = ' + fmtDec(T.rLeft, 2) + '. Desliza el punto D más abajo (60 % o más) manteniendo el paralelismo.');
+        }
+      } else {
+        if (state.station !== 1) { setStatusBox('fbBox4', 'info', 'Cambia a Estación 1', 'Construye la figura en Estación 1 · Escala y copias.'); return; }
+        const summary = SHAPES[state.shape].name + ', k=' + fmtDec(state.k, 1) + ', copias=' + fmtDec(G.copies, 2);
+        if (state.mode !== 'scale') { recordAttempt(4, false, summary, 'Usa el modo Escalar (× k)', 'Para mantener semejanza con factor decimal, activa «Escalar lados (× k)».'); return; }
+        if (Math.abs(G.copies - 2.25) <= 0.03) {
+          recordAttempt(4, true, summary, 'Escala decimal verificada', 'Con k = 1,5, el perímetro crece 1,50 veces y el área crece 1,5² = 2,25 veces en el ' + SHAPES[state.shape].name + '.');
+        } else {
+          recordAttempt(4, false, summary, 'Aún no son 2,25 copias', 'Ahora tienes ' + fmtDec(G.copies, 2) + ' copias. Recuerda que 2,25 está entre 1 copia (k = 1) y 4 copias (k = 2).');
+        }
+      }
+    } else if (id === 5) {
+      const sel = document.querySelector('input[name="r5Opt"]:checked');
+      if (!sel) { setStatusBox('fbBox5', 'review', 'Elige una opción', 'Selecciona A, B, C o D antes de comprobar.'); return; }
+      const fb = RETOS_META[5].optionsFb[sel.value];
+      recordAttempt(5, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
+    }
+  }
+
+  // ===================== CÓDIGO DE COMPLECIÓN (ANEXO D · ID 12 + REGLA D.4) =====================
+  function codeVal(ch) { return CODE_A36.indexOf(ch); }
+  function codeB36(n, w) {
+    let s = '';
+    do { s = CODE_A36[n % 36] + s; n = Math.floor(n / 36); } while (n > 0);
+    while (s.length < w) s = '0' + s;
+    return s;
+  }
+  function codeChecksum(s) {
+    let sum = 0;
+    for (let i = 0; i < s.length; i++) sum += codeVal(s[i]) * (i + 1);
+    return CODE_A36[sum % 36] + CODE_A36[sum % 35];
+  }
+  function codeNormalizeInitials(raw) {
+    return String(raw).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u00D1/g, 'N').replace(/[^A-Z]/g, '').slice(0, 3);
+  }
+  function generateCompletionCode(initials) {
+    const ini = codeNormalizeInitials(initials);
+    if (!ini) return { ok: false, err: 'Escribe entre 1 y 3 letras.' };
+    let retosMask = 0, missionsMask = 0;
+    for (let i = 0; i < 5; i++) if (state.retosOk[i]) retosMask |= (1 << i);
+    for (let m = 0; m < 3; m++) if (state.missionsDone[m]) missionsMask |= (1 << m);
+    const value = (missionsMask << 5) | retosMask;
+    const now = new Date();
+    const localMidnightUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.max(0, Math.min(9999, Math.round((localMidnightUtc - CODE_EPOCH) / 86400000)));
+    const pay = codeB36((RESOURCE_ID * 256 + value) * 10000 + days, 5);
+    return {
+      ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay),
+      retosCount: state.retosOk.filter(Boolean).length,
+      missionsCount: state.missionsDone.filter(Boolean).length
+    };
+  }
+  function verifyCompletionCode(rawCode) {
+    const m = String(rawCode).toUpperCase().trim().match(/^([A-Z]{1,3})-([0-9A-Z]{5})-([0-9A-Z]{2})$/);
+    if (!m) return { ok: false, err: 'Formato no reconocido. Ejemplo válido: ABC-00000-XX.' };
+    if (codeChecksum(m[1] + m[2]) !== m[3]) return { ok: false, err: 'El código no supera la verificación: fue copiado mal o alterado.' };
+    let num = 0;
+    for (let i = 0; i < m[2].length; i++) num = num * 36 + codeVal(m[2][i]);
+    const head = Math.floor(num / 10000), days = num % 10000;
+    const recurso = Math.floor(head / 256), value = head % 256;
+    if (recurso !== RESOURCE_ID) {
+      return { ok: false, err: 'Es un código válido, pero pertenece a otro laboratorio de Didaxis Lab. Este verificador es solo para ' + RESOURCE_NAME + '.' };
+    }
+    const retos = [], misiones = [];
+    for (let i = 0; i < 5; i++) if (value & (1 << i)) retos.push('R' + (i + 1));
+    for (let j = 0; j < 3; j++) if ((value >> 5) & (1 << j)) misiones.push('M' + (j + 1));
+    const dt = new Date(CODE_EPOCH + days * 86400000);
+    const dateStr = pad2(dt.getUTCDate()) + '/' + pad2(dt.getUTCMonth() + 1) + '/' + dt.getUTCFullYear();
+    return { ok: true, ini: m[1], dateStr: dateStr, retos: retos, misiones: misiones };
+  }
+
+  // ===================== EXPORTACIONES, PANEL DOCENTE Y MÓVIL =====================
+  function exportMeasureCsv() {
+    if (!state.poeUnlocked && state.station === 1) return;
+    let rows;
+    if (state.station === 1) {
+      const G = computeGeom(), sh = SHAPES[state.shape];
+      const s2o = state.shape === 'para' ? sh.slant : sh.h, s2n = state.shape === 'para' ? G.slant : G.h;
+      rows = [
+        'estacion,figura,modo,magnitud,original,transformada,razon',
+        ['Estacion_1', state.shape, state.mode, 'base', sh.w.toFixed(2), G.w.toFixed(2), (G.w / sh.w).toFixed(4)].join(','),
+        ['Estacion_1', state.shape, state.mode, 'lado2', s2o.toFixed(2), s2n.toFixed(2), (s2n / s2o).toFixed(4)].join(','),
+        ['Estacion_1', state.shape, state.mode, 'perimetro', G.origPerim.toFixed(2), G.perim.toFixed(2), (G.perim / G.origPerim).toFixed(4)].join(','),
+        ['Estacion_1', state.shape, state.mode, 'area', G.origArea.toFixed(2), G.area.toFixed(2), G.copies.toFixed(4)].join(',')
+      ];
+    } else {
+      const T = computeTales();
+      rows = [
+        'estacion,paralelas,lado,tramo_superior,tramo_inferior,razon_sup_inf,razon_sup_total',
+        ['Estacion_2', T.isParallel ? 'si' : 'no', 'AB', T.AD.toFixed(2), T.DB.toFixed(2), T.rLeft.toFixed(4), T.rTopLeft.toFixed(4)].join(','),
+        ['Estacion_2', T.isParallel ? 'si' : 'no', 'AC', T.AE.toFixed(2), T.EC.toFixed(2), T.rRight.toFixed(4), T.rTopRight.toFixed(4)].join(',')
+      ];
+    }
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'escala-semejanza-tales-' + localDateStamp(new Date()) + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    recordTrace('CSV', 'Exportación CSV (Estación ' + state.station + ')');
+  }
+
+  function buildFullTraceText() {
+    const cfg = getGradeCfg(), G = computeGeom(), T = computeTales();
+    const lines = [
+      '======================================================================',
+      'DIDAXIS LAB — TRAZA DE TRABAJO',
+      'Recurso: ' + RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') · Banquez Buendía, H. E. · CC BY 4.0',
+      'Exportada (hora local): ' + localDateTimeStr(new Date()),
+      'Estudiante / Alias: ' + (state.studentAlias.trim() || 'No declarado'),
+      'Grado activo: ' + cfg.label,
+      '======================================================================',
+      '',
+      '1. PREDICCIÓN INICIAL (POE):',
+      '   - Opción: ' + (state.poeChoice || 'Pendiente'),
+      '   - Razón escrita: ' + (state.poeJustification || 'Sin justificación escrita'),
+      '',
+      '2. ESTADO ACTUAL DE EXPLORACIÓN:',
+      '   - Estación 1: ' + SHAPES[state.shape].name + ' · Modo ' + (state.mode === 'scale' ? ('Escalar k = ' + fmtDec(state.k, 1)) : ('Sumar +' + fmtDec(state.addU, 1) + ' u')) +
+        ' · Área = ' + fmtDec(G.area, 2) + ' u² (' + fmtDec(G.copies, 2) + ' copias) · Semejantes: ' + (G.similar ? 'Sí' : 'No')
+    ];
+    if (cfg.allowTales) {
+      lines.push('   - Estación 2 (Tales): DE ∥ BC = ' + (T.isParallel ? 'Sí' : 'No') + ' · AD/DB = ' + fmtDec(T.rLeft, 2) + ' · AE/EC = ' + fmtDec(T.rRight, 2));
+    }
+    lines.push('   - Misiones logradas: ' + state.missionsDone.filter(Boolean).length + ' de 3', '', '3. DESEMPEÑO EN LOS 5 RETOS:');
+    for (let i = 1; i <= 5; i++) {
+      const f = state.firstResponses[i - 1];
+      lines.push('   - Reto ' + i + ' (' + RETOS_META[i].concepto + '): ' +
+        (state.retosOk[i - 1] ? 'Superado' : 'Pendiente') + ' · Revisiones: ' + state.intentos[i - 1] +
+        (f ? ' | 1.ª respuesta: ' + f.choice + ' (' + (f.ok ? 'Acierto' : 'En revisión') + ')' : ''));
+    }
+    lines.push('', '4. CONCLUSIÓN ESCRITA:', '   ' + (state.closingArgument || 'Pendiente.'), '', '5. CRONOLOGÍA DE LA SESIÓN:');
+    state.traceEvents.forEach(function(ev, idx) { lines.push('   [' + (idx + 1) + '] ' + ev.time + ' | ' + ev.category + ' -> ' + ev.description); });
+    return lines.join('\n');
+  }
+
+  let lastFocusEl = null;
+  const TEACHER_TABS = ['res', 'err', 'fic', 'ver'];
+
+  function renderErrStats() {
+    const box = document.getElementById('errStatsBox');
+    if (!box) return;
+    let html = '<p class="teacher-note"><strong>' + state.retosOk.filter(Boolean).length +
+      ' de 5</strong> retos superados · <strong>' + state.missionsDone.filter(Boolean).length +
+      ' de 3</strong> misiones logradas · grado activo: <strong>' + escapeHtml(getGradeCfg().label) + '</strong>.</p>';
+    for (let i = 1; i <= 5; i++) {
+      const first = state.firstResponses[i - 1], rev = state.intentos[i - 1] || 0;
+      let tag = '<span class="err-tag na">Sin responder</span>', extra = '';
+      if (first && first.ok && rev === 0) tag = '<span class="err-tag ok">Acierto a la primera</span>';
+      else if (first) {
+        tag = '<span class="err-tag no">' + rev + (rev === 1 ? ' revisión' : ' revisiones') + '</span>';
+        extra = '<br><span class="teacher-note">1.ª respuesta: ' + escapeHtml(first.choice) + '</span>';
+      }
+      html += '<div class="err-row"><span class="err-k">Reto ' + i + '</span><span class="err-v">' + tag + '<br>' + escapeHtml(RETOS_META[i].concepto) + extra + '</span></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function openTeacher() {
+    const ov = document.getElementById('teacherOverlay');
+    if (!ov || !ov.hidden) return;
+    lastFocusEl = document.activeElement; ov.hidden = false; renderErrStats();
+    document.getElementById('ttab-res').focus();
+  }
+  function closeTeacher() {
+    const ov = document.getElementById('teacherOverlay');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true; if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+  }
+  function selectTeacherTab(tabId) {
+    TEACHER_TABS.forEach(function(t) {
+      const tab = document.getElementById('ttab-' + t), panel = document.getElementById('tpanel-' + t), on = t === tabId;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1; panel.hidden = !on;
+    });
+    if (tabId === 'err') renderErrStats();
+  }
+  function printSheet(kind) {
+    if (['taller', 'ticket', 'rubrica'].indexOf(kind) < 0) return;
+    closeTeacher();
+    document.body.classList.add('printing', 'print-' + kind);
+    const cleanup = function() { document.body.classList.remove('printing', 'print-taller', 'print-ticket', 'print-rubrica'); };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.setTimeout(function() { window.print(); window.setTimeout(cleanup, 1500); }, 40);
+  }
+  function openTraceModal() {
+    const ov = document.getElementById('modalTrace');
+    if (!ov) return;
+    lastFocusEl = document.activeElement;
+    document.getElementById('tracePreviewPre').textContent = buildFullTraceText();
+    ov.hidden = false; document.getElementById('studentAliasInput').focus();
+  }
+  function closeTraceModal() {
+    const ov = document.getElementById('modalTrace');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true; if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+  }
+  function setMobileTab(view) {
+    const isRetos = view === 'retos';
+    document.body.classList.toggle('mtab-retos', isRetos);
+    document.body.classList.toggle('mtab-sim', !isRetos);
+    if (isRetos) document.body.classList.remove('board-mode');
+    document.querySelectorAll('[data-action="mobile-tab"]').forEach(function(b) {
+      const act = b.getAttribute('data-view') === view;
+      b.classList.toggle('active', act); b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+  }
+
+  let resetTimer = null;
+  function setResetArmed(armed) {
+    document.querySelectorAll('[data-action="reset-progress"]').forEach(function(b) {
+      const lbl = b.querySelector('.reset-label');
+      if (lbl) lbl.textContent = armed ? 'Pulsa otra vez para borrar todo el progreso' : 'Reiniciar mi progreso';
+      b.classList.toggle('armed', armed);
+    });
+  }
+  function requestResetProgress() {
+    if (resetTimer) {
+      window.clearTimeout(resetTimer); resetTimer = null;
+      try { window.localStorage.removeItem(PROGRESS_KEY); } catch (_) {}
+      window.location.reload();
+      return;
+    }
+    setResetArmed(true);
+    announce('Pulsa otra vez en los próximos 6 segundos para confirmar el borrado del progreso.');
+    resetTimer = window.setTimeout(function() { resetTimer = null; setResetArmed(false); }, 6000);
+  }
+
+  // ===================== INTERACCIÓN DIRECTA (ESTACIÓN 1 Y ESTACIÓN 2) =====================
+  let dragging1 = false, dragMoved1 = false;
+  function clientToWorld1(ev) {
+    const r = dom.svg.getBoundingClientRect();
+    const sx = ((ev.clientX - r.left) / (r.width || 1)) * SVG_W;
+    const sy = ((ev.clientY - r.top) / (r.height || 1)) * SVG_H;
+    return [(sx - OX) / UNIT, (OY - sy) / UNIT];
+  }
+  dom.handle.addEventListener('pointerdown', function(ev) {
+    dragging1 = true; dragMoved1 = false; dom.handle.focus();
+    dom.svg.setPointerCapture(ev.pointerId); ev.preventDefault();
+  });
+  dom.svg.addEventListener('pointermove', function(ev) {
+    if (!dragging1) return;
+    dragMoved1 = true;
+    const pt = clientToWorld1(ev), sh = SHAPES[state.shape];
+    if (state.mode === 'scale') {
+      const kEst = (pt[0] * sh.diagDx + pt[1] * sh.diagDy) / (sh.diagDx * sh.diagDx + sh.diagDy * sh.diagDy);
+      setTransformVal(kEst, false);
+    } else {
+      setTransformVal(((pt[0] - sh.w) + (pt[1] - sh.h)) / 2, false);
+    }
+  });
+  function endDrag1(ev) {
+    if (!dragging1) return;
+    dragging1 = false;
+    if (ev && ev.pointerId !== undefined) { try { dom.svg.releasePointerCapture(ev.pointerId); } catch (_) {} }
+    if (dragMoved1) setTransformVal(state.mode === 'scale' ? state.k : state.addU, true);
+  }
+  dom.svg.addEventListener('pointerup', endDrag1);
+  dom.svg.addEventListener('pointercancel', endDrag1);
+
+  dom.handle.addEventListener('keydown', function(ev) {
+    const cur = state.mode === 'scale' ? state.k : state.addU;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { ev.preventDefault(); setTransformVal(cur + 0.5, true); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { ev.preventDefault(); setTransformVal(cur - 0.5, true); }
+    else if (ev.key === 'Home') { ev.preventDefault(); setTransformVal(state.mode === 'scale' ? 0.5 : 0, true); }
+    else if (ev.key === 'End') { ev.preventDefault(); setTransformVal(4, true); }
+  });
+
+  dom.slInput.addEventListener('input', function() { setTransformVal(parseFloat(this.value), false); });
+  dom.slInput.addEventListener('change', function() { setTransformVal(parseFloat(this.value), true); });
+
+  let talesDrag = null, talesMoved = false;
+  function projectOnSeg(px, py, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    return ((px - a.x) * dx + (py - a.y) * dy) / (dx * dx + dy * dy);
+  }
+  function clientToTalesSvg(ev) {
+    const r = dom.talesSvg.getBoundingClientRect();
+    return { x: ((ev.clientX - r.left) / (r.width || 1)) * 500, y: ((ev.clientY - r.top) / (r.height || 1)) * 300 };
+  }
+  dom.handleD.addEventListener('pointerdown', function(ev) { talesDrag = 'D'; talesMoved = false; dom.handleD.focus(); dom.talesSvg.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  dom.handleE.addEventListener('pointerdown', function(ev) { talesDrag = 'E'; talesMoved = false; dom.handleE.focus(); dom.talesSvg.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  dom.talesSvg.addEventListener('pointermove', function(ev) {
+    if (!talesDrag) return;
+    talesMoved = true;
+    const p = clientToTalesSvg(ev);
+    if (talesDrag === 'D') setTalesParams(projectOnSeg(p.x, p.y, TALES_A, TALES_B), state.talesTilt, false);
+    else setTalesParams(state.talesD, projectOnSeg(p.x, p.y, TALES_A, TALES_C) - state.talesD, false);
+  });
+  function endTalesDrag(ev) {
+    if (!talesDrag) return;
+    talesDrag = null;
+    if (ev && ev.pointerId !== undefined) { try { dom.talesSvg.releasePointerCapture(ev.pointerId); } catch (_) {} }
+    if (talesMoved) setTalesParams(state.talesD, state.talesTilt, true);
+  }
+  dom.talesSvg.addEventListener('pointerup', endTalesDrag);
+  dom.talesSvg.addEventListener('pointercancel', endTalesDrag);
+
+  dom.handleD.addEventListener('keydown', function(ev) {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); setTalesParams(state.talesD + 0.05, state.talesTilt, true); }
+    else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); setTalesParams(state.talesD - 0.05, state.talesTilt, true); }
+  });
+  dom.handleE.addEventListener('keydown', function(ev) {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); setTalesParams(state.talesD, state.talesTilt + 0.05, true); }
+    else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); setTalesParams(state.talesD, state.talesTilt - 0.05, true); }
+  });
+  dom.slCut.addEventListener('input', function() { setTalesParams(parseFloat(this.value) / 100, state.talesTilt, false); });
+  dom.slCut.addEventListener('change', function() { setTalesParams(parseFloat(this.value) / 100, state.talesTilt, true); });
+  dom.slTilt.addEventListener('input', function() { setTalesParams(state.talesD, parseFloat(this.value) / 100, false); });
+  dom.slTilt.addEventListener('change', function() { setTalesParams(state.talesD, parseFloat(this.value) / 100, true); });
+
+  document.getElementById('studentAliasInput').addEventListener('input', function() {
+    state.studentAlias = this.value;
+    document.getElementById('tracePreviewPre').textContent = buildFullTraceText();
+    saveSession();
+  });
+  document.getElementById('teacherOverlay').addEventListener('click', function(ev) { if (ev.target === this) closeTeacher(); });
+  document.getElementById('modalTrace').addEventListener('click', function(ev) { if (ev.target === this) closeTraceModal(); });
+
+  // Atajos globales y flechas en tablists ARIA
+  document.addEventListener('keydown', function(ev) {
+    if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+      ev.preventDefault();
+      const ov = document.getElementById('teacherOverlay');
+      if (ov && ov.hidden) openTeacher(); else closeTeacher();
+      return;
+    }
+    if (ev.key === 'Escape') { closeTeacher(); closeTraceModal(); return; }
+    const tab = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('role') === 'tab' ? document.activeElement : null;
+    if (tab && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
+      const list = tab.closest('[role="tablist"]');
+      if (!list) return;
+      const tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      const cur = tabs.indexOf(tab);
+      if (cur < 0) return;
+      ev.preventDefault();
+      const next = tabs[(cur + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); next.click();
+    }
+  });
+
+  // Delegación única de clics (cero manejadores en línea)
+  document.addEventListener('click', function(ev) {
+    const el = ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+
+    if (act === 'set-shape') {
+      const sh = el.getAttribute('data-shape');
+      if (SHAPES[sh]) { state.shape = sh; showLimitNotice(''); requestRender(); recordTrace('FIGURA', SHAPES[sh].name); }
+    } else if (act === 'set-mode') {
+      const m = el.getAttribute('data-mode');
+      if (m === 'scale' || m === 'add') {
+        state.mode = m; showLimitNotice(''); requestRender();
+        announce(m === 'scale' ? 'Modo escalar multiplicando lados' : 'Modo sumar a cada lado');
+        recordTrace('MODO', m === 'scale' ? 'Escalar (×k)' : 'Sumar (+u)');
+      }
+    } else if (act === 'toggle-tiles') {
+      if (!state.poeUnlocked) return;
+      state.showTiles = !state.showTiles; requestRender();
+    } else if (act === 'toggle-diag') {
+      state.showDiag = !state.showDiag; requestRender();
+    } else if (act === 'reset-st1') {
+      state.shape = 'rect'; state.mode = 'scale'; state.k = 2.0; state.addU = 2.0;
+      state.showTiles = true; state.showDiag = true; showLimitNotice('');
+      requestRender(); recordTrace('REINICIO', 'Estación 1 reiniciada');
+    } else if (act === 'quick-val') {
+      const v = parseFloat(el.getAttribute('data-val'));
+      if (isFinite(v)) setTransformVal(v, true);
+    } else if (act === 'set-grade') setGradeBand(el.getAttribute('data-grade'), false);
+    else if (act === 'set-station') setStation(parseInt(el.getAttribute('data-station'), 10), false);
+    else if (act === 'tales-preset') {
+      const k = el.getAttribute('data-tales');
+      if (k === 'parallel') setTalesParams(state.talesD, 0, true);
+      else if (k === 'break') setTalesParams(state.talesD, 0.20, true);
+      else if (k === 'half') setTalesParams(0.50, 0, true);
+    } else if (act === 'export-csv') exportMeasureCsv();
+    else if (act === 'switch-moment') switchMoment(parseInt(el.getAttribute('data-moment'), 10));
+    else if (act === 'submit-poe') submitPoePrediction();
+    else if (act === 'check-reto') checkReto(parseInt(el.getAttribute('data-reto'), 10));
+    else if (act === 'show-hint') {
+      const id = parseInt(el.getAttribute('data-reto'), 10);
+      if (state.hintsShown[id - 1] < 3) { state.hintsShown[id - 1]++; renderHintsBox(id); recordTrace('PISTA', 'Pista ' + state.hintsShown[id - 1] + ' en Reto ' + id); }
+    } else if (act === 'save-conclusion') {
+      const txt = (document.getElementById('closingArgInput').value || '').trim();
+      if (!txt) { setStatusBox('argSavedBox', 'review', 'Falta tu conclusión', 'Escribe al menos una frase antes de guardarla.'); return; }
+      state.closingArgument = txt;
+      setStatusBox('argSavedBox', 'ok', 'Conclusión guardada', 'Quedará incluida cuando exportes tu traza.');
+      recordTrace('CONCLUSIÓN', txt);
+    } else if (act === 'mobile-tab') setMobileTab(el.getAttribute('data-view'));
+    else if (act === 'reset-progress') requestResetProgress();
+    else if (act === 'teacher-open') openTeacher();
+    else if (act === 'teacher-close') closeTeacher();
+    else if (act === 'teacher-tab') selectTeacherTab(el.getAttribute('data-tab'));
+    else if (act === 'print-sheet') printSheet(el.getAttribute('data-sheet'));
+    else if (act === 'toggle-projection') {
+      const on = document.body.classList.toggle('projection-mode');
+      el.classList.toggle('active-toggle', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    } else if (act === 'toggle-board') {
+      const on = document.body.classList.toggle('board-mode');
+      el.classList.toggle('active-toggle', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.getElementById('boardModeText').textContent = on ? 'Mostrar guion' : 'Enfocar';
+    } else if (act === 'toggle-hc') {
+      state.highContrast = !state.highContrast;
+      document.body.classList.toggle('high-contrast', state.highContrast);
+      el.classList.toggle('active-toggle', state.highContrast);
+      el.setAttribute('aria-pressed', state.highContrast ? 'true' : 'false');
+      el.setAttribute('aria-label', state.highContrast ? 'Desactivar alto contraste' : 'Activar alto contraste');
+    } else if (act === 'toggle-fs') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+      else document.exitFullscreen().catch(function(){});
+    } else if (act === 'trace-open') openTraceModal();
+    else if (act === 'trace-close') closeTraceModal();
+    else if (act === 'trace-copy') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildFullTraceText()).then(function() {
+          el.textContent = 'Copiado'; window.setTimeout(function() { el.textContent = 'Copiar texto'; }, 1600);
+        });
+      }
+    } else if (act === 'trace-download') {
+      const blob = new Blob([buildFullTraceText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'traza-escala-semejanza-tales-' + localDateStamp(new Date()) + '.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else if (act === 'gen-code') {
+      const inp = document.getElementById('codeInitials'), out = document.getElementById('codeOut');
+      const r = generateCompletionCode(inp ? inp.value : '');
+      if (!r.ok) { out.innerHTML = '<span style="color:var(--warn-red);font-weight:700;">' + escapeHtml(r.err) + '</span>'; return; }
+      out.innerHTML = '<span class="code-value">' + r.code + '</span>' +
+        '<span class="teacher-note" style="display:block;margin-top:4px;">Certifica ' + r.retosCount +
+        ' de 5 retos y ' + r.missionsCount + ' de 3 misiones en la fecha local de hoy.</span>';
+      recordTrace('CÓDIGO', r.code + ' (' + r.retosCount + '/5 retos, ' + r.missionsCount + '/3 misiones)');
+    } else if (act === 'verify-code') {
+      const inp = document.getElementById('verifyCodeInput'), out = document.getElementById('verifyOut');
+      const r = verifyCompletionCode(inp ? inp.value : '');
+      if (!r.ok) { out.innerHTML = '<span style="color:var(--warn-red);font-weight:700;">' + escapeHtml(r.err) + '</span>'; return; }
+      out.innerHTML = '<span style="color:var(--ok-green);font-weight:800;">Código válido</span><br>' +
+        'Iniciales: <strong>' + escapeHtml(r.ini) + '</strong> · Fecha certificada: <strong>' + escapeHtml(r.dateStr) + '</strong><br>' +
+        'Retos: <strong>' + r.retos.length + ' de 5</strong>' + (r.retos.length ? ' (' + r.retos.join(', ') + ')' : '') +
+        ' · Misiones: <strong>' + r.misiones.length + ' de 3</strong>' + (r.misiones.length ? ' (' + r.misiones.join(', ') + ')' : '');
+    }
+  });
+
+  const fsBtn = document.getElementById('btnFullscreen');
+  if (fsBtn && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    fsBtn.style.display = 'inline-flex';
+    document.addEventListener('fullscreenchange', function() {
+      const inFs = !!document.fullscreenElement;
+      fsBtn.setAttribute('aria-label', inFs ? 'Salir de pantalla completa' : 'Entrar en pantalla completa');
+      fsBtn.classList.toggle('active-toggle', inFs);
+    });
+  }
+
+  // ===================== CARGA SEGURA CON GUARDA progressReady =====================
+  function loadSession() {
+    let restored = false;
+    try {
+      const raw = window.localStorage.getItem(PROGRESS_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          restored = true;
+          if (SHAPES[d.shape]) state.shape = d.shape;
+          if (d.mode === 'scale' || d.mode === 'add') state.mode = d.mode;
+          if (typeof d.k === 'number' && isFinite(d.k)) state.k = Math.max(0.5, Math.min(4, d.k));
+          if (typeof d.addU === 'number' && isFinite(d.addU)) state.addU = Math.max(0, Math.min(4, d.addU));
+          if (typeof d.showTiles === 'boolean') state.showTiles = d.showTiles;
+          if (typeof d.showDiag === 'boolean') state.showDiag = d.showDiag;
+          if (GRADE_CONFIG[d.gradeBand]) state.gradeBand = d.gradeBand;
+          if (d.station === 1 || d.station === 2) state.station = d.station;
+          if (typeof d.talesD === 'number' && isFinite(d.talesD)) state.talesD = Math.max(0.20, Math.min(0.80, d.talesD));
+          if (typeof d.talesTilt === 'number' && isFinite(d.talesTilt)) state.talesTilt = Math.max(-0.25, Math.min(0.25, d.talesTilt));
+          state.poeUnlocked = !!d.poeUnlocked;
+          state.poeChoice = d.poeChoice || null;
+          state.poeJustification = d.poeJustification || '';
+          state.closingArgument = d.closingArgument || '';
+          state.studentAlias = d.studentAlias || '';
+          if (Array.isArray(d.missionsDone) && d.missionsDone.length === 3) state.missionsDone = d.missionsDone.map(Boolean);
+          if (Array.isArray(d.retosOk) && d.retosOk.length === 5) state.retosOk = d.retosOk.map(Boolean);
+          if (Array.isArray(d.intentos) && d.intentos.length === 5) state.intentos = d.intentos.map(Number);
+          if (Array.isArray(d.hintsShown) && d.hintsShown.length === 5) state.hintsShown = d.hintsShown.map(Number);
+          if (Array.isArray(d.firstResponses) && d.firstResponses.length === 5) state.firstResponses = d.firstResponses;
+          if (d.savedMcChoices && typeof d.savedMcChoices === 'object') state.savedMcChoices = d.savedMcChoices;
+          if (Array.isArray(d.traceEvents)) state.traceEvents = d.traceEvents;
+        }
+      }
+    } catch (_) {
+      restored = false;
+    } finally {
+      progressReady = true;
+      if (!restored) recordTrace('APERTURA', RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') iniciado.');
+    }
+
+    if (!getGradeCfg().allowTales) state.station = 1;
+    if (state.poeChoice) {
+      const r = document.querySelector('input[name="poeOpt"][value="' + state.poeChoice + '"]');
+      if (r) r.checked = true;
+    }
+    if (state.poeJustification) document.getElementById('poeJustifInput').value = state.poeJustification;
+    if (state.poeUnlocked) {
+      document.getElementById('poeGateNotice').style.display = 'none';
+      setStatusBox('poeResultBox', 'ok', 'Predicción registrada', 'Tu predicción quedó guardada y las copias teseladas están activas.');
+    }
+    if (state.closingArgument) document.getElementById('closingArgInput').value = state.closingArgument;
+    if (state.studentAlias) document.getElementById('studentAliasInput').value = state.studentAlias;
+    for (let i = 1; i <= 5; i++) {
+      if (state.retosOk[i - 1]) setStatusBox('fbBox' + i, 'ok', 'Reto superado', 'Progreso recuperado de tu sesión anterior.');
+    }
+    updateTraceBadge();
+    setMobileTab(state.poeUnlocked ? 'sim' : 'retos');
+  }
+
+  buildGridOnce();
+  loadSession();
+  renderAll();
+})();
+</script>
+</body>
+</html>

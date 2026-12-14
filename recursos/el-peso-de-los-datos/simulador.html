@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+  <meta name="description" content="Laboratorio interactivo de estadística descriptiva: manipula datos sobre una balanza numérica para explorar media, mediana, moda y dispersión. Didaxis Lab.">
+  <meta name="author" content="Héctor Enrique Banquez Buendía">
+  <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
+  <meta name="citation_title" content="Laboratorio Interactivo: El Peso de los Datos (v1.1)">
+  <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
+  <meta name="citation_publication_date" content="2026/12">
+  <title>El Peso de los Datos — Didaxis Lab</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* PALETA CANÓNICA DIDAXIS LAB (ANEXO A, MARCO DE CALIDAD v2.1) */
+    :root {
+      --ink-blue: #1B2A5A;        /* 13,77:1 blanco · 12,24:1 panel teñido */
+      --brand-cyan: #0BC0D8;      /* Relleno/acento. Texto encima SIEMPRE #1B2A5A */
+      --cyan-tint: #E6F7FA;       /* Fondo suave de selección */
+      --cyan-access: #0E7888;     /* 5,17:1 blanco · 4,60:1 panel teñido */
+      --brand-amber: #F59E0B;     /* Solo relleno/acento. NUNCA texto */
+      --amber-access: #A84D08;    /* 5,63:1 blanco · 5,00:1 panel teñido */
+      --ok-green: #047857;        /* 5,48:1 blanco · 4,87:1 panel teñido */
+      --ok-bg: #ECFDF5;
+      --warn-red: #B91C1C;        /* 6,47:1 blanco · 5,75:1 panel teñido */
+      --warn-bg: #FEF2F2;
+      --text-sec: #5A6275;        /* 6,11:1 blanco · 5,43:1 panel teñido */
+      --surface-bg: #F4F6FA;      /* Fondo de aplicación */
+      --surface-card: #FFFFFF;    /* Tarjetas */
+      --surface-muted: #EEF2F6;   /* Panel teñido de referencia */
+      --border-soft: #C9CFDC;     /* Bordes de tarjeta */
+      --border-ctrl: #7A879B;     /* Bordes perceptibles en proyector */
+
+      /* Codificación semántica del lienzo (alcanzada por alto contraste) */
+      --stage-bg: #FFFFFF;
+      --stage-grid: #D9E0EC;
+      --stage-axis: #1B2A5A;
+      --chip-fill: #0BC0D8;
+      --chip-stroke: #1B2A5A;
+      --chip-active: #F59E0B;
+      --group-a-fill: #D9E2EC;
+      --group-a-stroke: #1B2A5A;
+      --mean-color: #A84D08;
+      --median-color: #0E7888;
+      --beam-fill: #1B2A5A;
+
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+      --fs-body: 16px;
+      --fs-label: 13px;
+      --fs-small: 12px;
+      --fs-kpi: 22px;
+      --fs-h1: 18px;
+      --fs-h2: 16px;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+    }
+
+    /* MODO PROYECCIÓN */
+    body.projection-mode {
+      --fs-body: 18px;
+      --fs-label: 15px;
+      --fs-small: 14px;
+      --fs-kpi: 26px;
+      --fs-h1: 21px;
+      --fs-h2: 18px;
+    }
+
+    /* MODO ALTO CONTRASTE (INTERFAZ + LIENZO SVG COMPLETO) */
+    body.high-contrast {
+      --ink-blue: #FFFFFF;
+      --brand-cyan: #FFFF00;
+      --cyan-tint: #262600;
+      --cyan-access: #00FFFF;
+      --brand-amber: #FFA500;
+      --amber-access: #FFA500;
+      --ok-green: #00FF7F;
+      --ok-bg: #002B15;
+      --warn-red: #FF6B6B;
+      --warn-bg: #330000;
+      --text-sec: #E2E8F0;
+      --surface-bg: #000000;
+      --surface-card: #080808;
+      --surface-muted: #161616;
+      --border-soft: #94A3B8;
+      --border-ctrl: #FFFF00;
+
+      --stage-bg: #000000;
+      --stage-grid: #3A3A3A;
+      --stage-axis: #FFFFFF;
+      --chip-fill: #FFFF00;
+      --chip-stroke: #000000;
+      --chip-active: #00FFFF;
+      --group-a-fill: #FFFFFF;
+      --group-a-stroke: #00FFFF;
+      --mean-color: #FFA500;
+      --median-color: #00FFFF;
+      --beam-fill: #FFFFFF;
+    }
+
+    body.board-mode main.lab-workspace { grid-template-columns: minmax(0, 1fr); }
+    body.board-mode .col-script { display: none !important; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      background: var(--surface-bg);
+      color: var(--ink-blue);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan-access);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .svg-icon {
+      width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ENCABEZADO CANÓNICO (ANEXO B) */
+    header.lab-header {
+      background: var(--surface-card);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink-blue);
+      font-weight: 800; font-size: var(--fs-h1);
+      min-height: 44px; padding: 4px 6px; border-radius: var(--radius-sm);
+      touch-action: manipulation;
+    }
+    .brand-link svg.brand-logo { width: 32px; height: 32px; flex-shrink: 0; }
+    .header-sep { width: 1.5px; height: 26px; background: var(--border-soft); }
+    .lab-main-title { font-size: var(--fs-h1); font-weight: 800; color: var(--ink-blue); line-height: 1.2; }
+    .lab-subtitle { font-size: var(--fs-small); color: var(--text-sec); font-weight: 600; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* BOTONES Y CONTROLES (ÁREAS TÁCTILES >= 44x44 PX, SIN RETARDO TÁCTIL) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; min-width: 44px; padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 700;
+      cursor: pointer; touch-action: manipulation;
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      transition: background-color 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-cyan { background: var(--brand-cyan); color: #1B2A5A; border-color: #1B2A5A; }
+    .btn-cyan:hover:not(:disabled) { background: #09B0C6; border-color: #1B2A5A; }
+    body.high-contrast .btn-cyan { background: #FFFF00; color: #000000; border-color: #000000; }
+    body.high-contrast .btn-cyan:hover:not(:disabled) { background: #00FFFF; color: #000000; border-color: #000000; }
+    .btn.active-toggle {
+      background: var(--cyan-tint); border-color: var(--ink-blue);
+      box-shadow: inset 0 0 0 1px var(--ink-blue);
+    }
+    .btn-icon-only { padding: 8px; }
+    .badge-count {
+      background: var(--brand-cyan); color: #1B2A5A;
+      font-size: var(--fs-small); font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; border: 1px solid #1B2A5A;
+    }
+    body.high-contrast .badge-count { background: #000000; color: #FFFF00; border-color: #FFFF00; }
+
+    /* CINTA DE PREGUNTA ORIENTADORA Y CONTEXTO */
+    .guiding-banner {
+      background: #1B2A5A; color: #FFFFFF;
+      padding: 9px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    body.high-contrast .guiding-banner { background: #161616; border-bottom: 1.5px solid #FFFF00; }
+    .guiding-text { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body); flex-wrap: wrap; }
+    .guiding-chip {
+      background: var(--brand-cyan); color: #1B2A5A;
+      font-size: var(--fs-small); font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px; flex-shrink: 0;
+    }
+    body.high-contrast .guiding-chip { background: #FFFF00; color: #000000; }
+
+    .context-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grade-switch {
+      display: inline-flex; gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px; border-radius: var(--radius-sm);
+    }
+    .grade-btn {
+      min-height: 44px; min-width: 44px; padding: 6px 10px;
+      border-radius: 4px; border: 1.5px solid transparent;
+      background: transparent; color: #FFFFFF;
+      font-family: var(--font-sans); font-size: var(--fs-small); font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .grade-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .grade-btn.active { background: var(--brand-cyan); color: #1B2A5A; border-color: #1B2A5A; }
+    body.high-contrast .grade-btn.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    .grade-hint-text { font-size: var(--fs-small); color: #E6F7FA; font-weight: 600; }
+    body.high-contrast .grade-hint-text { color: #FFFFFF; }
+
+    /* PESTAÑAS MÓVILES */
+    .mobile-tabs { display: none; }
+    @media (max-width: 1020px) {
+      .mobile-tabs {
+        display: flex; position: sticky; top: 0; z-index: 90; gap: 6px;
+        padding: 6px 10px; background: var(--surface-card);
+        border-bottom: 1.5px solid var(--border-soft);
+      }
+      body.mtab-retos .col-stage { display: none; }
+      body.mtab-sim .col-script { display: none; }
+    }
+    .mobile-tabs button {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 8px 10px; font-family: inherit;
+      font-size: var(--fs-label); font-weight: 800;
+      color: var(--text-sec); background: var(--surface-muted);
+      border: 1.5px solid transparent; border-radius: var(--radius-md);
+      cursor: pointer; touch-action: manipulation;
+    }
+    .mobile-tabs button.active { color: #1B2A5A; background: var(--brand-cyan); border-color: #1B2A5A; }
+    body.high-contrast .mobile-tabs button.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    .mtab-pill {
+      font-size: var(--fs-small); font-weight: 800; padding: 1px 7px;
+      border-radius: 999px; background: var(--surface-card);
+      color: var(--ink-blue); border: 1px solid var(--border-soft);
+    }
+
+    /* DISPOSICIÓN EN DOS COLUMNAS */
+    main.lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(340px, 0.92fr);
+      gap: 16px; padding: 14px 16px 24px;
+      max-width: 1580px; margin: 0 auto; width: 100%; align-items: start;
+    }
+    @media (max-width: 1020px) {
+      main.lab-workspace { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 32px; }
+    }
+    @media (max-width: 720px) {
+      .header-sep { display: none; }
+      header.lab-header { padding: 6px 10px; }
+      .guiding-banner { padding: 7px 10px; font-size: var(--fs-label); }
+    }
+
+    .col-stage, .col-script { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md);
+      padding: 14px; min-width: 0;
+    }
+    @media (max-width: 720px) { .card { padding: 10px; } }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .card-title { font-size: var(--fs-h2); font-weight: 800; color: var(--ink-blue); display: flex; align-items: center; gap: 6px; }
+
+    /* PANEL DE MAGNITUDES EN TIEMPO REAL */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px; background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .kpi-box {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .kpi-box.is-hidden-grade { display: none; }
+    .kpi-label {
+      font-size: var(--fs-label); color: var(--text-sec); font-weight: 700;
+      display: flex; align-items: center; gap: 5px; margin-bottom: 2px;
+    }
+    .kpi-num { font-size: var(--fs-kpi); font-weight: 800; color: var(--ink-blue); line-height: 1.2; }
+    .kpi-sub { font-size: var(--fs-small); color: var(--text-sec); font-weight: 600; margin-top: 2px; }
+    .kpi-mean { color: var(--mean-color); }
+    .kpi-median { color: var(--median-color); }
+
+    /* PRESETS, ESTACIONES Y CANDADOS (SIN OPACITY QUE DEGRADE CONTRASTE) */
+    .presets-row {
+      display: flex; gap: 6px; align-items: center;
+      overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px;
+      scrollbar-width: thin;
+    }
+    .presets-row .btn { flex-shrink: 0; padding: 6px 11px; }
+
+    .station-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border-soft);
+    }
+    .station-tabs, .layer-toggles { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn.is-locked {
+      background: var(--surface-muted);
+      border-style: dashed;
+      color: var(--text-sec);
+    }
+    .lock-notice {
+      margin-bottom: 8px; padding: 8px 10px;
+      border-radius: var(--radius-sm); background: var(--surface-muted);
+      border-left: 4px solid var(--cyan-access);
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+      display: none;
+    }
+    .lock-notice.visible { display: block; }
+
+    .dev-summary {
+      margin-top: 8px; padding: 8px 10px;
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--amber-access); border-radius: var(--radius-sm);
+      font-size: var(--fs-label); color: var(--ink-blue);
+      display: none;
+    }
+    .dev-summary.visible { display: block; }
+
+    #colStage[data-station="2"] .presets-row,
+    #colStage[data-station="2"] .legend-bar,
+    #colStage[data-station="2"] #stageWrap,
+    #colStage[data-station="2"] #stageLimitAlert,
+    #colStage[data-station="2"] .stage-toolbar,
+    #colStage[data-station="2"] .stage-hint,
+    #colStage[data-station="2"] .st1-only { display: none !important; }
+    #colStage[data-station="1"] .st2-only { display: none !important; }
+
+    /* LIENZO VECTORIAL (ESCALA COMPACTA 500x280 PARA LEGIBILIDAD Y ÁREA TÁCTIL >= 44px EN 360px) */
+    .legend-bar {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+      margin-bottom: 8px; padding: 6px 10px;
+      background: var(--surface-muted); border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    .stage-wrap {
+      position: relative; width: 100%;
+      background: var(--stage-bg);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md);
+      overflow: hidden; touch-action: none; user-select: none;
+    }
+    #balanceSvg, #compareSvg { display: block; width: 100%; height: auto; min-height: 220px; }
+    .svg-axis-label {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 800;
+      fill: var(--text-sec); text-anchor: middle; pointer-events: none;
+    }
+    .svg-marker-label {
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 800;
+      text-anchor: middle; pointer-events: none;
+    }
+    .chip-group { cursor: grab; outline: none; }
+    .chip-group:active { cursor: grabbing; }
+    .chip-group:focus-visible .chip-focus-ring { opacity: 1; }
+    .chip-focus-ring {
+      fill: none; stroke: var(--cyan-access); stroke-width: 3;
+      stroke-dasharray: 4 2; opacity: 0; pointer-events: none;
+    }
+    .chip-body { fill: var(--chip-fill); stroke: var(--chip-stroke); stroke-width: 2; }
+    .chip-group.is-selected .chip-body { fill: var(--chip-active); stroke-width: 2.6; }
+    .chip-val-text {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 800;
+      fill: #1B2A5A; text-anchor: middle; dominant-baseline: central; pointer-events: none;
+    }
+    body.high-contrast .chip-val-text { fill: #000000; }
+
+    .stage-alert {
+      margin-top: 8px; padding: 7px 10px; border-radius: var(--radius-sm);
+      background: var(--surface-muted); border-left: 4px solid var(--amber-access);
+      font-size: var(--fs-label); font-weight: 700; color: var(--ink-blue);
+      display: none;
+    }
+    .stage-alert.visible { display: block; }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-top: 10px;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stage-hint { font-size: var(--fs-small); color: var(--text-sec); margin-top: 8px; line-height: 1.4; }
+
+    /* ESTACIÓN 2 */
+    .st2-controls {
+      margin-top: 10px; padding: 10px 12px;
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 10px;
+    }
+    .st2-slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .st2-slider-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; font-size: var(--fs-label); font-weight: 800; flex-wrap: wrap;
+    }
+    .range-wrap { min-height: 44px; display: flex; align-items: center; }
+    .range-input {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px;
+      background: var(--border-soft); border-radius: 999px; cursor: pointer;
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 26px; height: 26px;
+      border-radius: 50%; background: var(--brand-cyan); border: 3px solid #1B2A5A; cursor: grab;
+    }
+    .range-input::-moz-range-thumb {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--brand-cyan); border: 3px solid #1B2A5A; cursor: grab;
+    }
+    .st2-compare-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px; margin-bottom: 10px;
+    }
+    .st2-mini {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 8px 10px; font-size: var(--fs-small);
+    }
+    .st2-mini strong { display: block; font-size: var(--fs-label); margin-bottom: 2px; }
+
+    /* DESPLEGABLES Y TABLA DE DATOS */
+    details.collapsible-panel {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md); overflow: hidden;
+    }
+    details.collapsible-panel > summary {
+      min-height: 48px; padding: 10px 14px;
+      font-size: var(--fs-body); font-weight: 800; color: var(--ink-blue);
+      cursor: pointer; touch-action: manipulation;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-muted); list-style: none;
+    }
+    details.collapsible-panel > summary::-webkit-details-marker { display: none; }
+    .collapsible-body { padding: 12px 14px; border-top: 1px solid var(--border-soft); }
+    .table-tools {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.data-table {
+      width: 100%; border-collapse: collapse;
+      font-size: var(--fs-label); text-align: center;
+    }
+    table.data-table th, table.data-table td { padding: 7px 8px; border: 1px solid var(--border-soft); }
+    table.data-table th { background: var(--surface-muted); font-weight: 800; color: var(--ink-blue); }
+    table.data-table tbody tr { cursor: pointer; }
+    table.data-table tbody tr:hover,
+    table.data-table tbody tr.is-row-selected { background: var(--cyan-tint); font-weight: 700; }
+    .col-grade-910.is-hidden-grade { display: none; }
+
+    /* GUION DIDÁCTICO (PASO 1, 2 Y 3) */
+    .moment-stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .moment-tab {
+      min-height: 48px; padding: 7px 6px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 800;
+      cursor: pointer; touch-action: manipulation; text-align: center; line-height: 1.25;
+    }
+    .moment-tab .m-step {
+      display: block; font-size: var(--fs-small);
+      color: var(--text-sec); text-transform: uppercase;
+    }
+    .moment-tab.active {
+      background: var(--brand-cyan); color: #1B2A5A;
+      border-color: #1B2A5A; box-shadow: inset 0 0 0 1px #1B2A5A;
+    }
+    .moment-tab.active .m-step { color: #1B2A5A; }
+    body.high-contrast .moment-tab.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    body.high-contrast .moment-tab.active .m-step { color: #000000; }
+
+    .gate-banner {
+      background: var(--surface-muted); border-left: 4px solid var(--cyan-access);
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); color: var(--ink-blue); margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .gate-banner .svg-icon { margin-top: 2px; color: var(--cyan-access); }
+
+    .option-stack { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .opt-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      min-height: 44px; padding: 9px 11px;
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); cursor: pointer; touch-action: manipulation;
+      font-size: var(--fs-label); color: var(--ink-blue); line-height: 1.4;
+    }
+    .opt-card:hover { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .opt-card input[type=radio] {
+      width: 20px; height: 20px; margin-top: 1px;
+      accent-color: var(--ink-blue); flex-shrink: 0;
+    }
+
+    textarea.justif-input {
+      width: 100%; min-height: 68px; padding: 8px 10px;
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-label);
+      color: var(--ink-blue); background: var(--surface-card); resize: vertical;
+    }
+    .text-field {
+      min-height: 44px; padding: 8px 10px;
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-body);
+      color: var(--ink-blue); background: var(--surface-card);
+    }
+    .ctrl-box {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 11px 12px;
+    }
+
+    .status-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); line-height: 1.48; display: none;
+    }
+    .status-box.visible { display: block; }
+    .status-box.state-ok { background: var(--ok-bg); border: 1.5px solid var(--ok-green); color: var(--ink-blue); }
+    .status-box.state-review { background: var(--warn-bg); border: 1.5px solid var(--warn-red); color: var(--ink-blue); }
+    .status-box.state-info { background: var(--surface-muted); border: 1.5px solid var(--cyan-access); color: var(--ink-blue); }
+    .status-lead { display: flex; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 4px; }
+    .status-box.state-ok .status-lead { color: var(--ok-green); }
+    .status-box.state-review .status-lead { color: var(--warn-red); }
+    .status-box.state-info .status-lead { color: var(--cyan-access); }
+
+    .mission-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .mission-item {
+      background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 10px 11px; font-size: var(--fs-label);
+    }
+    .mission-item.is-done { border-color: var(--ok-green); background: var(--ok-bg); }
+    .mission-item.is-locked { background: var(--surface-muted); border-style: dashed; }
+    .mission-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; font-weight: 800; margin-bottom: 4px; flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-size: var(--fs-small); font-weight: 800; padding: 2px 8px;
+      border-radius: 999px; background: var(--surface-muted);
+      color: var(--text-sec); border: 1px solid var(--border-soft);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-tag.ok { background: var(--ok-bg); color: var(--ok-green); border-color: var(--ok-green); }
+
+    .reto-progress-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    .reto-seg { height: 7px; border-radius: 999px; background: var(--border-soft); }
+    .reto-seg.done { background: var(--ok-green); }
+
+    .reto-stack { display: flex; flex-direction: column; gap: 10px; }
+    .reto-card {
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); padding: 12px;
+    }
+    .reto-card.locked { background: var(--surface-muted); border-style: dashed; }
+    .reto-card.solved { border-color: var(--ok-green); }
+    .reto-head-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .reto-title { font-size: var(--fs-label); font-weight: 800; color: var(--ink-blue); display: inline-flex; align-items: center; gap: 5px; }
+    .reto-stem { font-size: var(--fs-label); color: var(--ink-blue); line-height: 1.48; margin-bottom: 8px; }
+    .reto-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+    .hints-box {
+      margin-top: 8px; padding: 8px 10px;
+      background: var(--surface-muted); border-left: 3px solid var(--amber-access);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: var(--fs-small); color: var(--ink-blue); display: none;
+    }
+    .hints-box.visible { display: block; }
+    .hints-box ol { margin: 4px 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    .formula-pill {
+      display: inline-block; margin-top: 4px; padding: 3px 8px;
+      background: var(--surface-card); border: 1px solid var(--border-soft);
+      border-radius: 4px; font-family: var(--font-mono);
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+    }
+
+    /* CÓDIGO DE COMPLECIÓN Y REINICIO */
+    .completion-code {
+      margin-top: 12px; padding: 12px;
+      border: 1.5px dashed var(--cyan-access);
+      border-radius: var(--radius-md); background: var(--cyan-tint);
+    }
+    .completion-code > strong { font-size: var(--fs-label); color: var(--ink-blue); }
+    .code-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+    .code-out, .verify-out { display: block; margin-top: 6px; font-size: var(--fs-label); line-height: 1.5; }
+    .code-value {
+      font-family: var(--font-mono); font-size: 20px; font-weight: 800;
+      letter-spacing: 0.08em; color: var(--ink-blue);
+      background: var(--surface-card); border: 1.5px solid var(--cyan-access);
+      border-radius: var(--radius-sm); padding: 7px 12px; display: inline-block; margin-top: 4px;
+    }
+
+    .reset-progress {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; min-height: 44px; margin-top: 12px; padding: 9px 12px;
+      font-family: inherit; font-size: var(--fs-small); font-weight: 700;
+      color: var(--text-sec); background: transparent;
+      border: 1.5px dashed var(--border-ctrl); border-radius: var(--radius-md);
+      cursor: pointer; touch-action: manipulation;
+    }
+    .reset-progress:hover, .reset-progress.armed {
+      color: var(--warn-red); border-color: var(--warn-red); background: var(--warn-bg);
+    }
+    .reset-progress.armed { border-style: solid; font-weight: 800; }
+
+    /* PANEL DOCENTE Y MODAL DE TRAZA */
+    .teacher-overlay, .modal-overlay {
+      position: fixed; inset: 0; background: rgba(27, 42, 90, 0.72);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 1100;
+    }
+    .teacher-overlay[hidden], .modal-overlay[hidden] { display: none; }
+    .teacher-panel, .modal-window {
+      background: var(--surface-card); border: 2px solid var(--ink-blue);
+      border-radius: var(--radius-lg); width: min(780px, 100%);
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .teacher-head, .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding: 11px 16px;
+      background: #1B2A5A; color: #FFFFFF;
+    }
+    body.high-contrast .teacher-head, body.high-contrast .modal-head {
+      background: #161616; color: #FFFFFF; border-bottom: 1.5px solid #FFFF00;
+    }
+    .teacher-head h2, .modal-head h2 { margin: 0; font-size: var(--fs-h2); color: #FFFFFF; }
+    .teacher-head-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .teacher-head .btn, .modal-head .btn {
+      background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.55);
+    }
+    .teacher-head .btn:hover, .modal-head .btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .teacher-head .btn.active-toggle {
+      background: var(--brand-cyan); color: #1B2A5A; border-color: var(--brand-cyan);
+    }
+    .teacher-tabs {
+      display: flex; gap: 2px; padding: 8px 12px 0;
+      background: var(--surface-muted); flex-wrap: wrap;
+    }
+    .teacher-tabs [role="tab"] {
+      font-family: inherit; font-size: var(--fs-label); font-weight: 800;
+      color: var(--text-sec); background: transparent; border: 0;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 9px 12px; min-height: 44px; cursor: pointer; touch-action: manipulation;
+    }
+    .teacher-tabs [role="tab"][aria-selected="true"] {
+      background: var(--surface-card); color: var(--ink-blue);
+    }
+    .teacher-body, .modal-body { padding: 14px 16px 18px; overflow-y: auto; }
+    .teacher-body h3 { margin: 2px 0 8px; font-size: var(--fs-h2); color: var(--ink-blue); }
+    .teacher-body p { font-size: var(--fs-label); line-height: 1.52; margin-bottom: 8px; }
+    .teacher-note { color: var(--text-sec); font-size: var(--fs-small); }
+    .dba-list { margin: 0 0 8px 18px; display: flex; flex-direction: column; gap: 5px; }
+    .dba-list li { font-size: var(--fs-label); line-height: 1.5; }
+    .modal-foot {
+      padding: 10px 16px; background: var(--surface-muted);
+      border-top: 1px solid var(--border-soft);
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+    pre.trace-output {
+      background: var(--surface-muted); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      font-family: var(--font-mono); font-size: var(--fs-small);
+      color: var(--ink-blue); white-space: pre-wrap;
+      max-height: 320px; overflow-y: auto;
+    }
+    .err-row {
+      display: flex; gap: 10px; padding: 8px 0;
+      border-top: 1px solid var(--border-soft); font-size: var(--fs-label);
+    }
+    .err-row:first-child { border-top: 0; }
+    .err-k { flex: 0 0 84px; font-weight: 800; color: var(--ink-blue); }
+    .err-v { flex: 1; min-width: 0; }
+    .err-tag {
+      display: inline-block; font-size: var(--fs-small); font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; margin-bottom: 3px;
+    }
+    .err-tag.ok { background: var(--ok-bg); color: var(--ok-green); }
+    .err-tag.no { background: var(--warn-bg); color: var(--warn-red); }
+    .err-tag.na { background: var(--surface-muted); color: var(--text-sec); }
+
+    /* PIE DE IDENTIDAD ÚNICO (PILAR 12) */
+    footer.identity-footer {
+      background: var(--surface-card);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 10px 16px 16px;
+      font-size: var(--fs-small); color: var(--text-sec); text-align: center;
+    }
+    footer.identity-footer a { color: var(--cyan-access); font-weight: 700; }
+
+    /* FICHAS IMPRIMIBLES (1 PÁGINA CADA UNA) */
+    .print-sheet { display: none; }
+    @page { size: letter; margin: 12mm; }
+    @media print {
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; color: #000000 !important; }
+      body.printing > *:not(.print-sheet) { display: none !important; }
+      body.printing .print-sheet { display: none !important; }
+      body.print-taller  #sheetTaller,
+      body.print-ticket  #sheetTicket,
+      body.print-rubrica #sheetRubrica { display: block !important; }
+      .print-sheet { font-size: 10.5pt; line-height: 1.38; color: #000000; }
+      .ps-head { border-bottom: 2px solid #000000; margin-bottom: 8px; padding-bottom: 5px; }
+      .ps-brand { font-size: 8.5pt; font-weight: 800; letter-spacing: 0.12em; }
+      .ps-head .ps-title { font-size: 14pt; font-weight: 800; margin: 2px 0 3px; }
+      .ps-meta { font-size: 9.5pt; }
+      .ps-list { margin: 0 0 6px 18px; }
+      .ps-list li { margin-bottom: 6px; }
+      .ps-space { border-bottom: 1px solid #888888; height: 28px; margin-top: 4px; }
+      .ps-space.tall { height: 50px; }
+      .ps-table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 4px; }
+      .ps-table th, .ps-table td { border: 1px solid #000000; padding: 4px 5px; text-align: left; vertical-align: top; }
+      .ps-self { margin: 8px 0; font-size: 9.5pt; }
+      .ps-foot { margin-top: 8px; font-size: 8pt; border-top: 1px solid #888888; padding-top: 4px; }
+      header.lab-header, .guiding-banner, .mobile-tabs, .reset-progress, .modal-foot { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== BARRA DE MARCA Y UTILITARIOS (ANEXO B) ===== -->
+  <header class="lab-header">
+    <div class="brand-group">
+      <a class="brand-link" href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo Didaxis Lab">
+          <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="80" cy="20" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="80" cy="80" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="20" cy="80" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+        </svg>
+        <span>Didaxis Lab</span>
+      </a>
+      <div class="header-sep" aria-hidden="true"></div>
+      <div>
+        <h1 class="lab-main-title">El Peso de los Datos</h1>
+        <p class="lab-subtitle">Media, mediana y dispersión</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" class="btn btn-icon-only" id="btnHighContrast" data-action="toggle-hc"
+              aria-pressed="false" aria-label="Activar alto contraste" title="Alto contraste">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="btn btn-icon-only" id="btnFullscreen" data-action="toggle-fs"
+              style="display:none;" aria-label="Entrar en pantalla completa" title="Pantalla completa">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button type="button" class="btn" data-action="teacher-open" aria-haspopup="dialog" title="Panel para docentes (Alt+D)">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        <span>Docente</span>
+      </button>
+      <button type="button" class="btn btn-cyan" data-action="trace-open" aria-haspopup="dialog">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Traza</span>
+        <span class="badge-count tabular-nums" id="traceBadgeCount">1</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== PREGUNTA ORIENTADORA Y CONTEXTO DE GRADO ===== -->
+  <div class="guiding-banner" role="region" aria-label="Pregunta orientadora y grado">
+    <div class="guiding-text">
+      <span class="guiding-chip">Pregunta</span>
+      <strong>Si dos grupos tienen exactamente el mismo promedio, ¿significa que se comportan igual?</strong>
+    </div>
+    <div class="context-bar" aria-label="Selector de grado">
+      <div class="grade-switch" role="group" aria-label="Grado escolar activo">
+        <button type="button" class="grade-btn active" data-action="set-grade" data-grade="7-8" aria-pressed="true">7.º–8.º</button>
+        <button type="button" class="grade-btn" data-action="set-grade" data-grade="9-10" aria-pressed="false">9.º–10.º</button>
+      </div>
+      <span class="grade-hint-text" id="gradeHintText">Tendencia central, rango y desviaciones</span>
+    </div>
+  </div>
+
+  <!-- ===== PESTAÑAS MÓVILES ===== -->
+  <nav class="mobile-tabs" aria-label="Vistas del laboratorio en pantalla estrecha">
+    <button type="button" data-action="mobile-tab" data-view="sim" class="active" aria-pressed="true">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="17" x2="21" y2="17"/><polygon points="12,17 16,22 8,22"/></svg>
+      <span>Simulador</span>
+    </button>
+    <button type="button" data-action="mobile-tab" data-view="retos" aria-pressed="false">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Retos</span>
+      <span class="mtab-pill tabular-nums" id="mtabRetosPill">Predice</span>
+    </button>
+  </nav>
+
+  <!-- ===== ESPACIO DE TRABAJO ===== -->
+  <main class="lab-workspace">
+
+    <!-- COLUMNA IZQUIERDA: MAGNITUDES, ESCENARIO Y TABLA -->
+    <section class="col-stage" id="colStage" data-station="1" aria-label="Escenario manipulable de los datos">
+
+      <!-- PANEL DE MAGNITUDES EN TIEMPO REAL -->
+      <div class="kpi-strip" aria-live="polite">
+        <div class="kpi-box">
+          <span class="kpi-label">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,1 11,11 1,11" fill="var(--mean-color)"/></svg>
+            Media (promedio)
+          </span>
+          <span class="kpi-num kpi-mean tabular-nums" id="kpiMean">?</span>
+          <span class="kpi-sub" id="kpiMeanSub">Registra tu predicción</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><polygon points="6,1 11,6 6,11 1,6" fill="var(--median-color)"/></svg>
+            Mediana
+          </span>
+          <span class="kpi-num kpi-median tabular-nums" id="kpiMedian">?</span>
+          <span class="kpi-sub" id="kpiMedianSub">Registra tu predicción</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Moda</span>
+          <span class="kpi-num tabular-nums" id="kpiMode">6</span>
+          <span class="kpi-sub" id="kpiModeSub">Valor más frecuente</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Conjunto</span>
+          <span class="kpi-num tabular-nums" id="kpiCount">6 datos</span>
+          <span class="kpi-sub tabular-nums" id="kpiRange">Rango: 4,0</span>
+        </div>
+        <div class="kpi-box is-hidden-grade" id="kpiSdBox">
+          <span class="kpi-label">Desviación estándar (σ)</span>
+          <span class="kpi-num tabular-nums" id="kpiSd">?</span>
+          <span class="kpi-sub" id="kpiSdSub">Registra tu predicción</span>
+        </div>
+        <div class="kpi-box is-hidden-grade" id="kpiIqrBox">
+          <span class="kpi-label">Rango intercuartílico</span>
+          <span class="kpi-num tabular-nums" id="kpiIqr">?</span>
+          <span class="kpi-sub tabular-nums" id="kpiQuartiles">Q1: ? · Q3: ?</span>
+        </div>
+      </div>
+
+      <!-- TARJETA DEL ESCENARIO PRINCIPAL -->
+      <div class="card">
+        <div class="presets-row" role="group" aria-label="Conjuntos de datos preconfigurados">
+          <button type="button" class="btn active-toggle" data-action="preset" data-preset="simetrico">Simétrico</button>
+          <button type="button" class="btn" data-action="preset" data-preset="atipico">Dato atípico</button>
+          <button type="button" class="btn" data-action="preset" data-preset="salarios">Salarios</button>
+          <button type="button" class="btn" data-action="preset" data-preset="bimodal">Bimodal</button>
+          <button type="button" class="btn" data-action="reset-data">Reiniciar</button>
+          <button type="button" class="btn" id="btnUndo" data-action="undo" disabled>Deshacer</button>
+        </div>
+
+        <!-- SELECTOR DE ESTACIONES Y CAPAS (GATING CON CANDADO) -->
+        <div class="station-bar">
+          <div class="station-tabs" role="group" aria-label="Estaciones de exploración">
+            <button type="button" class="btn active-toggle" id="btnSt1" data-action="set-station" data-station="1" aria-pressed="true">
+              Estación 1 · Balanza
+            </button>
+            <button type="button" class="btn is-locked" id="btnSt2" data-action="set-station" data-station="2" aria-pressed="false" aria-disabled="true">
+              <svg class="svg-icon" id="lockIconSt2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Estación 2 · Dos grupos</span>
+            </button>
+          </div>
+
+          <div class="layer-toggles st1-only" role="group" aria-label="Capas de análisis sobre la recta">
+            <button type="button" class="btn" id="btnToggleDevs" data-action="toggle-devs" aria-pressed="false" disabled title="Disponible al registrar tu predicción en Paso 1">
+              Desviaciones (xᵢ − x̄)
+            </button>
+            <button type="button" class="btn is-locked" id="btnToggleBox" data-action="toggle-box" aria-pressed="false" aria-disabled="true">
+              <svg class="svg-icon" id="lockIconBox" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Diagrama de caja</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lock-notice" id="gradeLockNotice" role="status" aria-live="polite"></div>
+
+        <div class="dev-summary st1-only tabular-nums" id="devSummaryBox" aria-live="polite"></div>
+
+        <!-- ESTACIÓN 2: DOS GRUPOS CON MEDIA FIJA Y DISPERSIÓN VARIABLE -->
+        <div class="st2-only" id="station2Block">
+          <div class="st2-compare-cards tabular-nums">
+            <div class="st2-mini">
+              <strong>Grupo A (Referencia fija)</strong>
+              <span id="st2ReadoutA">Media: 10,00 · Mediana: 10,00 · σ: 1,29 · RIC: 2,00</span>
+            </div>
+            <div class="st2-mini" style="border-left:4px solid var(--cyan-access);">
+              <strong>Grupo B (Manipulable)</strong>
+              <span id="st2ReadoutB">Media: 10,00 · Mediana: 10,00 · σ: 1,29 · RIC: 2,00</span>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="compareSvg" viewBox="0 0 500 264" role="img"
+                 aria-label="Comparación sincronizada del Grupo A y el Grupo B con diagramas de puntos y diagramas de caja sobre la misma escala de 0 a 20">
+              <g id="cmpGrid"></g>
+              <line id="cmpMeanLine" x1="0" y1="18" x2="0" y2="232" stroke="var(--mean-color)" stroke-width="2" stroke-dasharray="5 4"/>
+              <text id="cmpMeanLabel" class="svg-marker-label" y="13" fill="var(--mean-color)">Media común = 10,00</text>
+              <g id="cmpGroupALayer"></g>
+              <g id="cmpGroupBLayer"></g>
+            </svg>
+          </div>
+
+          <div class="st2-controls">
+            <div class="st2-slider-row">
+              <div class="st2-slider-head">
+                <label for="slSpreadB">Separar los datos del Grupo B manteniendo Media = 10,00</label>
+                <span class="tabular-nums" id="valSpreadB" style="color:var(--cyan-access);">Separación: 2,0</span>
+              </div>
+              <div class="range-wrap">
+                <input type="range" id="slSpreadB" class="range-input" min="0" max="9" step="0.5" value="2">
+              </div>
+            </div>
+            <div class="toolbar-group" role="group" aria-label="Distribuciones rápidas del Grupo B">
+              <button type="button" class="btn" data-action="st2-preset" data-st2="concentrado">Sin dispersión (σ = 0)</button>
+              <button type="button" class="btn" data-action="st2-preset" data-st2="igualA">Igual al Grupo A</button>
+              <button type="button" class="btn" data-action="st2-preset" data-st2="extremos">Polos opuestos</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ESTACIÓN 1: BALANZA NUMÉRICA INTERACTIVA -->
+        <div class="legend-bar" aria-label="Leyenda de marcas sobre la recta">
+          <span class="legend-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--chip-fill)" stroke="var(--chip-stroke)" stroke-width="1.8"/></svg>
+            Dato arrastrable
+          </span>
+          <span class="legend-item" style="color:var(--mean-color);">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,2 13,12 1,12" fill="var(--mean-color)"/></svg>
+            Media (fulcro)
+          </span>
+          <span class="legend-item" style="color:var(--median-color);">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,1 13,7 7,13 1,7" fill="var(--median-color)"/></svg>
+            Mediana (línea)
+          </span>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <svg id="balanceSvg" viewBox="0 0 500 280" role="img"
+               aria-label="Recta numérica interactiva con fichas de datos, fulcro de la media y marca de la mediana">
+            <g id="svgGrid"></g>
+            <g id="svgExtraLayer"></g>
+            <g id="svgMedianGroup">
+              <line id="medianLine" x1="0" y1="26" x2="0" y2="196" stroke="var(--median-color)" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <polygon id="medianDiamond" points="0,18 8,26 0,34 -8,26" fill="var(--median-color)"/>
+              <text id="medianText" class="svg-marker-label" y="14" fill="var(--median-color)">Mediana</text>
+            </g>
+            <g id="svgBeamGroup">
+              <rect id="beamBar" x="26" y="192" width="448" height="8" rx="4" fill="var(--beam-fill)"/>
+              <g id="svgMeanGroup">
+                <polygon id="meanTriangle" points="0,200 13,224 -13,224" fill="var(--mean-color)"/>
+                <text id="meanText" class="svg-marker-label" y="242" fill="var(--mean-color)">Media</text>
+              </g>
+            </g>
+            <g id="svgChipsLayer"></g>
+          </svg>
+        </div>
+
+        <div class="stage-alert" id="stageLimitAlert" role="status" aria-live="polite"></div>
+
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-cyan" id="btnAddChip" data-action="add-chip">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Agregar dato</span>
+            </button>
+            <button type="button" class="btn" id="btnRemoveChip" data-action="remove-chip">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Quitar dato</span>
+            </button>
+          </div>
+          <div class="toolbar-group" role="group" aria-label="Ajuste fino del dato seleccionado">
+            <button type="button" class="btn" id="btnStepLeft" data-action="step-chip" data-delta="-0.5" aria-label="Mover dato seleccionado 0,5 a la izquierda">− 0,5</button>
+            <span class="tabular-nums" id="selectedChipReadout" style="font-size:var(--fs-label);font-weight:800;padding:0 4px;">Dato 6: 8,0</span>
+            <button type="button" class="btn" id="btnStepRight" data-action="step-chip" data-delta="0.5" aria-label="Mover dato seleccionado 0,5 a la derecha">+ 0,5</button>
+          </div>
+        </div>
+
+        <p class="stage-hint">
+          Arrastra cualquier ficha sobre la recta o selecciónala y muévela con las flechas del teclado (<strong>←</strong> / <strong>→</strong> en pasos de 0,5; con <strong>Shift</strong> en pasos de 0,1).
+        </p>
+      </div>
+
+      <!-- TABLA INTERACTIVA DE DATOS Y EXPORTACIÓN CSV -->
+      <details class="collapsible-panel" id="dataTablePanel" open>
+        <summary>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span id="dataTableTitle">Tabla de datos y desviaciones</span>
+          </span>
+          <span style="font-size:var(--fs-label);color:var(--cyan-access);" aria-hidden="true">▼</span>
+        </summary>
+        <div class="collapsible-body">
+          <div class="table-tools">
+            <span style="font-size:var(--fs-small);color:var(--text-sec);" id="dataTableHint">
+              Pulsa una fila para seleccionar ese dato sobre la recta.
+            </span>
+            <button type="button" class="btn" id="btnExportCsv" data-action="export-csv" disabled title="Disponible al registrar tu predicción en Paso 1">
+              <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Exportar CSV</span>
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table tabular-nums" aria-label="Valores del conjunto activo y sus desviaciones respecto a la media">
+              <thead>
+                <tr>
+                  <th scope="col">Dato</th>
+                  <th scope="col">Valor (xᵢ)</th>
+                  <th scope="col">Desviación (xᵢ − x̄)</th>
+                  <th scope="col" class="col-grade-910 is-hidden-grade" id="thSqDev">(xᵢ − x̄)²</th>
+                </tr>
+              </thead>
+              <tbody id="dataTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- COLUMNA DERECHA: GUION EN 3 MOMENTOS -->
+    <aside class="col-script" id="colScript" aria-label="Guion estructurado de la actividad">
+
+      <div class="moment-stepper" role="tablist" aria-label="Momentos de la secuencia didáctica">
+        <button type="button" class="moment-tab active" id="tabMoment1" data-action="switch-moment" data-moment="1" role="tab" aria-selected="true" aria-controls="panelMoment1">
+          <span class="m-step">Paso 1</span>Predice
+        </button>
+        <button type="button" class="moment-tab" id="tabMoment2" data-action="switch-moment" data-moment="2" role="tab" aria-selected="false" aria-controls="panelMoment2" tabindex="-1">
+          <span class="m-step">Paso 2</span>Explora
+        </button>
+        <button type="button" class="moment-tab" id="tabMoment3" data-action="switch-moment" data-moment="3" role="tab" aria-selected="false" aria-controls="panelMoment3" tabindex="-1">
+          <span class="m-step">Paso 3</span>Retos <span class="tabular-nums" id="tabRetosCount">0/5</span>
+        </button>
+      </div>
+
+      <!-- PASO 1: COMPUERTA DE ANTICIPACIÓN (POE) -->
+      <section class="card" id="panelMoment1" role="tabpanel" aria-labelledby="tabMoment1">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Predice antes de ver las marcas</span>
+          </h2>
+        </div>
+
+        <div class="gate-banner" id="poeGateNotice">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            Las marcas de <strong>Media</strong> y <strong>Mediana</strong> permanecen ocultas hasta que registres tu predicción: es justo lo que esta pregunta te pide anticipar.
+          </div>
+        </div>
+
+        <p class="reto-stem">
+          En el conjunto simétrico <strong>4 · 5 · 6 · 6 · 7 · 8</strong>, tanto la media como la mediana valen <strong>6,00</strong>. Si arrastras <em>solo</em> el dato <strong>8</strong> hasta el extremo <strong>20</strong>, ¿qué les ocurre a la media y a la mediana?
+        </p>
+
+        <div class="option-stack" role="radiogroup" aria-label="Opciones de predicción inicial">
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="ambas">
+            <span><strong>A.</strong> Ambas suben casi lo mismo porque el conjunto ahora llega hasta 20.</span>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="solo_media">
+            <span><strong>B.</strong> La media sube bastante, pero la mediana se queda exactamente en 6,00.</span>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="mas_mediana">
+            <span><strong>C.</strong> La mediana sube más que la media porque se desplazó el valor máximo.</span>
+          </label>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label for="poeJustifInput" style="display:block;font-size:var(--fs-label);font-weight:700;margin-bottom:4px;">
+            ¿Por qué piensas eso? (Queda guardado en tu traza)
+          </label>
+          <textarea id="poeJustifInput" class="justif-input" placeholder="Explica brevemente qué crees que pasará con cada medida..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-cyan" id="btnSubmitPoe" data-action="submit-poe" style="width:100%;">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Registrar mi predicción y revelar marcas</span>
+        </button>
+
+        <div class="status-box" id="poeResultBox" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- PASO 2: EXPLORA, MISIONES Y SÍNTESIS FINAL -->
+      <section class="card" id="panelMoment2" role="tabpanel" aria-labelledby="tabMoment2" hidden>
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Explora y construye</span>
+          </h2>
+        </div>
+
+        <div class="ctrl-box" style="margin-bottom:10px;">
+          <strong style="display:block;font-size:var(--fs-label);margin-bottom:4px;">Qué está ocurriendo ahora en la balanza:</strong>
+          <p id="liveExploreReading" style="font-size:var(--fs-label);color:var(--ink-blue);line-height:1.45;"></p>
+        </div>
+
+        <strong style="font-size:var(--fs-label);display:block;margin-bottom:4px;">Misiones de construcción (cualquier arreglo válido sirve):</strong>
+        <div class="mission-list">
+          <div class="mission-item" id="missionCard0">
+            <div class="mission-head">
+              <span>Misión 1 · Sesgo fuerte por extremo</span>
+              <span class="pill-tag" id="missionPill0">Pendiente</span>
+            </div>
+            <p>En Estación 1, logra que la <strong>media</strong> sea al menos <strong>3,00 unidades mayor</strong> que la mediana.</p>
+          </div>
+          <div class="mission-item" id="missionCard1">
+            <div class="mission-head">
+              <span>Misión 2 · Simetría amplia</span>
+              <span class="pill-tag" id="missionPill1">Pendiente</span>
+            </div>
+            <p>En Estación 1, construye un conjunto de al menos 6 datos con <strong>Media = Mediana = 10,00</strong> y un <strong>rango de al menos 10,0</strong>.</p>
+          </div>
+          <div class="mission-item is-locked" id="missionCard2">
+            <div class="mission-head">
+              <span style="display:inline-flex;align-items:center;gap:5px;">
+                <svg class="svg-icon" id="missionLock2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Misión 3 · Dos grupos, misma media</span>
+              </span>
+              <span class="pill-tag" id="missionPill2">Bloqueada (9.º–10.º)</span>
+            </div>
+            <p id="missionDesc2">Disponible al seleccionar 9.º–10.º en la barra superior.</p>
+          </div>
+        </div>
+
+        <!-- FORMALIZACIÓN AL FINAL (NUNCA EN LA PANTALLA INICIAL) -->
+        <details class="collapsible-panel" style="margin-top:12px;">
+          <summary>
+            <span>Qué deberías poder explicar al final</span>
+            <span style="font-size:var(--fs-label);color:var(--cyan-access);" aria-hidden="true">▼</span>
+          </summary>
+          <div class="collapsible-body" style="display:flex;flex-direction:column;gap:8px;font-size:var(--fs-label);">
+            <div class="ctrl-box">
+              <strong>1. Media como centro de equilibrio</strong>
+              <p style="margin-top:3px;">Usa la magnitud de <em>todos</em> los datos; por eso un solo dato extremo la arrastra y las desviaciones siempre suman cero: Σ(xᵢ − x̄) = 0.</p>
+              <span class="formula-pill">x̄ = (x₁ + x₂ + … + xₙ) / n</span>
+            </div>
+            <div class="ctrl-box">
+              <strong>2. Mediana como medida resistente</strong>
+              <p style="margin-top:3px;">Solo depende del orden central de los datos. Alejar un valor extremo no cambia quién queda en la mitad.</p>
+            </div>
+            <div class="ctrl-box" id="synthDispersionBox">
+              <strong>3. Por qué el promedio no basta</strong>
+              <p id="synthDispersionText" style="margin-top:3px;">Dos grupos pueden tener la misma media y rangos muy distintos. Mirar qué tan separados están los datos evita sacar conclusiones engañosas.</p>
+              <span class="formula-pill" id="synthSdFormula" hidden>σ = √[ Σ(xᵢ − x̄)² / n ]</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PASO 3: 5 RETOS PROGRESIVOS Y DIAGNÓSTICOS -->
+      <section class="card" id="panelMoment3" role="tabpanel" aria-labelledby="tabMoment3" hidden>
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Retos</span>
+          </h2>
+          <span class="pill-tag tabular-nums" id="retosProgressText">0 / 5</span>
+        </div>
+
+        <div class="reto-progress-strip" role="progressbar" aria-label="Progreso en los 5 retos" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="retoProgressBar">
+          <div class="reto-seg" data-rseg="1"></div>
+          <div class="reto-seg" data-rseg="2"></div>
+          <div class="reto-seg" data-rseg="3"></div>
+          <div class="reto-seg" data-rseg="4"></div>
+          <div class="reto-seg" data-rseg="5"></div>
+        </div>
+
+        <div class="reto-stack">
+
+          <!-- RETO 1: TRANSFERENCIA INVERSA (SESGO A LA IZQUIERDA — CERO EFECTO TOPAZE) -->
+          <article class="reto-card" id="retoCard1">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 1 · Jalar el promedio hacia abajo</span>
+              <span class="pill-tag tabular-nums" id="triesBadge1">0 intentos</span>
+            </div>
+            <p class="reto-stem">
+              En la Estación 1, construye <strong>cualquier conjunto de 6 datos</strong> donde la <strong>media sea al menos 2,50 unidades menor que la mediana</strong>.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR1" data-action="check-reto" data-reto="1">Comprobar mi conjunto</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="1" id="btnHint1">Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox1" aria-live="polite"></div>
+            <div class="status-box" id="fbBox1" role="status" aria-live="polite"></div>
+          </article>
+
+          <!-- RETO 2: CONSTRUCCIÓN POR RELACIÓN (MEDIANA RESISTENTE) -->
+          <article class="reto-card locked" id="retoCard2" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 2 · Mediana inmune al extremo</span>
+              <span class="pill-tag tabular-nums" id="triesBadge2">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              En la Estación 1, construye un conjunto de <strong>7 datos</strong> donde el valor máximo sea <strong>20</strong> y la <strong>mediana siga siendo menor o igual que 5,00</strong>.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR2" data-action="check-reto" data-reto="2" disabled>Comprobar mi conjunto</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="2" id="btnHint2" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox2" aria-live="polite"></div>
+            <div class="status-box" id="fbBox2" role="status" aria-live="polite"></div>
+          </article>
+
+          <!-- RETO 3: CONTROL CONTRA ILUSIÓN DE COMPRENSIÓN (SIN LECTURA VISUAL) -->
+          <article class="reto-card locked" id="retoCard3" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 3 · Calcula sin graficar</span>
+              <span class="pill-tag tabular-nums" id="triesBadge3">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Sin llevarlos al simulador, analiza estos 5 salarios (en millones): <strong>2,0 · 2,0 · 2,5 · 3,5 · 15,0</strong>. Si el salario más alto sube de <strong>15,0 a 20,0</strong> millones y los demás no cambian, ¿qué ocurre?
+            </p>
+            <div class="option-stack" role="radiogroup" aria-label="Opciones del Reto 3">
+              <label class="opt-card"><input type="radio" name="r3Opt" value="A" disabled><span><strong>A.</strong> La media sube 1,00 millón y la mediana no cambia.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="B" disabled><span><strong>B.</strong> La media sube 5,00 millones y la mediana sube 2,50 millones.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="C" disabled><span><strong>C.</strong> Tanto la media como la mediana suben 1,00 millón.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="D" disabled><span><strong>D.</strong> Ninguna cambia porque solo se modificó uno de los cinco datos.</span></label>
+            </div>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR3" data-action="check-reto" data-reto="3" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="3" id="btnHint3" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox3" aria-live="polite"></div>
+            <div class="status-box" id="fbBox3" role="status" aria-live="polite"></div>
+          </article>
+
+          <!-- RETO 4: CONSTRUCCIÓN POR RELACIÓN (MISMO PROMEDIO, MAYOR DISPERSIÓN) -->
+          <article class="reto-card locked" id="retoCard4" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 4 · Mismo promedio, otra dispersión</span>
+              <span class="pill-tag tabular-nums" id="triesBadge4">Bloqueado</span>
+            </div>
+            <p class="reto-stem" id="retoStem4">
+              En la Estación 1, construye cualquier conjunto de <strong>6 datos</strong> con <strong>Media = 10,00</strong> y un <strong>rango mayor o igual a 12,0</strong>.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR4" data-action="check-reto" data-reto="4" disabled>Comprobar mi conjunto</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="4" id="btnHint4" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox4" aria-live="polite"></div>
+            <div class="status-box" id="fbBox4" role="status" aria-live="polite"></div>
+          </article>
+
+          <!-- RETO 5: ARGUMENTACIÓN Y GARANTÍA (MODELO DE TOULMIN / SABER 11) -->
+          <article class="reto-card locked" id="retoCard5" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 5 · Refutar con evidencia</span>
+              <span class="pill-tag tabular-nums" id="triesBadge5">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Un directivo afirma: <em>«Como el salario promedio de los 6 trabajadores subió de 3,0 a 5,0 millones, todos mejoraron su ingreso»</em>. ¿Cuál de las siguientes situaciones <strong>basta</strong> para demostrar que esa afirmación es falsa?
+            </p>
+            <div class="option-stack" role="radiogroup" aria-label="Opciones del Reto 5">
+              <label class="opt-card"><input type="radio" name="r5Opt" value="A" disabled><span><strong>A.</strong> Mostrar otra empresa donde el salario promedio es de 4,0 millones.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="B" disabled><span><strong>B.</strong> Mostrar un caso donde 5 personas siguen ganando 2,0 millones y 1 directivo pasó de 8,0 a 20,0 millones.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="C" disabled><span><strong>C.</strong> Comprobar que la mediana de este año es un número positivo.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="D" disabled><span><strong>D.</strong> Verificar que la suma de los 6 salarios dividida entre 6 da exactamente 5,0 millones.</span></label>
+            </div>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR5" data-action="check-reto" data-reto="5" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="5" id="btnHint5" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox5" aria-live="polite"></div>
+            <div class="status-box" id="fbBox5" role="status" aria-live="polite"></div>
+          </article>
+
+        </div>
+
+        <!-- CONCLUSIÓN ESCRITA -->
+        <div class="ctrl-box" style="margin-top:12px;">
+          <label for="closingArgInput" style="display:block;font-size:var(--fs-label);font-weight:800;margin-bottom:4px;">
+            Tu conclusión para la puesta en común:
+          </label>
+          <textarea id="closingArgInput" class="justif-input" placeholder="¿Cuándo conviene usar la mediana en lugar de la media, y por qué el promedio no basta para comparar dos grupos?"></textarea>
+          <div class="reto-actions">
+            <button type="button" class="btn" data-action="save-conclusion" style="flex:1;">Guardar conclusión</button>
+          </div>
+          <div class="status-box" id="argSavedBox" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- CÓDIGO DE COMPLECIÓN (ANEXO D) -->
+        <div class="completion-code">
+          <strong>Genera tu código de compleción</strong>
+          <p class="teacher-note" style="margin-top:3px;">Entrégaselo a tu docente. Resume tus retos y misiones en la fecha local de hoy.</p>
+          <div class="code-row">
+            <label for="codeInitials" style="font-size:var(--fs-label);font-weight:700;">Tus iniciales:</label>
+            <input type="text" id="codeInitials" class="text-field" maxlength="3" style="width:92px;"
+                   autocomplete="off" placeholder="ABC" aria-label="Tus iniciales, máximo tres letras">
+            <button type="button" class="btn btn-cyan" data-action="gen-code">Generar código</button>
+          </div>
+          <output class="code-out" id="codeOut" aria-live="polite"></output>
+        </div>
+
+        <!-- REINICIO VISIBLE Y PROTEGIDO EN DOS PULSACIONES -->
+        <button type="button" class="reset-progress" data-action="reset-progress"
+                aria-label="Reiniciar mi progreso: borra predicción, misiones, retos y traza">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="reset-label">Reiniciar mi progreso</span>
+        </button>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- ===== PIE DE IDENTIDAD ÚNICO (SIN DOI) ===== -->
+  <footer class="identity-footer" role="contentinfo">
+    <a href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · El Peso de los Datos v1.1 ·
+    Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+  </footer>
+
+  <!-- ===== PANEL DOCENTE (Alt+D · SIN PESTAÑA DE RESPUESTAS) ===== -->
+  <div class="teacher-overlay" id="teacherOverlay" hidden>
+    <div class="teacher-panel" role="dialog" aria-modal="true" aria-labelledby="teacherTitle">
+      <div class="teacher-head">
+        <h2 id="teacherTitle">Modo docente · El Peso de los Datos</h2>
+        <div class="teacher-head-actions">
+          <button type="button" class="btn" id="btnProjection" data-action="toggle-projection" aria-pressed="false">Proyección</button>
+          <button type="button" class="btn" id="btnBoardMode" data-action="toggle-board" aria-pressed="false">
+            <span id="boardModeText">Enfocar</span>
+          </button>
+          <button type="button" class="btn" data-action="teacher-close" aria-label="Cerrar panel docente">Cerrar</button>
+        </div>
+      </div>
+
+      <div class="teacher-tabs" role="tablist" aria-label="Secciones del panel docente">
+        <button type="button" role="tab" id="ttab-res" aria-selected="true" aria-controls="tpanel-res" data-action="teacher-tab" data-tab="res">Resumen</button>
+        <button type="button" role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" data-action="teacher-tab" data-tab="err" tabindex="-1">Errores frecuentes</button>
+        <button type="button" role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" data-action="teacher-tab" data-tab="fic" tabindex="-1">Fichas imprimibles</button>
+        <button type="button" role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" data-action="teacher-tab" data-tab="ver" tabindex="-1">Verificador</button>
+      </div>
+
+      <div class="teacher-body">
+        <section role="tabpanel" id="tpanel-res" aria-labelledby="ttab-res">
+          <h3>Ficha curricular del recurso</h3>
+          <p><strong>El Peso de los Datos</strong> · Pensamiento aleatorio · Grados 7.º a 10.º · Duración sugerida: 55–80 min.</p>
+          <p><strong>Alineación con los Derechos Básicos de Aprendizaje (MEN, 2016, v. 2):</strong></p>
+          <ul class="dba-list">
+            <li><strong>7.º · DBA 8</strong> — Plantea preguntas para realizar estudios estadísticos y representa la información. Entre sus evidencias: encontrar e interpretar las medidas de tendencia central y el rango. <em>Dónde se trabaja:</em> Estación 1 y tabla de datos.</li>
+            <li><strong>8.º · DBA 11</strong> — Decide cuál medida de tendencia central representa mejor un conjunto y analiza cómo varían esas medidas y el rango cuando los datos cambian. <em>Dónde se trabaja:</em> compuerta de anticipación, Retos 1 y 2.</li>
+            <li><strong>9.º · DBA 10</strong> — Compara la distribución de dos grupos de datos usando diagramas de caja y medidas de tendencia central, de variación y de localización. <em>Dónde se trabaja:</em> Estación 2, diagrama de caja y Misión 3.</li>
+            <li><strong>10.º · DBA 9</strong> — Comprende que las medidas de tendencia central y de dispersión son relativas y que conviene complementar una con otra. <em>Dónde se trabaja:</em> Retos 4 y 5 y la conclusión escrita.</li>
+          </ul>
+          <p><strong>Competencias Saber 11:</strong> Interpretación y representación (Estación 1, tabla y Reto 3) · Formulación y ejecución (Retos 1, 2 y 4 por relación) · Argumentación (compuerta POE, Reto 5 de contraejemplo y conclusión escrita).</p>
+          <p><strong>Compuerta de anticipación:</strong> Media, mediana, desviaciones y exportación CSV permanecen bloqueadas hasta que el estudiante registra su predicción sobre llevar el valor 8 hasta 20. En 7.º–8.º el diagrama de caja, la Estación 2 y la Misión 3 aparecen bloqueados con candado hasta cambiar a 9.º–10.º.</p>
+          <p class="teacher-note"><strong>Atajos:</strong> Alt+D abre o cierra este panel; Escape lo cierra. «Proyección» amplía la tipografía y «Enfocar» oculta el guion lateral.</p>
+        </section>
+
+        <section role="tabpanel" id="tpanel-err" aria-labelledby="ttab-err" hidden>
+          <h3>Diagnóstico local en este dispositivo</h3>
+          <p class="teacher-note">Registra la primera respuesta de cada reto y las revisiones acumuladas en este navegador. Ningún dato sale del equipo.</p>
+          <div id="errStatsBox"></div>
+        </section>
+
+        <section role="tabpanel" id="tpanel-fic" aria-labelledby="ttab-fic" hidden>
+          <h3>Fichas imprimibles (una página cada una)</h3>
+          <p class="teacher-note">Cada botón imprime únicamente esa ficha en blanco y negro, lista para fotocopiar.</p>
+          <div class="toolbar-group" style="margin-top:10px;">
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="taller">Taller del estudiante</button>
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="ticket">Ticket de salida</button>
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="rubrica">Rúbrica de evaluación</button>
+          </div>
+        </section>
+
+        <section role="tabpanel" id="tpanel-ver" aria-labelledby="ttab-ver" hidden>
+          <h3>Verificador de códigos de compleción</h3>
+          <p class="teacher-note">Pega el código entregado por el estudiante. Valida la suma de verificación, la fecha local certificada, los retos resueltos y las misiones exploradas.</p>
+          <div class="code-row">
+            <label for="verifyCodeInput" style="font-size:var(--fs-label);font-weight:700;">Código:</label>
+            <input type="text" id="verifyCodeInput" class="text-field" style="flex:1;min-width:170px;"
+                   placeholder="ABC-00000-XX" autocomplete="off" aria-label="Código de compleción a verificar">
+            <button type="button" class="btn btn-cyan" data-action="verify-code">Verificar</button>
+          </div>
+          <output class="verify-out" id="verifyOut" role="status" aria-live="polite"></output>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE TRAZA LOCAL EXPORTABLE (.TXT) ===== -->
+  <div class="modal-overlay" id="modalTrace" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTraceTitle">
+      <div class="modal-head">
+        <h2 id="modalTraceTitle">Tu traza de trabajo</h2>
+        <button type="button" class="btn" data-action="trace-close" aria-label="Cerrar ventana de traza">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p class="teacher-note" style="margin-bottom:10px;">Se genera localmente en tu dispositivo. Nada se envía a internet.</p>
+        <div style="margin-bottom:10px;">
+          <label for="studentAliasInput" style="display:block;font-size:var(--fs-label);font-weight:700;margin-bottom:4px;">
+            Alias o nombre (opcional):
+          </label>
+          <input type="text" id="studentAliasInput" class="text-field" style="width:100%;" placeholder="Opcional — no sale de este equipo">
+        </div>
+        <pre class="trace-output tabular-nums" id="tracePreviewPre"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-action="trace-copy">Copiar texto</button>
+        <button type="button" class="btn btn-cyan" data-action="trace-download">Descargar (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3 FICHAS IMPRIMIBLES (1 PÁGINA CADA UNA) ===== -->
+  <section class="print-sheet" id="sheetTaller" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Taller — El Peso de los Datos</p>
+      <div class="ps-meta">Nombre: ______________________________ &nbsp; Curso: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <ol class="ps-list">
+      <li><strong>Antes de ver las marcas.</strong> En el conjunto 4 · 5 · 6 · 6 · 7 · 8, media y mediana valen 6,00. Si mueves solo el 8 hasta 20, ¿qué crees que le pasa a cada una y por qué? <div class="ps-space"></div></li>
+      <li><strong>Contraste.</strong> Registra tu predicción en el simulador y anota los nuevos valores: Media = _______ · Mediana = _______. ¿Por qué la mediana no cambió? <div class="ps-space"></div></li>
+      <li><strong>Equilibrio de desviaciones.</strong> Activa «Desviaciones (xᵢ − x̄)» y prueba dos arreglos distintos. ¿Cuánto suma siempre Σ(xᵢ − x̄)? ¿Qué te dice eso sobre el fulcro? <div class="ps-space"></div></li>
+      <li><strong>Construcción libre.</strong> Escribe un conjunto de 6 datos tuyo donde la media sea al menos 2,50 unidades menor que la mediana:
+        <table class="ps-table">
+          <thead><tr><th>Tus 6 datos ordenados</th><th>Media</th><th>Mediana</th><th>Diferencia</th></tr></thead>
+          <tbody><tr><td style="height:24px;"></td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </li>
+      <li><strong>Mismo promedio, otra dispersión (9.º–10.º).</strong> En la Estación 2, mueve el deslizador del Grupo B. Completa dos configuraciones distintas con Media = 10,00:
+        <table class="ps-table">
+          <thead><tr><th>Configuración del Grupo B</th><th>Media</th><th>Mediana</th><th>Rango</th><th>σ</th></tr></thead>
+          <tbody><tr><td>Baja dispersión</td><td>10,00</td><td></td><td></td><td></td></tr><tr><td>Alta dispersión</td><td>10,00</td><td></td><td></td><td></td></tr></tbody>
+        </table>
+      </li>
+      <li><strong>Síntesis.</strong> ¿En qué situación real sería engañoso reportar únicamente el promedio sin acompañar la mediana o la dispersión? <div class="ps-space tall"></div></li>
+    </ol>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <section class="print-sheet" id="sheetTicket" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Ticket de salida — El Peso de los Datos</p>
+      <div class="ps-meta">Nombre: ______________________________ &nbsp; Curso: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <ol class="ps-list">
+      <li>Un estudiante afirma: <em>«Si dos cursos tienen el mismo promedio de notas (3,8), entonces ambos cursos tuvieron un desempeño igual de parejo»</em>. ¿Tiene razón? Construye un contraejemplo de 4 notas por curso para apoyar tu respuesta. <div class="ps-space tall"></div></li>
+      <li>En un grupo de 5 datos ordenados, el mayor sube en 10 unidades y los demás no cambian. Sin usar calculadora, explica cuánto cambia la media y cuánto cambia la mediana. <div class="ps-space tall"></div></li>
+      <li>Escribe una duda que aún tengas o una pregunta nueva que te gustaría explorar con datos reales de tu colegio. <div class="ps-space"></div></li>
+    </ol>
+    <p class="ps-self">Autoevaluación — hoy mi comprensión de media, mediana y dispersión quedó: &nbsp; ☐ Sólida &nbsp; ☐ En construcción &nbsp; ☐ Necesito repaso</p>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <section class="print-sheet" id="sheetRubrica" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Rúbrica de evaluación — El Peso de los Datos</p>
+      <div class="ps-meta">Estudiante: ______________________________ &nbsp; Curso: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <table class="ps-table">
+      <thead>
+        <tr><th>Criterio</th><th>Superior</th><th>Alto</th><th>Básico</th><th>Bajo</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Tendencia central</th>
+          <td>Distingue cuándo representa mejor la media y cuándo la mediana, y justifica su sensibilidad ante extremos.</td>
+          <td>Identifica cómo un valor atípico desplaza la media sin mover la mediana.</td>
+          <td>Calcula media y mediana, pero cree que ambas suben de forma similar ante un extremo.</td>
+          <td>Confunde media, mediana y rango o las usa como sinónimos.</td></tr>
+        <tr><th>Dispersión y registros</th>
+          <td>Relaciona diagrama de puntos, caja, tabla de desviaciones y σ para comparar dos grupos con igual media.</td>
+          <td>Compara dos distribuciones usando rango, cuartiles o σ además del promedio.</td>
+          <td>Reconoce diferencias visuales entre grupos pero solo reporta el promedio.</td>
+          <td>Concluye que igual promedio implica distribuciones equivalentes.</td></tr>
+        <tr><th>Argumentación</th>
+          <td>Refuta generalizaciones basadas en promedios construyendo contraejemplos pertinentes y explicitando la garantía.</td>
+          <td>Elige un contraejemplo válido y explica por qué contradice la afirmación.</td>
+          <td>Rechaza afirmaciones falsas por intuición, sin aportar un caso verificable.</td>
+          <td>Acepta afirmaciones generales solo porque el cálculo del promedio es correcto.</td></tr>
+        <tr><th>Uso del laboratorio</th>
+          <td>Formula predicciones escritas, aísla cambios de un solo dato y entrega traza y código consistentes.</td>
+          <td>Completa misiones y retos ajustando sus datos con apoyo moderado de pistas.</td>
+          <td>Resuelve por ensayo y error sin conectar lo observado con la pregunta.</td>
+          <td>Manipula fichas al azar sin registrar predicción ni conclusión.</td></tr>
+      </tbody>
+    </table>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <div id="srLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===================== CONSTANTES Y FORMATO COLOMBIANO =====================
+  const RESOURCE_ID = 10;
+  const RESOURCE_NAME = 'El Peso de los Datos';
+  const RESOURCE_VERSION = '1.1';
+  const PROGRESS_KEY = 'didaxis_peso_datos_v1_progress';
+  const CODE_A36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const CODE_EPOCH = Date.UTC(2024, 0, 1);
+
+  const MIN_VAL = 0;
+  const MAX_VAL = 20;
+  const MIN_CHIPS = 3;
+  const MAX_CHIPS = 16;
+
+  // Coordenadas compactas SVG (500 x 280): asegura texto legible y >= 44px táctiles en 360px
+  const SVG_W = 500;
+  const PAD_L = 30;
+  const PAD_R = 30;
+  const AXIS_Y = 192;
+  const PLOT_W = SVG_W - PAD_L - PAD_R;
+
+  const PRESETS = {
+    simetrico: { label: 'Simétrico', data: [4, 5, 6, 6, 7, 8] },
+    atipico:   { label: 'Dato atípico', data: [3, 4, 4, 5, 5, 19] },
+    salarios:  { label: 'Salarios (millones COP)', data: [1.5, 1.5, 2, 2, 2.5, 14.5] },
+    bimodal:   { label: 'Bimodal', data: [3, 3, 4, 14, 15, 15] }
+  };
+
+  // Gating declarativo único (Principio 3 y Pilar 8)
+  const GRADE_CONFIG = {
+    '7-8': {
+      label: '7.º y 8.º',
+      hint: 'Tendencia central, rango y desviaciones',
+      allowBoxplot: false,
+      allowDispersionKpi: false,
+      allowStation2: false
+    },
+    '9-10': {
+      label: '9.º y 10.º',
+      hint: 'Cuartiles, diagrama de caja, σ y dos grupos',
+      allowBoxplot: true,
+      allowDispersionKpi: true,
+      allowStation2: true
+    }
+  };
+
+  const SVG_OK = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  const SVG_WARN = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  const SVG_INFO = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+
+  const RETOS_META = {
+    1: {
+      concepto: 'Sensibilidad de la media hacia valores bajos (sesgo izquierdo)',
+      hints: [
+        'Obstáculo común: si bajas todos los datos, la mediana también baja. Necesitas que la mayoría siga en valores altos.',
+        'Concentra al menos 4 de las 6 fichas cerca de 14–18 para fijar una mediana alta.',
+        'Arrastra 1 o 2 fichas hacia el extremo izquierdo (0 o 1) y observa cómo cae la media por debajo de la mediana.'
+      ]
+    },
+    2: {
+      concepto: 'Resistencia de la mediana frente a extremos',
+      hints: [
+        'Obstáculo común: en 7 datos ordenados, la mediana es el 4.º dato, no el promedio entre el mínimo y el máximo.',
+        'Agrega un dato para tener 7 fichas en total y coloca al menos una ficha en 20.',
+        'Asegúrate de que al menos 4 de las 7 fichas estén en 5,0 o por debajo.'
+      ]
+    },
+    3: {
+      concepto: 'Inferencia numérica sin gráfica (efecto de un extremo en media y mediana)',
+      hints: [
+        'Obstáculo común: creer que la media sube lo mismo que subió el salario. La suma total aumenta 5,0 millones, pero ese aumento se reparte entre los 5 salarios.',
+        'Con 5 datos, la mediana es el 3.er valor una vez ordenados. Escribe los cinco salarios en orden antes del cambio y después del cambio.',
+        'Compara las dos listas ordenadas: si el 3.er salario no cambió de valor, la mediana tampoco pudo cambiar.'
+      ],
+      optionsFb: {
+        A: {
+          ok: true,
+          lead: 'Correcto',
+          text: 'Al subir un solo dato en +5,0 millones entre 5 datos, la suma aumenta 5,0 y el promedio sube 5,0 / 5 = 1,00 millón. Como el dato central (3.º valor ordenado) sigue siendo 2,5, la mediana no cambia.'
+        },
+        B: {
+          ok: false,
+          lead: 'Revisa el reparto del aumento',
+          text: 'Observo que sumaste los 5,0 millones completos a la media y la mitad a la mediana. Intenta repartir ese aumento entre los 5 datos (dividir por 5) y comprueba cuál es el 3.º dato ordenado.'
+        },
+        C: {
+          ok: false,
+          lead: 'Media y mediana no responden igual',
+          text: 'Asumiste que ambas medidas se desplazan por igual. Verifica el orden de los 5 datos antes y después del cambio: el 3.º dato no cambió de valor ni de posición.'
+        },
+        D: {
+          ok: false,
+          lead: 'Un solo dato sí afecta el promedio',
+          text: 'Aunque solo cambió un salario, la media suma todos los valores antes de dividir entre 5. Calcula cuánto aumenta la suma total y divídelo entre 5.'
+        }
+      }
+    },
+    4: {
+      concepto: 'Disociación entre promedio y dispersión',
+      hints: [
+        'Obstáculo común: si alejas un dato a la derecha sin compensarlo a la izquierda, la media deja de valer 10,00.',
+        'Cada unidad que alejes un dato por encima de 10 debe equilibrarse con una unidad por debajo de 10.',
+        'En 9.º–10.º puedes resolverlo también en la Estación 2 separando el Grupo B con el deslizador.'
+      ]
+    },
+    5: {
+      concepto: 'Argumentación: contraejemplo frente a generalización por promedio',
+      hints: [
+        'Obstáculo común: buscar una prueba de que nadie mejoró. Para refutar «todos mejoraron» basta un solo caso posible en el que al menos una persona no mejoró.',
+        'El caso que sirva tiene que ser compatible con lo que el directivo afirma: 6 trabajadores, promedio de 3,0 millones antes y de 5,0 millones después.',
+        'Revisa cada opción y calcula si los salarios que propone dan de verdad promedio 3,0 antes y 5,0 después. Descarta las que hablen de otra empresa o que solo confirmen el promedio.'
+      ],
+      optionsFb: {
+        A: {
+          ok: false,
+          lead: 'Evidencia de otro contexto',
+          text: 'El promedio de otra empresa no contradice lo que ocurrió dentro de esta. Para refutar una afirmación general sobre este grupo necesitas un caso posible de este mismo grupo.'
+        },
+        B: {
+          ok: true,
+          lead: 'Contraejemplo válido',
+          text: 'Basta un solo caso compatible con los datos (media = (5·2 + 20)/6 = 5,0) donde 5 personas no mejoraron su ingreso para refutar la afirmación «todos mejoraron».'
+        },
+        C: {
+          ok: false,
+          lead: 'Dato que no discrimina',
+          text: 'Que la mediana sea positiva es cierto incluso si todos subieron o si nadie subió. Busca una situación concreta que cumpla el promedio de 5,0 pero contradiga que todos subieron.'
+        },
+        D: {
+          ok: false,
+          lead: 'Cálculo correcto ≠ conclusión válida',
+          text: 'Que la división esté bien hecha solo confirma el promedio, pero no garantiza cómo se repartió el aumento entre los 6 trabajadores.'
+        }
+      }
+    }
+  };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function localDateStamp(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function localTimeStamp(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function localDateTimeStr(d) { return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + localTimeStamp(d); }
+
+  function escapeHtml(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function fmtDec(num, digits) {
+    if (num === null || num === undefined || !isFinite(num)) return '—';
+    const d = typeof digits === 'number' ? digits : 2;
+    let s = num.toFixed(d);
+    if (Number(s) === 0) s = Math.abs(Number(s)).toFixed(d);
+    return s.replace('-', '\u2212').replace('.', ',');
+  }
+
+  function fmtNice(num) {
+    if (!isFinite(num)) return '—';
+    let s = (Math.round(num * 100) / 100).toFixed(2).replace(/\.?0+$/, '');
+    if (s === '-0') s = '0';
+    return s.replace('-', '\u2212').replace('.', ',');
+  }
+
+  function clampVal(v) {
+    const n = Number(v);
+    if (!isFinite(n)) return MIN_VAL;
+    return Math.max(MIN_VAL, Math.min(MAX_VAL, Math.round(n * 10) / 10));
+  }
+
+  function valToX(v) { return PAD_L + ((v - MIN_VAL) / (MAX_VAL - MIN_VAL)) * PLOT_W; }
+  function xToVal(svgX) { return MIN_VAL + ((svgX - PAD_L) / PLOT_W) * (MAX_VAL - MIN_VAL); }
+
+  // ===================== ESTADO CENTRALIZADO =====================
+  const state = {
+    data: PRESETS.simetrico.data.slice(),
+    activePreset: 'simetrico',
+    selectedIdx: 5,
+    history: [],
+    highContrast: false,
+    gradeBand: '7-8',
+    station: 1,
+    showDeviations: false,
+    showBoxplot: false,
+    groupA: [8, 9, 10, 10, 11, 12],
+    groupB: [8, 9, 10, 10, 11, 12],
+    spreadB: 2,
+    moment: 1,
+    poeUnlocked: false,
+    poeChoice: null,
+    poeJustification: '',
+    closingArgument: '',
+    studentAlias: '',
+    missionsDone: [false, false, false],
+    retosOk: [false, false, false, false, false],
+    intentos: [0, 0, 0, 0, 0],
+    hintsShown: [0, 0, 0, 0, 0],
+    firstResponses: [null, null, null, null, null],
+    savedMcChoices: { 3: null, 5: null },
+    traceEvents: []
+  };
+
+  let progressReady = false;
+
+  function getGradeCfg() { return GRADE_CONFIG[state.gradeBand] || GRADE_CONFIG['7-8']; }
+
+  function announce(msg) {
+    const el = document.getElementById('srLiveRegion');
+    if (el) el.textContent = msg;
+  }
+
+  // ===================== CÁLCULOS ESTADÍSTICOS =====================
+  function quantileSorted(sorted, q) {
+    const n = sorted.length;
+    if (!n) return 0;
+    const pos = (n - 1) * q;
+    const base = Math.floor(pos);
+    const rest = pos - base;
+    return sorted[base + 1] !== undefined
+      ? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+      : sorted[base];
+  }
+
+  function computeStats(arr) {
+    const n = arr.length;
+    const sorted = arr.slice().sort(function(a, b) { return a - b; });
+    const sum = sorted.reduce(function(acc, v) { return acc + v; }, 0);
+    const mean = n ? sum / n : 0;
+    const mid = Math.floor(n / 2);
+    const median = n % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+
+    const counts = Object.create(null);
+    let maxFreq = 0;
+    sorted.forEach(function(v) {
+      const k = v.toFixed(1);
+      counts[k] = (counts[k] || 0) + 1;
+      if (counts[k] > maxFreq) maxFreq = counts[k];
+    });
+    const keys = Object.keys(counts);
+    const topKeys = keys.filter(function(k) { return counts[k] === maxFreq; });
+    const modes = maxFreq > 1 ? topKeys.map(Number).sort(function(a, b) { return a - b; }) : [];
+
+    const variance = n
+      ? sorted.reduce(function(acc, v) { return acc + Math.pow(v - mean, 2); }, 0) / n
+      : 0;
+    const sd = Math.sqrt(variance);
+    const q1 = quantileSorted(sorted, 0.25);
+    const q3 = quantileSorted(sorted, 0.75);
+
+    return {
+      n: n, sorted: sorted, min: sorted[0] || 0, max: sorted[n - 1] || 0,
+      range: n ? (sorted[n - 1] - sorted[0]) : 0,
+      mean: mean, median: median, modes: modes, maxFreq: maxFreq,
+      q1: q1, q3: q3, iqr: q3 - q1, sd: sd
+    };
+  }
+
+  // ===================== REFERENCIAS CACHEADAS Y POOL SVG =====================
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const dom = {
+    colStage: document.getElementById('colStage'),
+    svg: document.getElementById('balanceSvg'),
+    grid: document.getElementById('svgGrid'),
+    extraLayer: document.getElementById('svgExtraLayer'),
+    chipsLayer: document.getElementById('svgChipsLayer'),
+    medianGroup: document.getElementById('svgMedianGroup'),
+    medianLine: document.getElementById('medianLine'),
+    medianDiamond: document.getElementById('medianDiamond'),
+    medianText: document.getElementById('medianText'),
+    meanGroup: document.getElementById('svgMeanGroup'),
+    meanText: document.getElementById('meanText'),
+    kpiMean: document.getElementById('kpiMean'),
+    kpiMeanSub: document.getElementById('kpiMeanSub'),
+    kpiMedian: document.getElementById('kpiMedian'),
+    kpiMedianSub: document.getElementById('kpiMedianSub'),
+    kpiMode: document.getElementById('kpiMode'),
+    kpiModeSub: document.getElementById('kpiModeSub'),
+    kpiCount: document.getElementById('kpiCount'),
+    kpiRange: document.getElementById('kpiRange'),
+    kpiSdBox: document.getElementById('kpiSdBox'),
+    kpiSd: document.getElementById('kpiSd'),
+    kpiSdSub: document.getElementById('kpiSdSub'),
+    kpiIqrBox: document.getElementById('kpiIqrBox'),
+    kpiIqr: document.getElementById('kpiIqr'),
+    kpiQuartiles: document.getElementById('kpiQuartiles'),
+    selectedReadout: document.getElementById('selectedChipReadout'),
+    limitAlert: document.getElementById('stageLimitAlert'),
+    gradeHint: document.getElementById('gradeHintText'),
+    lockNotice: document.getElementById('gradeLockNotice'),
+    devSummary: document.getElementById('devSummaryBox'),
+    btnUndo: document.getElementById('btnUndo'),
+    btnAdd: document.getElementById('btnAddChip'),
+    btnRemove: document.getElementById('btnRemoveChip'),
+    btnSt1: document.getElementById('btnSt1'),
+    btnSt2: document.getElementById('btnSt2'),
+    lockIconSt2: document.getElementById('lockIconSt2'),
+    btnDevs: document.getElementById('btnToggleDevs'),
+    btnBox: document.getElementById('btnToggleBox'),
+    lockIconBox: document.getElementById('lockIconBox'),
+    btnExportCsv: document.getElementById('btnExportCsv'),
+    cmpGrid: document.getElementById('cmpGrid'),
+    cmpMeanLine: document.getElementById('cmpMeanLine'),
+    cmpMeanLabel: document.getElementById('cmpMeanLabel'),
+    cmpLayerA: document.getElementById('cmpGroupALayer'),
+    cmpLayerB: document.getElementById('cmpGroupBLayer'),
+    st2ReadoutA: document.getElementById('st2ReadoutA'),
+    st2ReadoutB: document.getElementById('st2ReadoutB'),
+    slSpreadB: document.getElementById('slSpreadB'),
+    valSpreadB: document.getElementById('valSpreadB'),
+    tableBody: document.getElementById('dataTableBody'),
+    tableTitle: document.getElementById('dataTableTitle'),
+    tableHint: document.getElementById('dataTableHint'),
+    thSqDev: document.getElementById('thSqDev')
+  };
+
+  function createSvgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, String(attrs[k])); });
+    return el;
+  }
+
+  function buildGridOnce() {
+    const frag = document.createDocumentFragment();
+    for (let v = MIN_VAL; v <= MAX_VAL; v++) {
+      const x = valToX(v);
+      const major = (v % 2 === 0);
+      frag.appendChild(createSvgEl('line', {
+        x1: x, y1: 36, x2: x, y2: AXIS_Y,
+        stroke: 'var(--stage-grid)',
+        'stroke-width': major ? 1.2 : 0.7,
+        'stroke-dasharray': major ? '' : '3 3'
+      }));
+      frag.appendChild(createSvgEl('line', {
+        x1: x, y1: AXIS_Y, x2: x, y2: AXIS_Y + (major ? 10 : 6),
+        stroke: 'var(--stage-axis)',
+        'stroke-width': major ? 1.6 : 1
+      }));
+      if (major) {
+        const t = createSvgEl('text', { x: x, y: 268, class: 'svg-axis-label' });
+        t.textContent = String(v);
+        frag.appendChild(t);
+      }
+    }
+    dom.grid.appendChild(frag);
+  }
+
+  function buildCompareGridOnce() {
+    const frag = document.createDocumentFragment();
+    for (let v = MIN_VAL; v <= MAX_VAL; v++) {
+      const x = valToX(v);
+      const major = (v % 2 === 0);
+      frag.appendChild(createSvgEl('line', {
+        x1: x, y1: 24, x2: x, y2: 232,
+        stroke: 'var(--stage-grid)',
+        'stroke-width': major ? 1.1 : 0.6,
+        'stroke-dasharray': major ? '' : '3 3'
+      }));
+      if (major) {
+        const t = createSvgEl('text', { x: x, y: 254, class: 'svg-axis-label' });
+        t.textContent = String(v);
+        frag.appendChild(t);
+      }
+    }
+    frag.appendChild(createSvgEl('line', {
+      x1: PAD_L, y1: 232, x2: SVG_W - PAD_R, y2: 232,
+      stroke: 'var(--stage-axis)', 'stroke-width': 1.8
+    }));
+    dom.cmpGrid.appendChild(frag);
+  }
+
+  // Pool fijo de MAX_CHIPS nodos reutilizables con área táctil >= 44px incluso a 360px (r=36 en viewBox 500)
+  const chipNodes = [];
+  function buildChipPoolOnce() {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < MAX_CHIPS; i++) {
+      const g = createSvgEl('g', {
+        class: 'chip-group', tabindex: '0', role: 'slider',
+        'data-chip-idx': i, 'aria-valuemin': MIN_VAL, 'aria-valuemax': MAX_VAL
+      });
+      const hit = createSvgEl('circle', { cx: 0, cy: 0, r: 36, fill: 'transparent' });
+      const ring = createSvgEl('circle', { cx: 0, cy: 0, r: 19, class: 'chip-focus-ring' });
+      const body = createSvgEl('circle', { cx: 0, cy: 0, r: 14, class: 'chip-body' });
+      const label = createSvgEl('text', { x: 0, y: 0, class: 'chip-val-text' });
+      g.appendChild(hit); g.appendChild(ring); g.appendChild(body); g.appendChild(label);
+      frag.appendChild(g);
+      chipNodes.push({ g: g, label: label });
+    }
+    dom.chipsLayer.appendChild(frag);
+  }
+
+  function appendBoxplot(parent, stats, yCenter, halfH) {
+    const xMin = valToX(stats.min), xQ1 = valToX(stats.q1), xMed = valToX(stats.median);
+    const xQ3 = valToX(stats.q3), xMax = valToX(stats.max);
+    const top = yCenter - halfH, h = halfH * 2;
+    parent.appendChild(createSvgEl('line', { x1: xMin, y1: yCenter, x2: xQ1, y2: yCenter, stroke: 'var(--median-color)', 'stroke-width': 2.2 }));
+    parent.appendChild(createSvgEl('line', { x1: xQ3, y1: yCenter, x2: xMax, y2: yCenter, stroke: 'var(--median-color)', 'stroke-width': 2.2 }));
+    parent.appendChild(createSvgEl('line', { x1: xMin, y1: top + 3, x2: xMin, y2: top + h - 3, stroke: 'var(--median-color)', 'stroke-width': 2.2 }));
+    parent.appendChild(createSvgEl('line', { x1: xMax, y1: top + 3, x2: xMax, y2: top + h - 3, stroke: 'var(--median-color)', 'stroke-width': 2.2 }));
+    parent.appendChild(createSvgEl('rect', { x: xQ1, y: top, width: Math.max(2, xQ3 - xQ1), height: h, rx: 3, fill: 'var(--cyan-tint)', stroke: 'var(--median-color)', 'stroke-width': 2.2 }));
+    parent.appendChild(createSvgEl('line', { x1: xMed, y1: top, x2: xMed, y2: top + h, stroke: 'var(--ink-blue)', 'stroke-width': 3 }));
+  }
+
+  function renderCompareGroup(layer, arr, stats, labelTxt, yDots, yBox, fillCol, strokeCol) {
+    layer.textContent = '';
+    const title = createSvgEl('text', { x: PAD_L, y: yDots - 30, fill: 'var(--ink-blue)', 'font-size': 13, 'font-weight': 800 });
+    title.textContent = labelTxt;
+    layer.appendChild(title);
+    const stacks = Object.create(null);
+    arr.forEach(function(v) {
+      const b = Math.round(v * 2);
+      const lvl = stacks[b] || 0;
+      stacks[b] = lvl + 1;
+      layer.appendChild(createSvgEl('circle', {
+        cx: valToX(v), cy: yDots - lvl * 17, r: 8,
+        fill: fillCol, stroke: strokeCol, 'stroke-width': 2
+      }));
+    });
+    appendBoxplot(layer, stats, yBox, 9);
+  }
+
+  // ===================== PERSISTENCIA Y TRAZA =====================
+  function updateTraceBadge() {
+    const b = document.getElementById('traceBadgeCount');
+    if (b) b.textContent = String(state.traceEvents.length);
+  }
+
+  function saveSession() {
+    if (!progressReady) return;
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        data: state.data, activePreset: state.activePreset, selectedIdx: state.selectedIdx,
+        gradeBand: state.gradeBand, station: state.station,
+        showDeviations: state.showDeviations, showBoxplot: state.showBoxplot,
+        groupB: state.groupB, spreadB: state.spreadB,
+        poeUnlocked: state.poeUnlocked, poeChoice: state.poeChoice, poeJustification: state.poeJustification,
+        closingArgument: state.closingArgument, studentAlias: state.studentAlias,
+        missionsDone: state.missionsDone, retosOk: state.retosOk,
+        intentos: state.intentos, hintsShown: state.hintsShown,
+        firstResponses: state.firstResponses, savedMcChoices: state.savedMcChoices,
+        traceEvents: state.traceEvents.slice(-80)
+      }));
+    } catch (_) {}
+  }
+
+  function recordTrace(category, description) {
+    state.traceEvents.push({ time: localTimeStamp(new Date()), category: category, description: description });
+    updateTraceBadge();
+    saveSession();
+  }
+
+  function showLimitNotice(msg) {
+    dom.limitAlert.textContent = msg || '';
+    dom.limitAlert.classList.toggle('visible', !!msg);
+  }
+
+  function showLockNotice(msg) {
+    dom.lockNotice.textContent = msg || '';
+    dom.lockNotice.classList.toggle('visible', !!msg);
+    if (msg) announce(msg);
+  }
+
+  function setStatusBox(id, kind, lead, text) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const icon = kind === 'ok' ? SVG_OK : (kind === 'review' ? SVG_WARN : SVG_INFO);
+    box.className = 'status-box visible state-' + kind;
+    box.innerHTML = '<div class="status-lead">' + icon + '<span>' + lead + '</span></div><span>' + text + '</span>';
+  }
+
+  // ===================== RENDERIZADO INCREMENTAL =====================
+  let rafScheduled = false;
+  function requestRender() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    window.requestAnimationFrame(function() {
+      rafScheduled = false;
+      renderAll();
+    });
+  }
+
+  function syncStationAndGradeUI() {
+    const cfg = getGradeCfg();
+    const unlocked = state.poeUnlocked;
+
+    document.querySelectorAll('[data-action="set-grade"]').forEach(function(b) {
+      const on = b.getAttribute('data-grade') === state.gradeBand;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    dom.gradeHint.textContent = cfg.hint;
+
+    dom.btnSt2.classList.toggle('is-locked', !cfg.allowStation2);
+    dom.btnSt2.setAttribute('aria-disabled', cfg.allowStation2 ? 'false' : 'true');
+    dom.lockIconSt2.style.display = cfg.allowStation2 ? 'none' : '';
+    dom.btnSt2.title = cfg.allowStation2
+      ? 'Comparar dos grupos con el mismo promedio y distinta dispersión'
+      : 'Bloqueado en 7.º–8.º · Disponible en 9.º–10.º';
+
+    dom.btnBox.classList.toggle('is-locked', !cfg.allowBoxplot);
+    dom.btnBox.setAttribute('aria-disabled', (cfg.allowBoxplot && unlocked) ? 'false' : 'true');
+    dom.lockIconBox.style.display = cfg.allowBoxplot ? 'none' : '';
+    dom.btnBox.title = !cfg.allowBoxplot
+      ? 'Bloqueado en 7.º–8.º · Disponible en 9.º–10.º'
+      : (!unlocked ? 'Disponible al registrar tu predicción en Paso 1' : 'Mostrar u ocultar diagrama de caja');
+
+    dom.btnDevs.disabled = !unlocked;
+    dom.btnDevs.title = unlocked ? 'Mostrar u ocultar segmentos de desviación respecto a la media' : 'Disponible al registrar tu predicción en Paso 1';
+    dom.btnExportCsv.disabled = !unlocked && state.station === 1;
+    dom.btnExportCsv.title = (!unlocked && state.station === 1) ? 'Disponible al registrar tu predicción en Paso 1' : 'Descargar tabla de datos en formato CSV';
+
+    dom.kpiSdBox.classList.toggle('is-hidden-grade', !cfg.allowDispersionKpi);
+    dom.kpiIqrBox.classList.toggle('is-hidden-grade', !cfg.allowDispersionKpi);
+    dom.thSqDev.classList.toggle('is-hidden-grade', !cfg.allowDispersionKpi);
+
+    dom.colStage.setAttribute('data-station', String(state.station));
+    dom.btnSt1.classList.toggle('active-toggle', state.station === 1);
+    dom.btnSt1.setAttribute('aria-pressed', state.station === 1 ? 'true' : 'false');
+    dom.btnSt2.classList.toggle('active-toggle', state.station === 2);
+    dom.btnSt2.setAttribute('aria-pressed', state.station === 2 ? 'true' : 'false');
+    dom.btnDevs.classList.toggle('active-toggle', unlocked && state.showDeviations);
+    dom.btnDevs.setAttribute('aria-pressed', (unlocked && state.showDeviations) ? 'true' : 'false');
+    dom.btnBox.classList.toggle('active-toggle', unlocked && cfg.allowBoxplot && state.showBoxplot);
+    dom.btnBox.setAttribute('aria-pressed', (unlocked && cfg.allowBoxplot && state.showBoxplot) ? 'true' : 'false');
+
+    // Síntesis conceptual y Misión 3 adaptadas declarativamente al grado activo
+    const synthTxt = document.getElementById('synthDispersionText');
+    const synthFormula = document.getElementById('synthSdFormula');
+    if (synthTxt && synthFormula) {
+      if (cfg.allowDispersionKpi) {
+        synthTxt.textContent = 'Dos grupos pueden compartir media y mediana y comportarse de manera opuesta. El rango intercuartílico (RIC = Q3 − Q1) y la desviación estándar miden qué tan alejados están los datos entre sí.';
+        synthFormula.hidden = false;
+      } else {
+        synthTxt.textContent = 'Dos grupos pueden compartir el mismo promedio y tener rangos muy distintos. Revisar qué tan separados están los datos evita conclusiones engañosas.';
+        synthFormula.hidden = true;
+      }
+    }
+
+    const mCard2 = document.getElementById('missionCard2');
+    const mLock2 = document.getElementById('missionLock2');
+    const mDesc2 = document.getElementById('missionDesc2');
+    const mPill2 = document.getElementById('missionPill2');
+    if (mCard2 && mLock2 && mDesc2 && mPill2) {
+      mCard2.classList.toggle('is-locked', !cfg.allowStation2);
+      mLock2.style.display = cfg.allowStation2 ? 'none' : '';
+      if (!cfg.allowStation2) {
+        mDesc2.textContent = 'Bloqueada en 7.º–8.º. Selecciona 9.º–10.º arriba para comparar dos grupos con el mismo promedio.';
+        mPill2.textContent = 'Bloqueada (9.º–10.º)';
+        mPill2.classList.remove('ok');
+      } else {
+        mDesc2.textContent = 'Entra a la Estación 2 y ajusta el Grupo B para mantener Media = 10,00 con σ ≥ 5,00.';
+        mPill2.textContent = state.missionsDone[2] ? 'Lograda' : 'Pendiente';
+        mPill2.classList.toggle('ok', !!state.missionsDone[2]);
+      }
+    }
+  }
+
+  function renderHintsBox(id) {
+    const count = state.hintsShown[id - 1];
+    const box = document.getElementById('hintsBox' + id);
+    const btn = document.getElementById('btnHint' + id);
+    const meta = RETOS_META[id];
+    if (!box || !meta || !meta.hints) return;
+    if (btn) btn.textContent = 'Pista (' + count + '/3)';
+    if (count <= 0) {
+      box.classList.remove('visible'); box.textContent = ''; return;
+    }
+    box.innerHTML = '<strong>Pistas desbloqueadas (releíbles):</strong><ol>' +
+      meta.hints.slice(0, count).map(function(h) { return '<li>' + h + '</li>'; }).join('') + '</ol>';
+    box.classList.add('visible');
+  }
+
+  function unlockReto(id) {
+    const card = document.getElementById('retoCard' + id);
+    if (!card) return;
+    card.classList.remove('locked');
+    card.removeAttribute('aria-disabled');
+    if (!state.retosOk[id - 1]) {
+      card.querySelectorAll('button, input').forEach(function(el) { el.disabled = false; });
+    }
+    const badge = document.getElementById('triesBadge' + id);
+    if (badge && badge.textContent === 'Bloqueado') badge.textContent = '0 intentos';
+  }
+
+  function syncRetosUI() {
+    const doneCount = state.retosOk.filter(Boolean).length;
+    document.getElementById('retosProgressText').textContent = doneCount + ' / 5';
+    document.getElementById('tabRetosCount').textContent = doneCount + '/5';
+    document.getElementById('retoProgressBar').setAttribute('aria-valuenow', String(doneCount));
+
+    for (let i = 1; i <= 5; i++) {
+      const seg = document.querySelector('[data-rseg="' + i + '"]');
+      if (seg) seg.classList.toggle('done', !!state.retosOk[i - 1]);
+      const card = document.getElementById('retoCard' + i);
+      const badge = document.getElementById('triesBadge' + i);
+      const chkBtn = document.getElementById('btnCheckR' + i);
+      if (state.retosOk[i - 1]) {
+        card.classList.remove('locked'); card.classList.add('solved'); card.removeAttribute('aria-disabled');
+        badge.textContent = state.intentos[i - 1] === 0 ? 'Superado (1.er intento)' : 'Superado (' + (state.intentos[i - 1] + 1) + ' int.)';
+        if (chkBtn) { chkBtn.disabled = true; chkBtn.textContent = 'Superado'; }
+        if (i === 3 || i === 5) {
+          card.querySelectorAll('input[type="radio"]').forEach(function(r) {
+            r.disabled = true;
+            if (state.savedMcChoices[i] && r.value === state.savedMcChoices[i]) r.checked = true;
+          });
+        }
+        if (i < 5) unlockReto(i + 1);
+      } else if (i === 1 || state.retosOk[i - 2]) {
+        unlockReto(i);
+        if (state.intentos[i - 1] > 0) {
+          badge.textContent = state.intentos[i - 1] + (state.intentos[i - 1] === 1 ? ' intento' : ' intentos');
+        }
+      }
+      renderHintsBox(i);
+    }
+
+    const stem4 = document.getElementById('retoStem4');
+    if (stem4) {
+      stem4.innerHTML = state.gradeBand === '9-10'
+        ? 'Construye (en Estación 2 con el Grupo B, o en Estación 1 con 6 datos) un conjunto con <strong>Media = 10,00</strong> y <strong>desviación estándar σ ≥ 4,00</strong>.'
+        : 'En la Estación 1, construye cualquier conjunto de <strong>6 datos</strong> con <strong>Media = 10,00</strong> y un <strong>rango mayor o igual a 12,0</strong>.';
+    }
+
+    const pill = document.getElementById('mtabRetosPill');
+    if (pill) pill.textContent = state.poeUnlocked ? (doneCount + ' / 5') : 'Predice';
+  }
+
+  function renderAll() {
+    const cfg = getGradeCfg();
+    const s1 = computeStats(state.data);
+    if (state.selectedIdx >= state.data.length) state.selectedIdx = state.data.length - 1;
+
+    // 1. Estación 1: fichas apiladas incrementalmente
+    const stackCount = Object.create(null);
+    for (let i = 0; i < MAX_CHIPS; i++) {
+      const node = chipNodes[i];
+      if (i >= state.data.length) {
+        node.g.style.display = 'none';
+        node.g.setAttribute('tabindex', '-1');
+        continue;
+      }
+      const val = state.data[i];
+      const bucket = Math.round(val * 2);
+      const level = stackCount[bucket] || 0;
+      stackCount[bucket] = level + 1;
+      const cx = valToX(val);
+      const cy = Math.max(46, AXIS_Y - 19 - level * 29);
+      node.g.style.display = '';
+      node.g.setAttribute('tabindex', '0');
+      node.g.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
+      node.g.setAttribute('aria-valuenow', String(val));
+      node.g.setAttribute('aria-valuetext', fmtNice(val));
+      node.g.setAttribute('aria-label', 'Dato ' + (i + 1) + ', valor ' + fmtNice(val));
+      node.g.classList.toggle('is-selected', i === state.selectedIdx);
+      node.label.textContent = fmtNice(val);
+    }
+
+    // 2. Marcas de Media y Mediana (controladas por compuerta POE)
+    const showM = state.poeUnlocked;
+    dom.meanGroup.style.display = showM ? '' : 'none';
+    dom.medianGroup.style.display = showM ? '' : 'none';
+    if (showM) {
+      const mx = valToX(s1.mean);
+      const mdx = valToX(s1.median);
+      dom.meanGroup.setAttribute('transform', 'translate(' + mx.toFixed(1) + ',0)');
+      dom.meanText.textContent = 'Media ' + fmtDec(s1.mean, 2);
+      dom.medianLine.setAttribute('x1', mdx.toFixed(1));
+      dom.medianLine.setAttribute('x2', mdx.toFixed(1));
+      dom.medianDiamond.setAttribute('transform', 'translate(' + mdx.toFixed(1) + ',0)');
+      const mdLabelX = Math.max(PAD_L + 42, Math.min(SVG_W - PAD_R - 42, mdx));
+      dom.medianText.setAttribute('x', mdLabelX.toFixed(1));
+      dom.medianText.textContent = 'Mediana ' + fmtDec(s1.median, 2);
+    }
+
+    // 3. Capas extra en Estación 1 (desviaciones y diagrama de caja)
+    dom.extraLayer.textContent = '';
+    if (state.station === 1 && showM) {
+      if (state.showDeviations) {
+        const mx = valToX(s1.mean);
+        const stacks = Object.create(null);
+        state.data.forEach(function(val) {
+          const b = Math.round(val * 2);
+          const lvl = stacks[b] || 0;
+          stacks[b] = lvl + 1;
+          const cy = Math.max(46, AXIS_Y - 19 - lvl * 29);
+          dom.extraLayer.appendChild(createSvgEl('line', {
+            x1: mx, y1: cy, x2: valToX(val), y2: cy,
+            stroke: 'var(--amber-access)', 'stroke-width': 2.2, 'stroke-dasharray': '4 3'
+          }));
+        });
+        const sumDev = state.data.reduce(function(acc, v) { return acc + (v - s1.mean); }, 0);
+        const sumSq = state.data.reduce(function(acc, v) { return acc + Math.pow(v - s1.mean, 2); }, 0);
+        dom.devSummary.textContent =
+          'Suma de desviaciones: \u03A3(x\u1D62 \u2212 x\u0304) = ' + fmtDec(sumDev, 2) +
+          ' (la balanza se equilibra exactamente en la media)' +
+          (cfg.allowDispersionKpi ? ' \u00B7 Varianza (\u03C3\u00B2) = ' + fmtDec(sumSq / s1.n, 2) : '');
+        dom.devSummary.classList.add('visible');
+      } else {
+        dom.devSummary.classList.remove('visible');
+      }
+      if (state.showBoxplot && cfg.allowBoxplot) appendBoxplot(dom.extraLayer, s1, 38, 8);
+    } else {
+      dom.devSummary.classList.remove('visible');
+    }
+
+    // 4. Estación 2 (Grupo A vs Grupo B)
+    const activeArr = state.station === 2 ? state.groupB : state.data;
+    const activeStats = state.station === 2 ? computeStats(state.groupB) : s1;
+    if (state.station === 2) {
+      const sA = computeStats(state.groupA);
+      const mx = valToX(sA.mean);
+      dom.cmpMeanLine.setAttribute('x1', mx.toFixed(1));
+      dom.cmpMeanLine.setAttribute('x2', mx.toFixed(1));
+      dom.cmpMeanLabel.setAttribute('x', mx.toFixed(1));
+      dom.cmpMeanLabel.textContent = 'Media común = ' + fmtDec(sA.mean, 2);
+      dom.st2ReadoutA.textContent =
+        'Media: ' + fmtDec(sA.mean, 2) + ' \u00B7 Mediana: ' + fmtDec(sA.median, 2) +
+        ' \u00B7 \u03C3: ' + fmtDec(sA.sd, 2) + ' \u00B7 RIC: ' + fmtDec(sA.iqr, 2);
+      dom.st2ReadoutB.textContent =
+        'Media: ' + fmtDec(activeStats.mean, 2) + ' \u00B7 Mediana: ' + fmtDec(activeStats.median, 2) +
+        ' \u00B7 \u03C3: ' + fmtDec(activeStats.sd, 2) + ' \u00B7 RIC: ' + fmtDec(activeStats.iqr, 2);
+      renderCompareGroup(dom.cmpLayerA, state.groupA, sA, 'Grupo A (Referencia)', 74, 100, 'var(--group-a-fill)', 'var(--group-a-stroke)');
+      renderCompareGroup(dom.cmpLayerB, state.groupB, activeStats, 'Grupo B (Manipulable)', 174, 200, 'var(--chip-fill)', 'var(--chip-stroke)');
+    }
+
+    // 5. Panel KPI
+    const revealKpi = showM || state.station === 2;
+    if (revealKpi) {
+      dom.kpiMean.textContent = fmtDec(activeStats.mean, 2);
+      dom.kpiMeanSub.textContent = state.station === 2 ? 'Grupo B (fija en 10,00)' : 'Centro de equilibrio';
+      dom.kpiMedian.textContent = fmtDec(activeStats.median, 2);
+      dom.kpiMedianSub.textContent = state.station === 2 ? 'Grupo B (fija en 10,00)' : (activeStats.n % 2 === 1 ? 'Dato central exacto' : 'Promedio de los dos centrales');
+    } else {
+      dom.kpiMean.textContent = '?'; dom.kpiMeanSub.textContent = 'Registra tu predicción';
+      dom.kpiMedian.textContent = '?'; dom.kpiMedianSub.textContent = 'Registra tu predicción';
+    }
+
+    if (activeStats.modes.length === 0) {
+      dom.kpiMode.textContent = 'Sin moda'; dom.kpiModeSub.textContent = 'Ningún valor destaca';
+    } else if (activeStats.modes.length <= 2) {
+      dom.kpiMode.textContent = activeStats.modes.map(fmtNice).join(' y ');
+      dom.kpiModeSub.textContent = 'Aparece ' + activeStats.maxFreq + ' veces';
+    } else {
+      dom.kpiMode.textContent = 'Multimodal';
+      dom.kpiModeSub.textContent = activeStats.modes.length + ' valores (' + activeStats.maxFreq + ' veces)';
+    }
+
+    dom.kpiCount.textContent = activeStats.n + ' datos';
+    dom.kpiRange.textContent = (state.station === 2 ? 'Rango B: ' : 'Rango: ') + fmtDec(activeStats.range, 1);
+
+    if (cfg.allowDispersionKpi) {
+      if (revealKpi) {
+        dom.kpiSd.textContent = fmtDec(activeStats.sd, 2);
+        dom.kpiSdSub.textContent = state.station === 2 ? 'Grupo B (Grupo A: 1,29)' : 'Distancia típica a la media';
+        dom.kpiIqr.textContent = fmtDec(activeStats.iqr, 2);
+        dom.kpiQuartiles.textContent = 'Q1: ' + fmtDec(activeStats.q1, 1) + ' \u00B7 Q3: ' + fmtDec(activeStats.q3, 1);
+      } else {
+        dom.kpiSd.textContent = '?'; dom.kpiSdSub.textContent = 'Registra tu predicción';
+        dom.kpiIqr.textContent = '?'; dom.kpiQuartiles.textContent = 'Q1: ? \u00B7 Q3: ?';
+      }
+    }
+
+    // 6. Controles de Estación 1 y tabla interactiva
+    dom.selectedReadout.textContent = 'Dato ' + (state.selectedIdx + 1) + ': ' + fmtNice(state.data[state.selectedIdx]);
+    dom.btnUndo.disabled = state.history.length === 0;
+    dom.btnAdd.disabled = state.data.length >= MAX_CHIPS;
+    dom.btnRemove.disabled = state.data.length <= MIN_CHIPS;
+    document.querySelectorAll('[data-action="preset"]').forEach(function(b) {
+      b.classList.toggle('active-toggle', b.getAttribute('data-preset') === state.activePreset);
+    });
+
+    dom.tableTitle.textContent = state.station === 2 ? 'Tabla de datos — Grupo B' : 'Tabla de datos y desviaciones';
+    dom.tableHint.textContent = state.station === 2
+      ? 'Observa cómo cambian las desviaciones mientras la media sigue en 10,00.'
+      : 'Pulsa una fila para seleccionar ese dato sobre la recta.';
+    const frag = document.createDocumentFragment();
+    activeArr.forEach(function(val, idx) {
+      const tr = document.createElement('tr');
+      if (state.station === 1) {
+        tr.setAttribute('data-action', 'select-row');
+        tr.setAttribute('data-row-idx', String(idx));
+        tr.classList.toggle('is-row-selected', idx === state.selectedIdx);
+      }
+      const dev = val - activeStats.mean;
+      const td1 = document.createElement('td'); td1.textContent = 'Dato ' + (idx + 1);
+      const td2 = document.createElement('td'); td2.textContent = fmtDec(val, 1);
+      const td3 = document.createElement('td'); td3.textContent = revealKpi ? ((dev > 0 ? '+' : '') + fmtDec(dev, 2)) : '?';
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+      if (cfg.allowDispersionKpi) {
+        const td4 = document.createElement('td'); td4.textContent = revealKpi ? fmtDec(dev * dev, 2) : '?';
+        tr.appendChild(td4);
+      }
+      frag.appendChild(tr);
+    });
+    dom.tableBody.textContent = '';
+    dom.tableBody.appendChild(frag);
+
+    // 7. Lectura viva y comprobación automática de misiones (Paso 2)
+    const liveEl = document.getElementById('liveExploreReading');
+    if (liveEl) {
+      if (!showM) {
+        liveEl.textContent = 'Registra tu predicción en el Paso 1 para ver la comparación entre media y mediana.';
+      } else {
+        const diff = s1.mean - s1.median;
+        if (Math.abs(diff) < 0.15) {
+          liveEl.textContent = 'La media (' + fmtDec(s1.mean, 2) + ') y la mediana (' + fmtDec(s1.median, 2) + ') casi coinciden: la distribución está equilibrada alrededor del centro.';
+        } else if (diff > 0) {
+          liveEl.textContent = 'La media (' + fmtDec(s1.mean, 2) + ') supera a la mediana (' + fmtDec(s1.median, 2) + ') en ' + fmtDec(diff, 2) + ': los valores altos jalan el punto de equilibrio hacia la derecha.';
+        } else {
+          liveEl.textContent = 'La media (' + fmtDec(s1.mean, 2) + ') está ' + fmtDec(Math.abs(diff), 2) + ' por debajo de la mediana (' + fmtDec(s1.median, 2) + '): los valores bajos jalan el promedio hacia la izquierda.';
+        }
+      }
+    }
+
+    if (showM) {
+      if (!state.missionsDone[0] && (s1.mean - s1.median) >= 3.0 - 1e-6) {
+        state.missionsDone[0] = true; recordTrace('MISIÓN', 'Misión 1 lograda (media − mediana ≥ 3,00)');
+      }
+      if (!state.missionsDone[1] && s1.n >= 6 && Math.abs(s1.mean - 10) <= 0.1 && Math.abs(s1.median - 10) <= 0.1 && s1.range >= 10 - 1e-6) {
+        state.missionsDone[1] = true; recordTrace('MISIÓN', 'Misión 2 lograda (simetría amplia)');
+      }
+      const sB = computeStats(state.groupB);
+      if (!state.missionsDone[2] && cfg.allowStation2 && state.station === 2 && Math.abs(sB.mean - 10) <= 0.1 && sB.sd >= 5.0 - 1e-6) {
+        state.missionsDone[2] = true; recordTrace('MISIÓN', 'Misión 3 lograda (Grupo B σ ≥ 5,00)');
+      }
+    }
+    for (let m = 0; m < 2; m++) {
+      document.getElementById('missionCard' + m).classList.toggle('is-done', !!state.missionsDone[m]);
+      const p = document.getElementById('missionPill' + m);
+      p.textContent = state.missionsDone[m] ? 'Lograda' : 'Pendiente';
+      p.classList.toggle('ok', !!state.missionsDone[m]);
+    }
+    document.getElementById('missionCard2').classList.toggle('is-done', cfg.allowStation2 && !!state.missionsDone[2]);
+
+    syncStationAndGradeUI();
+    syncRetosUI();
+  }
+
+  // ===================== ACCIONES DEL SIMULADOR =====================
+  function pushHistory() {
+    state.history.push(state.data.slice());
+    if (state.history.length > 20) state.history.shift();
+  }
+
+  function setChipValue(idx, rawVal, commit) {
+    if (idx < 0 || idx >= state.data.length) return;
+    let notice = '';
+    if (rawVal < MIN_VAL) notice = 'Límite alcanzado: la recta comienza en ' + MIN_VAL + '.';
+    else if (rawVal > MAX_VAL) notice = 'Límite alcanzado: la recta termina en ' + MAX_VAL + '.';
+    const next = clampVal(rawVal);
+    showLimitNotice(notice);
+    state.data[idx] = next;
+    state.selectedIdx = idx;
+    state.activePreset = null;
+    requestRender();
+    if (commit) {
+      announce('Dato ' + (idx + 1) + ' movido a ' + fmtNice(next));
+      recordTrace('DATO', 'Dato ' + (idx + 1) + ' → ' + fmtNice(next));
+    }
+  }
+
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    if (!p) return;
+    pushHistory();
+    state.data = p.data.slice();
+    state.activePreset = key;
+    state.selectedIdx = state.data.length - 1;
+    showLimitNotice('');
+    requestRender();
+    announce('Escenario cargado: ' + p.label);
+    recordTrace('ESCENARIO', p.label);
+  }
+
+  function setGradeBand(band, silent) {
+    if (!GRADE_CONFIG[band]) return;
+    state.gradeBand = band;
+    const cfg = getGradeCfg();
+    if (!cfg.allowBoxplot) state.showBoxplot = false;
+    if (!cfg.allowStation2 && state.station === 2) state.station = 1;
+    showLockNotice('');
+    requestRender();
+    if (!silent) {
+      announce('Grado activo: ' + cfg.label);
+      recordTrace('GRADO', cfg.label);
+    }
+  }
+
+  function setStation(stNum, silent) {
+    if (stNum === 2 && !getGradeCfg().allowStation2) {
+      showLockNotice('Estación 2 bloqueada en 7.º–8.º. Cambia el grado a 9.º–10.º arriba para comparar dos grupos.');
+      return;
+    }
+    state.station = stNum === 2 ? 2 : 1;
+    showLockNotice('');
+    requestRender();
+    if (!silent) {
+      announce(state.station === 2 ? 'Estación 2: comparación de dos grupos' : 'Estación 1: balanza de un grupo');
+      recordTrace('ESTACIÓN', 'Estación ' + state.station);
+    }
+  }
+
+  function applyGroupBSpread(spreadVal, silent) {
+    const s = Math.max(0, Math.min(9, Math.round(spreadVal * 2) / 2));
+    state.spreadB = s;
+    state.groupB = [clampVal(10 - s), clampVal(10 - s / 2), 10, 10, clampVal(10 + s / 2), clampVal(10 + s)];
+    dom.slSpreadB.value = String(s);
+    dom.valSpreadB.textContent = 'Separación: ' + fmtDec(s, 1);
+    requestRender();
+    if (!silent) recordTrace('ESTACIÓN_2', 'Grupo B separación ' + fmtDec(s, 1));
+  }
+
+  function switchMoment(mNum) {
+    state.moment = mNum;
+    [1, 2, 3].forEach(function(n) {
+      const tab = document.getElementById('tabMoment' + n);
+      const panel = document.getElementById('panelMoment' + n);
+      const on = n === mNum;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+  }
+
+  function submitPoePrediction() {
+    const sel = document.querySelector('input[name="poeOpt"]:checked');
+    if (!sel) {
+      setStatusBox('poeResultBox', 'review', 'Falta elegir una opción', 'Selecciona A, B o C antes de revelar las marcas.');
+      return;
+    }
+    const just = (document.getElementById('poeJustifInput').value || '').trim();
+    state.poeChoice = sel.value;
+    state.poeJustification = just;
+    state.poeUnlocked = true;
+    state.station = 1;
+    state.data = [4, 5, 6, 6, 7, 20];
+    state.activePreset = null;
+    state.selectedIdx = 5;
+    document.getElementById('poeGateNotice').style.display = 'none';
+    requestRender();
+
+    if (sel.value === 'solo_media') {
+      setStatusBox('poeResultBox', 'ok', 'Predicción registrada — acertaste',
+        'Al llevar el último dato a 20, la media subió de 6,00 a 8,00, pero la mediana permaneció exactamente en 6,00 porque los dos datos centrales siguen siendo 6 y 6.');
+    } else if (sel.value === 'ambas') {
+      setStatusBox('poeResultBox', 'info', 'Predicción registrada — contrasta en la balanza',
+        'Mira la recta: la media subió hasta 8,00, pero la mediana no se movió de 6,00. Solo la media siente el peso del dato extremo.');
+    } else {
+      setStatusBox('poeResultBox', 'info', 'Predicción registrada — contrasta en la balanza',
+        'La mediana no es el punto medio entre mínimo y máximo, sino el centro de los datos ordenados: sigue fija en 6,00 mientras la media subió a 8,00.');
+    }
+    recordTrace('POE', 'Opción ' + sel.value + (just ? ' | ' + just : ''));
+  }
+
+  function recordAttempt(id, ok, summary, diagLead, diagText, mcVal) {
+    if (state.firstResponses[id - 1] === null) state.firstResponses[id - 1] = { choice: summary, ok: ok };
+    if (ok) {
+      state.retosOk[id - 1] = true;
+      if (mcVal) state.savedMcChoices[id] = mcVal;
+      setStatusBox('fbBox' + id, 'ok', diagLead, diagText);
+      syncRetosUI();
+      recordTrace('RETO_' + id, 'Superado (' + summary + ')');
+      return;
+    }
+    state.intentos[id - 1]++;
+    if (RETOS_META[id].hints && state.hintsShown[id - 1] < 3) {
+      state.hintsShown[id - 1] = Math.min(3, state.intentos[id - 1]);
+    }
+    setStatusBox('fbBox' + id, 'review', diagLead, diagText);
+    syncRetosUI();
+    recordTrace('RETO_' + id, 'En revisión (' + summary + ')');
+  }
+
+  function checkReto(id) {
+    if (state.retosOk[id - 1]) return;
+    if (!state.poeUnlocked && (id === 1 || id === 2 || id === 4)) {
+      setStatusBox('fbBox' + id, 'info', 'Primero registra tu predicción',
+        'Vuelve al Paso 1 (Predice) para revelar las marcas sobre la recta antes de comprobar tu construcción.');
+      return;
+    }
+    if ((id === 1 || id === 2) && state.station !== 1) {
+      setStatusBox('fbBox' + id, 'info', 'Este reto se resuelve en Estación 1',
+        'Ahora estás viendo la Estación 2. Pulsa «Estación 1 · Balanza» para construir y comprobar tu conjunto.');
+      return;
+    }
+
+    const s1 = computeStats(state.data);
+    if (id === 1) {
+      const diff = s1.median - s1.mean;
+      const summary = 'n=' + s1.n + ', x̄=' + fmtDec(s1.mean, 2) + ', Me=' + fmtDec(s1.median, 2);
+      if (s1.n !== 6) {
+        recordAttempt(1, false, summary, 'Revisa la cantidad de datos',
+          'Ahora tienes ' + s1.n + ' datos y el reto pide exactamente 6. Usa «Agregar dato» o «Quitar dato» y vuelve a comprobar.');
+        return;
+      }
+      if (diff >= 2.5 - 1e-6) {
+        recordAttempt(1, true, summary, 'Relación lograda',
+          'Tu media (' + fmtDec(s1.mean, 2) + ') quedó ' + fmtDec(diff, 2) + ' unidades por debajo de tu mediana (' + fmtDec(s1.median, 2) + '). Los valores extremos bajos jalaron el promedio sin arrastrar el centro.');
+      } else {
+        recordAttempt(1, false, summary, 'La media aún no cae lo suficiente',
+          'Observo Media = ' + fmtDec(s1.mean, 2) + ' y Mediana = ' + fmtDec(s1.median, 2) + '. Para que la media sea al menos 2,50 menor que la mediana, mantén 4 fichas altas y lleva 1 o 2 al extremo izquierdo.');
+      }
+    } else if (id === 2) {
+      const summary = 'n=' + s1.n + ', máx=' + fmtNice(s1.max) + ', Me=' + fmtDec(s1.median, 2);
+      if (s1.n !== 7) {
+        recordAttempt(2, false, summary, 'Cantidad de datos distinta de 7',
+          'Tienes ' + s1.n + ' datos. Agrega o quita fichas hasta tener exactamente 7 para que la mediana sea el 4.º dato ordenado.');
+        return;
+      }
+      if (s1.max < 20 - 1e-6) {
+        recordAttempt(2, false, summary, 'Falta el valor extremo en 20',
+          'El valor máximo actual es ' + fmtNice(s1.max) + '. Arrastra al menos una ficha hasta 20 y comprueba si la mediana resiste.');
+        return;
+      }
+      if (s1.median <= 5.0 + 1e-6) {
+        recordAttempt(2, true, summary, 'Resistencia comprobada',
+          'Con 7 datos y un máximo en 20, tu mediana es ' + fmtDec(s1.median, 2) + '. Porque los 4 datos más pequeños están en 5 o menos, el valor extremo no puede moverla.');
+      } else {
+        recordAttempt(2, false, summary, 'La mediana superó 5,00',
+          'Tu mediana actual es ' + fmtDec(s1.median, 2) + '. Recuerda que en 7 datos ordenados manda el 4.º dato: baja fichas hasta que al menos cuatro queden en 5 o menos.');
+      }
+    } else if (id === 3) {
+      const sel = document.querySelector('input[name="r3Opt"]:checked');
+      if (!sel) { setStatusBox('fbBox3', 'review', 'Elige una opción', 'Selecciona A, B, C o D antes de comprobar.'); return; }
+      const fb = RETOS_META[3].optionsFb[sel.value];
+      recordAttempt(3, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
+    } else if (id === 4) {
+      const arr = (state.gradeBand === '9-10' && state.station === 2) ? state.groupB : state.data;
+      const st = computeStats(arr);
+      const is910 = state.gradeBand === '9-10';
+      const meanOk = Math.abs(st.mean - 10.0) <= 0.15;
+      const dispOk = is910 ? (st.sd >= 4.0 - 1e-6) : (st.range >= 12.0 - 1e-6);
+      const summary = 'n=' + st.n + ', x̄=' + fmtDec(st.mean, 2) + (is910 ? ', σ=' + fmtDec(st.sd, 2) : ', R=' + fmtDec(st.range, 1));
+      if (st.n !== 6) {
+        recordAttempt(4, false, summary, 'Deben ser 6 datos',
+          'El conjunto activo tiene ' + st.n + ' datos. Ajusta a 6 datos (o usa el Grupo B en Estación 2).');
+        return;
+      }
+      if (!meanOk) {
+        recordAttempt(4, false, summary, 'El promedio se movió de 10,00',
+          'La media actual es ' + fmtDec(st.mean, 2) + '. Para mantenerla en 10,00, compensa cada ficha que alejas a la derecha con otra a la misma distancia hacia la izquierda.');
+        return;
+      }
+      if (!dispOk) {
+        recordAttempt(4, false, summary, 'Falta mayor dispersión',
+          is910
+            ? 'Tienes Media = 10,00, pero σ = ' + fmtDec(st.sd, 2) + ' (se pide ≥ 4,00). Separa más los datos hacia los extremos.'
+            : 'Tienes Media = 10,00, pero Rango = ' + fmtDec(st.range, 1) + ' (se pide ≥ 12,0). Aleja simétricamente los extremos.');
+        return;
+      }
+      recordAttempt(4, true, summary, 'Dispersión comprobada',
+        'Lograste Media = ' + fmtDec(st.mean, 2) + (is910 ? ' con σ = ' + fmtDec(st.sd, 2) : ' con Rango = ' + fmtDec(st.range, 1)) + '. Dos conjuntos con el mismo promedio pueden distribuirse de formas completamente distintas.');
+    } else if (id === 5) {
+      const sel = document.querySelector('input[name="r5Opt"]:checked');
+      if (!sel) { setStatusBox('fbBox5', 'review', 'Elige una opción', 'Selecciona A, B, C o D antes de comprobar.'); return; }
+      const fb = RETOS_META[5].optionsFb[sel.value];
+      recordAttempt(5, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
+    }
+  }
+
+  // ===================== CÓDIGO DE COMPLECIÓN (ANEXO D + FECHA LOCAL D.4) =====================
+  function codeVal(ch) { return CODE_A36.indexOf(ch); }
+  function codeB36(n, w) {
+    let s = '';
+    do { s = CODE_A36[n % 36] + s; n = Math.floor(n / 36); } while (n > 0);
+    while (s.length < w) s = '0' + s;
+    return s;
+  }
+  function codeChecksum(s) {
+    let sum = 0;
+    for (let i = 0; i < s.length; i++) sum += codeVal(s[i]) * (i + 1);
+    return CODE_A36[sum % 36] + CODE_A36[sum % 35];
+  }
+  function codeNormalizeInitials(raw) {
+    return String(raw).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u00D1/g, 'N').replace(/[^A-Z]/g, '').slice(0, 3);
+  }
+  function generateCompletionCode(initials) {
+    const ini = codeNormalizeInitials(initials);
+    if (!ini) return { ok: false, err: 'Escribe entre 1 y 3 letras.' };
+    let retosMask = 0, missionsMask = 0;
+    for (let i = 0; i < 5; i++) if (state.retosOk[i]) retosMask |= (1 << i);
+    for (let m = 0; m < 3; m++) if (state.missionsDone[m]) missionsMask |= (1 << m);
+    const value = (missionsMask << 5) | retosMask;
+    const now = new Date();
+    const localMidnightUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.max(0, Math.min(9999, Math.round((localMidnightUtc - CODE_EPOCH) / 86400000)));
+    const pay = codeB36((RESOURCE_ID * 256 + value) * 10000 + days, 5);
+    return {
+      ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay),
+      retosCount: state.retosOk.filter(Boolean).length,
+      missionsCount: state.missionsDone.filter(Boolean).length
+    };
+  }
+  function verifyCompletionCode(rawCode) {
+    const m = String(rawCode).toUpperCase().trim().match(/^([A-Z]{1,3})-([0-9A-Z]{5})-([0-9A-Z]{2})$/);
+    if (!m) return { ok: false, err: 'Formato no reconocido. Ejemplo válido: ABC-00000-XX.' };
+    if (codeChecksum(m[1] + m[2]) !== m[3]) return { ok: false, err: 'El código no supera la verificación: fue copiado mal o alterado.' };
+    let num = 0;
+    for (let i = 0; i < m[2].length; i++) num = num * 36 + codeVal(m[2][i]);
+    const head = Math.floor(num / 10000), days = num % 10000;
+    const recurso = Math.floor(head / 256), value = head % 256;
+    if (recurso !== RESOURCE_ID) {
+      return { ok: false, err: 'Es un código válido, pero pertenece a otro laboratorio de Didaxis Lab. Este verificador es solo para ' + RESOURCE_NAME + '.' };
+    }
+    const retos = [], misiones = [];
+    for (let i = 0; i < 5; i++) if (value & (1 << i)) retos.push('R' + (i + 1));
+    for (let j = 0; j < 3; j++) if ((value >> 5) & (1 << j)) misiones.push('M' + (j + 1));
+    const dt = new Date(CODE_EPOCH + days * 86400000);
+    const dateStr = pad2(dt.getUTCDate()) + '/' + pad2(dt.getUTCMonth() + 1) + '/' + dt.getUTCFullYear();
+    return { ok: true, ini: m[1], dateStr: dateStr, retos: retos, misiones: misiones };
+  }
+
+  // ===================== EXPORTACIONES, PANEL DOCENTE Y MÓVIL =====================
+  function exportDataCsv() {
+    if (!state.poeUnlocked && state.station === 1) return;
+    const arr = state.station === 2 ? state.groupB : state.data;
+    const s = computeStats(arr);
+    const rows = ['grupo,dato,valor,desviacion_media,desviacion_cuadrada'];
+    const grp = state.station === 2 ? 'Grupo_B' : 'Estacion_1';
+    arr.forEach(function(v, i) {
+      const d = v - s.mean;
+      rows.push([grp, i + 1, v.toFixed(2), d.toFixed(4), (d * d).toFixed(4)].join(','));
+    });
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'el-peso-de-los-datos-' + localDateStamp(new Date()) + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    recordTrace('CSV', 'Exportación CSV (' + grp + ')');
+  }
+
+  function buildFullTraceText() {
+    const cfg = getGradeCfg();
+    const s = computeStats(state.data);
+    const lines = [
+      '======================================================================',
+      'DIDAXIS LAB — TRAZA DE TRABAJO',
+      'Recurso: ' + RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') · Banquez Buendía, H. E. · CC BY 4.0',
+      'Exportada (hora local): ' + localDateTimeStr(new Date()),
+      'Estudiante / Alias: ' + (state.studentAlias.trim() || 'No declarado'),
+      'Grado activo: ' + cfg.label,
+      '======================================================================',
+      '',
+      '1. PREDICCIÓN INICIAL (POE):',
+      '   - Opción: ' + (state.poeChoice || 'Pendiente'),
+      '   - Razón escrita: ' + (state.poeJustification || 'Sin justificación escrita'),
+      '',
+      '2. ESTADO ACTUAL DE LOS DATOS (ESTACIÓN 1):',
+      '   - Datos: [' + state.data.map(fmtNice).join('; ') + ']',
+      '   - Media: ' + fmtDec(s.mean, 2) + ' | Mediana: ' + fmtDec(s.median, 2) + ' | Rango: ' + fmtDec(s.range, 1) +
+        (cfg.allowDispersionKpi ? (' | σ: ' + fmtDec(s.sd, 2) + ' | RIC: ' + fmtDec(s.iqr, 2)) : ''),
+      '   - Misiones logradas: ' + state.missionsDone.filter(Boolean).length + ' de 3',
+      '',
+      '3. DESEMPEÑO EN LOS 5 RETOS:'
+    ];
+    for (let i = 1; i <= 5; i++) {
+      const f = state.firstResponses[i - 1];
+      lines.push('   - Reto ' + i + ' (' + RETOS_META[i].concepto + '): ' +
+        (state.retosOk[i - 1] ? 'Superado' : 'Pendiente') +
+        ' · Revisiones: ' + state.intentos[i - 1] +
+        (f ? ' | 1.ª respuesta: ' + f.choice + ' (' + (f.ok ? 'Acierto' : 'En revisión') + ')' : ''));
+    }
+    lines.push('', '4. CONCLUSIÓN ESCRITA:', '   ' + (state.closingArgument || 'Pendiente.'), '', '5. CRONOLOGÍA DE LA SESIÓN:');
+    state.traceEvents.forEach(function(ev, idx) {
+      lines.push('   [' + (idx + 1) + '] ' + ev.time + ' | ' + ev.category + ' -> ' + ev.description);
+    });
+    return lines.join('\n');
+  }
+
+  let lastFocusEl = null;
+  const TEACHER_TABS = ['res', 'err', 'fic', 'ver'];
+
+  function renderErrStats() {
+    const box = document.getElementById('errStatsBox');
+    if (!box) return;
+    let html = '<p class="teacher-note"><strong>' + state.retosOk.filter(Boolean).length +
+      ' de 5</strong> retos superados · <strong>' + state.missionsDone.filter(Boolean).length +
+      ' de 3</strong> misiones logradas · grado activo: <strong>' + escapeHtml(getGradeCfg().label) + '</strong>.</p>';
+    for (let i = 1; i <= 5; i++) {
+      const first = state.firstResponses[i - 1];
+      const rev = state.intentos[i - 1] || 0;
+      let tag = '<span class="err-tag na">Sin responder</span>', extra = '';
+      if (first && first.ok && rev === 0) tag = '<span class="err-tag ok">Acierto a la primera</span>';
+      else if (first) {
+        tag = '<span class="err-tag no">' + rev + (rev === 1 ? ' revisión' : ' revisiones') + '</span>';
+        extra = '<br><span class="teacher-note">1.ª respuesta: ' + escapeHtml(first.choice) + '</span>';
+      }
+      html += '<div class="err-row"><span class="err-k">Reto ' + i + '</span><span class="err-v">' +
+        tag + '<br>' + escapeHtml(RETOS_META[i].concepto) + extra + '</span></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function openTeacher() {
+    const ov = document.getElementById('teacherOverlay');
+    if (!ov || !ov.hidden) return;
+    lastFocusEl = document.activeElement;
+    ov.hidden = false;
+    renderErrStats();
+    document.getElementById('ttab-res').focus();
+  }
+  function closeTeacher() {
+    const ov = document.getElementById('teacherOverlay');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+  }
+  function selectTeacherTab(tabId) {
+    TEACHER_TABS.forEach(function(t) {
+      const tab = document.getElementById('ttab-' + t), panel = document.getElementById('tpanel-' + t);
+      const on = t === tabId;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    if (tabId === 'err') renderErrStats();
+  }
+  function printSheet(kind) {
+    if (['taller', 'ticket', 'rubrica'].indexOf(kind) < 0) return;
+    closeTeacher();
+    document.body.classList.add('printing', 'print-' + kind);
+    const cleanup = function() { document.body.classList.remove('printing', 'print-taller', 'print-ticket', 'print-rubrica'); };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.setTimeout(function() { window.print(); window.setTimeout(cleanup, 1500); }, 40);
+  }
+  function openTraceModal() {
+    const ov = document.getElementById('modalTrace');
+    if (!ov) return;
+    lastFocusEl = document.activeElement;
+    document.getElementById('tracePreviewPre').textContent = buildFullTraceText();
+    ov.hidden = false;
+    document.getElementById('studentAliasInput').focus();
+  }
+  function closeTraceModal() {
+    const ov = document.getElementById('modalTrace');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+  }
+
+  function setMobileTab(view) {
+    const isRetos = view === 'retos';
+    document.body.classList.toggle('mtab-retos', isRetos);
+    document.body.classList.toggle('mtab-sim', !isRetos);
+    if (isRetos) document.body.classList.remove('board-mode');
+    document.querySelectorAll('[data-action="mobile-tab"]').forEach(function(b) {
+      const act = b.getAttribute('data-view') === view;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+  }
+
+  let resetTimer = null;
+  function setResetArmed(armed) {
+    document.querySelectorAll('[data-action="reset-progress"]').forEach(function(b) {
+      const lbl = b.querySelector('.reset-label');
+      if (lbl) lbl.textContent = armed ? 'Pulsa otra vez para borrar todo el progreso' : 'Reiniciar mi progreso';
+      b.classList.toggle('armed', armed);
+    });
+  }
+  function requestResetProgress() {
+    if (resetTimer) {
+      window.clearTimeout(resetTimer); resetTimer = null;
+      try { window.localStorage.removeItem(PROGRESS_KEY); } catch (_) {}
+      window.location.reload();
+      return;
+    }
+    setResetArmed(true);
+    announce('Pulsa otra vez en los próximos 6 segundos para confirmar el borrado del progreso.');
+    resetTimer = window.setTimeout(function() { resetTimer = null; setResetArmed(false); }, 6000);
+  }
+
+  // ===================== INTERACCIÓN DIRECTA Y DELEGACIÓN ÚNICA =====================
+  let dragIdx = -1, dragMoved = false;
+  function clientToSvgX(clientX) {
+    const rect = dom.svg.getBoundingClientRect();
+    return ((clientX - rect.left) / (rect.width || 1)) * SVG_W;
+  }
+
+  dom.svg.addEventListener('pointerdown', function(ev) {
+    const chip = ev.target.closest ? ev.target.closest('.chip-group') : null;
+    if (!chip) return;
+    const idx = parseInt(chip.getAttribute('data-chip-idx'), 10);
+    if (isNaN(idx) || idx >= state.data.length) return;
+    pushHistory();
+    dragIdx = idx; dragMoved = false; state.selectedIdx = idx;
+    chip.focus();
+    dom.svg.setPointerCapture(ev.pointerId);
+    requestRender();
+    ev.preventDefault();
+  });
+
+  dom.svg.addEventListener('pointermove', function(ev) {
+    if (dragIdx < 0) return;
+    dragMoved = true;
+    setChipValue(dragIdx, Math.round(xToVal(clientToSvgX(ev.clientX)) * 2) / 2, false);
+  });
+
+  function finishDrag(ev) {
+    if (dragIdx < 0) return;
+    const idx = dragIdx; dragIdx = -1;
+    if (ev && ev.pointerId !== undefined) { try { dom.svg.releasePointerCapture(ev.pointerId); } catch (_) {} }
+    if (dragMoved) {
+      const val = state.data[idx];
+      announce('Dato ' + (idx + 1) + ' soltado en ' + fmtNice(val));
+      recordTrace('ARRASTRE', 'Dato ' + (idx + 1) + ' → ' + fmtNice(val));
+    }
+  }
+  dom.svg.addEventListener('pointerup', finishDrag);
+  dom.svg.addEventListener('pointercancel', finishDrag);
+
+  dom.chipsLayer.addEventListener('focusin', function(ev) {
+    const chip = ev.target.closest ? ev.target.closest('.chip-group') : null;
+    if (!chip) return;
+    const idx = parseInt(chip.getAttribute('data-chip-idx'), 10);
+    if (!isNaN(idx) && idx < state.data.length) { state.selectedIdx = idx; requestRender(); }
+  });
+
+  dom.chipsLayer.addEventListener('keydown', function(ev) {
+    const chip = ev.target.closest ? ev.target.closest('.chip-group') : null;
+    if (!chip) return;
+    const idx = parseInt(chip.getAttribute('data-chip-idx'), 10);
+    const step = ev.shiftKey ? 0.1 : 0.5;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { ev.preventDefault(); pushHistory(); setChipValue(idx, state.data[idx] + step, true); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { ev.preventDefault(); pushHistory(); setChipValue(idx, state.data[idx] - step, true); }
+    else if (ev.key === 'Home') { ev.preventDefault(); pushHistory(); setChipValue(idx, MIN_VAL, true); }
+    else if (ev.key === 'End') { ev.preventDefault(); pushHistory(); setChipValue(idx, MAX_VAL, true); }
+  });
+
+  dom.slSpreadB.addEventListener('input', function() { applyGroupBSpread(parseFloat(this.value), true); });
+  dom.slSpreadB.addEventListener('change', function() { recordTrace('ESTACIÓN_2', 'Grupo B separación ' + fmtDec(state.spreadB, 1)); });
+
+  document.getElementById('studentAliasInput').addEventListener('input', function() {
+    state.studentAlias = this.value;
+    document.getElementById('tracePreviewPre').textContent = buildFullTraceText();
+    saveSession();
+  });
+
+  document.getElementById('teacherOverlay').addEventListener('click', function(ev) { if (ev.target === this) closeTeacher(); });
+  document.getElementById('modalTrace').addEventListener('click', function(ev) { if (ev.target === this) closeTraceModal(); });
+
+  // Navegación por flechas en tablists ARIA (guion y panel docente)
+  document.addEventListener('keydown', function(ev) {
+    if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+      ev.preventDefault();
+      const ov = document.getElementById('teacherOverlay');
+      if (ov && ov.hidden) openTeacher(); else closeTeacher();
+      return;
+    }
+    if (ev.key === 'Escape') { closeTeacher(); closeTraceModal(); return; }
+
+    const tab = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('role') === 'tab'
+      ? document.activeElement : null;
+    if (tab && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
+      const list = tab.closest('[role="tablist"]');
+      if (!list) return;
+      const tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      const cur = tabs.indexOf(tab);
+      if (cur < 0) return;
+      ev.preventDefault();
+      const next = tabs[(cur + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus();
+      next.click();
+    }
+  });
+
+  document.addEventListener('click', function(ev) {
+    const el = ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+
+    if (act === 'preset') applyPreset(el.getAttribute('data-preset'));
+    else if (act === 'reset-data') applyPreset('simetrico');
+    else if (act === 'undo') {
+      if (!state.history.length) return;
+      state.data = state.history.pop(); state.activePreset = null; showLimitNotice('');
+      requestRender(); announce('Último cambio deshecho'); recordTrace('ACCIÓN', 'Deshacer');
+    } else if (act === 'add-chip') {
+      if (state.data.length >= MAX_CHIPS) return;
+      pushHistory();
+      const nextVal = clampVal(Math.round(computeStats(state.data).mean * 2) / 2);
+      state.data.push(nextVal); state.selectedIdx = state.data.length - 1; state.activePreset = null; showLimitNotice('');
+      requestRender(); announce('Dato agregado en ' + fmtNice(nextVal)); recordTrace('DATO', 'Agregar dato (' + fmtNice(nextVal) + ')');
+    } else if (act === 'remove-chip') {
+      if (state.data.length <= MIN_CHIPS) return;
+      pushHistory();
+      const rem = state.data.splice(state.selectedIdx, 1)[0];
+      state.selectedIdx = Math.max(0, state.selectedIdx - 1); state.activePreset = null; showLimitNotice('');
+      requestRender(); announce('Dato ' + fmtNice(rem) + ' eliminado'); recordTrace('DATO', 'Quitar dato (' + fmtNice(rem) + ')');
+    } else if (act === 'step-chip') {
+      const delta = parseFloat(el.getAttribute('data-delta'));
+      if (isFinite(delta)) { pushHistory(); setChipValue(state.selectedIdx, state.data[state.selectedIdx] + delta, true); }
+    } else if (act === 'toggle-hc') {
+      state.highContrast = !state.highContrast;
+      document.body.classList.toggle('high-contrast', state.highContrast);
+      el.classList.toggle('active-toggle', state.highContrast);
+      el.setAttribute('aria-pressed', state.highContrast ? 'true' : 'false');
+      el.setAttribute('aria-label', state.highContrast ? 'Desactivar alto contraste' : 'Activar alto contraste');
+    } else if (act === 'toggle-fs') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+      else document.exitFullscreen().catch(function(){});
+    } else if (act === 'set-grade') setGradeBand(el.getAttribute('data-grade'), false);
+    else if (act === 'set-station') setStation(parseInt(el.getAttribute('data-station'), 10), false);
+    else if (act === 'toggle-devs') {
+      if (!state.poeUnlocked) return;
+      state.showDeviations = !state.showDeviations;
+      requestRender(); recordTrace('CAPA', 'Desviaciones ' + (state.showDeviations ? 'activadas' : 'ocultas'));
+    } else if (act === 'toggle-box') {
+      if (!getGradeCfg().allowBoxplot) {
+        showLockNotice('El diagrama de caja está bloqueado en 7.º–8.º. Cambia el grado a 9.º–10.º arriba para explorarlo.');
+        return;
+      }
+      if (!state.poeUnlocked) {
+        showLockNotice('Registra primero tu predicción en Paso 1 para activar el diagrama de caja.');
+        return;
+      }
+      state.showBoxplot = !state.showBoxplot;
+      requestRender(); recordTrace('CAPA', 'Diagrama de caja ' + (state.showBoxplot ? 'activado' : 'oculto'));
+    } else if (act === 'st2-preset') {
+      const key = el.getAttribute('data-st2');
+      if (key === 'concentrado') applyGroupBSpread(0, false);
+      else if (key === 'igualA') applyGroupBSpread(2, false);
+      else if (key === 'extremos') {
+        state.groupB = [1, 1, 2, 18, 19, 19];
+        dom.valSpreadB.textContent = 'Polos opuestos (Media = 10,00)';
+        requestRender(); recordTrace('ESTACIÓN_2', 'Grupo B polos opuestos');
+      }
+    } else if (act === 'select-row') {
+      const idx = parseInt(el.getAttribute('data-row-idx'), 10);
+      if (!isNaN(idx) && idx >= 0 && idx < state.data.length) {
+        state.selectedIdx = idx; requestRender();
+        if (chipNodes[idx]) chipNodes[idx].g.focus();
+      }
+    } else if (act === 'export-csv') exportDataCsv();
+    else if (act === 'switch-moment') switchMoment(parseInt(el.getAttribute('data-moment'), 10));
+    else if (act === 'submit-poe') submitPoePrediction();
+    else if (act === 'check-reto') checkReto(parseInt(el.getAttribute('data-reto'), 10));
+    else if (act === 'show-hint') {
+      const id = parseInt(el.getAttribute('data-reto'), 10);
+      if (state.hintsShown[id - 1] < 3) {
+        state.hintsShown[id - 1]++; renderHintsBox(id);
+        recordTrace('PISTA', 'Pista ' + state.hintsShown[id - 1] + ' solicitada en Reto ' + id);
+      }
+    } else if (act === 'save-conclusion') {
+      const txt = (document.getElementById('closingArgInput').value || '').trim();
+      if (!txt) { setStatusBox('argSavedBox', 'review', 'Falta tu conclusión', 'Escribe al menos una frase antes de guardarla.'); return; }
+      state.closingArgument = txt;
+      setStatusBox('argSavedBox', 'ok', 'Conclusión guardada', 'Quedará incluida cuando exportes tu traza.');
+      recordTrace('CONCLUSIÓN', txt);
+    } else if (act === 'mobile-tab') setMobileTab(el.getAttribute('data-view'));
+    else if (act === 'reset-progress') requestResetProgress();
+    else if (act === 'teacher-open') openTeacher();
+    else if (act === 'teacher-close') closeTeacher();
+    else if (act === 'teacher-tab') selectTeacherTab(el.getAttribute('data-tab'));
+    else if (act === 'print-sheet') printSheet(el.getAttribute('data-sheet'));
+    else if (act === 'toggle-projection') {
+      const on = document.body.classList.toggle('projection-mode');
+      el.classList.toggle('active-toggle', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    } else if (act === 'toggle-board') {
+      const on = document.body.classList.toggle('board-mode');
+      el.classList.toggle('active-toggle', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.getElementById('boardModeText').textContent = on ? 'Mostrar guion' : 'Enfocar';
+    } else if (act === 'trace-open') openTraceModal();
+    else if (act === 'trace-close') closeTraceModal();
+    else if (act === 'trace-copy') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildFullTraceText()).then(function() {
+          el.textContent = 'Copiado'; window.setTimeout(function() { el.textContent = 'Copiar texto'; }, 1600);
+        });
+      }
+    } else if (act === 'trace-download') {
+      const blob = new Blob([buildFullTraceText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'traza-el-peso-de-los-datos-' + localDateStamp(new Date()) + '.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else if (act === 'gen-code') {
+      const inp = document.getElementById('codeInitials'), out = document.getElementById('codeOut');
+      const r = generateCompletionCode(inp ? inp.value : '');
+      if (!r.ok) { out.innerHTML = '<span style="color:var(--warn-red);font-weight:700;">' + escapeHtml(r.err) + '</span>'; return; }
+      out.innerHTML = '<span class="code-value">' + r.code + '</span>' +
+        '<span class="teacher-note" style="display:block;margin-top:4px;">Certifica ' + r.retosCount +
+        ' de 5 retos y ' + r.missionsCount + ' de 3 misiones en la fecha local de hoy.</span>';
+      recordTrace('CÓDIGO', r.code + ' (' + r.retosCount + '/5 retos, ' + r.missionsCount + '/3 misiones)');
+    } else if (act === 'verify-code') {
+      const inp = document.getElementById('verifyCodeInput'), out = document.getElementById('verifyOut');
+      const r = verifyCompletionCode(inp ? inp.value : '');
+      if (!r.ok) { out.innerHTML = '<span style="color:var(--warn-red);font-weight:700;">' + escapeHtml(r.err) + '</span>'; return; }
+      out.innerHTML = '<span style="color:var(--ok-green);font-weight:800;">Código válido</span><br>' +
+        'Iniciales: <strong>' + escapeHtml(r.ini) + '</strong> · Fecha certificada: <strong>' + escapeHtml(r.dateStr) + '</strong><br>' +
+        'Retos: <strong>' + r.retos.length + ' de 5</strong>' + (r.retos.length ? ' (' + r.retos.join(', ') + ')' : '') +
+        ' · Misiones: <strong>' + r.misiones.length + ' de 3</strong>' + (r.misiones.length ? ' (' + r.misiones.join(', ') + ')' : '');
+    }
+  });
+
+  const fsBtn = document.getElementById('btnFullscreen');
+  if (fsBtn && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    fsBtn.style.display = 'inline-flex';
+    document.addEventListener('fullscreenchange', function() {
+      const inFs = !!document.fullscreenElement;
+      fsBtn.setAttribute('aria-label', inFs ? 'Salir de pantalla completa' : 'Entrar en pantalla completa');
+      fsBtn.classList.toggle('active-toggle', inFs);
+    });
+  }
+
+  // ===================== CARGA SEGURA Y ARRANQUE ORDENADO =====================
+  function loadSession() {
+    let restored = false;
+    try {
+      const raw = window.localStorage.getItem(PROGRESS_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          restored = true;
+          if (Array.isArray(d.data) && d.data.length >= MIN_CHIPS && d.data.length <= MAX_CHIPS) state.data = d.data.map(clampVal);
+          state.activePreset = d.activePreset || null;
+          if (typeof d.selectedIdx === 'number') state.selectedIdx = Math.max(0, Math.min(state.data.length - 1, d.selectedIdx));
+          if (d.gradeBand === '7-8' || d.gradeBand === '9-10') state.gradeBand = d.gradeBand;
+          if (d.station === 1 || d.station === 2) state.station = d.station;
+          state.showDeviations = !!d.showDeviations;
+          state.showBoxplot = !!d.showBoxplot;
+          if (Array.isArray(d.groupB) && d.groupB.length === 6) state.groupB = d.groupB.map(clampVal);
+          if (typeof d.spreadB === 'number' && isFinite(d.spreadB)) state.spreadB = d.spreadB;
+          state.poeUnlocked = !!d.poeUnlocked;
+          state.poeChoice = d.poeChoice || null;
+          state.poeJustification = d.poeJustification || '';
+          state.closingArgument = d.closingArgument || '';
+          state.studentAlias = d.studentAlias || '';
+          if (Array.isArray(d.missionsDone) && d.missionsDone.length === 3) state.missionsDone = d.missionsDone.map(Boolean);
+          if (Array.isArray(d.retosOk) && d.retosOk.length === 5) state.retosOk = d.retosOk.map(Boolean);
+          if (Array.isArray(d.intentos) && d.intentos.length === 5) state.intentos = d.intentos.map(Number);
+          if (Array.isArray(d.hintsShown) && d.hintsShown.length === 5) state.hintsShown = d.hintsShown.map(Number);
+          if (Array.isArray(d.firstResponses) && d.firstResponses.length === 5) state.firstResponses = d.firstResponses;
+          if (d.savedMcChoices && typeof d.savedMcChoices === 'object') state.savedMcChoices = d.savedMcChoices;
+          if (Array.isArray(d.traceEvents)) state.traceEvents = d.traceEvents;
+        }
+      }
+    } catch (_) {
+      restored = false;
+    } finally {
+      progressReady = true;
+      if (!restored) recordTrace('APERTURA', RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') iniciado.');
+    }
+
+    const cfg = getGradeCfg();
+    if (!cfg.allowBoxplot) state.showBoxplot = false;
+    if (!cfg.allowStation2) state.station = 1;
+    dom.slSpreadB.value = String(state.spreadB);
+    dom.valSpreadB.textContent = 'Separación: ' + fmtDec(state.spreadB, 1);
+
+    if (state.poeChoice) {
+      const r = document.querySelector('input[name="poeOpt"][value="' + state.poeChoice + '"]');
+      if (r) r.checked = true;
+    }
+    if (state.poeJustification) document.getElementById('poeJustifInput').value = state.poeJustification;
+    if (state.poeUnlocked) {
+      document.getElementById('poeGateNotice').style.display = 'none';
+      setStatusBox('poeResultBox', 'ok', 'Predicción registrada', 'Tu predicción quedó guardada y las marcas de Media y Mediana están activas.');
+    }
+    if (state.closingArgument) document.getElementById('closingArgInput').value = state.closingArgument;
+    if (state.studentAlias) document.getElementById('studentAliasInput').value = state.studentAlias;
+
+    for (let i = 1; i <= 5; i++) {
+      if (state.retosOk[i - 1]) setStatusBox('fbBox' + i, 'ok', 'Reto superado', 'Progreso recuperado de tu sesión anterior.');
+    }
+    updateTraceBadge();
+    setMobileTab(state.poeUnlocked ? 'sim' : 'retos');
+  }
+
+  buildGridOnce();
+  buildCompareGridOnce();
+  buildChipPoolOnce();
+  loadSession();
+  renderAll();
+})();
+</script>
+</body>
+</html>

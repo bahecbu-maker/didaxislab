@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+  <meta name="description" content="Laboratorio interactivo de primaria para armar cuadrados con baldosas, descubrir cuántas piezas suman cada borde, encontrar el lado a partir de un montón y apilar cubos. Didaxis Lab.">
+  <meta name="author" content="Héctor Enrique Banquez Buendía">
+  <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
+  <meta name="citation_title" content="Laboratorio Interactivo: Fábrica de Cuadrados (v1.1)">
+  <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
+  <meta name="citation_publication_date" content="2026/12">
+  <title>Fábrica de Cuadrados — Didaxis Lab</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* PALETA CANÓNICA DIDAXIS LAB (ANEXO A, MARCO DE CALIDAD v2.1) */
+    :root {
+      --ink-blue: #1B2A5A;        /* 13,77:1 blanco · 12,24:1 panel teñido */
+      --brand-cyan: #0BC0D8;      /* Relleno/acento. Texto encima SIEMPRE #1B2A5A */
+      --cyan-tint: #E6F7FA;       /* Fondo suave de selección */
+      --cyan-access: #0E7888;     /* 5,17:1 blanco · 4,60:1 panel teñido */
+      --brand-amber: #F59E0B;     /* Solo relleno/acento. NUNCA texto */
+      --amber-access: #A84D08;    /* 5,63:1 blanco · 5,00:1 panel teñido */
+      --ok-green: #047857;        /* 5,48:1 blanco · 4,87:1 panel teñido */
+      --ok-bg: #ECFDF5;
+      --warn-red: #B91C1C;        /* 6,47:1 blanco · 5,75:1 panel teñido */
+      --warn-bg: #FEF2F2;
+      --text-sec: #5A6275;        /* 6,11:1 blanco · 5,43:1 panel teñido */
+      --surface-bg: #F4F6FA;      /* Fondo de aplicación */
+      --surface-card: #FFFFFF;    /* Tarjetas */
+      --surface-muted: #EEF2F6;   /* Panel teñido de referencia */
+      --border-soft: #C9CFDC;     /* Bordes de tarjeta */
+      --border-ctrl: #7A879B;     /* Bordes perceptibles en proyector */
+
+      /* Colores de los 3 lienzos SVG (alcanzados por modo alto contraste) */
+      --stage-bg: #FFFFFF;
+      --tile-empty: #F4F6FA;
+      --tile-empty-stroke: #C9CFDC;
+      --tile-cyan: #7FE3F0;
+      --tile-amber: #FCD37A;
+      --tile-newest-fill: #F59E0B;
+      --tile-newest-alt: #0BC0D8;
+      --tile-stroke: #1B2A5A;
+      --frame-stroke: #1B2A5A;
+      --handle-fill: #F59E0B;
+      --handle-stroke: #1B2A5A;
+
+      --cube-c-top: #7FE3F0;
+      --cube-c-left: #0BC0D8;
+      --cube-c-right: #0E7888;
+      --cube-a-top: #FDE68A;
+      --cube-a-left: #F59E0B;
+      --cube-a-right: #A84D08;
+      --cube-edge: #1B2A5A;
+
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+      --fs-body: 16px;
+      --fs-label: 14px;
+      --fs-small: 12px;
+      --fs-kpi: 24px;
+      --fs-h1: 19px;
+      --fs-h2: 16px;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+    }
+
+    /* MODO PROYECCIÓN */
+    body.projection-mode {
+      --fs-body: 18px;
+      --fs-label: 16px;
+      --fs-small: 14px;
+      --fs-kpi: 28px;
+      --fs-h1: 22px;
+      --fs-h2: 19px;
+    }
+
+    /* MODO ALTO CONTRASTE (INTERFAZ + TODOS LOS LIENZOS SVG) */
+    body.high-contrast {
+      --ink-blue: #FFFFFF;
+      --brand-cyan: #FFFF00;
+      --cyan-tint: #262600;
+      --cyan-access: #00FFFF;
+      --brand-amber: #FFA500;
+      --amber-access: #FFA500;
+      --ok-green: #00FF7F;
+      --ok-bg: #002B15;
+      --warn-red: #FF6B6B;
+      --warn-bg: #330000;
+      --text-sec: #E2E8F0;
+      --surface-bg: #000000;
+      --surface-card: #080808;
+      --surface-muted: #161616;
+      --border-soft: #94A3B8;
+      --border-ctrl: #FFFF00;
+
+      --stage-bg: #000000;
+      --tile-empty: #111111;
+      --tile-empty-stroke: #4B5563;
+      --tile-cyan: #007A87;
+      --tile-amber: #9A5B00;
+      --tile-newest-fill: #FFA500;
+      --tile-newest-alt: #00FFFF;
+      --tile-stroke: #FFFFFF;
+      --frame-stroke: #FFFF00;
+      --handle-fill: #FFFF00;
+      --handle-stroke: #000000;
+
+      --cube-c-top: #00FFFF;
+      --cube-c-left: #00B8D4;
+      --cube-c-right: #007A87;
+      --cube-a-top: #FFFF00;
+      --cube-a-left: #FFA500;
+      --cube-a-right: #CC7A00;
+      --cube-edge: #000000;
+    }
+
+    body.board-mode main.lab-workspace { grid-template-columns: minmax(0, 1fr); }
+    body.board-mode .col-script { display: none !important; }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--fs-body);
+      background: var(--surface-bg);
+      color: var(--ink-blue);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    :focus-visible { outline: 3px solid var(--cyan-access); outline-offset: 2px; }
+    .tabular-nums { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .svg-icon {
+      width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle;
+      fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ENCABEZADO CANÓNICO DIDAXIS LAB (ANEXO B) */
+    header.lab-header {
+      background: var(--surface-card);
+      border-bottom: 1.5px solid var(--border-soft);
+      padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink-blue);
+      font-weight: 800; font-size: var(--fs-h1);
+      min-height: 44px; padding: 4px 6px; border-radius: var(--radius-sm);
+      touch-action: manipulation;
+    }
+    .brand-link svg.brand-logo { width: 32px; height: 32px; flex-shrink: 0; }
+    .header-sep { width: 1.5px; height: 26px; background: var(--border-soft); }
+    .lab-main-title { font-size: var(--fs-h1); font-weight: 800; color: var(--ink-blue); line-height: 1.2; }
+    .lab-subtitle { font-size: var(--fs-small); color: var(--text-sec); font-weight: 600; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* BOTONES AMIGABLES PARA PRIMARIA (>= 44x44 PX, PRINCIPALES >= 48 PX) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; min-width: 44px; padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 700;
+      cursor: pointer; touch-action: manipulation;
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      transition: background-color 0.15s, border-color 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-big { min-height: 48px; padding: 10px 16px; font-weight: 800; }
+    .btn-cyan { background: var(--brand-cyan); color: #1B2A5A; border-color: #1B2A5A; }
+    .btn-cyan:hover:not(:disabled) { background: #09B0C6; border-color: #1B2A5A; }
+    body.high-contrast .btn-cyan { background: #FFFF00; color: #000000; border-color: #000000; }
+    body.high-contrast .btn-cyan:hover:not(:disabled) { background: #00FFFF; color: #000000; border-color: #000000; }
+    .btn.active-toggle {
+      background: var(--cyan-tint); border-color: var(--ink-blue);
+      box-shadow: inset 0 0 0 1px var(--ink-blue);
+    }
+    .btn-icon-only { padding: 8px; }
+    .badge-count {
+      background: var(--brand-cyan); color: #1B2A5A;
+      font-size: var(--fs-small); font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; border: 1px solid #1B2A5A;
+    }
+    body.high-contrast .badge-count { background: #000000; color: #FFFF00; border-color: #FFFF00; }
+
+    /* BARRA DE CONTEXTO: PREGUNTA SENCILLA Y SELECTOR DE GRADO */
+    .guiding-banner {
+      background: #1B2A5A; color: #FFFFFF; padding: 9px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    body.high-contrast .guiding-banner { background: #161616; border-bottom: 1.5px solid #FFFF00; }
+    .guiding-text { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body); flex-wrap: wrap; }
+    .guiding-chip {
+      background: var(--brand-cyan); color: #1B2A5A;
+      font-size: var(--fs-small); font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.4px; flex-shrink: 0;
+    }
+    body.high-contrast .guiding-chip { background: #FFFF00; color: #000000; }
+
+    .context-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grade-switch {
+      display: inline-flex; gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px; border-radius: var(--radius-sm);
+    }
+    .grade-btn {
+      min-height: 44px; min-width: 48px; padding: 6px 10px;
+      border-radius: 5px; border: 1.5px solid transparent;
+      background: transparent; color: #FFFFFF;
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 800;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .grade-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .grade-btn.active { background: var(--brand-cyan); color: #1B2A5A; border-color: #1B2A5A; }
+    body.high-contrast .grade-btn.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    .grade-hint-text { font-size: var(--fs-small); color: #E6F7FA; font-weight: 600; }
+    body.high-contrast .grade-hint-text { color: #FFFFFF; }
+
+    /* PESTAÑAS MÓVILES (APARECEN DONDE SE APILAN LAS COLUMNAS: 980 PX) */
+    .mobile-tabs { display: none; }
+    @media (max-width: 980px) {
+      .mobile-tabs {
+        display: flex; position: sticky; top: 0; z-index: 90; gap: 6px;
+        padding: 6px 10px; background: var(--surface-card);
+        border-bottom: 1.5px solid var(--border-soft);
+      }
+      body.mtab-retos .col-stage { display: none; }
+      body.mtab-sim .col-script { display: none; }
+    }
+    .mobile-tabs button {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 46px; padding: 8px 10px; font-family: inherit;
+      font-size: var(--fs-label); font-weight: 800;
+      color: var(--text-sec); background: var(--surface-muted);
+      border: 1.5px solid transparent; border-radius: var(--radius-md);
+      cursor: pointer; touch-action: manipulation;
+    }
+    .mobile-tabs button.active { color: #1B2A5A; background: var(--brand-cyan); border-color: #1B2A5A; }
+    body.high-contrast .mobile-tabs button.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    .mtab-pill {
+      font-size: var(--fs-small); font-weight: 800; padding: 1px 7px;
+      border-radius: 999px; background: var(--surface-card);
+      color: var(--ink-blue); border: 1px solid var(--border-soft);
+    }
+
+    /* DISPOSICIÓN LIMPIA EN DOS COLUMNAS */
+    main.lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.92fr);
+      gap: 16px; padding: 14px 16px 24px;
+      max-width: 1440px; margin: 0 auto; width: 100%; align-items: start;
+    }
+    @media (max-width: 980px) {
+      main.lab-workspace { grid-template-columns: minmax(0, 1fr); padding: 10px 10px 28px; }
+    }
+    @media (max-width: 720px) {
+      .header-sep { display: none; }
+      header.lab-header { padding: 6px 10px; }
+      .guiding-banner { padding: 7px 10px; font-size: var(--fs-label); }
+    }
+
+    .col-stage, .col-script { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md);
+      padding: 14px; min-width: 0;
+    }
+    @media (max-width: 720px) { .card { padding: 10px; } }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .card-title { font-size: var(--fs-h2); font-weight: 800; color: var(--ink-blue); display: flex; align-items: center; gap: 6px; }
+
+    /* SOLO 3 TARJETAS GRANDES Y CLARAS */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px; background: var(--surface-card);
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    @media (max-width: 480px) { .kpi-strip { grid-template-columns: minmax(0, 1fr); } }
+    .kpi-box {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .kpi-label { font-size: var(--fs-small); color: var(--text-sec); font-weight: 700; margin-bottom: 2px; }
+    .kpi-num { font-size: var(--fs-kpi); font-weight: 800; color: var(--ink-blue); line-height: 1.2; }
+    .kpi-sub { font-size: var(--fs-small); color: var(--text-sec); font-weight: 600; margin-top: 2px; }
+    .kpi-cyan { color: var(--cyan-access); }
+    .kpi-amber { color: var(--amber-access); }
+
+    /* SELECTOR DE ESTACIONES (SIN OPACITY PARA CONSERVAR CONTRASTE AA) */
+    .station-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .btn.is-locked {
+      background: var(--surface-muted);
+      border-style: dashed;
+      color: var(--text-sec);
+    }
+    .lock-notice {
+      margin-bottom: 10px; padding: 8px 10px;
+      border-radius: var(--radius-sm); background: var(--surface-muted);
+      border-left: 4px solid var(--cyan-access);
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+      display: none;
+    }
+    .lock-notice.visible { display: block; }
+
+    #colStage[data-station="1"] .st2-only,
+    #colStage[data-station="1"] .st3-only,
+    #colStage[data-station="2"] .st1-only,
+    #colStage[data-station="2"] .st3-only,
+    #colStage[data-station="3"] .st1-only,
+    #colStage[data-station="3"] .st2-only { display: none !important; }
+
+    .quick-strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .quick-strip .btn { padding: 6px 11px; }
+
+    .state-banner {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px; padding: 9px 12px;
+      border-radius: var(--radius-sm); font-size: var(--fs-label); font-weight: 800;
+      border: 1.5px solid var(--border-soft); background: var(--surface-muted);
+      color: var(--ink-blue);
+    }
+    .state-banner.is-ok { background: var(--ok-bg); border-color: var(--ok-green); }
+    .state-banner.is-ok .svg-icon { color: var(--ok-green); }
+    .state-banner.is-leftover { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .state-banner.is-leftover .svg-icon { color: var(--cyan-access); }
+    .state-banner.is-missing { background: var(--warn-bg); border-color: var(--warn-red); }
+    .state-banner.is-missing .svg-icon { color: var(--warn-red); }
+
+    /* LIENZOS SVG COMPACTOS (460px -> ÁREA TÁCTIL >= 48px EN 360px) */
+    .stage-wrap {
+      position: relative; width: 100%; max-width: 520px; margin: 0 auto;
+      background: var(--stage-bg);
+      border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md);
+      overflow: hidden; touch-action: none; user-select: none;
+    }
+    #matSvg, #pileSvg, #cubeSvg { display: block; width: 100%; height: auto; }
+    .svg-ruler-num {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 800;
+      fill: var(--text-sec); text-anchor: middle; dominant-baseline: central;
+      pointer-events: none;
+    }
+    .svg-ruler-num.is-edge { fill: var(--cyan-access); font-size: 14px; }
+    .svg-side-tag {
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 800;
+      fill: var(--ink-blue); text-anchor: middle; pointer-events: none;
+    }
+    .pile-tray-title {
+      font-family: var(--font-sans); font-size: 13px; font-weight: 800;
+      fill: var(--ink-blue); text-anchor: middle; pointer-events: none;
+    }
+    .pile-tray-sub {
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+      fill: var(--text-sec); text-anchor: middle; pointer-events: none;
+    }
+    .mat-tile { cursor: pointer; }
+    .drag-handle { cursor: nwse-resize; outline: none; }
+    .drag-handle:focus-visible .handle-focus { opacity: 1; }
+    .handle-focus {
+      fill: none; stroke: var(--cyan-access); stroke-width: 3;
+      stroke-dasharray: 4 2; opacity: 0; pointer-events: none;
+    }
+
+    .big-controls-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .side-pill {
+      font-size: 17px; font-weight: 800; color: var(--ink-blue);
+      background: var(--surface-muted); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 8px 14px; min-height: 48px;
+      display: inline-flex; align-items: center;
+    }
+    .extra-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-top: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border-soft);
+    }
+    .layer-callout {
+      margin-top: 10px; padding: 9px 12px;
+      border-radius: var(--radius-sm); background: var(--surface-muted);
+      border-left: 4px solid var(--amber-access);
+      font-size: var(--fs-label); font-weight: 700; color: var(--ink-blue);
+    }
+    .stage-alert {
+      margin-top: 8px; padding: 7px 10px; border-radius: var(--radius-sm);
+      background: var(--surface-muted); border-left: 4px solid var(--cyan-access);
+      font-size: var(--fs-small); font-weight: 700; color: var(--ink-blue);
+      display: none;
+    }
+    .stage-alert.visible { display: block; }
+    .stage-hint {
+      font-size: var(--fs-small); color: var(--text-sec);
+      margin-top: 8px; text-align: center; line-height: 1.4;
+    }
+
+    /* GUION SENCILLO PARA PRIMARIA */
+    .moment-stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .moment-tab {
+      min-height: 48px; padding: 7px 6px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-ctrl);
+      background: var(--surface-card); color: var(--ink-blue);
+      font-family: var(--font-sans); font-size: var(--fs-label); font-weight: 800;
+      cursor: pointer; touch-action: manipulation; text-align: center; line-height: 1.25;
+    }
+    .moment-tab .m-step {
+      display: block; font-size: var(--fs-small);
+      color: var(--text-sec); text-transform: uppercase;
+    }
+    .moment-tab.active {
+      background: var(--brand-cyan); color: #1B2A5A;
+      border-color: #1B2A5A; box-shadow: inset 0 0 0 1px #1B2A5A;
+    }
+    .moment-tab.active .m-step { color: #1B2A5A; }
+    body.high-contrast .moment-tab.active { background: #FFFF00; color: #000000; border-color: #000000; }
+    body.high-contrast .moment-tab.active .m-step { color: #000000; }
+
+    .gate-banner {
+      background: var(--surface-muted); border-left: 4px solid var(--cyan-access);
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); color: var(--ink-blue); margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .gate-banner .svg-icon { margin-top: 2px; color: var(--cyan-access); }
+
+    .option-stack { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .opt-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      min-height: 46px; padding: 10px 12px;
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); cursor: pointer; touch-action: manipulation;
+      font-size: var(--fs-label); color: var(--ink-blue); line-height: 1.4;
+    }
+    .opt-card:hover { background: var(--cyan-tint); border-color: var(--cyan-access); }
+    .opt-card input[type=radio] {
+      width: 20px; height: 20px; margin-top: 2px;
+      accent-color: var(--ink-blue); flex-shrink: 0;
+    }
+
+    textarea.justif-input {
+      width: 100%; min-height: 64px; padding: 8px 10px;
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-label);
+      color: var(--ink-blue); background: var(--surface-card); resize: vertical;
+    }
+    .text-field {
+      min-height: 44px; padding: 8px 10px;
+      border: 1.5px solid var(--border-ctrl); border-radius: var(--radius-sm);
+      font-family: var(--font-sans); font-size: var(--fs-body);
+      color: var(--ink-blue); background: var(--surface-card);
+    }
+    .ctrl-box {
+      background: var(--surface-muted); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 11px 12px;
+    }
+
+    .status-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+      font-size: var(--fs-label); line-height: 1.45; display: none;
+    }
+    .status-box.visible { display: block; }
+    .status-box.state-ok { background: var(--ok-bg); border: 1.5px solid var(--ok-green); color: var(--ink-blue); }
+    .status-box.state-review { background: var(--warn-bg); border: 1.5px solid var(--warn-red); color: var(--ink-blue); }
+    .status-box.state-info { background: var(--surface-muted); border: 1.5px solid var(--cyan-access); color: var(--ink-blue); }
+    .status-lead { display: flex; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 4px; }
+    .status-box.state-ok .status-lead { color: var(--ok-green); }
+    .status-box.state-review .status-lead { color: var(--warn-red); }
+    .status-box.state-info .status-lead { color: var(--cyan-access); }
+
+    .mission-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .mission-item {
+      background: var(--surface-card); border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm); padding: 10px 11px; font-size: var(--fs-label);
+    }
+    .mission-item.is-done { border-color: var(--ok-green); background: var(--ok-bg); }
+    .mission-item.is-locked { background: var(--surface-muted); border-style: dashed; }
+    .mission-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; font-weight: 800; margin-bottom: 4px; flex-wrap: wrap;
+    }
+    .pill-tag {
+      font-size: var(--fs-small); font-weight: 800; padding: 2px 8px;
+      border-radius: 999px; background: var(--surface-muted);
+      color: var(--text-sec); border: 1px solid var(--border-soft);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-tag.ok { background: var(--ok-bg); color: var(--ok-green); border-color: var(--ok-green); }
+
+    details.collapsible-panel {
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-md); overflow: hidden;
+    }
+    details.collapsible-panel > summary {
+      min-height: 48px; padding: 10px 14px;
+      font-size: var(--fs-label); font-weight: 800; color: var(--ink-blue);
+      cursor: pointer; touch-action: manipulation;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-muted); list-style: none;
+    }
+    details.collapsible-panel > summary::-webkit-details-marker { display: none; }
+    .collapsible-body { padding: 12px; border-top: 1px solid var(--border-soft); }
+    .formula-pill {
+      display: inline-block; margin-top: 5px; padding: 3px 9px;
+      background: var(--surface-card); border: 1px solid var(--border-soft);
+      border-radius: 5px; font-family: var(--font-mono);
+      font-size: var(--fs-label); font-weight: 800; color: var(--ink-blue);
+    }
+
+    .reto-progress-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+    .reto-seg { height: 8px; border-radius: 999px; background: var(--border-soft); }
+    .reto-seg.done { background: var(--ok-green); }
+
+    .reto-stack { display: flex; flex-direction: column; gap: 10px; }
+    .reto-card {
+      background: var(--surface-card); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); padding: 12px;
+    }
+    .reto-card.locked { background: var(--surface-muted); border-style: dashed; }
+    .reto-card.solved { border-color: var(--ok-green); }
+    .reto-head-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .reto-title { font-size: var(--fs-label); font-weight: 800; color: var(--ink-blue); }
+    .reto-stem { font-size: var(--fs-label); color: var(--ink-blue); line-height: 1.48; margin-bottom: 8px; }
+    .reto-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+    .hints-box {
+      margin-top: 8px; padding: 8px 10px;
+      background: var(--surface-muted); border-left: 3px solid var(--amber-access);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: var(--fs-small); color: var(--ink-blue); display: none;
+    }
+    .hints-box.visible { display: block; }
+    .hints-box ol { margin: 4px 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* CÓDIGO DE COMPLECIÓN Y REINICIO */
+    .completion-code {
+      margin-top: 12px; padding: 12px;
+      border: 1.5px dashed var(--cyan-access);
+      border-radius: var(--radius-md); background: var(--cyan-tint);
+    }
+    .completion-code > strong { font-size: var(--fs-label); color: var(--ink-blue); }
+    .code-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+    .code-out, .verify-out { display: block; margin-top: 6px; font-size: var(--fs-label); line-height: 1.5; }
+    .code-value {
+      font-family: var(--font-mono); font-size: 20px; font-weight: 800;
+      letter-spacing: 0.08em; color: var(--ink-blue);
+      background: var(--surface-card); border: 1.5px solid var(--cyan-access);
+      border-radius: var(--radius-sm); padding: 7px 12px; display: inline-block; margin-top: 4px;
+    }
+
+    .reset-progress {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; min-height: 46px; margin-top: 12px; padding: 9px 12px;
+      font-family: inherit; font-size: var(--fs-small); font-weight: 700;
+      color: var(--text-sec); background: transparent;
+      border: 1.5px dashed var(--border-ctrl); border-radius: var(--radius-md);
+      cursor: pointer; touch-action: manipulation;
+    }
+    .reset-progress:hover, .reset-progress.armed {
+      color: var(--warn-red); border-color: var(--warn-red); background: var(--warn-bg);
+    }
+    .reset-progress.armed { border-style: solid; font-weight: 800; }
+
+    /* PANEL DOCENTE Y MODAL DE TRAZA */
+    .teacher-overlay, .modal-overlay {
+      position: fixed; inset: 0; background: rgba(27, 42, 90, 0.72);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 1100;
+    }
+    /* Guarda global: ninguna clase con display propio debe vencer al atributo hidden.
+       Sin esta regla el gating por grado no se cumple, porque .btn y .formula-pill
+       sobreescriben el display:none que trae el navegador. */
+    [hidden] { display: none !important; }
+    .teacher-panel, .modal-window {
+      background: var(--surface-card); border: 2px solid var(--ink-blue);
+      border-radius: var(--radius-lg); width: min(760px, 100%);
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .teacher-head, .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding: 11px 16px;
+      background: #1B2A5A; color: #FFFFFF;
+    }
+    body.high-contrast .teacher-head, body.high-contrast .modal-head {
+      background: #161616; color: #FFFFFF; border-bottom: 1.5px solid #FFFF00;
+    }
+    .teacher-head h2, .modal-head h2 { margin: 0; font-size: var(--fs-h2); color: #FFFFFF; }
+    .teacher-head-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .teacher-head .btn, .modal-head .btn {
+      background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.55);
+    }
+    .teacher-head .btn:hover, .modal-head .btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .teacher-head .btn.active-toggle {
+      background: var(--brand-cyan); color: #1B2A5A; border-color: var(--brand-cyan);
+    }
+    .teacher-tabs {
+      display: flex; gap: 2px; padding: 8px 12px 0;
+      background: var(--surface-muted); flex-wrap: wrap;
+    }
+    .teacher-tabs [role="tab"] {
+      font-family: inherit; font-size: var(--fs-label); font-weight: 800;
+      color: var(--text-sec); background: transparent; border: 0;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 9px 12px; min-height: 44px; cursor: pointer; touch-action: manipulation;
+    }
+    .teacher-tabs [role="tab"][aria-selected="true"] {
+      background: var(--surface-card); color: var(--ink-blue);
+    }
+    .teacher-body, .modal-body { padding: 14px 16px 18px; overflow-y: auto; }
+    .teacher-body h3 { margin: 2px 0 8px; font-size: var(--fs-h2); color: var(--ink-blue); }
+    .teacher-body p { font-size: var(--fs-label); line-height: 1.52; margin-bottom: 8px; }
+    .teacher-note { color: var(--text-sec); font-size: var(--fs-small); }
+    .dba-list { margin: 0 0 8px 18px; display: flex; flex-direction: column; gap: 5px; }
+    .dba-list li { font-size: var(--fs-label); line-height: 1.5; }
+    .modal-foot {
+      padding: 10px 16px; background: var(--surface-muted);
+      border-top: 1px solid var(--border-soft);
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+    pre.trace-output {
+      background: var(--surface-muted); border: 1.5px solid var(--border-ctrl);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      font-family: var(--font-mono); font-size: var(--fs-small);
+      color: var(--ink-blue); white-space: pre-wrap;
+      max-height: 320px; overflow-y: auto;
+    }
+    .err-row {
+      display: flex; gap: 10px; padding: 8px 0;
+      border-top: 1px solid var(--border-soft); font-size: var(--fs-label);
+    }
+    .err-row:first-child { border-top: 0; }
+    .err-k { flex: 0 0 84px; font-weight: 800; color: var(--ink-blue); }
+    .err-v { flex: 1; min-width: 0; }
+    .err-tag {
+      display: inline-block; font-size: var(--fs-small); font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; margin-bottom: 3px;
+    }
+    .err-tag.ok { background: var(--ok-bg); color: var(--ok-green); }
+    .err-tag.no { background: var(--warn-bg); color: var(--warn-red); }
+    .err-tag.na { background: var(--surface-muted); color: var(--text-sec); }
+
+    /* PIE DE IDENTIDAD ÚNICO (PILAR 12) */
+    footer.identity-footer {
+      background: var(--surface-card);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 10px 16px 16px;
+      font-size: var(--fs-small); color: var(--text-sec); text-align: center;
+    }
+    footer.identity-footer a { color: var(--cyan-access); font-weight: 700; }
+
+    /* FICHAS IMPRIMIBLES (1 PÁGINA CADA UNA · SIN <h1> EXTRA) */
+    .print-sheet { display: none; }
+    @page { size: letter; margin: 12mm; }
+    @media print {
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; color: #000000 !important; }
+      body.printing > *:not(.print-sheet) { display: none !important; }
+      body.printing .print-sheet { display: none !important; }
+      body.print-taller  #sheetTaller,
+      body.print-ticket  #sheetTicket,
+      body.print-rubrica #sheetRubrica { display: block !important; }
+      .print-sheet { font-size: 10.5pt; line-height: 1.38; color: #000000; }
+      .ps-head { border-bottom: 2px solid #000000; margin-bottom: 8px; padding-bottom: 5px; }
+      .ps-brand { font-size: 8.5pt; font-weight: 800; letter-spacing: 0.12em; }
+      .ps-head .ps-title { font-size: 14pt; font-weight: 800; margin: 2px 0 3px; }
+      .ps-meta { font-size: 9.5pt; }
+      .ps-list { margin: 0 0 6px 18px; }
+      .ps-list li { margin-bottom: 6px; }
+      .ps-space { border-bottom: 1px solid #888888; height: 28px; margin-top: 4px; }
+      .ps-space.tall { height: 50px; }
+      .ps-table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 4px; }
+      .ps-table th, .ps-table td { border: 1px solid #000000; padding: 4px 5px; text-align: left; vertical-align: top; }
+      .ps-self { margin: 8px 0; font-size: 9.5pt; }
+      .ps-foot { margin-top: 8px; font-size: 8pt; border-top: 1px solid #888888; padding-top: 4px; }
+      header.lab-header, .guiding-banner, .mobile-tabs, .reset-progress, .modal-foot { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== BARRA DE MARCA Y UTILITARIOS (ANEXO B) ===== -->
+  <header class="lab-header">
+    <div class="brand-group">
+      <a class="brand-link" href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo Didaxis Lab">
+          <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="80" cy="20" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="80" cy="80" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+          <circle cx="20" cy="80" r="15" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="3"/>
+        </svg>
+        <span>Didaxis Lab</span>
+      </a>
+      <div class="header-sep" aria-hidden="true"></div>
+      <div>
+        <h1 class="lab-main-title">Fábrica de Cuadrados</h1>
+        <p class="lab-subtitle">Baldosas, bordes en L y lado del cuadrado</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button type="button" class="btn btn-icon-only" id="btnHighContrast" data-action="toggle-hc"
+              aria-pressed="false" aria-label="Activar alto contraste" title="Alto contraste">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="btn btn-icon-only" id="btnFullscreen" data-action="toggle-fs"
+              style="display:none;" aria-label="Entrar en pantalla completa" title="Pantalla completa">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button type="button" class="btn" data-action="teacher-open" aria-haspopup="dialog" title="Panel para docentes (Alt+D)">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+        <span>Docente</span>
+      </button>
+      <button type="button" class="btn btn-cyan" data-action="trace-open" aria-haspopup="dialog">
+        <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Traza</span>
+        <span class="badge-count tabular-nums" id="traceBadgeCount">1</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== PREGUNTA ORIENTADORA Y SELECTOR DE GRADO ===== -->
+  <div class="guiding-banner" role="region" aria-label="Pregunta orientadora y grado">
+    <div class="guiding-text">
+      <span class="guiding-chip">Pregunta</span>
+      <strong>¿Por qué con 9 o 16 baldosas puedes armar un cuadrado exacto, pero con 12 siempre sobran o faltan?</strong>
+    </div>
+    <div class="context-bar" aria-label="Selector de grado">
+      <div class="grade-switch" role="group" aria-label="Elige tu grado">
+        <button type="button" class="grade-btn active" data-action="set-grade" data-grade="3" aria-pressed="true">3.º</button>
+        <button type="button" class="grade-btn" data-action="set-grade" data-grade="4" aria-pressed="false">4.º</button>
+        <button type="button" class="grade-btn" data-action="set-grade" data-grade="5" aria-pressed="false">5.º</button>
+      </div>
+      <span class="grade-hint-text" id="gradeHintText">Armar cuadrados y buscar el lado</span>
+    </div>
+  </div>
+
+  <!-- ===== PESTAÑAS MÓVILES ===== -->
+  <nav class="mobile-tabs" aria-label="Vistas del taller en teléfono">
+    <button type="button" data-action="mobile-tab" data-view="sim" class="active" aria-pressed="true">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Tapete</span>
+    </button>
+    <button type="button" data-action="mobile-tab" data-view="retos" aria-pressed="false">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Retos</span>
+      <span class="mtab-pill tabular-nums" id="mtabRetosPill">Predice</span>
+    </button>
+  </nav>
+
+  <!-- ===== ESPACIO DE TRABAJO ===== -->
+  <main class="lab-workspace">
+
+    <!-- COLUMNA IZQUIERDA: 3 LECTURAS CLARAS Y ESTACIONES MANIPULABLES -->
+    <section class="col-stage" id="colStage" data-station="1" aria-label="Taller manipulable de cuadrados">
+
+      <div class="kpi-strip" aria-live="polite">
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiLbl1">Lado del cuadrado</span>
+          <span class="kpi-num kpi-cyan tabular-nums" id="kpiVal1">3 baldosas</span>
+          <span class="kpi-sub" id="kpiSub1">3 filas y 3 columnas</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiLbl2">Baldosas en total</span>
+          <span class="kpi-num tabular-nums" id="kpiVal2">? baldosas</span>
+          <span class="kpi-sub" id="kpiSub2">Responde primero en Paso 1</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label" id="kpiLbl3">Último borde en L</span>
+          <span class="kpi-num kpi-amber tabular-nums" id="kpiVal3">?</span>
+          <span class="kpi-sub" id="kpiSub3">¿Cuántas se agregan?</span>
+        </div>
+      </div>
+
+      <div class="card">
+
+        <!-- SELECTOR DE ESTACIONES (OCULTO EN 3.º, CANDADO EN 4.º, ABIERTO EN 5.º) -->
+        <div class="station-bar" role="group" aria-label="Estaciones de trabajo">
+          <button type="button" class="btn active-toggle" id="btnSt1" data-action="set-station" data-station="1" aria-pressed="true">
+            1 · Armar cuadrados
+          </button>
+          <button type="button" class="btn" id="btnSt2" data-action="set-station" data-station="2" aria-pressed="false">
+            2 · Del montón al lado
+          </button>
+          <button type="button" class="btn is-locked" id="btnSt3" data-action="set-station" data-station="3" aria-pressed="false" aria-disabled="true" hidden>
+            <svg class="svg-icon" id="lockIconSt3" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>3 · Cubos en capas</span>
+          </button>
+        </div>
+
+        <div class="lock-notice" id="gradeLockNotice" role="status" aria-live="polite"></div>
+
+        <!-- ===== ESTACIÓN 1: ARMAR CUADRADOS POR CAPAS EN L ===== -->
+        <div class="st1-only" id="station1Block">
+          <div class="stage-wrap" id="matWrap">
+            <svg id="matSvg" viewBox="0 0 460 396" role="img"
+                 aria-label="Tapete de 10 por 10 baldosas. Toca una baldosa o arrastra la bolita naranja para cambiar el tamaño del cuadrado">
+              <g id="svgRulers"></g>
+              <g id="svgTilesPool"></g>
+              <rect id="activeFrame" x="58" y="42" width="96" height="96" rx="3" fill="none" stroke="var(--frame-stroke)" stroke-width="3.2"/>
+              <text id="sideBottomLabel" class="svg-side-tag" x="106" y="384">3 × 3 = ?</text>
+              <g id="cornerHandle" class="drag-handle" tabindex="0" role="slider"
+                 aria-label="Esquina del cuadrado: muévela para cambiar el lado entre 1 y 10"
+                 aria-valuemin="1" aria-valuemax="10" aria-valuenow="3">
+                <circle cx="0" cy="0" r="36" fill="transparent"/>
+                <circle cx="0" cy="0" r="18" class="handle-focus"/>
+                <circle cx="0" cy="0" r="12" fill="var(--handle-fill)" stroke="var(--handle-stroke)" stroke-width="2.8"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="stage-alert" id="stageLimitAlert" role="status" aria-live="polite"></div>
+
+          <div class="big-controls-row">
+            <button type="button" class="btn btn-big" id="btnShrink" data-action="step-side" data-delta="-1" aria-label="Hacer el cuadrado 1 baldosa más pequeño">
+              − Quitar borde
+            </button>
+            <span class="side-pill tabular-nums" id="sidePillReadout">Lado: 3</span>
+            <button type="button" class="btn btn-big btn-cyan" id="btnGrow" data-action="step-side" data-delta="1" aria-label="Hacer el cuadrado 1 baldosa más grande">
+              + Poner borde
+            </button>
+          </div>
+
+          <div class="layer-callout tabular-nums" id="layerCalloutBox" aria-live="polite">
+            Guarda tu idea en el Paso 1 para ver cuántas baldosas se agregan en el borde nuevo.
+          </div>
+
+          <div class="extra-bar">
+            <button type="button" class="btn active-toggle" id="btnToggleLayers" data-action="toggle-layers" aria-pressed="true" disabled title="Se activa al guardar tu idea en Paso 1">
+              Colorear bordes en L
+            </button>
+            <button type="button" class="btn" data-action="reset-st1">
+              Volver a lado 3
+            </button>
+          </div>
+
+          <p class="stage-hint">
+            Toca cualquier casilla del tapete, arrastra la <strong>bolita naranja</strong> o usa las flechas del teclado.
+          </p>
+        </div>
+
+        <!-- ===== ESTACIÓN 2: DEL MONTÓN AL LADO (RAÍZ CUADRADA FÍSICA) ===== -->
+        <div class="st2-only" id="station2Block">
+          <div class="quick-strip" role="group" aria-label="Elegir un montón de baldosas">
+            <span style="font-size:var(--fs-small);font-weight:800;color:var(--text-sec);">Montón:</span>
+            <button type="button" class="btn" data-action="set-pile" data-pile="9">9</button>
+            <button type="button" class="btn" data-action="set-pile" data-pile="12">12</button>
+            <button type="button" class="btn active-toggle" data-action="set-pile" data-pile="16">16</button>
+            <button type="button" class="btn" data-action="set-pile" data-pile="20">20</button>
+            <button type="button" class="btn" data-action="set-pile" data-pile="25">25</button>
+            <button type="button" class="btn" data-action="set-pile" data-pile="36">36</button>
+            <button type="button" class="btn" data-action="step-pile" data-delta="-1" aria-label="Quitar 1 baldosa al montón">−1</button>
+            <button type="button" class="btn" data-action="step-pile" data-delta="1" aria-label="Agregar 1 baldosa al montón">+1</button>
+          </div>
+
+          <div class="state-banner is-ok" id="pileBanner" aria-live="polite">
+            <span id="pileBannerIcon"></span>
+            <span id="pileBannerText">¡Cuadrado exacto! Con 16 baldosas cada lado mide 4.</span>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="pileSvg" viewBox="0 0 460 310" role="img"
+                 aria-label="Tablero para acomodar un montón de baldosas en un cuadrado y ver si quedan exactas, sobran o faltan">
+              <g id="pileGridLayer"></g>
+              <rect id="pileFrame" x="34" y="34" width="120" height="120" rx="3" fill="none" stroke="var(--frame-stroke)" stroke-width="3.2"/>
+              <text id="pileSideLabel" class="svg-side-tag" x="94" y="294">Pruebas lado 4 (4 × 4 = 16)</text>
+
+              <rect x="304" y="34" width="136" height="224" rx="10" fill="var(--surface-muted)" stroke="var(--border-ctrl)" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="372" y="56" class="pile-tray-title">Sobran</text>
+              <text x="372" y="75" class="pile-tray-sub tabular-nums" id="pileLeftoverCount">0 baldosas</text>
+              <g id="pileTrayLayer"></g>
+            </svg>
+          </div>
+
+          <div class="big-controls-row">
+            <button type="button" class="btn btn-big" id="btnPileShrink" data-action="step-pile-side" data-delta="-1" aria-label="Probar un lado más pequeño">
+              − Lado más chico
+            </button>
+            <span class="side-pill tabular-nums" id="pileSidePill">Lado: 4</span>
+            <button type="button" class="btn btn-big btn-cyan" id="btnPileGrow" data-action="step-pile-side" data-delta="1" aria-label="Probar un lado más grande">
+              + Lado más grande
+            </button>
+          </div>
+
+          <div class="layer-callout" id="pileCalloutBox" aria-live="polite">
+            Todas las 16 baldosas encajaron sin que sobre ni falte ninguna.
+          </div>
+
+          <p class="stage-hint">
+            Elige un montón arriba y mueve el <strong>lado</strong> hasta descubrir si las baldosas arman un cuadrado exacto.
+          </p>
+        </div>
+
+        <!-- ===== ESTACIÓN 3: CUBOS APILADOS EN CAPAS (5.º) ===== -->
+        <div class="st3-only" id="station3Block">
+          <div class="quick-strip" role="group" aria-label="Elegir el lado de la base del cubo">
+            <span style="font-size:var(--fs-small);font-weight:800;color:var(--text-sec);">Base cuadrada:</span>
+            <button type="button" class="btn" data-action="set-cube-side" data-cside="2">Lado 2 (2 × 2)</button>
+            <button type="button" class="btn active-toggle" data-action="set-cube-side" data-cside="3">Lado 3 (3 × 3)</button>
+            <button type="button" class="btn" data-action="set-cube-side" data-cside="4">Lado 4 (4 × 4)</button>
+          </div>
+
+          <div class="state-banner is-ok" id="cubeBanner" aria-live="polite">
+            <span id="cubeBannerIcon"></span>
+            <span id="cubeBannerText">¡Cubo completo! 3 capas de 9 cubitos = 27 cubitos.</span>
+          </div>
+
+          <div class="stage-wrap">
+            <svg id="cubeSvg" viewBox="0 0 460 296" role="img"
+                 aria-label="Cubo armado apilando capas cuadradas una encima de otra">
+              <g id="cubeIsoLayer"></g>
+              <text id="cubeBottomLabel" class="svg-side-tag" x="230" y="282">3 × 3 × 3 = 27 cubitos</text>
+            </svg>
+          </div>
+
+          <div class="big-controls-row">
+            <button type="button" class="btn btn-big" id="btnCubeDown" data-action="step-cube-layers" data-delta="-1" aria-label="Quitar una capa al cubo">
+              − Quitar capa
+            </button>
+            <span class="side-pill tabular-nums" id="cubeLayerPill">Capas: 3 de 3</span>
+            <button type="button" class="btn btn-big btn-cyan" id="btnCubeUp" data-action="step-cube-layers" data-delta="1" aria-label="Apilar una capa más">
+              + Apilar capa
+            </button>
+          </div>
+
+          <div class="layer-callout" id="cubeCalloutBox" aria-live="polite">
+            Con 1 sola capa tienes un cuadrado plano de 9 cubitos. Al apilar 3 capas iguales completas el cubo de 27.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: GUION SENCILLO PARA PRIMARIA -->
+    <aside class="col-script" id="colScript" aria-label="Actividades y retos">
+
+      <div class="moment-stepper" role="tablist" aria-label="Pasos del taller">
+        <button type="button" class="moment-tab active" id="tabMoment1" data-action="switch-moment" data-moment="1" role="tab" aria-selected="true" aria-controls="panelMoment1">
+          <span class="m-step">Paso 1</span>Predice
+        </button>
+        <button type="button" class="moment-tab" id="tabMoment2" data-action="switch-moment" data-moment="2" role="tab" aria-selected="false" aria-controls="panelMoment2" tabindex="-1">
+          <span class="m-step">Paso 2</span>Explora
+        </button>
+        <button type="button" class="moment-tab" id="tabMoment3" data-action="switch-moment" data-moment="3" role="tab" aria-selected="false" aria-controls="panelMoment3" tabindex="-1">
+          <span class="m-step">Paso 3</span>Retos <span class="tabular-nums" id="tabRetosCount">0/5</span>
+        </button>
+      </div>
+
+      <!-- PASO 1: COMPUERTA DE ANTICIPACIÓN (POE) -->
+      <section class="card" id="panelMoment1" role="tabpanel" aria-labelledby="tabMoment1">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Piensa antes de mirar</span>
+          </h2>
+        </div>
+
+        <div class="gate-banner" id="poeGateNotice">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            El total de baldosas y el borde nuevo se destapan cuando guardes tu idea.
+          </div>
+        </div>
+
+        <p class="reto-stem">
+          Tienes un cuadrado de <strong>lado 3</strong> (son <strong>9 baldosas</strong>). Si lo agrandas un paso hasta <strong>lado 4</strong>, ¿cuántas baldosas nuevas necesitas poner en el borde en L?
+        </p>
+
+        <div class="option-stack" role="radiogroup" aria-label="Opciones de tu predicción">
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="uno">
+            <span><strong>A.</strong> 1 baldosa nueva, porque el lado solo subió de 3 a 4.</span>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="cuatro">
+            <span><strong>B.</strong> 4 baldosas nuevas, porque el lado ahora mide 4.</span>
+          </label>
+          <label class="opt-card">
+            <input type="radio" name="poeOpt" value="siete">
+            <span><strong>C.</strong> 7 baldosas nuevas: 3 a la derecha, 3 abajo y 1 en la esquina.</span>
+          </label>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label for="poeJustifInput" style="display:block;font-size:var(--fs-label);font-weight:700;margin-bottom:4px;">
+            ¿Por qué piensas eso?
+          </label>
+          <textarea id="poeJustifInput" class="justif-input" placeholder="Cuéntalo con tus palabras..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-big btn-cyan" id="btnSubmitPoe" data-action="submit-poe" style="width:100%;">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Guardar mi idea y destapar el tapete</span>
+        </button>
+
+        <div class="status-box" id="poeResultBox" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- PASO 2: EXPLORA, MISIONES Y CIERRE -->
+      <section class="card" id="panelMoment2" role="tabpanel" aria-labelledby="tabMoment2" hidden>
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Explora en el taller</span>
+          </h2>
+        </div>
+
+        <div class="ctrl-box" style="margin-bottom:10px;">
+          <strong style="display:block;font-size:var(--fs-label);margin-bottom:4px;">Lo que ves ahora:</strong>
+          <p id="liveExploreReading" style="font-size:var(--fs-label);color:var(--ink-blue);line-height:1.45;"></p>
+        </div>
+
+        <strong style="font-size:var(--fs-label);display:block;margin-bottom:4px;">Misiones cortas:</strong>
+        <div class="mission-list">
+          <div class="mission-item" id="missionCard0">
+            <div class="mission-head">
+              <span>Misión 1 · Cuadrado de lado 6</span>
+              <span class="pill-tag" id="missionPill0">Pendiente</span>
+            </div>
+            <p>En <strong>1 · Armar cuadrados</strong>, sube hasta <strong>lado 6</strong> y mira cuántas baldosas suman en su borde en L.</p>
+          </div>
+          <div class="mission-item" id="missionCard1">
+            <div class="mission-head">
+              <span>Misión 2 · El montón de 20</span>
+              <span class="pill-tag" id="missionPill1">Pendiente</span>
+            </div>
+            <p>En <strong>2 · Del montón al lado</strong>, elige <strong>20 baldosas</strong> y arma el cuadrado más grande sin dejar huecos vacíos.</p>
+          </div>
+          <div class="mission-item is-locked" id="missionCard2" hidden>
+            <div class="mission-head">
+              <span style="display:inline-flex;align-items:center;gap:5px;">
+                <svg class="svg-icon" id="missionLock2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Misión 3 · Cubo de 27 cubitos</span>
+              </span>
+              <span class="pill-tag" id="missionPill2">Bloqueada (5.º)</span>
+            </div>
+            <p id="missionDesc2">Disponible en grado 5.º.</p>
+          </div>
+        </div>
+
+        <details class="collapsible-panel" style="margin-top:12px;">
+          <summary>
+            <span>Lo que descubriste (resumen final)</span>
+            <span style="color:var(--cyan-access);" aria-hidden="true">▼</span>
+          </summary>
+          <div class="collapsible-body" style="display:flex;flex-direction:column;gap:8px;font-size:var(--fs-label);">
+            <div class="ctrl-box">
+              <strong>1. Cada borde en L lleva 2 baldosas más que el anterior</strong>
+              <p style="margin-top:3px;">Para agrandar un cuadrado un paso se agrega una fila, una columna y 1 esquina: +3, +5, +7, +9…</p>
+            </div>
+            <div class="ctrl-box">
+              <strong>2. El lado y el total son caminos de ida y vuelta</strong>
+              <p id="synthSquareText" style="margin-top:3px;">Si sabes el lado, multiplícalo por sí mismo y sabrás cuántas baldosas caben. Si sabes el total y es exacto, busca qué número por sí mismo da ese total. Ese número es el lado.</p>
+              <span class="formula-pill" id="synthSquareSym" hidden>4² = 4 × 4 = 16</span>
+            </div>
+            <div class="ctrl-box" id="synthCubeBox" hidden>
+              <strong>3. Del cuadrado al cubo (5.º)</strong>
+              <p style="margin-top:3px;">Un cuadrado es 1 sola capa plana (3 × 3 = 9). Un cubo apila capas iguales hasta tener la misma altura (3 × 3 × 3 = 27).</p>
+              <span class="formula-pill">3² = 9 &nbsp; | &nbsp; 3³ = 27</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- PASO 3: 5 RETOS SENCILLOS Y DIAGNÓSTICOS -->
+      <section class="card" id="panelMoment3" role="tabpanel" aria-labelledby="tabMoment3" hidden>
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Retos</span>
+          </h2>
+          <span class="pill-tag tabular-nums" id="retosProgressText">0 / 5</span>
+        </div>
+
+        <div class="reto-progress-strip" role="progressbar" aria-label="Progreso en los 5 retos" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="retoProgressBar">
+          <div class="reto-seg" data-rseg="1"></div>
+          <div class="reto-seg" data-rseg="2"></div>
+          <div class="reto-seg" data-rseg="3"></div>
+          <div class="reto-seg" data-rseg="4"></div>
+          <div class="reto-seg" data-rseg="5"></div>
+        </div>
+
+        <div class="reto-stack">
+
+          <article class="reto-card" id="retoCard1">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 1 · Un patio de 25 baldosas</span>
+              <span class="pill-tag tabular-nums" id="triesBadge1">0 intentos</span>
+            </div>
+            <p class="reto-stem">
+              En <strong>1 · Armar cuadrados</strong>, construye un cuadrado exacto que use exactamente <strong>25 baldosas</strong> en total.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR1" data-action="check-reto" data-reto="1">Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="1" id="btnHint1">Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox1" aria-live="polite"></div>
+            <div class="status-box" id="fbBox1" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard2" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 2 · ¿El lado es la mitad?</span>
+              <span class="pill-tag tabular-nums" id="triesBadge2">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Mateo dice que un cuadrado de <strong>36 baldosas</strong> tiene lado 18 (la mitad). Ve a <strong>2 · Del montón al lado</strong>, elige <strong>36</strong> y busca el lado que no deja huecos ni baldosas sobrantes.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR2" data-action="check-reto" data-reto="2" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="2" id="btnHint2" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox2" aria-live="polite"></div>
+            <div class="status-box" id="fbBox2" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard3" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 3 · Piensa sin el tapete</span>
+              <span class="pill-tag tabular-nums" id="triesBadge3">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Un salón cuadrado tiene <strong>49 baldosas</strong> en el piso. Sin usar el tapete, ¿cuántas baldosas mide cada lado?
+            </p>
+            <div class="option-stack" role="radiogroup" aria-label="Opciones del Reto 3">
+              <label class="opt-card"><input type="radio" name="r3Opt" value="A" disabled><span><strong>A.</strong> 7 baldosas, porque 7 × 7 = 49.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="B" disabled><span><strong>B.</strong> 24 baldosas, porque es casi la mitad de 49.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="C" disabled><span><strong>C.</strong> 12 baldosas, porque 49 repartido en 4 bordes da casi 12.</span></label>
+              <label class="opt-card"><input type="radio" name="r3Opt" value="D" disabled><span><strong>D.</strong> 49 baldosas, porque el lado mide lo mismo que el total.</span></label>
+            </div>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR3" data-action="check-reto" data-reto="3" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="3" id="btnHint3" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox3" aria-live="polite"></div>
+            <div class="status-box" id="fbBox3" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard4" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title" id="retoTitle4">Reto 4 · Cuando sobran baldosas</span>
+              <span class="pill-tag tabular-nums" id="triesBadge4">Bloqueado</span>
+            </div>
+            <p class="reto-stem" id="retoStem4">
+              En <strong>2 · Del montón al lado</strong>, elige <strong>12 baldosas</strong> y arma el cuadrado más grande que puedas sin dejar huecos vacíos.
+            </p>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR4" data-action="check-reto" data-reto="4" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="4" id="btnHint4" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox4" aria-live="polite"></div>
+            <div class="status-box" id="fbBox4" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="reto-card locked" id="retoCard5" aria-disabled="true">
+            <div class="reto-head-row">
+              <span class="reto-title">Reto 5 · Pon a prueba esta idea</span>
+              <span class="pill-tag tabular-nums" id="triesBadge5">Bloqueado</span>
+            </div>
+            <p class="reto-stem">
+              Sofía dice: <em>«Como 20 es un número par, seguro se puede armar un cuadrado exacto con 20 baldosas sin que sobre ninguna»</em>. ¿Qué respuesta prueba mejor que Sofía se equivocó?
+            </p>
+            <div class="option-stack" role="radiogroup" aria-label="Opciones del Reto 5">
+              <label class="opt-card"><input type="radio" name="r5Opt" value="A" disabled><span><strong>A.</strong> Mostrar que con lado 4 se usan 16 (sobran 4) y con lado 5 se necesitan 25 (faltan 5).</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="B" disabled><span><strong>B.</strong> Decir que 20 es un número muy grande para hacer cuadrados.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="C" disabled><span><strong>C.</strong> Mostrar que con 16 baldosas sí sale un cuadrado exacto.</span></label>
+              <label class="opt-card"><input type="radio" name="r5Opt" value="D" disabled><span><strong>D.</strong> Partir 20 por la mitad para poner 10 baldosas en cada lado.</span></label>
+            </div>
+            <div class="reto-actions">
+              <button type="button" class="btn btn-cyan" id="btnCheckR5" data-action="check-reto" data-reto="5" disabled>Comprobar</button>
+              <button type="button" class="btn" data-action="show-hint" data-reto="5" id="btnHint5" disabled>Pista (0/3)</button>
+            </div>
+            <div class="hints-box" id="hintsBox5" aria-live="polite"></div>
+            <div class="status-box" id="fbBox5" role="status" aria-live="polite"></div>
+          </article>
+
+        </div>
+
+        <!-- CONCLUSIÓN CORTA -->
+        <div class="ctrl-box" style="margin-top:12px;">
+          <label for="closingArgInput" style="display:block;font-size:var(--fs-label);font-weight:800;margin-bottom:4px;">
+            Cuéntale a tu profe qué descubriste hoy:
+          </label>
+          <textarea id="closingArgInput" class="justif-input" placeholder="¿Cómo sabes cuántas baldosas tiene un cuadrado y cuándo un montón no cierra exacto?"></textarea>
+          <div class="reto-actions">
+            <button type="button" class="btn" data-action="save-conclusion" style="flex:1;">Guardar mi respuesta</button>
+          </div>
+          <div class="status-box" id="argSavedBox" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- CÓDIGO DE COMPLECIÓN (ANEXO D · ID 13) -->
+        <div class="completion-code">
+          <strong>Genera tu código para tu profe</strong>
+          <p class="teacher-note" style="margin-top:3px;">Escribe tus iniciales. Resume tus retos y misiones con la fecha de hoy.</p>
+          <div class="code-row">
+            <label for="codeInitials" style="font-size:var(--fs-label);font-weight:700;">Iniciales:</label>
+            <input type="text" id="codeInitials" class="text-field" maxlength="3" style="width:92px;"
+                   autocomplete="off" placeholder="ABC" aria-label="Tus iniciales, máximo tres letras">
+            <button type="button" class="btn btn-cyan" data-action="gen-code">Generar código</button>
+          </div>
+          <output class="code-out" id="codeOut" aria-live="polite"></output>
+        </div>
+
+        <!-- REINICIO VISIBLE Y PROTEGIDO EN DOS PULSACIONES -->
+        <button type="button" class="reset-progress" data-action="reset-progress"
+                aria-label="Reiniciar mi progreso: borra tu predicción, misiones, retos y traza">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="reset-label">Empezar de nuevo (borrar progreso)</span>
+        </button>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- ===== PIE DE IDENTIDAD ÚNICO (SIN DOI) ===== -->
+  <footer class="identity-footer" role="contentinfo">
+    <a href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Fábrica de Cuadrados v1.1 ·
+    Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+  </footer>
+
+  <!-- ===== PANEL DOCENTE (Alt+D · SIN PESTAÑA DE RESPUESTAS) ===== -->
+  <div class="teacher-overlay" id="teacherOverlay" hidden>
+    <div class="teacher-panel" role="dialog" aria-modal="true" aria-labelledby="teacherTitle">
+      <div class="teacher-head">
+        <h2 id="teacherTitle">Modo docente · Fábrica de Cuadrados</h2>
+        <div class="teacher-head-actions">
+          <button type="button" class="btn" id="btnProjection" data-action="toggle-projection" aria-pressed="false">Proyección</button>
+          <button type="button" class="btn" id="btnBoardMode" data-action="toggle-board" aria-pressed="false">
+            <span id="boardModeText">Enfocar</span>
+          </button>
+          <button type="button" class="btn" data-action="teacher-close" aria-label="Cerrar panel docente">Cerrar</button>
+        </div>
+      </div>
+
+      <div class="teacher-tabs" role="tablist" aria-label="Secciones del panel docente">
+        <button type="button" role="tab" id="ttab-res" aria-selected="true" aria-controls="tpanel-res" data-action="teacher-tab" data-tab="res">Resumen</button>
+        <button type="button" role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" data-action="teacher-tab" data-tab="err" tabindex="-1">Errores frecuentes</button>
+        <button type="button" role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" data-action="teacher-tab" data-tab="fic" tabindex="-1">Fichas imprimibles</button>
+        <button type="button" role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" data-action="teacher-tab" data-tab="ver" tabindex="-1">Verificador</button>
+      </div>
+
+      <div class="teacher-body">
+        <section role="tabpanel" id="tpanel-res" aria-labelledby="ttab-res">
+          <h3>Ficha curricular del recurso</h3>
+          <p><strong>Fábrica de Cuadrados</strong> · Pensamientos numérico y métrico · Grados 3.º a 5.º · Duración sugerida: 45–60 min.</p>
+          <p><strong>Alineación con los Derechos Básicos de Aprendizaje (MEN, 2016, v. 2):</strong></p>
+          <ul class="dba-list">
+            <li><strong>3.º · DBA 1</strong> — Resuelve problemas multiplicativos directos e inversos. <em>Dónde:</em> del lado al total en la Estación 1 y del total al lado en la Estación 2.</li>
+            <li><strong>3.º · DBA 4</strong> — Describe la relación entre área y perímetro de figuras planas, en especial cuadriláteros. <em>Dónde:</em> el tapete y el Reto 3, que separa el borde exterior de las baldosas de adentro.</li>
+            <li><strong>3.º · DBA 8</strong> — Describe qué cambia y qué permanece constante en secuencias y situaciones de variación. <em>Dónde:</em> compuerta de anticipación y bordes en L (+3, +5, +7…).</li>
+            <li><strong>4.º · DBA 5</strong> — Elige instrumentos y unidades para estimar y medir longitud, área y volumen. <em>Dónde:</em> la baldosa como unidad de área y la bandeja de sobrantes.</li>
+            <li><strong>4.º · DBA 9</strong> — Identifica patrones en secuencias aditivas o multiplicativas y los generaliza. <em>Dónde:</em> el patrón de los bordes en L y el Reto 4.</li>
+            <li><strong>5.º · DBA 2</strong> — Estima y calcula en problemas de potenciación; incluye áreas de cuadrados y volúmenes de cubos. <em>Dónde:</em> Estación 1 y Estación 3, cubos en capas.</li>
+            <li><strong>5.º · DBA 4</strong> — Justifica relaciones entre superficie y volumen y elige unidades adecuadas. <em>Dónde:</em> del cuadrado de una capa al cubo de varias capas.</li>
+            <li><strong>5.º · DBA 5</strong> — Explica la relación entre perímetro y área; incluye calcular las medidas de los lados a partir del área. <em>Dónde:</em> Estación 2 y Retos 2, 3 y 5.</li>
+          </ul>
+          <p class="teacher-note"><strong>Sobre la notación:</strong> el resumen final muestra 4² desde 4.º, como nombre de algo ya construido, y 3³ solo en 5.º. El signo radical (√) no aparece en ninguna pantalla del estudiante: la idea de hallar el lado a partir del total es de 5.º (DBA 5) y se trabaja con palabras y con el tablero, mientras que el símbolo se formaliza en 7.º.</p>
+          <p><strong>Excepción documentada de primaria (Marco v2.1, cap. 2):</strong> En 3.º la Estación 3 (Cubos) y la Misión 3 se <em>ocultan</em> porque corresponden a 5.º (dos grados por encima), evitando saturar de candados a los más pequeños; en 4.º aparecen bloqueadas con candado y en 5.º se abren completas. Las escrituras simbólicas (<em>n²</em>, √<em>N</em>, <em>n³</em>) solo aparecen en el desplegable final desde 4.º–5.º.</p>
+          <p><strong>Competencias:</strong> Interpretación y representación (tapete por capas en L y bandeja de sobrantes) · Formulación y ejecución (Retos 1, 2, 3 sin tablero y 4) · Argumentación (compuerta POE y Reto 5 de refutación sobre el 20).</p>
+          <p class="teacher-note"><strong>Atajos:</strong> Alt+D abre o cierra este panel; Escape lo cierra. «Proyección» amplía la tipografía y «Enfocar» oculta el guion lateral.</p>
+        </section>
+
+        <section role="tabpanel" id="tpanel-err" aria-labelledby="ttab-err" hidden>
+          <h3>Diagnóstico local en este dispositivo</h3>
+          <p class="teacher-note">Registra la primera respuesta de cada reto y los intentos en este navegador. Ningún dato sale del equipo.</p>
+          <div id="errStatsBox"></div>
+        </section>
+
+        <section role="tabpanel" id="tpanel-fic" aria-labelledby="ttab-fic" hidden>
+          <h3>Fichas imprimibles (una página cada una)</h3>
+          <p class="teacher-note">Cada botón imprime únicamente esa ficha en blanco y negro, lista para fotocopiar.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="taller">Taller del estudiante</button>
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="ticket">Ticket de salida</button>
+            <button type="button" class="btn" data-action="print-sheet" data-sheet="rubrica">Rúbrica de evaluación</button>
+          </div>
+        </section>
+
+        <section role="tabpanel" id="tpanel-ver" aria-labelledby="ttab-ver" hidden>
+          <h3>Verificador de códigos de compleción</h3>
+          <p class="teacher-note">Pega el código entregado por el estudiante. Valida la suma de verificación, la fecha local certificada, los retos logrados y las misiones exploradas.</p>
+          <div class="code-row">
+            <label for="verifyCodeInput" style="font-size:var(--fs-label);font-weight:700;">Código:</label>
+            <input type="text" id="verifyCodeInput" class="text-field" style="flex:1;min-width:170px;"
+                   placeholder="ABC-00000-XX" autocomplete="off" aria-label="Código de compleción a verificar">
+            <button type="button" class="btn btn-cyan" data-action="verify-code">Verificar</button>
+          </div>
+          <output class="verify-out" id="verifyOut" role="status" aria-live="polite"></output>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE TRAZA LOCAL EXPORTABLE (.TXT) ===== -->
+  <div class="modal-overlay" id="modalTrace" hidden>
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modalTraceTitle">
+      <div class="modal-head">
+        <h2 id="modalTraceTitle">Tu traza de trabajo</h2>
+        <button type="button" class="btn" data-action="trace-close" aria-label="Cerrar ventana de traza">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <p class="teacher-note" style="margin-bottom:10px;">Se guarda solo en este dispositivo. Nada se envía a internet.</p>
+        <div style="margin-bottom:10px;">
+          <label for="studentAliasInput" style="display:block;font-size:var(--fs-label);font-weight:700;margin-bottom:4px;">
+            Tu nombre o apodo (opcional):
+          </label>
+          <input type="text" id="studentAliasInput" class="text-field" style="width:100%;" placeholder="Opcional — no sale de este equipo">
+        </div>
+        <pre class="trace-output tabular-nums" id="tracePreviewPre"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-action="trace-copy">Copiar texto</button>
+        <button type="button" class="btn btn-cyan" data-action="trace-download">Descargar (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3 FICHAS IMPRIMIBLES (1 PÁGINA CADA UNA · SIN <h1> EXTRA) ===== -->
+  <section class="print-sheet" id="sheetTaller" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Taller — Fábrica de Cuadrados</p>
+      <div class="ps-meta">Nombre: ______________________________ &nbsp; Grado: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <ol class="ps-list">
+      <li><strong>Antes de destapar el tapete.</strong> Tienes un cuadrado de lado 3 (9 baldosas). Si lo agrandas hasta lado 4, ¿cuántas baldosas nuevas necesitas en el borde en L y por qué? <div class="ps-space"></div></li>
+      <li><strong>Los bordes en L.</strong> Completa la tabla subiendo el lado en «1 · Armar cuadrados»:
+        <table class="ps-table">
+          <thead><tr><th>Lado del cuadrado</th><th>Filas × columnas</th><th>Total de baldosas</th><th>Baldosas nuevas en el borde en L</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>1 × 1</td><td>1</td><td>—</td></tr>
+            <tr><td>2</td><td>2 × 2</td><td>4</td><td>+ 3</td></tr>
+            <tr><td>3</td><td>3 × 3</td><td>9</td><td>+ 5</td></tr>
+            <tr><td>4</td><td></td><td></td><td></td></tr>
+            <tr><td>5</td><td></td><td></td><td></td></tr>
+            <tr><td>6</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Del montón al lado.</strong> Prueba estos montones en la estación 2 y anota si cierran exacto o cuántas sobran:
+        <table class="ps-table">
+          <thead><tr><th>Montón</th><th>¿Cierra exacto?</th><th>Lado más grande sin huecos</th><th>¿Cuántas sobran?</th></tr></thead>
+          <tbody>
+            <tr><td>16</td><td></td><td></td><td></td></tr>
+            <tr><td>20</td><td></td><td></td><td></td></tr>
+            <tr><td>25</td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><strong>Cubos en capas (solo 5.º).</strong> Arma el cubo de lado 3. ¿Cuántos cubitos tiene 1 sola capa? ______. ¿Cuántos cubitos tiene el cubo completo de 3 capas? ______.</li>
+      <li><strong>Para compartir en clase.</strong> ¿Qué patrón descubriste en los números que se suman en cada borde en L (+3, +5, +7…)? <div class="ps-space tall"></div></li>
+    </ol>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <section class="print-sheet" id="sheetTicket" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Ticket de salida — Fábrica de Cuadrados</p>
+      <div class="ps-meta">Nombre: ______________________________ &nbsp; Grado: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <ol class="ps-list">
+      <li>Un compañero dice: <em>«Si un patio cuadrado tiene 16 baldosas, cada lado mide 8 porque 8 es la mitad de 16»</em>. ¿Tiene razón? Explica por qué y di cuánto mide cada lado en realidad. <div class="ps-space tall"></div></li>
+      <li>Tienes 15 baldosas.<br>a) ¿Puedes armar un cuadrado exacto? <br>b) ¿Cuál es el cuadrado más grande que alcanzas a armar y cuántas baldosas sobran? <br>c) ¿Cuántas baldosas faltarían para el siguiente cuadrado? <div class="ps-space tall"></div></li>
+      <li>Si ya armaste un cuadrado de lado 6 (36 baldosas), ¿cuántas baldosas nuevas necesitas en el borde en L para volverlo de lado 7? <div class="ps-space"></div></li>
+    </ol>
+    <p class="ps-self">¿Cómo me sentí hoy con los cuadrados y sus lados? &nbsp; ☐ Lo entendí muy bien &nbsp; ☐ Voy entendiendo &nbsp; ☐ Necesito ayuda</p>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <section class="print-sheet" id="sheetRubrica" aria-hidden="true">
+    <header class="ps-head">
+      <div class="ps-brand">DIDAXIS LAB</div>
+      <p class="ps-title">Rúbrica de evaluación — Fábrica de Cuadrados</p>
+      <div class="ps-meta">Estudiante: ______________________________ &nbsp; Grado: ________ &nbsp; Fecha: ____ / ____ / ______</div>
+    </header>
+    <table class="ps-table">
+      <thead>
+        <tr><th>Criterio</th><th>Superior</th><th>Alto</th><th>Básico</th><th>Bajo</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Armar cuadrados y bordes en L</th>
+          <td>Anticipa cuántas baldosas suma cada nuevo borde en L (+3, +5, +7…) y relaciona lado con total sin depender del dibujo.</td>
+          <td>Construye cuadrados exactos y cuenta el aporte del nuevo borde en L.</td>
+          <td>Arma cuadrados en el tapete, pero aún cree que subir el lado en 1 suma pocas baldosas.</td>
+          <td>Confunde el cuadrado de un lado con multiplicar por 2 (p. ej., lado 4 = 8).</td></tr>
+        <tr><th>Del montón al lado (raíz física)</th>
+          <td>Encuentra el lado exacto en cuadrados perfectos y acota entre dos lados consecutivos cuando sobran baldosas.</td>
+          <td>Halla el lado exacto en montones como 16, 25 o 36 y reconoce sobrantes en 12 o 20.</td>
+          <td>Encuentra el lado por ensayo y error, dudando entre dividir entre 2 o entre 4.</td>
+          <td>Divide el total entre 2 para hallar el lado o ignora los huecos vacíos.</td></tr>
+        <tr><th>Explicación y prueba</th>
+          <td>Refuta ideas falsas (como «todo par es cuadrado») usando sobrantes y faltantes como evidencia clara.</td>
+          <td>Explica con un ejemplo del tapete por qué un montón no cierra exacto.</td>
+          <td>Dice si está bien o mal por intuición, sin explicar cuántas sobran o faltan.</td>
+          <td>Acepta afirmaciones falsas sin ponerlas a prueba en el taller.</td></tr>
+        <tr><th>Trabajo en el taller</th>
+          <td>Guarda su predicción, completa misiones y retos con autonomía y entrega traza y código.</td>
+          <td>Avanza en las estaciones apoyándose en pistas cuando lo necesita.</td>
+          <td>Cambia tamaños al azar sin conectar el tapete con la pregunta del reto.</td>
+          <td>No registra predicción ni concluye qué descubrió.</td></tr>
+      </tbody>
+    </table>
+    <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
+  </section>
+
+  <div id="srLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===================== CONSTANTES Y CONFIGURACIÓN DE GRADOS =====================
+  const RESOURCE_ID = 13;
+  const RESOURCE_NAME = 'Fábrica de Cuadrados';
+  const RESOURCE_VERSION = '1.1';
+  const PROGRESS_KEY = 'didaxis_fabrica_cuadrados_v1_progress';
+  const CODE_A36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const CODE_EPOCH = Date.UTC(2024, 0, 1);
+
+  const MIN_SIDE = 1;
+  const MAX_SIDE = 10;
+  const SVG_W = 460;
+  const SVG_H = 396;
+  const OX = 58;
+  const OY = 42;
+  const CELL = 32;
+
+  const PILE_MIN = 4;
+  const PILE_MAX = 64;
+  const PILE_GRID_N = 8;
+  const PILE_OX = 34;
+  const PILE_OY = 34;
+  const PILE_CELL = 30;
+
+  // Excepción documentada del capítulo 2 (Marco de Calidad v2.1):
+  // En 3.º se oculta la Estación 3 (Cubos, contenido de 5.º) para no saturar de candados
+  // a los más pequeños; en 4.º aparece con candado y en 5.º se abre completa.
+  const GRADE_CONFIG = {
+    '3': { label: '3.º', hint: 'Armar cuadrados y buscar el lado', cubesState: 'hidden', showSymbolsAtEnd: false },
+    '4': { label: '4.º', hint: 'Cuadrados exactos y baldosas sobrantes', cubesState: 'locked', showSymbolsAtEnd: true },
+    '5': { label: '5.º', hint: 'Cuadrados, el lado desde el total y cubos', cubesState: 'open', showSymbolsAtEnd: true }
+  };
+
+  const SVG_OK = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  const SVG_WARN = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  const SVG_INFO = '<svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+
+  const RETOS_META = {
+    1: {
+      concepto: 'Armar un cuadrado a partir de su total de baldosas (5 × 5 = 25)',
+      hints: [
+        'Recuerda: un cuadrado tiene el mismo número de baldosas por cada lado.',
+        'Con lado 4 tienes 16 baldosas (todavía te faltan). Prueba hacer el cuadrado un paso más grande.',
+        'Pulsa «+ Poner borde» hasta llegar a lado 5 y cuenta el total.'
+      ]
+    },
+    2: {
+      concepto: 'Encontrar el lado a partir de 36 baldosas (refutar dividir entre 2)',
+      hints: [
+        'El lado no es la mitad de 36: si pruebas un lado muy grande faltarán muchos espacios.',
+        'Ve a «2 · Del montón al lado» y toca el botón «36» arriba.',
+        'Sube el lado de uno en uno hasta que no sobre ni falte ninguna baldosa (pista: 6 × 6).'
+      ]
+    },
+    3: {
+      concepto: 'Hallar el lado de 49 baldosas sin ver el tapete (control de comprensión)',
+      hints: [
+        'Un cuadrado exacto tiene el mismo número de baldosas en cada fila y en cada columna.',
+        'Busca un número que multiplicado por sí mismo dé 49. Empieza en 5 × 5 y sube de uno en uno.',
+        'Si un número por sí mismo se pasa de 49, prueba el anterior. Si falta, prueba el siguiente.'
+      ],
+      optionsFb: {
+        A: { ok: true,  lead: '¡Muy bien!', text: 'Como 7 filas de 7 baldosas dan 7 × 7 = 49, cada lado del salón mide exactamente 7 baldosas.' },
+        B: { ok: false, lead: 'El lado no es la mitad', text: 'Buscaste la mitad de 49, pero un cuadrado de lado 24 necesitaría 24 × 24 = 576 baldosas. Busca qué número multiplicado por sí mismo da 49.' },
+        C: { ok: false, lead: 'No se divide entre 4', text: 'Dividir entre 4 sirve para el borde exterior (perímetro), no para todas las baldosas de adentro. Piensa qué número por sí mismo da 49.' },
+        D: { ok: false, lead: '49 es el total, no un lado', text: 'Las 49 baldosas están repartidas en filas y columnas iguales. ¿Cuántas filas iguales dan 49?' }
+      }
+    },
+    4: {
+      concepto: 'Cuadrado mayor posible con sobrantes (12) / Cubo completo de 64 en 5.º',
+      hints34: [
+        'Con 12 baldosas no sale un cuadrado exacto, así que quedarán baldosas en la bandeja «Sobran».',
+        'Ve a «2 · Del montón al lado» y toca el botón «12».',
+        'Compara lado 3 (usa 9 y sobran 3) con lado 4 (necesita 16 y faltan 4).'
+      ],
+      hints5: [
+        'Una sola capa de 4 × 4 tiene 16 cubitos: eso es plano, todavía no es un cubo.',
+        'Ve a «3 · Cubos en capas» y toca «Lado 4 (4 × 4)».',
+        'Pulsa «+ Apilar capa» hasta tener 4 capas completas (4 × 4 × 4 = 64).'
+      ]
+    },
+    5: {
+      concepto: 'Argumentación: refutar que todo número par arma un cuadrado exacto',
+      hints: [
+        'Para mostrar que Sofía se equivoca basta encontrar un solo montón donde no funcione.',
+        'Prueba las 20 baldosas en «2 · Del montón al lado»: arma lado 4 y después lado 5.',
+        'Fíjate entre qué dos cuadrados queda el 20. ¿Hay algún lado posible entre 4 y 5?'
+      ],
+      optionsFb: {
+        A: { ok: true,  lead: '¡Excelente prueba!', text: 'El 20 queda en medio de dos cuadrados: el de lado 4 usa 16 y el de lado 5 necesita 25. Con lado 4 sobran 4 baldosas y con lado 5 faltan 5. Ningún lado alcanza justo, y con un solo ejemplo ya quedó probado.' },
+        B: { ok: false, lead: 'El tamaño no es la razón', text: 'Con 25 o 36 (que son más grandes que 20) sí se pueden armar cuadrados exactos. Mira qué pasa al probar lado 4 y lado 5 con 20 baldosas.' },
+        C: { ok: false, lead: '16 no demuestra nada sobre 20', text: 'Que 16 sí funcione no demuestra que 20 falle. Necesitas probar directamente con las 20 baldosas.' },
+        D: { ok: false, lead: 'Mitad no forma un cuadrado', text: 'Con lado 10 necesitarías 10 × 10 = 100 baldosas, no 20. Revisa qué ocurre con lado 4 y lado 5.' }
+      }
+    }
+  };
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function localDateStamp(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function localTimeStamp(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function localDateTimeStr(d) { return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + localTimeStamp(d); }
+  function escapeHtml(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  // ===================== ESTADO CENTRALIZADO =====================
+  const state = {
+    grade: '3',
+    station: 1,
+    side: 3,
+    showLayers: true,
+    pileTotal: 16,
+    pileSide: 4,
+    cubeSide: 3,
+    cubeLayers: 3,
+    highContrast: false,
+    moment: 1,
+    poeUnlocked: false,
+    poeChoice: null,
+    poeJustification: '',
+    closingArgument: '',
+    studentAlias: '',
+    missionsDone: [false, false, false],
+    retosOk: [false, false, false, false, false],
+    intentos: [0, 0, 0, 0, 0],
+    hintsShown: [0, 0, 0, 0, 0],
+    firstResponses: [null, null, null, null, null],
+    savedMcChoices: { 3: null, 5: null },
+    traceEvents: []
+  };
+
+  let progressReady = false;
+  function getGradeCfg() { return GRADE_CONFIG[state.grade] || GRADE_CONFIG['3']; }
+  function announce(msg) { const el = document.getElementById('srLiveRegion'); if (el) el.textContent = msg; }
+
+  // ===================== REFERENCIAS CACHEADAS Y POOLS SVG =====================
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const dom = {
+    colStage: document.getElementById('colStage'),
+    svg: document.getElementById('matSvg'),
+    rulers: document.getElementById('svgRulers'),
+    tilesPool: document.getElementById('svgTilesPool'),
+    frame: document.getElementById('activeFrame'),
+    sideBottomLabel: document.getElementById('sideBottomLabel'),
+    handle: document.getElementById('cornerHandle'),
+    gradeHint: document.getElementById('gradeHintText'),
+    lockNotice: document.getElementById('gradeLockNotice'),
+    btnSt1: document.getElementById('btnSt1'),
+    btnSt2: document.getElementById('btnSt2'),
+    btnSt3: document.getElementById('btnSt3'),
+    lockIconSt3: document.getElementById('lockIconSt3'),
+    kpiLbl1: document.getElementById('kpiLbl1'),
+    kpiVal1: document.getElementById('kpiVal1'),
+    kpiSub1: document.getElementById('kpiSub1'),
+    kpiLbl2: document.getElementById('kpiLbl2'),
+    kpiVal2: document.getElementById('kpiVal2'),
+    kpiSub2: document.getElementById('kpiSub2'),
+    kpiLbl3: document.getElementById('kpiLbl3'),
+    kpiVal3: document.getElementById('kpiVal3'),
+    kpiSub3: document.getElementById('kpiSub3'),
+    sidePill: document.getElementById('sidePillReadout'),
+    layerCallout: document.getElementById('layerCalloutBox'),
+    limitAlert: document.getElementById('stageLimitAlert'),
+    btnShrink: document.getElementById('btnShrink'),
+    btnGrow: document.getElementById('btnGrow'),
+    btnLayers: document.getElementById('btnToggleLayers'),
+    pileGrid: document.getElementById('pileGridLayer'),
+    pileFrame: document.getElementById('pileFrame'),
+    pileSideLabel: document.getElementById('pileSideLabel'),
+    pileTray: document.getElementById('pileTrayLayer'),
+    pileLeftoverCount: document.getElementById('pileLeftoverCount'),
+    pileBanner: document.getElementById('pileBanner'),
+    pileBannerIcon: document.getElementById('pileBannerIcon'),
+    pileBannerText: document.getElementById('pileBannerText'),
+    pileSidePill: document.getElementById('pileSidePill'),
+    pileCallout: document.getElementById('pileCalloutBox'),
+    btnPileShrink: document.getElementById('btnPileShrink'),
+    btnPileGrow: document.getElementById('btnPileGrow'),
+    cubeIso: document.getElementById('cubeIsoLayer'),
+    cubeBottomLabel: document.getElementById('cubeBottomLabel'),
+    cubeBanner: document.getElementById('cubeBanner'),
+    cubeBannerIcon: document.getElementById('cubeBannerIcon'),
+    cubeBannerText: document.getElementById('cubeBannerText'),
+    cubeLayerPill: document.getElementById('cubeLayerPill'),
+    cubeCallout: document.getElementById('cubeCalloutBox'),
+    btnCubeDown: document.getElementById('btnCubeDown'),
+    btnCubeUp: document.getElementById('btnCubeUp')
+  };
+
+  function createSvgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function(k) { el.setAttribute(k, String(attrs[k])); });
+    return el;
+  }
+
+  const colRulerNodes = [], rowRulerNodes = [], tileRects = [], pileCells = [];
+
+  function buildMatOnce() {
+    const rFrag = document.createDocumentFragment();
+    for (let i = 1; i <= MAX_SIDE; i++) {
+      const tx = createSvgEl('text', { x: OX + (i - 0.5) * CELL, y: OY - 16, class: 'svg-ruler-num' });
+      tx.textContent = String(i); rFrag.appendChild(tx); colRulerNodes.push(tx);
+      const ty = createSvgEl('text', { x: OX - 18, y: OY + (i - 0.5) * CELL, class: 'svg-ruler-num' });
+      ty.textContent = String(i); rFrag.appendChild(ty); rowRulerNodes.push(ty);
+    }
+    dom.rulers.appendChild(rFrag);
+
+    const tFrag = document.createDocumentFragment();
+    for (let row = 1; row <= MAX_SIDE; row++) {
+      for (let col = 1; col <= MAX_SIDE; col++) {
+        const rect = createSvgEl('rect', {
+          x: OX + (col - 1) * CELL + 1.5, y: OY + (row - 1) * CELL + 1.5,
+          width: CELL - 3, height: CELL - 3, rx: 4, class: 'mat-tile',
+          'data-row': row, 'data-col': col
+        });
+        tFrag.appendChild(rect);
+        tileRects.push({ rect: rect, row: row, col: col, layer: Math.max(row, col) });
+      }
+    }
+    dom.tilesPool.appendChild(tFrag);
+  }
+
+  function buildPileGridOnce() {
+    const frag = document.createDocumentFragment();
+    for (let i = 1; i <= PILE_GRID_N; i++) {
+      const tx = createSvgEl('text', { x: PILE_OX + (i - 0.5) * PILE_CELL, y: PILE_OY - 14, class: 'svg-ruler-num' });
+      tx.textContent = String(i); frag.appendChild(tx);
+      const ty = createSvgEl('text', { x: PILE_OX - 15, y: PILE_OY + (i - 0.5) * PILE_CELL, class: 'svg-ruler-num' });
+      ty.textContent = String(i); frag.appendChild(ty);
+    }
+    for (let r = 1; r <= PILE_GRID_N; r++) {
+      for (let c = 1; c <= PILE_GRID_N; c++) {
+        const rect = createSvgEl('rect', {
+          x: PILE_OX + (c - 1) * PILE_CELL + 1.5, y: PILE_OY + (r - 1) * PILE_CELL + 1.5,
+          width: PILE_CELL - 3, height: PILE_CELL - 3, rx: 4
+        });
+        frag.appendChild(rect);
+        pileCells.push({ rect: rect, r: r, c: c });
+      }
+    }
+    dom.pileGrid.appendChild(frag);
+  }
+
+  function appendIsoCube(frag, sx, sy, dx, dy, dz, isTopLayer) {
+    const topFill = isTopLayer ? 'var(--cube-a-top)' : 'var(--cube-c-top)';
+    const leftFill = isTopLayer ? 'var(--cube-a-left)' : 'var(--cube-c-left)';
+    const rightFill = isTopLayer ? 'var(--cube-a-right)' : 'var(--cube-c-right)';
+    const pTop = sx + ',' + (sy - dz - dy) + ' ' + (sx + dx) + ',' + (sy - dz) + ' ' + sx + ',' + (sy - dz + dy) + ' ' + (sx - dx) + ',' + (sy - dz);
+    const pLeft = (sx - dx) + ',' + (sy - dz) + ' ' + sx + ',' + (sy - dz + dy) + ' ' + sx + ',' + (sy + dy) + ' ' + (sx - dx) + ',' + sy;
+    const pRight = sx + ',' + (sy - dz + dy) + ' ' + (sx + dx) + ',' + (sy - dz) + ' ' + (sx + dx) + ',' + sy + ' ' + sx + ',' + (sy + dy);
+    frag.appendChild(createSvgEl('polygon', { points: pTop, fill: topFill, stroke: 'var(--cube-edge)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }));
+    frag.appendChild(createSvgEl('polygon', { points: pLeft, fill: leftFill, stroke: 'var(--cube-edge)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }));
+    frag.appendChild(createSvgEl('polygon', { points: pRight, fill: rightFill, stroke: 'var(--cube-edge)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }));
+  }
+
+  // ===================== PERSISTENCIA Y TRAZA =====================
+  function updateTraceBadge() { const b = document.getElementById('traceBadgeCount'); if (b) b.textContent = String(state.traceEvents.length); }
+
+  function saveSession() {
+    if (!progressReady) return;
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        grade: state.grade, station: state.station, side: state.side, showLayers: state.showLayers,
+        pileTotal: state.pileTotal, pileSide: state.pileSide, cubeSide: state.cubeSide, cubeLayers: state.cubeLayers,
+        poeUnlocked: state.poeUnlocked, poeChoice: state.poeChoice, poeJustification: state.poeJustification,
+        closingArgument: state.closingArgument, studentAlias: state.studentAlias,
+        missionsDone: state.missionsDone, retosOk: state.retosOk,
+        intentos: state.intentos, hintsShown: state.hintsShown,
+        firstResponses: state.firstResponses, savedMcChoices: state.savedMcChoices,
+        traceEvents: state.traceEvents.slice(-80)
+      }));
+    } catch (_) {}
+  }
+
+  function recordTrace(category, description) {
+    state.traceEvents.push({ time: localTimeStamp(new Date()), category: category, description: description });
+    updateTraceBadge();
+    saveSession();
+  }
+
+  function showLimitNotice(msg) { dom.limitAlert.textContent = msg || ''; dom.limitAlert.classList.toggle('visible', !!msg); }
+  function showLockNotice(msg) { dom.lockNotice.textContent = msg || ''; dom.lockNotice.classList.toggle('visible', !!msg); if (msg) announce(msg); }
+
+  function setStatusBox(id, kind, lead, text) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const icon = kind === 'ok' ? SVG_OK : (kind === 'review' ? SVG_WARN : SVG_INFO);
+    box.className = 'status-box visible state-' + kind;
+    box.innerHTML = '<div class="status-lead">' + icon + '<span>' + lead + '</span></div><span>' + text + '</span>';
+  }
+
+  // ===================== RENDERIZADO INCREMENTAL =====================
+  let rafScheduled = false;
+  function requestRender() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    window.requestAnimationFrame(function() { rafScheduled = false; renderAll(); });
+  }
+
+  function getHintsForReto(id) {
+    const meta = RETOS_META[id];
+    if (!meta) return null;
+    return id === 4 ? (state.grade === '5' ? meta.hints5 : meta.hints34) : (meta.hints || null);
+  }
+
+  function renderHintsBox(id) {
+    const hints = getHintsForReto(id), box = document.getElementById('hintsBox' + id), btn = document.getElementById('btnHint' + id);
+    if (!box || !hints) return;
+    const count = state.hintsShown[id - 1];
+    if (btn) btn.textContent = 'Pista (' + count + '/3)';
+    if (count <= 0) { box.classList.remove('visible'); box.textContent = ''; return; }
+    box.innerHTML = '<strong>Pistas guardadas (puedes releerlas):</strong><ol>' + hints.slice(0, count).map(function(h) { return '<li>' + h + '</li>'; }).join('') + '</ol>';
+    box.classList.add('visible');
+  }
+
+  function unlockReto(id) {
+    const card = document.getElementById('retoCard' + id);
+    if (!card) return;
+    card.classList.remove('locked'); card.removeAttribute('aria-disabled');
+    if (!state.retosOk[id - 1]) card.querySelectorAll('button, input').forEach(function(el) { el.disabled = false; });
+    const badge = document.getElementById('triesBadge' + id);
+    if (badge && badge.textContent === 'Bloqueado') badge.textContent = '0 intentos';
+  }
+
+  function syncRetosUI() {
+    const cfg = getGradeCfg();
+    const doneCount = state.retosOk.filter(Boolean).length;
+    document.getElementById('retosProgressText').textContent = doneCount + ' / 5';
+    document.getElementById('tabRetosCount').textContent = doneCount + '/5';
+    document.getElementById('retoProgressBar').setAttribute('aria-valuenow', String(doneCount));
+
+    for (let i = 1; i <= 5; i++) {
+      const seg = document.querySelector('[data-rseg="' + i + '"]');
+      if (seg) seg.classList.toggle('done', !!state.retosOk[i - 1]);
+      const card = document.getElementById('retoCard' + i);
+      const badge = document.getElementById('triesBadge' + i);
+      const chkBtn = document.getElementById('btnCheckR' + i);
+      if (state.retosOk[i - 1]) {
+        card.classList.remove('locked'); card.classList.add('solved'); card.removeAttribute('aria-disabled');
+        badge.textContent = state.intentos[i - 1] === 0 ? '¡Logrado a la primera!' : 'Logrado (' + (state.intentos[i - 1] + 1) + ' int.)';
+        if (chkBtn) { chkBtn.disabled = true; chkBtn.textContent = 'Logrado'; }
+        if (i === 3 || i === 5) {
+          card.querySelectorAll('input[type="radio"]').forEach(function(r) {
+            r.disabled = true;
+            if (state.savedMcChoices[i] && r.value === state.savedMcChoices[i]) r.checked = true;
+          });
+        }
+        if (i < 5) unlockReto(i + 1);
+      } else if (i === 1 || state.retosOk[i - 2]) {
+        unlockReto(i);
+        if (state.intentos[i - 1] > 0) badge.textContent = state.intentos[i - 1] + (state.intentos[i - 1] === 1 ? ' intento' : ' intentos');
+      }
+      renderHintsBox(i);
+    }
+
+    const t4 = document.getElementById('retoTitle4'), s4 = document.getElementById('retoStem4');
+    if (cfg.cubesState === 'open') {
+      t4.textContent = 'Reto 4 · Cubo completo de 64 cubitos';
+      s4.innerHTML = 'En <strong>3 · Cubos en capas</strong>, elige <strong>Lado 4 (4 × 4)</strong> y apila capas hasta completar el cubo de <strong>64 cubitos</strong>.';
+    } else {
+      t4.textContent = 'Reto 4 · Cuando sobran baldosas';
+      s4.innerHTML = 'En <strong>2 · Del montón al lado</strong>, elige <strong>12 baldosas</strong> y arma el cuadrado más grande que puedas sin dejar huecos vacíos.';
+    }
+    document.getElementById('synthSquareSym').hidden = !cfg.showSymbolsAtEnd;
+    document.getElementById('synthCubeBox').hidden = cfg.cubesState !== 'open';
+    const pill = document.getElementById('mtabRetosPill');
+    if (pill) pill.textContent = state.poeUnlocked ? (doneCount + ' / 5') : 'Predice';
+  }
+
+  function renderStation2() {
+    const total = state.pileTotal, s = state.pileSide, need = s * s, diff = total - need, placed = Math.min(total, need);
+    let order = 0;
+    for (let i = 0; i < pileCells.length; i++) {
+      const cell = pileCells[i];
+      if (cell.r <= s && cell.c <= s) {
+        order++;
+        if (order <= placed) {
+          cell.rect.setAttribute('fill', 'var(--tile-cyan)');
+          cell.rect.setAttribute('stroke', 'var(--tile-stroke)');
+          cell.rect.setAttribute('stroke-width', '1.4');
+          cell.rect.removeAttribute('stroke-dasharray');
+        } else {
+          cell.rect.setAttribute('fill', 'var(--warn-bg)');
+          cell.rect.setAttribute('stroke', 'var(--warn-red)');
+          cell.rect.setAttribute('stroke-width', '1.8');
+          cell.rect.setAttribute('stroke-dasharray', '4 3');
+        }
+      } else {
+        cell.rect.setAttribute('fill', 'var(--tile-empty)');
+        cell.rect.setAttribute('stroke', 'var(--tile-empty-stroke)');
+        cell.rect.setAttribute('stroke-width', '1');
+        cell.rect.removeAttribute('stroke-dasharray');
+      }
+    }
+    const px = s * PILE_CELL;
+    dom.pileFrame.setAttribute('width', String(px)); dom.pileFrame.setAttribute('height', String(px));
+    dom.pileSideLabel.setAttribute('x', String(PILE_OX + Math.max(70, px / 2)));
+    dom.pileSideLabel.textContent = 'Pruebas lado ' + s + ' (' + s + ' × ' + s + ' = ' + need + ')';
+
+    const leftover = Math.max(0, diff);
+    dom.pileLeftoverCount.textContent = leftover + (leftover === 1 ? ' baldosa' : ' baldosas');
+    dom.pileTray.textContent = '';
+    const maxDraw = Math.min(leftover, 24), tFrag = document.createDocumentFragment();
+    for (let k = 0; k < maxDraw; k++) {
+      tFrag.appendChild(createSvgEl('rect', {
+        x: 318 + (k % 4) * 28, y: 88 + Math.floor(k / 4) * 26, width: 22, height: 20, rx: 4,
+        fill: 'var(--tile-amber)', stroke: 'var(--tile-stroke)', 'stroke-width': 1.3
+      }));
+    }
+    if (leftover > 24) {
+      const extraTxt = createSvgEl('text', { x: 372, y: 251, class: 'pile-tray-sub' });
+      extraTxt.textContent = '+ ' + (leftover - 24) + ' más'; tFrag.appendChild(extraTxt);
+    }
+    dom.pileTray.appendChild(tFrag);
+
+    const fl = Math.floor(Math.sqrt(total)), isExactNum = fl * fl === total;
+    dom.pileBanner.classList.remove('is-ok', 'is-leftover', 'is-missing');
+    if (diff === 0) {
+      dom.pileBanner.classList.add('is-ok'); dom.pileBannerIcon.innerHTML = SVG_OK;
+      dom.pileBannerText.textContent = '¡Cuadrado exacto! Con ' + total + ' baldosas cada lado mide ' + s + '.';
+      dom.pileCallout.textContent = 'Todas las ' + total + ' baldosas encajaron en ' + s + ' filas de ' + s + '. No sobra ni falta ninguna.';
+    } else if (diff > 0) {
+      dom.pileBanner.classList.add('is-leftover'); dom.pileBannerIcon.innerHTML = SVG_INFO;
+      dom.pileBannerText.textContent = 'Lado ' + s + ' usa ' + need + ' baldosas y sobran ' + diff + '.';
+      dom.pileCallout.textContent = isExactNum
+        ? 'Todavía tienes ' + diff + ' baldosas en la bandeja. Prueba un lado más grande.'
+        : (s === fl
+          ? 'Con ' + total + ' baldosas no sale cuadrado exacto: el mayor es lado ' + fl + ' (sobran ' + diff + '), y para lado ' + (fl + 1) + ' faltarían ' + ((fl + 1) * (fl + 1) - total) + '.'
+          : 'Sobran ' + diff + ' baldosas. Prueba subir el lado para usarlas.');
+    } else {
+      dom.pileBanner.classList.add('is-missing'); dom.pileBannerIcon.innerHTML = SVG_WARN;
+      dom.pileBannerText.textContent = 'Para lado ' + s + ' necesitas ' + need + ' baldosas: faltan ' + (-diff) + '.';
+      dom.pileCallout.textContent = 'Los cuadros punteados muestran los ' + (-diff) + ' huecos vacíos. Prueba un lado más pequeño.';
+    }
+
+    dom.kpiLbl1.textContent = 'Montón de baldosas'; dom.kpiVal1.textContent = total + ' baldosas';
+    dom.kpiSub1.textContent = isExactNum ? 'Sí arma cuadrado exacto' : 'No arma cuadrado exacto';
+    dom.kpiLbl2.textContent = 'Lado que pruebas'; dom.kpiVal2.textContent = 'Lado ' + s;
+    dom.kpiSub2.textContent = s + ' × ' + s + ' = ' + need + ' espacios';
+    dom.kpiLbl3.textContent = 'Resultado';
+    dom.kpiVal3.textContent = diff === 0 ? 'Exacto' : (diff > 0 ? ('Sobran ' + diff) : ('Faltan ' + (-diff)));
+    dom.kpiSub3.textContent = diff === 0 ? '0 sobrantes · 0 faltantes' : (diff > 0 ? 'Quedan en la bandeja' : 'Quedan huecos vacíos');
+
+    dom.pileSidePill.textContent = 'Lado: ' + s;
+    dom.btnPileShrink.disabled = s <= 1; dom.btnPileGrow.disabled = s >= PILE_GRID_N;
+    document.querySelectorAll('[data-action="set-pile"]').forEach(function(b) {
+      b.classList.toggle('active-toggle', parseInt(b.getAttribute('data-pile'), 10) === total);
+    });
+  }
+
+  function renderStation3() {
+    const n = state.cubeSide, layers = Math.max(1, Math.min(n, state.cubeLayers));
+    state.cubeLayers = layers;
+    const perLayer = n * n, total = perLayer * layers, complete = layers === n;
+    const dx = n === 4 ? 22 : (n === 3 ? 26 : 32), dy = n === 4 ? 12 : (n === 3 ? 14 : 17), dz = n === 4 ? 24 : (n === 3 ? 28 : 34);
+    const baseY = n === 4 ? 162 : (n === 3 ? 168 : 176);
+
+    dom.cubeIso.textContent = '';
+    const frag = document.createDocumentFragment();
+    for (let iz = 0; iz < layers; iz++) {
+      const highlight = layers > 1 && iz === layers - 1;
+      for (let ix = 0; ix < n; ix++) {
+        for (let iy = 0; iy < n; iy++) {
+          appendIsoCube(frag, 230 + (ix - iy) * dx, baseY + (ix + iy) * dy - iz * dz, dx, dy, dz, highlight);
+        }
+      }
+    }
+    dom.cubeIso.appendChild(frag);
+
+    dom.cubeBottomLabel.textContent = layers === 1
+      ? ('1 capa plana: ' + n + ' × ' + n + ' = ' + total + ' cubitos')
+      : (n + ' × ' + n + ' × ' + layers + ' = ' + total + ' cubitos');
+
+    dom.cubeBanner.classList.remove('is-ok', 'is-leftover', 'is-missing');
+    if (complete) {
+      dom.cubeBanner.classList.add('is-ok'); dom.cubeBannerIcon.innerHTML = SVG_OK;
+      dom.cubeBannerText.textContent = '¡Cubo completo! ' + n + ' capas de ' + perLayer + ' cubitos = ' + total + '.';
+      dom.cubeCallout.textContent = 'Al apilar ' + n + ' capas iguales de ' + perLayer + ', el alto mide lo mismo que el largo y el ancho (' + n + ' × ' + n + ' × ' + n + ' = ' + total + ').';
+    } else if (layers === 1) {
+      dom.cubeBanner.classList.add('is-leftover'); dom.cubeBannerIcon.innerHTML = SVG_INFO;
+      dom.cubeBannerText.textContent = 'Solo tienes 1 capa plana (' + perLayer + ' cubitos).';
+      dom.cubeCallout.textContent = 'Una sola capa es un cuadrado plano (' + n + ' × ' + n + '). Pulsa «+ Apilar capa» para subir hasta formar el cubo.';
+    } else {
+      dom.cubeBanner.classList.add('is-leftover'); dom.cubeBannerIcon.innerHTML = SVG_INFO;
+      dom.cubeBannerText.textContent = 'Llevas ' + layers + ' de ' + n + ' capas (' + total + ' cubitos).';
+      dom.cubeCallout.textContent = 'Cada capa nueva agrega ' + perLayer + ' cubitos. Faltan ' + (n - layers) + (n - layers === 1 ? ' capa' : ' capas') + ' para completar el cubo.';
+    }
+
+    dom.kpiLbl1.textContent = 'Cada capa cuadrada'; dom.kpiVal1.textContent = perLayer + ' cubitos'; dom.kpiSub1.textContent = 'Base de ' + n + ' × ' + n;
+    dom.kpiLbl2.textContent = 'Capas apiladas'; dom.kpiVal2.textContent = layers + ' de ' + n; dom.kpiSub2.textContent = complete ? 'Cubo completo' : 'Aún no es cubo';
+    dom.kpiLbl3.textContent = 'Cubitos en total'; dom.kpiVal3.textContent = total + ' cubitos'; dom.kpiSub3.textContent = layers + (layers === 1 ? ' vez ' : ' veces ') + perLayer;
+
+    dom.cubeLayerPill.textContent = 'Capas: ' + layers + ' de ' + n;
+    dom.btnCubeDown.disabled = layers <= 1; dom.btnCubeUp.disabled = layers >= n;
+    document.querySelectorAll('[data-action="set-cube-side"]').forEach(function(b) {
+      b.classList.toggle('active-toggle', parseInt(b.getAttribute('data-cside'), 10) === n);
+    });
+  }
+
+  function renderAll() {
+    const cfg = getGradeCfg(), s = state.side, total = s * s, newBorder = s === 1 ? 1 : (2 * s - 1);
+    const revealed = state.poeUnlocked;
+
+    // 1. Selector de grado y estaciones (excepción documentada de primaria)
+    if (cfg.cubesState !== 'open' && state.station === 3) state.station = 1;
+    document.querySelectorAll('[data-action="set-grade"]').forEach(function(b) {
+      const on = b.getAttribute('data-grade') === state.grade;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    dom.gradeHint.textContent = cfg.hint;
+
+    dom.colStage.setAttribute('data-station', String(state.station));
+    dom.btnSt1.classList.toggle('active-toggle', state.station === 1);
+    dom.btnSt1.setAttribute('aria-pressed', state.station === 1 ? 'true' : 'false');
+    dom.btnSt2.classList.toggle('active-toggle', state.station === 2);
+    dom.btnSt2.setAttribute('aria-pressed', state.station === 2 ? 'true' : 'false');
+
+    if (cfg.cubesState === 'hidden') {
+      dom.btnSt3.hidden = true;
+    } else {
+      dom.btnSt3.hidden = false;
+      const locked = cfg.cubesState === 'locked';
+      dom.btnSt3.classList.toggle('is-locked', locked);
+      dom.btnSt3.classList.toggle('active-toggle', !locked && state.station === 3);
+      dom.btnSt3.setAttribute('aria-disabled', locked ? 'true' : 'false');
+      dom.btnSt3.setAttribute('aria-pressed', (!locked && state.station === 3) ? 'true' : 'false');
+      dom.lockIconSt3.style.display = locked ? '' : 'none';
+      dom.btnSt3.title = locked
+        ? 'Cubos en capas es para grado 5.º'
+        : 'Apilar capas iguales para pasar del cuadrado al cubo';
+    }
+
+    // 2. Estación 1: tapete incremental
+    for (let i = 0; i < MAX_SIDE; i++) {
+      colRulerNodes[i].classList.toggle('is-edge', i + 1 === s);
+      rowRulerNodes[i].classList.toggle('is-edge', i + 1 === s);
+    }
+    for (let idx = 0; idx < tileRects.length; idx++) {
+      const t = tileRects[idx];
+      if (t.layer > s) {
+        t.rect.setAttribute('fill', 'var(--tile-empty)'); t.rect.setAttribute('stroke', 'var(--tile-empty-stroke)'); t.rect.setAttribute('stroke-width', '1');
+      } else if (!state.showLayers || !revealed) {
+        t.rect.setAttribute('fill', 'var(--tile-cyan)'); t.rect.setAttribute('stroke', 'var(--tile-stroke)'); t.rect.setAttribute('stroke-width', '1.4');
+      } else if (t.layer === s) {
+        t.rect.setAttribute('fill', s % 2 === 0 ? 'var(--tile-newest-fill)' : 'var(--tile-newest-alt)');
+        t.rect.setAttribute('stroke', 'var(--tile-stroke)'); t.rect.setAttribute('stroke-width', '2');
+      } else {
+        t.rect.setAttribute('fill', t.layer % 2 === 1 ? 'var(--tile-cyan)' : 'var(--tile-amber)');
+        t.rect.setAttribute('stroke', 'var(--tile-stroke)'); t.rect.setAttribute('stroke-width', '1.3');
+      }
+    }
+    const pxSize = s * CELL;
+    dom.frame.setAttribute('width', String(pxSize)); dom.frame.setAttribute('height', String(pxSize));
+    dom.handle.setAttribute('transform', 'translate(' + (OX + pxSize) + ',' + (OY + pxSize) + ')');
+    dom.handle.setAttribute('aria-valuenow', String(s));
+    dom.handle.setAttribute('aria-valuetext', 'Lado ' + s + ', ' + (revealed ? (total + ' baldosas') : 'predicción pendiente'));
+    dom.sideBottomLabel.setAttribute('x', String(OX + pxSize / 2));
+    dom.sideBottomLabel.textContent = s + ' × ' + s + (revealed ? (' = ' + total) : ' = ?');
+
+    dom.sidePill.textContent = 'Lado: ' + s;
+    dom.btnShrink.disabled = s <= MIN_SIDE; dom.btnGrow.disabled = s >= MAX_SIDE;
+    dom.btnLayers.disabled = !revealed;
+    dom.btnLayers.title = revealed ? 'Colorear o quitar los bordes en L' : 'Se activa al guardar tu idea en Paso 1';
+    dom.btnLayers.classList.toggle('active-toggle', revealed && state.showLayers);
+    dom.btnLayers.setAttribute('aria-pressed', (revealed && state.showLayers) ? 'true' : 'false');
+
+    if (!revealed) {
+      dom.layerCallout.textContent = 'Guarda tu idea en el Paso 1 para ver cuántas baldosas se agregan en el borde nuevo.';
+    } else if (s === 1) {
+      dom.layerCallout.textContent = 'Con lado 1 tienes 1 sola baldosa. Pulsa «+ Poner borde» para ver cómo crece.';
+    } else {
+      dom.layerCallout.textContent = 'Para pasar de lado ' + (s - 1) + ' a lado ' + s +
+        ' se agregó un borde en L de ' + newBorder + ' baldosas nuevas (' + ((s - 1) * (s - 1)) + ' + ' + newBorder + ' = ' + total + ').';
+    }
+
+    if (state.station === 1) {
+      dom.kpiLbl1.textContent = 'Lado del cuadrado';
+      dom.kpiVal1.textContent = s + (s === 1 ? ' baldosa' : ' baldosas');
+      dom.kpiSub1.textContent = s + (s === 1 ? ' fila y 1 columna' : (' filas y ' + s + ' columnas'));
+      dom.kpiLbl2.textContent = 'Baldosas en total';
+      dom.kpiVal2.textContent = revealed ? (total + (total === 1 ? ' baldosa' : ' baldosas')) : '? baldosas';
+      dom.kpiSub2.textContent = revealed ? 'Cuadrado exacto' : 'Responde primero en Paso 1';
+      dom.kpiLbl3.textContent = 'Último borde en L';
+      if (!revealed) { dom.kpiVal3.textContent = '?'; dom.kpiSub3.textContent = '¿Cuántas se agregan?'; }
+      else if (s === 1) { dom.kpiVal3.textContent = '1 baldosa'; dom.kpiSub3.textContent = 'Es el cuadrado más pequeño'; }
+      else { dom.kpiVal3.textContent = '+ ' + newBorder + ' baldosas'; dom.kpiSub3.textContent = 'Al pasar de lado ' + (s - 1) + ' a ' + s; }
+    } else if (state.station === 2) {
+      renderStation2();
+    } else {
+      renderStation3();
+    }
+
+    // 3. Lectura breve y misiones (Paso 2)
+    const liveEl = document.getElementById('liveExploreReading');
+    if (state.station === 1) {
+      liveEl.textContent = !revealed
+        ? 'Guarda tu idea en el Paso 1 para destapar cuántas baldosas suman cada borde.'
+        : 'Tienes un cuadrado de lado ' + s + ' con ' + total + ' baldosas. Su último borde en L sumó ' + newBorder + '.';
+    } else if (state.station === 2) {
+      const diff = state.pileTotal - state.pileSide * state.pileSide;
+      liveEl.textContent = diff === 0
+        ? '¡Exacto! Las ' + state.pileTotal + ' baldosas cerraron un cuadrado de lado ' + state.pileSide + '.'
+        : (diff > 0
+          ? 'Con ' + state.pileTotal + ' baldosas y lado ' + state.pileSide + ' sobran ' + diff + ' en la bandeja.'
+          : 'Con ' + state.pileTotal + ' baldosas y lado ' + state.pileSide + ' faltan ' + (-diff) + ' para cerrar el cuadrado.');
+    } else {
+      const totC = state.cubeSide * state.cubeSide * state.cubeLayers;
+      liveEl.textContent = state.cubeLayers === state.cubeSide
+        ? '¡Cubo completo! ' + state.cubeSide + ' capas de ' + (state.cubeSide * state.cubeSide) + ' = ' + totC + ' cubitos.'
+        : 'Llevas ' + state.cubeLayers + ' de ' + state.cubeSide + ' capas (' + totC + ' cubitos).';
+    }
+
+    if (revealed && !state.missionsDone[0] && state.station === 1 && state.side === 6) {
+      state.missionsDone[0] = true; recordTrace('MISIÓN', 'Misión 1 lograda (lado 6)');
+    }
+    if (!state.missionsDone[1] && state.station === 2 && state.pileTotal === 20 && state.pileSide === 4) {
+      state.missionsDone[1] = true; recordTrace('MISIÓN', 'Misión 2 lograda (montón de 20)');
+    }
+    if (!state.missionsDone[2] && cfg.cubesState === 'open' && state.station === 3 && state.cubeSide === 3 && state.cubeLayers === 3) {
+      state.missionsDone[2] = true; recordTrace('MISIÓN', 'Misión 3 lograda (cubo de 27)');
+    }
+
+    for (let m = 0; m < 2; m++) {
+      document.getElementById('missionCard' + m).classList.toggle('is-done', !!state.missionsDone[m]);
+      const p = document.getElementById('missionPill' + m);
+      p.textContent = state.missionsDone[m] ? 'Lograda' : 'Pendiente';
+      p.classList.toggle('ok', !!state.missionsDone[m]);
+    }
+    const mCard2 = document.getElementById('missionCard2'), mLock2 = document.getElementById('missionLock2');
+    const mDesc2 = document.getElementById('missionDesc2'), mPill2 = document.getElementById('missionPill2');
+    if (cfg.cubesState === 'hidden') {
+      mCard2.hidden = true;
+    } else {
+      mCard2.hidden = false;
+      const locked = cfg.cubesState === 'locked';
+      mCard2.classList.toggle('is-locked', locked);
+      mCard2.classList.toggle('is-done', !locked && !!state.missionsDone[2]);
+      mLock2.style.display = locked ? '' : 'none';
+      if (locked) {
+        mDesc2.textContent = 'Disponible en grado 5.º.';
+        mPill2.textContent = 'Bloqueada (5.º)'; mPill2.classList.remove('ok');
+      } else {
+        mDesc2.textContent = 'En 3 · Cubos en capas, arma el cubo completo de base 3 × 3 (3 capas = 27 cubitos).';
+        mPill2.textContent = state.missionsDone[2] ? 'Lograda' : 'Pendiente';
+        mPill2.classList.toggle('ok', !!state.missionsDone[2]);
+      }
+    }
+
+    syncRetosUI();
+  }
+
+  // ===================== ACCIONES DEL TALLER =====================
+  function setSide(rawSide, commit) {
+    let notice = '';
+    if (rawSide < MIN_SIDE) notice = 'El cuadrado más pequeño tiene lado 1.';
+    else if (rawSide > MAX_SIDE) notice = 'El tapete llega hasta lado 10 (100 baldosas).';
+    const next = Math.max(MIN_SIDE, Math.min(MAX_SIDE, Math.round(rawSide)));
+    showLimitNotice(notice);
+    state.side = next;
+    requestRender();
+    if (commit) {
+      announce('Cuadrado de lado ' + next + (state.poeUnlocked ? (', ' + (next * next) + ' baldosas') : ''));
+      recordTrace('TAPETE', 'Lado ' + next);
+    }
+  }
+
+  function setGrade(g, silent) {
+    if (!GRADE_CONFIG[g]) return;
+    state.grade = g;
+    if (getGradeCfg().cubesState !== 'open' && state.station === 3) state.station = 1;
+    showLockNotice('');
+    requestRender();
+    if (!silent) { announce('Grado elegido: ' + getGradeCfg().label); recordTrace('GRADO', getGradeCfg().label); }
+  }
+
+  function setStation(stNum, silent) {
+    if (stNum === 3 && getGradeCfg().cubesState !== 'open') {
+      showLockNotice('Cubos en capas es para grado 5.º. Toca «5.º» arriba si quieres explorarlo.');
+      return;
+    }
+    state.station = (stNum === 2 || stNum === 3) ? stNum : 1;
+    showLockNotice('');
+    requestRender();
+    if (!silent) {
+      const names = { 1: 'Armar cuadrados', 2: 'Del montón al lado', 3: 'Cubos en capas' };
+      announce('Estación ' + state.station + ': ' + names[state.station]);
+      recordTrace('ESTACIÓN', names[state.station]);
+    }
+  }
+
+  function switchMoment(mNum) {
+    state.moment = mNum;
+    [1, 2, 3].forEach(function(n) {
+      const tab = document.getElementById('tabMoment' + n), panel = document.getElementById('panelMoment' + n);
+      const on = n === mNum;
+      tab.classList.toggle('active', on); tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1; panel.hidden = !on;
+    });
+  }
+
+  function submitPoePrediction() {
+    const sel = document.querySelector('input[name="poeOpt"]:checked');
+    if (!sel) { setStatusBox('poeResultBox', 'review', 'Elige una opción primero', 'Marca A, B o C antes de destapar el tapete.'); return; }
+    const just = (document.getElementById('poeJustifInput').value || '').trim();
+    state.poeChoice = sel.value; state.poeJustification = just; state.poeUnlocked = true;
+    state.station = 1; state.side = 4; state.showLayers = true;
+    document.getElementById('poeGateNotice').style.display = 'none';
+    requestRender();
+
+    if (sel.value === 'siete') {
+      setStatusBox('poeResultBox', 'ok', '¡Le atinaste!',
+        'Mira las 7 baldosas naranjas del borde en L: 3 a la derecha, 3 abajo y 1 en la esquina. Así pasas de 9 a 16 baldosas.');
+    } else if (sel.value === 'cuatro') {
+      setStatusBox('poeResultBox', 'info', 'Mira el borde naranja en el tapete',
+        'No bastan 4 baldosas: hay que poner 3 a la derecha, 3 abajo y 1 en la esquina. En total se agregaron 7 baldosas nuevas (9 + 7 = 16).');
+    } else {
+      setStatusBox('poeResultBox', 'info', 'Mira el borde naranja en el tapete',
+        'Con 1 sola baldosa no se cierra otro cuadrado: hacen falta 7 baldosas nuevas formando una L para pasar de 9 a 16.');
+    }
+    recordTrace('POE', 'Opción ' + sel.value + (just ? ' | ' + just : ''));
+  }
+
+  function recordAttempt(id, ok, summary, diagLead, diagText, mcVal) {
+    if (state.firstResponses[id - 1] === null) state.firstResponses[id - 1] = { choice: summary, ok: ok };
+    if (ok) {
+      state.retosOk[id - 1] = true;
+      if (mcVal) state.savedMcChoices[id] = mcVal;
+      setStatusBox('fbBox' + id, 'ok', diagLead, diagText);
+      syncRetosUI(); recordTrace('RETO_' + id, 'Logrado (' + summary + ')');
+      return;
+    }
+    state.intentos[id - 1]++;
+    if (getHintsForReto(id) && state.hintsShown[id - 1] < 3) state.hintsShown[id - 1] = Math.min(3, state.intentos[id - 1]);
+    setStatusBox('fbBox' + id, 'review', diagLead, diagText);
+    syncRetosUI(); recordTrace('RETO_' + id, 'En revisión (' + summary + ')');
+  }
+
+  function checkReto(id) {
+    if (state.retosOk[id - 1]) return;
+    if (!state.poeUnlocked && id === 1) {
+      setStatusBox('fbBox1', 'info', 'Primero guarda tu idea', 'Ve al Paso 1 (Predice) para destapar el tapete antes de comprobar este reto.');
+      return;
+    }
+
+    if (id === 1) {
+      if (state.station !== 1) { setStatusBox('fbBox1', 'info', 'Cambia a 1 · Armar cuadrados', 'Este reto se arma en la primera estación.'); return; }
+      const total = state.side * state.side, summary = 'lado=' + state.side + ', baldosas=' + total;
+      if (total === 25) recordAttempt(1, true, summary, '¡Cuadrado de 25 logrado!', 'Con lado 5 se forman 5 filas de 5 baldosas: 5 × 5 = 25 baldosas exactas.');
+      else if (total < 25) recordAttempt(1, false, summary, 'Todavía te faltan baldosas', 'Ahora tienes ' + total + ' baldosas (lado ' + state.side + '). Pulsa «+ Poner borde» para llegar a 25.');
+      else recordAttempt(1, false, summary, 'Te pasaste de 25', 'Ahora tienes ' + total + ' baldosas (lado ' + state.side + '). Pulsa «− Quitar borde» para bajar a 25.');
+    } else if (id === 2) {
+      if (state.station !== 2) { setStatusBox('fbBox2', 'info', 'Ve a 2 · Del montón al lado', 'Toca el botón «2 · Del montón al lado» arriba del tablero.'); return; }
+      const summary = 'montón=' + state.pileTotal + ', lado=' + state.pileSide;
+      if (state.pileTotal !== 36) { recordAttempt(2, false, summary, 'Elige el montón de 36', 'Ahora estás probando con ' + state.pileTotal + ' baldosas. Toca el botón «36» arriba.'); return; }
+      if (state.pileSide === 6) recordAttempt(2, true, summary, '¡Exacto! El lado mide 6', 'Con 36 baldosas cada lado mide 6 (6 × 6 = 36), no 18. La mitad de un número no es el lado del cuadrado.');
+      else if (state.pileSide < 6) recordAttempt(2, false, summary, 'Todavía sobran baldosas', 'Con lado ' + state.pileSide + ' solo usas ' + (state.pileSide * state.pileSide) + ' baldosas y sobran ' + (36 - state.pileSide * state.pileSide) + '. Prueba un lado más grande.');
+      else recordAttempt(2, false, summary, 'Faltan baldosas', 'Con lado ' + state.pileSide + ' necesitas ' + (state.pileSide * state.pileSide) + ' baldosas y solo tienes 36. Prueba un lado más pequeño.');
+    } else if (id === 3) {
+      const sel = document.querySelector('input[name="r3Opt"]:checked');
+      if (!sel) { setStatusBox('fbBox3', 'review', 'Elige una opción', 'Marca A, B, C o D antes de comprobar.'); return; }
+      const fb = RETOS_META[3].optionsFb[sel.value];
+      recordAttempt(3, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
+    } else if (id === 4) {
+      if (getGradeCfg().cubesState === 'open') {
+        if (state.station !== 3) { setStatusBox('fbBox4', 'info', 'Ve a 3 · Cubos en capas', 'En 5.º este reto se construye en la estación de cubos.'); return; }
+        const total = state.cubeSide * state.cubeSide * state.cubeLayers, summary = 'base=' + state.cubeSide + ', capas=' + state.cubeLayers + ', total=' + total;
+        if (state.cubeSide !== 4) { recordAttempt(4, false, summary, 'Cambia a base 4 × 4', 'Ahora la base es de lado ' + state.cubeSide + '. Toca «Lado 4 (4 × 4)» arriba.'); return; }
+        if (state.cubeLayers === 4) recordAttempt(4, true, summary, '¡Cubo de 64 completo!', '4 capas de 16 cubitos forman el cubo de 4 × 4 × 4 = 64 cubitos (4³ = 64).');
+        else recordAttempt(4, false, summary, 'Faltan capas para cerrar el cubo', 'Llevas ' + state.cubeLayers + ' de 4 capas (' + total + ' cubitos). Pulsa «+ Apilar capa» hasta completar las 4 capas.');
+      } else {
+        if (state.station !== 2) { setStatusBox('fbBox4', 'info', 'Ve a 2 · Del montón al lado', 'Este reto se resuelve acomodando un montón de 12 baldosas.'); return; }
+        const summary = 'montón=' + state.pileTotal + ', lado=' + state.pileSide;
+        if (state.pileTotal !== 12) { recordAttempt(4, false, summary, 'Elige el montón de 12', 'Ahora tienes ' + state.pileTotal + ' baldosas. Toca el botón «12» arriba.'); return; }
+        if (state.pileSide === 3) recordAttempt(4, true, summary, '¡Bien hecho!', 'Con 12 baldosas el cuadrado más grande es lado 3 (usa 9 y sobran 3 en la bandeja). Para lado 4 faltarían 4 baldosas.');
+        else if (state.pileSide < 3) recordAttempt(4, false, summary, 'Te alcanza para uno más grande', 'Con lado ' + state.pileSide + ' sobran ' + (12 - state.pileSide * state.pileSide) + ' baldosas. Prueba subir un paso el lado.');
+        else recordAttempt(4, false, summary, 'Quedaron huecos vacíos', 'Con lado ' + state.pileSide + ' faltan ' + (state.pileSide * state.pileSide - 12) + ' baldosas. Baja el lado para que no falte ninguna.');
+      }
+    } else if (id === 5) {
+      const sel = document.querySelector('input[name="r5Opt"]:checked');
+      if (!sel) { setStatusBox('fbBox5', 'review', 'Elige una opción', 'Marca A, B, C o D antes de comprobar.'); return; }
+      const fb = RETOS_META[5].optionsFb[sel.value];
+      recordAttempt(5, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
+    }
+  }
+
+  // ===================== CÓDIGO DE COMPLECIÓN (ANEXO D · ID 13 + REGLA D.4) =====================
+  function codeVal(ch) { return CODE_A36.indexOf(ch); }
+  function codeB36(n, w) {
+    let s = '';
+    do { s = CODE_A36[n % 36] + s; n = Math.floor(n / 36); } while (n > 0);
+    while (s.length < w) s = '0' + s;
+    return s;
+  }
+  function codeChecksum(s) {
+    let sum = 0;
+    for (let i = 0; i < s.length; i++) sum += codeVal(s[i]) * (i + 1);
+    return CODE_A36[sum % 36] + CODE_A36[sum % 35];
+  }
+  function codeNormalizeInitials(raw) {
+    return String(raw).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u00D1/g, 'N').replace(/[^A-Z]/g, '').slice(0, 3);
+  }
+  function generateCompletionCode(initials) {
+    const ini = codeNormalizeInitials(initials);
+    if (!ini) return { ok: false, err: 'Escribe entre 1 y 3 letras.' };
+    let retosMask = 0, missionsMask = 0;
+    for (let i = 0; i < 5; i++) if (state.retosOk[i]) retosMask |= (1 << i);
+    for (let m = 0; m < 3; m++) if (state.missionsDone[m]) missionsMask |= (1 << m);
+    const value = (missionsMask << 5) | retosMask;
+    const now = new Date();
+    const localMidnightUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.max(0, Math.min(9999, Math.round((localMidnightUtc - CODE_EPOCH) / 86400000)));
+    const pay = codeB36((RESOURCE_ID * 256 + value) * 10000 + days, 5);
+    return {
+      ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay),
+      retosCount: state.retosOk.filter(Boolean).length,
+      missionsCount: state.missionsDone.filter(Boolean).length
+    };
+  }
+  function verifyCompletionCode(rawCode) {
+    const m = String(rawCode).toUpperCase().trim().match(/^([A-Z]{1,3})-([0-9A-Z]{5})-([0-9A-Z]{2})$/);
+    if (!m) return { ok: false, err: 'Formato no reconocido. Ejemplo válido: ABC-00000-XX.' };
+    if (codeChecksum(m[1] + m[2]) !== m[3]) return { ok: false, err: 'El código no supera la verificación: fue copiado mal o alterado.' };
+    let num = 0;
+    for (let i = 0; i < m[2].length; i++) num = num * 36 + codeVal(m[2][i]);
+    const head = Math.floor(num / 10000), days = num % 10000;
+    const recurso = Math.floor(head / 256), value = head % 256;
+    if (recurso !== RESOURCE_ID) {
+      return { ok: false, err: 'Es un código válido, pero pertenece a otro laboratorio de Didaxis Lab. Este verificador es solo para ' + RESOURCE_NAME + '.' };
+    }
+    const retos = [], misiones = [];
+    for (let i = 0; i < 5; i++) if (value & (1 << i)) retos.push('R' + (i + 1));
+    for (let j = 0; j < 3; j++) if ((value >> 5) & (1 << j)) misiones.push('M' + (j + 1));
+    const dt = new Date(CODE_EPOCH + days * 86400000);
+    const dateStr = pad2(dt.getUTCDate()) + '/' + pad2(dt.getUTCMonth() + 1) + '/' + dt.getUTCFullYear();
+    return { ok: true, ini: m[1], dateStr: dateStr, retos: retos, misiones: misiones };
+  }
+
+  // ===================== TRAZA, PANEL DOCENTE Y MÓVIL =====================
+  function buildFullTraceText() {
+    const cfg = getGradeCfg();
+    const lines = [
+      '======================================================================',
+      'DIDAXIS LAB — TRAZA DE TRABAJO',
+      'Recurso: ' + RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') · Banquez Buendía, H. E. · CC BY 4.0',
+      'Exportada (hora local): ' + localDateTimeStr(new Date()),
+      'Estudiante / Alias: ' + (state.studentAlias.trim() || 'No declarado'),
+      'Grado activo: ' + cfg.label,
+      '======================================================================',
+      '',
+      '1. PREDICCIÓN INICIAL (PASO 1):',
+      '   - Opción: ' + (state.poeChoice || 'Pendiente'),
+      '   - Explicación escrita: ' + (state.poeJustification || 'Sin explicación escrita'),
+      '',
+      '2. ESTADO ACTUAL EN EL TALLER:',
+      '   - Armar cuadrados: lado ' + state.side + ' (' + (state.side * state.side) + ' baldosas)',
+      '   - Del montón al lado: montón de ' + state.pileTotal + ', probando lado ' + state.pileSide
+    ];
+    if (cfg.cubesState === 'open') {
+      lines.push('   - Cubos en capas: base ' + state.cubeSide + ' × ' + state.cubeSide + ', ' + state.cubeLayers + ' capas (' + (state.cubeSide * state.cubeSide * state.cubeLayers) + ' cubitos)');
+    }
+    const maxM = cfg.cubesState === 'open' ? 3 : 2;
+    const mDone = state.missionsDone.slice(0, maxM).filter(Boolean).length;
+    lines.push('   - Misiones logradas: ' + mDone + ' de ' + maxM, '', '3. DESEMPEÑO EN LOS 5 RETOS:');
+    for (let i = 1; i <= 5; i++) {
+      const f = state.firstResponses[i - 1];
+      lines.push('   - Reto ' + i + ' (' + RETOS_META[i].concepto + '): ' +
+        (state.retosOk[i - 1] ? 'Logrado' : 'Pendiente') + ' · Revisiones: ' + state.intentos[i - 1] +
+        (f ? ' | 1.ª respuesta: ' + f.choice + ' (' + (f.ok ? 'Acierto' : 'En revisión') + ')' : ''));
+    }
+    lines.push('', '4. RESPUESTA FINAL:', '   ' + (state.closingArgument || 'Pendiente.'), '', '5. CRONOLOGÍA DE LA SESIÓN:');
+    state.traceEvents.forEach(function(ev, idx) { lines.push('   [' + (idx + 1) + '] ' + ev.time + ' | ' + ev.category + ' -> ' + ev.description); });
+    return lines.join('\n');
+  }
+
+  let lastFocusEl = null;
+  const TEACHER_TABS = ['res', 'err', 'fic', 'ver'];
+
+  function renderErrStats() {
+    const box = document.getElementById('errStatsBox');
+    if (!box) return;
+    let html = '<p class="teacher-note"><strong>' + state.retosOk.filter(Boolean).length +
+      ' de 5</strong> retos logrados · <strong>' + state.missionsDone.filter(Boolean).length +
+      ' de 3</strong> misiones · grado activo: <strong>' + escapeHtml(getGradeCfg().label) + '</strong>.</p>';
+    for (let i = 1; i <= 5; i++) {
+      const first = state.firstResponses[i - 1], rev = state.intentos[i - 1] || 0;
+      let tag = '<span class="err-tag na">Sin responder</span>', extra = '';
+      if (first && first.ok && rev === 0) tag = '<span class="err-tag ok">Acierto a la primera</span>';
+      else if (first) {
+        tag = '<span class="err-tag no">' + rev + (rev === 1 ? ' revisión' : ' revisiones') + '</span>';
+        extra = '<br><span class="teacher-note">1.ª respuesta: ' + escapeHtml(first.choice) + '</span>';
+      }
+      html += '<div class="err-row"><span class="err-k">Reto ' + i + '</span><span class="err-v">' + tag + '<br>' + escapeHtml(RETOS_META[i].concepto) + extra + '</span></div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function openTeacher() {
+    const ov = document.getElementById('teacherOverlay');
+    if (!ov || !ov.hidden) return;
+    lastFocusEl = document.activeElement; ov.hidden = false; renderErrStats();
+    document.getElementById('ttab-res').focus();
+  }
+  function closeTeacher() {
+    const ov = document.getElementById('teacherOverlay');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true; if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+  }
+  function selectTeacherTab(tabId) {
+    TEACHER_TABS.forEach(function(t) {
+      const tab = document.getElementById('ttab-' + t), panel = document.getElementById('tpanel-' + t), on = t === tabId;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1; panel.hidden = !on;
+    });
+    if (tabId === 'err') renderErrStats();
+  }
+  function printSheet(kind) {
+    if (['taller', 'ticket', 'rubrica'].indexOf(kind) < 0) return;
+    closeTeacher();
+    document.body.classList.add('printing', 'print-' + kind);
+    const cleanup = function() { document.body.classList.remove('printing', 'print-taller', 'print-ticket', 'print-rubrica'); };
+    window.addEventListener('afterprint', cleanup, { once: true });
+    window.setTimeout(function() { window.print(); window.setTimeout(cleanup, 1500); }, 40);
+  }
+  function openTraceModal() {
+    const ov = document.getElementById('modalTrace');
+    if (!ov) return;
+    lastFocusEl = document.activeElement;
+    document.getElementById('tracePreviewPre').textContent = buildFullTraceText();
+    ov.hidden = false; document.getElementById('studentAliasInput').focus();
+  }
+  function closeTraceModal() {
+    const ov = document.getElementById('modalTrace');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true; if (lastFocusEl && lastFocusEl.focus) lastFocusEl.focus();
+  }
+  function setMobileTab(view) {
+    const isRetos = view === 'retos';
+    document.body.classList.toggle('mtab-retos', isRetos);
+    document.body.classList.toggle('mtab-sim', !isRetos);
+    if (isRetos) document.body.classList.remove('board-mode');
+    document.querySelectorAll('[data-action="mobile-tab"]').forEach(function(b) {
+      const act = b.getAttribute('data-view') === view;
+      b.classList.toggle('active', act); b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+  }
+
+  let resetTimer = null;
+  function setResetArmed(armed) {
+    document.querySelectorAll('[data-action="reset-progress"]').forEach(function(b) {
+      const lbl = b.querySelector('.reset-label');
+      if (lbl) lbl.textContent = armed ? 'Toca otra vez para borrar todo' : 'Empezar de nuevo (borrar progreso)';
+      b.classList.toggle('armed', armed);
+    });
+  }
+  function requestResetProgress() {
+    if (resetTimer) {
+      window.clearTimeout(resetTimer); resetTimer = null;
+      try { window.localStorage.removeItem(PROGRESS_KEY); } catch (_) {}
+      window.location.reload();
+      return;
+    }
+    setResetArmed(true);
+    announce('Toca otra vez en los próximos 6 segundos para borrar todo tu progreso.');
+    resetTimer = window.setTimeout(function() { resetTimer = null; setResetArmed(false); }, 6000);
+  }
+
+  // ===================== INTERACCIÓN DIRECTA Y DELEGACIÓN ÚNICA =====================
+  let dragging = false, dragMoved = false;
+  function clientToGridSide(ev) {
+    const r = dom.svg.getBoundingClientRect();
+    const sx = ((ev.clientX - r.left) / (r.width || 1)) * SVG_W;
+    const sy = ((ev.clientY - r.top) / (r.height || 1)) * SVG_H;
+    return Math.max(Math.round((sx - OX) / CELL), Math.round((sy - OY) / CELL));
+  }
+  dom.handle.addEventListener('pointerdown', function(ev) {
+    dragging = true; dragMoved = false; dom.handle.focus();
+    dom.svg.setPointerCapture(ev.pointerId); ev.preventDefault();
+  });
+  dom.svg.addEventListener('pointermove', function(ev) {
+    if (!dragging) return;
+    dragMoved = true; setSide(clientToGridSide(ev), false);
+  });
+  function finishDrag(ev) {
+    if (!dragging) return;
+    dragging = false;
+    if (ev && ev.pointerId !== undefined) { try { dom.svg.releasePointerCapture(ev.pointerId); } catch (_) {} }
+    if (dragMoved) setSide(state.side, true);
+  }
+  dom.svg.addEventListener('pointerup', finishDrag);
+  dom.svg.addEventListener('pointercancel', finishDrag);
+
+  dom.tilesPool.addEventListener('click', function(ev) {
+    const r = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-row') : null;
+    const c = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-col') : null;
+    if (r && c) setSide(Math.max(parseInt(r, 10), parseInt(c, 10)), true);
+  });
+
+  dom.handle.addEventListener('keydown', function(ev) {
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); setSide(state.side + 1, true); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); setSide(state.side - 1, true); }
+    else if (ev.key === 'Home') { ev.preventDefault(); setSide(MIN_SIDE, true); }
+    else if (ev.key === 'End') { ev.preventDefault(); setSide(MAX_SIDE, true); }
+  });
+
+  document.getElementById('studentAliasInput').addEventListener('input', function() {
+    state.studentAlias = this.value;
+    document.getElementById('tracePreviewPre').textContent = buildFullTraceText();
+    saveSession();
+  });
+  document.getElementById('teacherOverlay').addEventListener('click', function(ev) { if (ev.target === this) closeTeacher(); });
+  document.getElementById('modalTrace').addEventListener('click', function(ev) { if (ev.target === this) closeTraceModal(); });
+
+  document.addEventListener('keydown', function(ev) {
+    if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+      ev.preventDefault();
+      const ov = document.getElementById('teacherOverlay');
+      if (ov && ov.hidden) openTeacher(); else closeTeacher();
+      return;
+    }
+    if (ev.key === 'Escape') { closeTeacher(); closeTraceModal(); return; }
+    const tab = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('role') === 'tab' ? document.activeElement : null;
+    if (tab && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
+      const list = tab.closest('[role="tablist"]');
+      if (!list) return;
+      const tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      const cur = tabs.indexOf(tab);
+      if (cur < 0) return;
+      ev.preventDefault();
+      const next = tabs[(cur + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); next.click();
+    }
+  });
+
+  document.addEventListener('click', function(ev) {
+    const el = ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+
+    if (act === 'step-side') { const d = parseInt(el.getAttribute('data-delta'), 10); if (isFinite(d)) setSide(state.side + d, true); }
+    else if (act === 'toggle-layers') { if (!state.poeUnlocked) return; state.showLayers = !state.showLayers; requestRender(); }
+    else if (act === 'reset-st1') setSide(3, true);
+    else if (act === 'set-grade') setGrade(el.getAttribute('data-grade'), false);
+    else if (act === 'set-station') setStation(parseInt(el.getAttribute('data-station'), 10), false);
+    else if (act === 'set-pile') {
+      const p = parseInt(el.getAttribute('data-pile'), 10);
+      if (isFinite(p)) {
+        state.pileTotal = Math.max(PILE_MIN, Math.min(PILE_MAX, p));
+        state.pileSide = 2;
+        requestRender(); announce('Montón cambiado a ' + state.pileTotal + ' baldosas. Prueba qué lado encaja.');
+        recordTrace('MONTÓN', state.pileTotal + ' baldosas');
+      }
+    } else if (act === 'step-pile') {
+      const d = parseInt(el.getAttribute('data-delta'), 10);
+      if (isFinite(d)) {
+        state.pileTotal = Math.max(PILE_MIN, Math.min(PILE_MAX, state.pileTotal + d));
+        requestRender(); announce('Montón de ' + state.pileTotal + ' baldosas');
+        recordTrace('MONTÓN', state.pileTotal + ' baldosas');
+      }
+    } else if (act === 'step-pile-side') {
+      const d = parseInt(el.getAttribute('data-delta'), 10);
+      if (isFinite(d)) {
+        state.pileSide = Math.max(1, Math.min(PILE_GRID_N, state.pileSide + d));
+        requestRender(); announce('Probando lado ' + state.pileSide);
+        recordTrace('MONTÓN_LADO', 'Montón ' + state.pileTotal + ', lado ' + state.pileSide);
+      }
+    } else if (act === 'set-cube-side') {
+      const cs = parseInt(el.getAttribute('data-cside'), 10);
+      if (cs === 2 || cs === 3 || cs === 4) {
+        state.cubeSide = cs; state.cubeLayers = 1;
+        requestRender(); announce('Base del cubo cambiada a lado ' + cs);
+        recordTrace('CUBO', 'Base ' + cs + ' × ' + cs);
+      }
+    } else if (act === 'step-cube-layers') {
+      const d = parseInt(el.getAttribute('data-delta'), 10);
+      if (isFinite(d)) {
+        state.cubeLayers = Math.max(1, Math.min(state.cubeSide, state.cubeLayers + d));
+        requestRender(); announce(state.cubeLayers + ' de ' + state.cubeSide + ' capas apiladas');
+        recordTrace('CUBO', state.cubeLayers + '/' + state.cubeSide + ' capas');
+      }
+    } else if (act === 'switch-moment') switchMoment(parseInt(el.getAttribute('data-moment'), 10));
+    else if (act === 'submit-poe') submitPoePrediction();
+    else if (act === 'check-reto') checkReto(parseInt(el.getAttribute('data-reto'), 10));
+    else if (act === 'show-hint') {
+      const id = parseInt(el.getAttribute('data-reto'), 10);
+      if (state.hintsShown[id - 1] < 3) { state.hintsShown[id - 1]++; renderHintsBox(id); recordTrace('PISTA', 'Pista ' + state.hintsShown[id - 1] + ' en Reto ' + id); }
+    } else if (act === 'save-conclusion') {
+      const txt = (document.getElementById('closingArgInput').value || '').trim();
+      if (!txt) { setStatusBox('argSavedBox', 'review', 'Escribe primero una frase', 'Cuéntanos con tus palabras qué descubriste hoy.'); return; }
+      state.closingArgument = txt;
+      setStatusBox('argSavedBox', 'ok', '¡Respuesta guardada!', 'Quedará lista cuando descargues tu traza.');
+      recordTrace('CONCLUSIÓN', txt);
+    } else if (act === 'mobile-tab') setMobileTab(el.getAttribute('data-view'));
+    else if (act === 'reset-progress') requestResetProgress();
+    else if (act === 'teacher-open') openTeacher();
+    else if (act === 'teacher-close') closeTeacher();
+    else if (act === 'teacher-tab') selectTeacherTab(el.getAttribute('data-tab'));
+    else if (act === 'print-sheet') printSheet(el.getAttribute('data-sheet'));
+    else if (act === 'toggle-projection') {
+      const on = document.body.classList.toggle('projection-mode');
+      el.classList.toggle('active-toggle', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    } else if (act === 'toggle-board') {
+      const on = document.body.classList.toggle('board-mode');
+      el.classList.toggle('active-toggle', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.getElementById('boardModeText').textContent = on ? 'Mostrar guion' : 'Enfocar';
+    } else if (act === 'toggle-hc') {
+      state.highContrast = !state.highContrast;
+      document.body.classList.toggle('high-contrast', state.highContrast);
+      el.classList.toggle('active-toggle', state.highContrast);
+      el.setAttribute('aria-pressed', state.highContrast ? 'true' : 'false');
+      el.setAttribute('aria-label', state.highContrast ? 'Desactivar alto contraste' : 'Activar alto contraste');
+    } else if (act === 'toggle-fs') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){});
+      else document.exitFullscreen().catch(function(){});
+    } else if (act === 'trace-open') openTraceModal();
+    else if (act === 'trace-close') closeTraceModal();
+    else if (act === 'trace-copy') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(buildFullTraceText()).then(function() {
+          el.textContent = 'Copiado'; window.setTimeout(function() { el.textContent = 'Copiar texto'; }, 1600);
+        });
+      }
+    } else if (act === 'trace-download') {
+      const blob = new Blob([buildFullTraceText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'traza-fabrica-de-cuadrados-' + localDateStamp(new Date()) + '.txt';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else if (act === 'gen-code') {
+      const inp = document.getElementById('codeInitials'), out = document.getElementById('codeOut');
+      const r = generateCompletionCode(inp ? inp.value : '');
+      if (!r.ok) { out.innerHTML = '<span style="color:var(--warn-red);font-weight:700;">' + escapeHtml(r.err) + '</span>'; return; }
+      out.innerHTML = '<span class="code-value">' + r.code + '</span>' +
+        '<span class="teacher-note" style="display:block;margin-top:4px;">Certifica ' + r.retosCount +
+        ' de 5 retos y ' + r.missionsCount + ' misiones en la fecha de hoy.</span>';
+      recordTrace('CÓDIGO', r.code + ' (' + r.retosCount + '/5 retos, ' + r.missionsCount + ' misiones)');
+    } else if (act === 'verify-code') {
+      const inp = document.getElementById('verifyCodeInput'), out = document.getElementById('verifyOut');
+      const r = verifyCompletionCode(inp ? inp.value : '');
+      if (!r.ok) { out.innerHTML = '<span style="color:var(--warn-red);font-weight:700;">' + escapeHtml(r.err) + '</span>'; return; }
+      out.innerHTML = '<span style="color:var(--ok-green);font-weight:800;">Código válido</span><br>' +
+        'Iniciales: <strong>' + escapeHtml(r.ini) + '</strong> · Fecha certificada: <strong>' + escapeHtml(r.dateStr) + '</strong><br>' +
+        'Retos: <strong>' + r.retos.length + ' de 5</strong>' + (r.retos.length ? ' (' + r.retos.join(', ') + ')' : '') +
+        ' · Misiones: <strong>' + r.misiones.length + ' de 3</strong>' + (r.misiones.length ? ' (' + r.misiones.join(', ') + ')' : '');
+    }
+  });
+
+  const fsBtn = document.getElementById('btnFullscreen');
+  if (fsBtn && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    fsBtn.style.display = 'inline-flex';
+    document.addEventListener('fullscreenchange', function() {
+      const inFs = !!document.fullscreenElement;
+      fsBtn.setAttribute('aria-label', inFs ? 'Salir de pantalla completa' : 'Entrar en pantalla completa');
+      fsBtn.classList.toggle('active-toggle', inFs);
+    });
+  }
+
+  // ===================== CARGA SEGURA CON GUARDA progressReady =====================
+  function loadSession() {
+    let restored = false;
+    try {
+      const raw = window.localStorage.getItem(PROGRESS_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          restored = true;
+          if (GRADE_CONFIG[d.grade]) state.grade = d.grade;
+          if (d.station === 1 || d.station === 2 || d.station === 3) state.station = d.station;
+          if (typeof d.side === 'number' && isFinite(d.side)) state.side = Math.max(MIN_SIDE, Math.min(MAX_SIDE, Math.round(d.side)));
+          if (typeof d.showLayers === 'boolean') state.showLayers = d.showLayers;
+          if (typeof d.pileTotal === 'number' && isFinite(d.pileTotal)) state.pileTotal = Math.max(PILE_MIN, Math.min(PILE_MAX, Math.round(d.pileTotal)));
+          if (typeof d.pileSide === 'number' && isFinite(d.pileSide)) state.pileSide = Math.max(1, Math.min(PILE_GRID_N, Math.round(d.pileSide)));
+          if (d.cubeSide === 2 || d.cubeSide === 3 || d.cubeSide === 4) state.cubeSide = d.cubeSide;
+          if (typeof d.cubeLayers === 'number' && isFinite(d.cubeLayers)) state.cubeLayers = Math.max(1, Math.min(state.cubeSide, Math.round(d.cubeLayers)));
+          state.poeUnlocked = !!d.poeUnlocked;
+          state.poeChoice = d.poeChoice || null;
+          state.poeJustification = d.poeJustification || '';
+          state.closingArgument = d.closingArgument || '';
+          state.studentAlias = d.studentAlias || '';
+          if (Array.isArray(d.missionsDone) && d.missionsDone.length === 3) state.missionsDone = d.missionsDone.map(Boolean);
+          if (Array.isArray(d.retosOk) && d.retosOk.length === 5) state.retosOk = d.retosOk.map(Boolean);
+          if (Array.isArray(d.intentos) && d.intentos.length === 5) state.intentos = d.intentos.map(Number);
+          if (Array.isArray(d.hintsShown) && d.hintsShown.length === 5) state.hintsShown = d.hintsShown.map(Number);
+          if (Array.isArray(d.firstResponses) && d.firstResponses.length === 5) state.firstResponses = d.firstResponses;
+          if (d.savedMcChoices && typeof d.savedMcChoices === 'object') state.savedMcChoices = d.savedMcChoices;
+          if (Array.isArray(d.traceEvents)) state.traceEvents = d.traceEvents;
+        }
+      }
+    } catch (_) {
+      restored = false;
+    } finally {
+      progressReady = true;
+      if (!restored) recordTrace('APERTURA', RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') iniciado.');
+    }
+
+    if (getGradeCfg().cubesState !== 'open' && state.station === 3) state.station = 1;
+    if (state.poeChoice) {
+      const r = document.querySelector('input[name="poeOpt"][value="' + state.poeChoice + '"]');
+      if (r) r.checked = true;
+    }
+    if (state.poeJustification) document.getElementById('poeJustifInput').value = state.poeJustification;
+    if (state.poeUnlocked) {
+      document.getElementById('poeGateNotice').style.display = 'none';
+      setStatusBox('poeResultBox', 'ok', 'Idea guardada', 'El tapete está destapado y puedes ver los bordes en L.');
+    }
+    if (state.closingArgument) document.getElementById('closingArgInput').value = state.closingArgument;
+    if (state.studentAlias) document.getElementById('studentAliasInput').value = state.studentAlias;
+    for (let i = 1; i <= 5; i++) {
+      if (state.retosOk[i - 1]) setStatusBox('fbBox' + i, 'ok', 'Reto logrado', 'Recuperamos tu avance anterior.');
+    }
+    updateTraceBadge();
+    setMobileTab(state.poeUnlocked ? 'sim' : 'retos');
+  }
+
+  buildMatOnce();
+  buildPileGridOnce();
+  loadSession();
+  renderAll();
+})();
+</script>
+</body>
+</html>
