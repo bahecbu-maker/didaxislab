@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1MOuMcf16EgQ2dQKNGKyIVvi5UrbWx/K36T6R0c0df0='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://didaxislab.com/capsulas/es-justo-el-sorteo">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GW0hSCNrJrmbkW8YqvuK9qPS3Zb1s2wxh3y8Gv5Gqz0='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Es justo el sorteo? · Didaxis Lab</title>
 <meta name="description" content="Cápsula de matemáticas para quinto grado: predice si un sorteo es justo, cuenta las fichas que favorecen a cada jugador y arréglalo para que ambos tengan la misma oportunidad.">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -39,7 +40,7 @@
       "publisher": { "@type": "Organization", "name": "Didaxis Lab", "url": "https://didaxislab.com" },
       "isPartOf": { "@type": "Collection", "name": "Cápsulas de aprendizaje de Didaxis Lab" },
       "mentions": { "@type": "LearningResource", "name": "Azar y Probabilidad", "learningResourceType": "Laboratorio interactivo", "url": "https://didaxislab.com/recursos/azar-probabilidad/" },
-      "accessMode": ["textual", "visual"],
+      "accessMode": ["textual", "visual", "auditory"],
       "accessModeSufficient": [{ "@type": "ItemList", "itemListElement": ["textual"] }],
       "accessibilityFeature": ["alternativeText", "readingOrder", "structuralNavigation", "highContrastDisplay"],
       "accessibilityHazard": ["noFlashingHazard", "noMotionSimulationHazard", "noSoundHazard"]
@@ -47,9 +48,9 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Didaxis Lab" },
-        { "@type": "ListItem", "position": 2, "name": "Cápsulas" },
-        { "@type": "ListItem", "position": 3, "name": "¿Es justo el sorteo?" }
+        { "@type": "ListItem", "position": 1, "name": "Didaxis Lab", "item": "https://didaxislab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Cápsulas", "item": "https://didaxislab.com/capsulas/" },
+        { "@type": "ListItem", "position": 3, "name": "¿Es justo el sorteo?", "item": "https://didaxislab.com/capsulas/es-justo-el-sorteo" }
       ]
     }
   ]
@@ -73,8 +74,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .brand:hover .bname{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .mark{flex:none;width:30px;height:30px}
 .bsub{min-width:0;padding-left:12px;border-left:2px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbtn{margin-left:auto}
-.tbtn svg{flex:none;width:20px;height:20px}
+.top-actions{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.tbtn svg,.sbtn svg{flex:none;width:20px;height:20px}
+.sbtn{min-width:44px;padding:8px 11px}
+.sbtn[aria-pressed=false]{color:var(--muted);border-style:dashed}
+.sbtn[aria-pressed=true]{border-color:var(--cyan-a);color:var(--cyan-a);background:#F2FBFD}
 .path{flex:1 1 100%;order:3;padding:0 0 2px}
 .path ol{display:flex;justify-content:center;align-items:center;list-style:none;margin:0;padding:0}
 .path li{display:flex;align-items:center}
@@ -88,7 +92,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .slabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;font-weight:700;font-size:.95rem}
 @media(min-width:900px){.slabel{position:static;width:auto;height:auto;overflow:visible;clip:auto}.step:not([aria-current=step]):not(.done) .slabel{color:var(--muted)}}
 @media(max-width:479px){.bsub{display:none}}
-@media(max-width:350px){.tbtn .tlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.tbtn{padding:8px 11px}}
+@media(max-width:420px){.tbtn .tlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.tbtn{padding:8px 11px}}
 .app{max-width:1140px;margin:0 auto;padding:4px 16px 22px}
 .where{margin:3px 0 7px;text-align:center;color:var(--muted);font-size:.95rem;line-height:1.35}
 .temp{margin:8px 0;padding:10px 14px;border-radius:12px;background:#FFF6E5;border:2px solid var(--amber-a);font-weight:700}
@@ -228,7 +232,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div class="topin">
 <a class="brand" href="https://didaxislab.com/" target="_blank" rel="noopener"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M22 22L78 78M78 22L22 78" stroke="#1B2A5A" stroke-width="13" stroke-linecap="round"/><circle cx="20" cy="20" r="16" fill="#0BC0D8"/><circle cx="80" cy="20" r="16" fill="#0BC0D8"/><circle cx="80" cy="80" r="16" fill="#0BC0D8"/><circle cx="20" cy="80" r="16" fill="#0BC0D8"/></svg><span class="bname">Didaxis Lab</span><span class="sr-only"> (abre el sitio en otra pestaña)</span></a>
 <span class="bsub">¿Es justo el sorteo?</span>
-<button class="btn btn-quiet btn-small tbtn" type="button" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.4V16c3.6 2.6 8.4 2.6 12 0v-4.6M21.5 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tlabel">Para docentes</span></button>
+<div class="top-actions"><button class="btn btn-quiet btn-small sbtn" type="button" id="toggleSound" aria-pressed="false" aria-label="Activar efectos de sonido" title="Sonido silenciado"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="swave" d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" display="none"/><path class="smute" d="M15.5 9.5 20.5 14.5M20.5 9.5 15.5 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="btn btn-quiet btn-small tbtn" type="button" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.4V16c3.6 2.6 8.4 2.6 12 0v-4.6M21.5 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tlabel">Para docentes</span></button></div>
 <nav class="path" id="path" aria-label="Momentos de la cápsula" hidden>
 <ol>
 <li><button class="step" type="button" data-go="m1"><span class="dot">1</span><span class="slabel">Anticipar</span><span class="sr-only sstate"></span></button></li>
@@ -430,6 +434,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (typeof state.name !== 'string') state.name = '';
     if (typeof state.ini !== 'string') state.ini = '';
     if (!state.hints || typeof state.hints !== 'object' || Array.isArray(state.hints)) state.hints = {};
+    if (typeof state.muted !== 'boolean') state.muted = true;
   }
   function save() {
     if (!storageOk) { $('temp').hidden = false; return; }
@@ -442,6 +447,328 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function nowISO() { return new Date().toISOString(); }
+
+  // ---------- sonido orgánico de bolsa, fichas y cielo (Web Audio API · silenciado por defecto) ----------
+  var SFX = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null, wet = null, clothBuf = null;
+
+    function ready() {
+      if (!AC || state.muted) return null;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -18; comp.knee.value = 20; comp.ratio.value = 3.5;
+          comp.attack.value = 0.005; comp.release.value = 0.14;
+
+          master = ctx.createGain();
+          master.gain.value = 0.56;
+          master.connect(comp);
+          comp.connect(ctx.destination);
+
+          // Espacio acústico suave y abierto (cielo y sala cálida)
+          wet = ctx.createGain();
+          wet.gain.value = 0.18;
+          var lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 2200;
+          var d1 = ctx.createDelay(0.2); d1.delayTime.value = 0.043;
+          var d2 = ctx.createDelay(0.2); d2.delayTime.value = 0.083;
+          var g1 = ctx.createGain(); g1.gain.value = 0.5;
+          var g2 = ctx.createGain(); g2.gain.value = 0.3;
+          wet.connect(lp);
+          lp.connect(d1); d1.connect(g1); g1.connect(master);
+          lp.connect(d2); d2.connect(g2); g2.connect(master);
+
+          // Ruido rosado suave para tela de la bolsa y brisa al pintar el cielo
+          var len = Math.floor(ctx.sampleRate * 1.1);
+          clothBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var ch = clothBuf.getChannelData(0);
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var i = 0; i < len; i++) {
+            var w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            ch[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.082;
+            b6 = w * 0.115926;
+          }
+        }
+        if (master) master.gain.setTargetAtTime(0.56, ctx.currentTime, 0.012);
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      } catch (e) { return null; }
+    }
+
+    // Rozamiento suave de tela de bolsa o brisa de cielo
+    function fabric(c, t, dur, f0, f1, q, vol) {
+      if (!clothBuf) return;
+      var src = c.createBufferSource(); src.buffer = clothBuf;
+      var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q || 1.6;
+      bp.frequency.setValueAtTime(f0, t);
+      bp.frequency.exponentialRampToValueAtTime(Math.max(100, f1), t + dur);
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(0.04, dur * 0.32));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t, Math.random() * 0.4, dur + 0.03);
+    }
+
+    // Toque táctil de ficha de madera pulida (cuerpo resonante breve)
+    function tokenWood(c, t, freq, vol, sendWet) {
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine';
+      o1.frequency.setValueAtTime(freq * 1.18, t);
+      o1.frequency.exponentialRampToValueAtTime(freq, t + 0.016);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.0025);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.052);
+      o1.connect(g1); g1.connect(master);
+      if (sendWet) g1.connect(wet);
+      o1.start(t); o1.stop(t + 0.065);
+
+      var o2 = c.createOscillator(), g2 = c.createGain();
+      o2.type = 'triangle';
+      o2.frequency.setValueAtTime(freq * 2.75, t);
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.linearRampToValueAtTime(vol * 0.24, t + 0.0018);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
+      o2.connect(g2); g2.connect(master);
+      o2.start(t); o2.stop(t + 0.025);
+    }
+
+    // Timbre Sol (Sara / día): marimba cálida de madera dorada
+    function sunTone(c, freq, t, dur, vol, sendWet) {
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.006);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o1.connect(g1); g1.connect(master);
+      if (sendWet !== false) g1.connect(wet);
+      o1.start(t); o1.stop(t + dur + 0.025);
+
+      var o2 = c.createOscillator(), g2 = c.createGain();
+      o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, t);
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(2800, freq * 3);
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.linearRampToValueAtTime(vol * 0.11, t + 0.005);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.45);
+      o2.connect(lp); lp.connect(g2); g2.connect(master);
+      o2.start(t); o2.stop(t + dur * 0.5 + 0.02);
+    }
+
+    // Timbre Luna (Leo / noche): celesta cristalina serena y aterciopelada
+    function moonTone(c, freq, t, dur, vol, sendWet) {
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.009);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o1.connect(g1); g1.connect(master);
+      if (sendWet !== false) g1.connect(wet);
+      o1.start(t); o1.stop(t + dur + 0.03);
+
+      if (freq * 3 < 7600) {
+        var o2 = c.createOscillator(), g2 = c.createGain();
+        o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 3, t);
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.linearRampToValueAtTime(vol * 0.11, t + 0.006);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.14, dur * 0.38));
+        o2.connect(g2); g2.connect(wet); g2.connect(master);
+        o2.start(t); o2.stop(t + Math.min(0.16, dur * 0.42));
+      }
+    }
+
+    // Golpe seco suave de madera para avisos (nunca estridente)
+    function woodKnock(c, f0, f1, t, dur, vol) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(45, f1), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+
+    return {
+      silence: function () {
+        if (ctx && master) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.015);
+      },
+      // Confirmación al activar sonido: dúo breve de sol y luna
+      unlock: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        sunTone(c, 587.33, t, 0.24, 0.15);          // D5 cálido
+        moonTone(c, 880.00, t + 0.08, 0.38, 0.14);  // A5 nocturno
+      },
+      // M1: las 4 fichas caen dentro de la bolsa de tela (sincronizado con .fchip.drop)
+      bagDrop: function (isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        fabric(c, t, 0.28, 520, 920, 1.4, 0.16);
+        if (isReduced) {
+          tokenWood(c, t + 0.05, 560, 0.13, true);
+          tokenWood(c, t + 0.12, 640, 0.12, true);
+          return;
+        }
+        var freqs = [540, 690, 585, 620]; // sol, luna, sol, sol
+        freqs.forEach(function (f, i) {
+          var hit = t + 0.36 + i * 0.12;
+          tokenWood(c, hit, f, 0.125, true);
+          fabric(c, hit - 0.01, 0.09, 680, 420, 1.9, 0.09);
+        });
+        fabric(c, t + 0.86, 0.18, 620, 340, 1.5, 0.1);
+      },
+      // M2: elegir una ficha de madera en la bandeja
+      chipPick: function (sym) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        tokenWood(c, t, sym === 'sol' ? 620 : 720, 0.13, false);
+        if (sym === 'sol') sunTone(c, 587.33, t + 0.008, 0.1, 0.075, false);
+        else moonTone(c, 783.99, t + 0.008, 0.14, 0.07, false);
+      },
+      // M2: pintar una franja del cielo (día para Sara, noche para Leo)
+      skyStrip: function (sym, doneCount) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var sunScale = [440.0, 523.25, 587.33, 659.25];
+        tokenWood(c, t, sym === 'sol' ? 560 : 680, 0.11, true);
+        fabric(c, t + 0.01, 0.24, sym === 'sol' ? 520 : 900, sym === 'sol' ? 1150 : 620, 1.8, 0.11);
+        if (sym === 'sol') {
+          sunTone(c, sunScale[Math.min(3, Math.max(0, doneCount - 1))], t + 0.02, 0.36, 0.18);
+        } else {
+          moonTone(c, 659.25, t + 0.02, 0.42, 0.15);
+          moonTone(c, 987.77, t + 0.075, 0.48, 0.11);
+        }
+        // Al completar las 4 franjas (3 de día vs 1 de noche): cadencia clara de descubrimiento
+        if (doneCount === 4) {
+          sunTone(c, 523.25, t + 0.32, 0.36, 0.15);
+          sunTone(c, 659.25, t + 0.40, 0.4, 0.15);
+          moonTone(c, 783.99, t + 0.48, 0.56, 0.16);
+        }
+      },
+      // Transición a M3 («Sacar una ficha»): sale la luna de la bolsa (.rise2)
+      drawMoon: function (isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        fabric(c, t, 0.26, 480, 1280, 1.5, 0.18);
+        var popAt = isReduced ? t + 0.06 : t + 0.16;
+        tokenWood(c, popAt, 760, 0.11, true);
+        moonTone(c, 659.25, popAt + 0.02, 0.44, 0.16);
+        moonTone(c, 987.77, popAt + 0.11, 0.62, 0.16);
+      },
+      // M4: darle la vuelta a una ficha de la bolsa de 6
+      flipChip: function (newSym) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        tokenWood(c, t, 520, 0.11, false);
+        tokenWood(c, t + 0.042, newSym === 'sol' ? 660 : 740, 0.13, true);
+        if (newSym === 'sol') sunTone(c, 587.33, t + 0.046, 0.16, 0.1, false);
+        else moonTone(c, 783.99, t + 0.046, 0.22, 0.1, false);
+      },
+      // M4: comprobar la bolsa de 6 fichas en el cielo (3 y 3 equilibrado vs 5 y 1 desigual)
+      skyCheck: function (suns, moons, isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        fabric(c, t, 0.38, 520, 1250, 1.6, 0.15);
+        if (suns === 3) {
+          // Equilibrio perfecto: 3 de sol (cálido) + 3 de luna (cristalino)
+          var d = isReduced ? 0.04 : 0.085;
+          sunTone(c, 523.25, t + 0.04, 0.42, 0.16);
+          moonTone(c, 659.25, t + 0.04 + d, 0.46, 0.15);
+          sunTone(c, 783.99, t + 0.04 + d * 2, 0.5, 0.16);
+          moonTone(c, 1046.50, t + 0.04 + d * 3, 0.68, 0.17);
+        } else {
+          // Desbalanceado (5 contra 1): toque contenido y advertencia suave de madera
+          sunTone(c, 493.88, t + 0.04, 0.22, 0.13, false);
+          woodKnock(c, 250, 185, t + 0.18, 0.09, 0.15);
+          woodKnock(c, 200, 148, t + 0.28, 0.11, 0.14);
+        }
+      },
+      // Razón válida (M3, M4 y verificador docente)
+      ok: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        sunTone(c, 523.25, t, 0.28, 0.17);
+        sunTone(c, 659.25, t + 0.075, 0.34, 0.18);
+        moonTone(c, 783.99, t + 0.15, 0.48, 0.17);
+      },
+      // Aviso suave (error o falta seleccionar)
+      review: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        woodKnock(c, 250, 185, t, 0.08, 0.15);
+        woodKnock(c, 205, 150, t + 0.09, 0.105, 0.14);
+      },
+      // Pista solicitada
+      hint: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        moonTone(c, 880.00, t, 0.3, 0.11);
+        moonTone(c, 1174.66, t + 0.09, 0.44, 0.11);
+      },
+      // Celebración día + noche al abrir el cierre / diploma (M5)
+      celebrate: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var notes = [
+          [392.00, 's'], [493.88, 'm'], [587.33, 's'],
+          [783.99, 'm'], [987.77, 's'], [1174.66, 'm']
+        ];
+        notes.forEach(function (n, i) {
+          var at = t + i * 0.075;
+          if (n[1] === 's') sunTone(c, n[0], at, 0.46 + i * 0.07, 0.15);
+          else moonTone(c, n[0], at, 0.56 + i * 0.08, 0.14);
+        });
+        [392.00, 493.88, 587.33, 783.99].forEach(function (f) {
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, t + 0.18);
+          g.gain.setValueAtTime(0.0001, t + 0.18);
+          g.gain.linearRampToValueAtTime(0.038, t + 0.38);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
+          o.connect(g); g.connect(wet); g.connect(master);
+          o.start(t + 0.18); o.stop(t + 1.4);
+        });
+      },
+      // Cambio de momento suave
+      nav: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        fabric(c, t, 0.085, 620, 1080, 1.7, 0.11);
+        sunTone(c, 587.33, t + 0.014, 0.11, 0.075, false);
+      },
+      // Micro-toque para radios o diálogos
+      tick: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        woodKnock(c, 330, 210, t, 0.024, 0.07);
+      },
+      // Confirmación al descargar diploma o trabajo
+      download: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        sunTone(c, 698.46, t, 0.24, 0.15);
+        moonTone(c, 1046.50, t + 0.085, 0.4, 0.16);
+      }
+    };
+  })();
+  function renderSoundBtn() {
+    var b = $('toggleSound'), on = !state.muted;
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido');
+    b.title = on ? 'Sonido activado' : 'Sonido silenciado';
+    var w = b.querySelector('.swave'), m = b.querySelector('.smute');
+    if (w) w.setAttribute('display', on ? 'inline' : 'none');
+    if (m) m.setAttribute('display', on ? 'none' : 'inline');
+  }
 
   // ---------- números: se lee coma o punto; se muestra coma decimal y signo menos tipográfico ----------
   function fmtNum(n, dec) {
@@ -695,14 +1022,24 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
 
   function wireShell() {
-    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go'), true); }); });
-    $('openTeacher').addEventListener('click', function () { $('teacher').showModal(); });
+    renderSoundBtn();
+    var sb = $('toggleSound');
+    if (sb) {
+      sb.addEventListener('click', function () {
+        state.muted = !state.muted; save(); renderSoundBtn();
+        if (!state.muted) { SFX.unlock(); announce('Efectos de sonido activados.'); }
+        else { SFX.silence(); announce('Efectos de sonido silenciados.'); }
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) { b.addEventListener('click', function () { SFX.nav(); go(b.getAttribute('data-go'), true); }); });
+    $('openTeacher').addEventListener('click', function () { SFX.tick(); $('teacher').showModal(); });
     $('closeTeacher').addEventListener('click', function () { $('teacher').close(); });
-    $('askReset').addEventListener('click', function () { $('confirm').showModal(); });
+    $('askReset').addEventListener('click', function () { SFX.tick(); $('confirm').showModal(); });
     $('keep').addEventListener('click', function () { $('confirm').close(); });
     $('wipe').addEventListener('click', function () { state = {}; save(); window.location.reload(); });
     $('vgo').addEventListener('click', function () {
       var r = codeRead($('vcode').value);
+      if (r.ok) SFX.ok(); else SFX.review();
       $('vout').innerHTML = '<span class="status ' + (r.ok ? 'ok' : 'review') + '">' + ICON[r.ok ? 'ok' : 'review'] + '<span>' + esc(r.msg) + '</span></span>';
     });
     $('vcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('vgo').click(); } });
@@ -710,6 +1047,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       var url = URL.createObjectURL(new Blob([recordText()], { type: 'text/plain;charset=utf-8' }));
       download(url, CAP.slug + '-trabajo-' + isoDay(new Date(state.endTime || Date.now())) + '.txt');
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      SFX.download();
     });
     var timer = null;
     $('studentName').addEventListener('input', function () { state.name = $('studentName').value; save(); window.clearTimeout(timer); timer = window.setTimeout(drawDiploma, 250); });
@@ -718,11 +1056,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       drawDiploma();
       window.setTimeout(function () {
         $('diploma').toBlob(function (blob) {
-          if (!blob) { $('diplomaStatus').textContent = 'No se pudo crear el diploma. Inténtalo otra vez.'; return; }
+          if (!blob) { SFX.review(); $('diplomaStatus').textContent = 'No se pudo crear el diploma. Inténtalo otra vez.'; return; }
           var url = URL.createObjectURL(blob);
           download(url, CAP.slug + '-diploma-' + isoDay(new Date(state.endTime || Date.now())) + '.png');
           window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
           state.diploma = true; save();
+          SFX.download();
           $('diplomaStatus').textContent = 'Diploma descargado.';
         }, 'image/png');
       }, 150);
@@ -1040,7 +1379,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       var b = chipButton(sym, sym);
       b.setAttribute('aria-label', 'Ficha ' + (i + 1) + ': ' + sym);
       b.setAttribute('aria-pressed', String(i === selected));
-      b.addEventListener('click', function () { selected = i; renderM2(); tray.querySelector('[aria-pressed=true]').focus(); announce('Elegiste la ficha ' + (i + 1) + ': ' + sym + '. ¿Para quién es?'); });
+      b.addEventListener('click', function () { selected = i; SFX.chipPick(sym); renderM2(); tray.querySelector('[aria-pressed=true]').focus(); announce('Elegiste la ficha ' + (i + 1) + ': ' + sym + '. ¿Para quién es?'); });
       tray.appendChild(b);
     });
     var done = state.piles.filter(Boolean).length;
@@ -1070,6 +1409,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       b.addEventListener('click', function () {
         if (state.bagReasonOk) return;
         state.flip = state.flip === i ? null : i; state.bagChecked = false; save();
+        SFX.flipChip(bag2()[i]);
         status('m4Status', '', ''); renderM4(); renderScene(); $('grid6').children[i].focus();
       });
       g.appendChild(b);
@@ -1097,29 +1437,32 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   CAP.render = { m1: renderM1, m2: renderM2, m3: renderM3, m4: renderM4, m5: renderM5 };
 
   // ---------- acciones ----------
-  $('start').addEventListener('click', function () { go('m1', true); });
-  document.querySelector('#m1 .opts').addEventListener('change', function (e) { if (e.target.name === 'guess' && !GUESS[state.guess]) { state.guessDraft = e.target.value; save(); status('m1Status', '', ''); } });
+  $('start').addEventListener('click', function () { SFX.nav(); go('m1', true); });
+  document.querySelector('#m1 .opts').addEventListener('change', function (e) { if (e.target.name === 'guess' && !GUESS[state.guess]) { SFX.tick(); state.guessDraft = e.target.value; save(); status('m1Status', '', ''); } });
   $('why').addEventListener('input', function () { if (!GUESS[state.guess]) { state.whyDraft = $('why').value; save(); } });
   $('saveGuess').addEventListener('click', function () {
     var r = document.querySelector('input[name=guess]:checked');
-    if (!r) { status('m1Status', 'review', 'Elige una respuesta para guardar tu predicción.'); return; }
+    if (!r) { SFX.review(); status('m1Status', 'review', 'Elige una respuesta para guardar tu predicción.'); return; }
     state.guess = r.value; state.why = $('why').value.trim(); state.guessAt = nowISO(); save();
+    SFX.bagDrop(reduced);
     renderM1(); renderPath(); renderScene(); floatChips(true, true);
     $('toM2').focus({ preventScroll: true });
   });
-  $('toM2').addEventListener('click', function () { go('m2', true); });
+  $('toM2').addEventListener('click', function () { SFX.nav(); go('m2', true); });
   function assign(owner) {
-    if (selected < 0) { status('m2Status', 'review', 'Primero elige una ficha.'); return; }
+    if (selected < 0) { SFX.review(); status('m2Status', 'review', 'Primero elige una ficha.'); return; }
     state.sortTries = (state.sortTries || 0) + 1;
     var sym = BAG1[selected], right = sym === 'sol' ? 'Sara' : 'Leo';
     if (owner !== right) {
       state.sortErrors = (state.sortErrors || 0) + 1; save();
+      SFX.review();
       status('m2Status', 'review', 'Esa ficha tiene ' + sym + ', y ' + (sym === 'sol' ? 'el sol' : 'la luna') + ' hace ganar a ' + right + '. Prueba de nuevo.');
       flashBubble(owner, '¡Esa no es mía!');
       return;
     }
     state.piles[selected] = owner; save();
     var n = state.piles.filter(Boolean).length;
+    SFX.skyStrip(sym, n);
     status('m2Status', '', '');
     renderM2(); renderPath(); renderScene();
     if (n === 4) $('toM3').focus({ preventScroll: true });
@@ -1127,45 +1470,46 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
   $('toSara').addEventListener('click', function () { assign('Sara'); });
   $('toLeo').addEventListener('click', function () { assign('Leo'); });
-  $('hintM2').addEventListener('click', function () { state.hints.m2 = Math.min(2, (state.hints.m2 || 0) + 1); save(); renderHints('m2'); });
-  $('hintM4').addEventListener('click', function () { state.hints.m4 = Math.min(2, (state.hints.m4 || 0) + 1); save(); renderHints('m4'); });
-  $('toM3').addEventListener('click', function () { go('m3', true); });
-  document.querySelector('#m3 .opts').addEventListener('change', function (e) { if (e.target.name === 'claim' && !state.claimOk) { state.claim = e.target.value; save(); status('m3Status', '', ''); } });
+  $('hintM2').addEventListener('click', function () { state.hints.m2 = Math.min(2, (state.hints.m2 || 0) + 1); save(); SFX.hint(); renderHints('m2'); });
+  $('hintM4').addEventListener('click', function () { state.hints.m4 = Math.min(2, (state.hints.m4 || 0) + 1); save(); SFX.hint(); renderHints('m4'); });
+  $('toM3').addEventListener('click', function () { SFX.drawMoon(reduced); go('m3', true); });
+  document.querySelector('#m3 .opts').addEventListener('change', function (e) { if (e.target.name === 'claim' && !state.claimOk) { SFX.tick(); state.claim = e.target.value; save(); status('m3Status', '', ''); } });
   $('checkClaim').addEventListener('click', function () {
     var r = document.querySelector('input[name=claim]:checked');
-    if (!r) { status('m3Status', 'review', 'Elige una razón.'); return; }
+    if (!r) { SFX.review(); status('m3Status', 'review', 'Elige una razón.'); return; }
     state.claim = r.value; state.claimTries = (state.claimTries || 0) + 1;
     state.claimList = arr(state.claimList); state.claimList.push(r.value);
-    if (r.value === 'casos') { state.claimOk = true; save(); renderM3(); renderPath(); renderScene(); $('own').focus({ preventScroll: true }); return; }
-    state.claimWrong = (state.claimWrong || 0) + 1; save();
+    if (r.value === 'casos') { state.claimOk = true; save(); SFX.ok(); renderM3(); renderPath(); renderScene(); $('own').focus({ preventScroll: true }); return; }
+    state.claimWrong = (state.claimWrong || 0) + 1; save(); SFX.review();
     var msg = state.claimWrong >= 2
       ? 'Antes de sacar la ficha, Sara tenía 3 franjas de día y Leo solo 1 de noche. ¿Eso es la misma oportunidad?'
       : (r.value === 'gano' ? 'Un resultado muestra quién ganó esa vez, no cuántas oportunidades tenía cada uno. Mira el cielo.' : 'Contaste símbolos, no fichas. ¿Cuántas fichas tiene cada uno en el cielo?');
     status('m3Status', 'review', msg);
   });
   $('own').addEventListener('input', function () { state.own = $('own').value; save(); });
-  $('toM4').addEventListener('click', function () { state.own = $('own').value.trim(); save(); go('m4', true); });
+  $('toM4').addEventListener('click', function () { SFX.nav(); state.own = $('own').value.trim(); save(); go('m4', true); });
   $('checkBag').addEventListener('click', function () {
-    if (state.flip === null) { status('m4Status', 'review', 'Primero dale la vuelta a una ficha.'); return; }
+    if (state.flip === null) { SFX.review(); status('m4Status', 'review', 'Primero dale la vuelta a una ficha.'); return; }
     var c = counts(bag2());
     state.checks.push({ flip: state.flip, from: BAG2[state.flip], suns: c.suns, at: nowISO() });
     state.bagChecked = true; save();
+    SFX.skyCheck(c.suns, c.moons, reduced);
     renderM4(); renderPath(); renderScene();
     if (c.suns === 3) $('m4Reason').querySelector('legend').scrollIntoView({ block: 'nearest' });
   });
-  document.querySelector('#m4Reason .opts').addEventListener('change', function (e) { if (e.target.name === 'bagReason' && !state.bagReasonOk) { state.bagReason = e.target.value; save(); status('m4ReasonStatus', '', ''); } });
+  document.querySelector('#m4Reason .opts').addEventListener('change', function (e) { if (e.target.name === 'bagReason' && !state.bagReasonOk) { SFX.tick(); state.bagReason = e.target.value; save(); status('m4ReasonStatus', '', ''); } });
   $('checkBagReason').addEventListener('click', function () {
     var r = document.querySelector('input[name=bagReason]:checked');
-    if (!r) { status('m4ReasonStatus', 'review', 'Elige una razón.'); return; }
+    if (!r) { SFX.review(); status('m4ReasonStatus', 'review', 'Elige una razón.'); return; }
     state.bagReason = r.value; state.bagReasonTries = (state.bagReasonTries || 0) + 1;
     state.bagReasonList = arr(state.bagReasonList); state.bagReasonList.push(r.value);
-    if (r.value === 'tres') { state.bagReasonOk = true; save(); renderM4(); renderPath(); $('toM5').focus({ preventScroll: true }); return; }
-    save();
+    if (r.value === 'tres') { state.bagReasonOk = true; save(); SFX.ok(); renderM4(); renderPath(); $('toM5').focus({ preventScroll: true }); return; }
+    save(); SFX.review();
     status('m4ReasonStatus', 'review', r.value === 'hay'
       ? 'La primera bolsa también tenía soles y lunas, y no era justa. Cuenta las fichas de cada uno.'
       : 'Voltear una luna también es un cambio, y deja 5 contra 1. ¿Qué logró tu cambio?');
   });
-  $('toM5').addEventListener('click', function () { go('m5', true); });
+  $('toM5').addEventListener('click', function () { SFX.celebrate(); go('m5', true); });
 
   // ---------- diploma y registro ----------
   CAP.diploma = function () {

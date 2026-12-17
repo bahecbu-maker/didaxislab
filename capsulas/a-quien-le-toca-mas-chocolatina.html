@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dgy+21ZNkvuOYp6hIKrnV7wlZT0nTOtuywF7sXASX/E='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://didaxislab.com/capsulas/a-quien-le-toca-mas-chocolatina">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E8oj1uQJnu/w9EDXgptyIypxgZi9STgkI56kqSyiSno='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>¿A quién le toca más chocolatina? · Didaxis Lab</title>
 <meta name="description" content="Cápsula de matemáticas para cuarto grado: reparte chocolatinas en partes iguales, escribe como fracción lo que le toca a cada uno y compara dos repartos.">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -48,7 +49,7 @@
       "publisher": { "@type": "Organization", "name": "Didaxis Lab", "url": "https://didaxislab.com" },
       "isPartOf": { "@type": "Collection", "name": "Cápsulas de aprendizaje de Didaxis Lab" },
       "mentions": { "@type": "LearningResource", "name": "Fracciones Vivas", "learningResourceType": "Laboratorio interactivo", "url": "https://didaxislab.com/recursos/fracciones-vivas/" },
-      "accessMode": ["textual", "visual"],
+      "accessMode": ["textual", "visual", "auditory"],
       "accessModeSufficient": [{ "@type": "ItemList", "itemListElement": ["textual"] }],
       "accessibilityFeature": ["alternativeText", "readingOrder", "structuralNavigation", "highContrastDisplay"],
       "accessibilityHazard": ["noFlashingHazard", "noMotionSimulationHazard", "noSoundHazard"]
@@ -56,9 +57,9 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Didaxis Lab" },
-        { "@type": "ListItem", "position": 2, "name": "Cápsulas" },
-        { "@type": "ListItem", "position": 3, "name": "¿A quién le toca más chocolatina?" }
+        { "@type": "ListItem", "position": 1, "name": "Didaxis Lab", "item": "https://didaxislab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Cápsulas", "item": "https://didaxislab.com/capsulas/" },
+        { "@type": "ListItem", "position": 3, "name": "¿A quién le toca más chocolatina?", "item": "https://didaxislab.com/capsulas/a-quien-le-toca-mas-chocolatina" }
       ]
     }
   ]
@@ -82,8 +83,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .brand:hover .bname{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .mark{flex:none;width:30px;height:30px}
 .bsub{min-width:0;padding-left:12px;border-left:2px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbtn{margin-left:auto}
-.tbtn svg{flex:none;width:20px;height:20px}
+.top-actions{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.tbtn svg,.sbtn svg{flex:none;width:20px;height:20px}
+.sbtn{min-width:44px;padding:8px 11px}
+.sbtn[aria-pressed=false]{color:var(--muted);border-style:dashed}
+.sbtn[aria-pressed=true]{border-color:var(--cyan-a);color:var(--cyan-a);background:#F2FBFD}
 .path{flex:1 1 100%;order:3;padding:0 0 2px}
 .path ol{display:flex;justify-content:center;align-items:center;list-style:none;margin:0;padding:0}
 .path li{display:flex;align-items:center}
@@ -97,7 +101,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .slabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;font-weight:700;font-size:.95rem}
 @media(min-width:900px){.slabel{position:static;width:auto;height:auto;overflow:visible;clip:auto}.step:not([aria-current=step]):not(.done) .slabel{color:var(--muted)}}
 @media(max-width:479px){.bsub{display:none}}
-@media(max-width:350px){.tbtn .tlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.tbtn{padding:8px 11px}}
+@media(max-width:420px){.tbtn .tlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.tbtn{padding:8px 11px}}
 .app{max-width:1140px;margin:0 auto;padding:4px 16px 22px}
 .where{margin:3px 0 7px;text-align:center;color:var(--muted);font-size:.95rem;line-height:1.35}
 .temp{margin:8px 0;padding:10px 14px;border-radius:12px;background:#FFF6E5;border:2px solid var(--amber-a);font-weight:700}
@@ -213,7 +217,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div class="topin">
 <a class="brand" href="https://didaxislab.com/" target="_blank" rel="noopener"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M22 22L78 78M78 22L22 78" stroke="#1B2A5A" stroke-width="13" stroke-linecap="round"/><circle cx="20" cy="20" r="16" fill="#0BC0D8"/><circle cx="80" cy="20" r="16" fill="#0BC0D8"/><circle cx="80" cy="80" r="16" fill="#0BC0D8"/><circle cx="20" cy="80" r="16" fill="#0BC0D8"/></svg><span class="bname">Didaxis Lab</span><span class="sr-only"> (abre el sitio en otra pestaña)</span></a>
 <span class="bsub">¿A quién le toca más chocolatina?</span>
-<button class="btn btn-quiet btn-small tbtn" type="button" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.4V16c3.6 2.6 8.4 2.6 12 0v-4.6M21.5 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tlabel">Para docentes</span></button>
+<div class="top-actions"><button class="btn btn-quiet btn-small sbtn" type="button" id="toggleSound" aria-pressed="false" aria-label="Activar efectos de sonido" title="Sonido silenciado"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="swave" d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" display="none"/><path class="smute" d="M15.5 9.5 20.5 14.5M20.5 9.5 15.5 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="btn btn-quiet btn-small tbtn" type="button" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.4V16c3.6 2.6 8.4 2.6 12 0v-4.6M21.5 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tlabel">Para docentes</span></button></div>
 <nav class="path" id="path" aria-label="Momentos de la cápsula" hidden>
 <ol>
 <li><button class="step" type="button" data-go="m1"><span class="dot">1</span><span class="slabel">Anticipar</span><span class="sr-only sstate"></span></button></li>
@@ -424,6 +428,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (typeof state.name !== 'string') state.name = '';
     if (typeof state.ini !== 'string') state.ini = '';
     if (!state.hints || typeof state.hints !== 'object' || Array.isArray(state.hints)) state.hints = {};
+    if (typeof state.muted !== 'boolean') state.muted = true;
   }
   function save() {
     if (!storageOk) { $('temp').hidden = false; return; }
@@ -436,6 +441,368 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function nowISO() { return new Date().toISOString(); }
+
+  // ---------- sonido orgánico y cálido (Web Audio API · silenciado por defecto) ----------
+  var SFX = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null, wet = null, pinkBuf = null, crispBuf = null;
+
+    function ready() {
+      if (!AC || state.muted) return null;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -18; comp.knee.value = 20; comp.ratio.value = 3.5;
+          comp.attack.value = 0.005; comp.release.value = 0.14;
+
+          master = ctx.createGain();
+          master.gain.value = 0.56;
+          master.connect(comp);
+          comp.connect(ctx.destination);
+
+          // Micro-espacio acústico cálido (reflexiones suaves de madera y sala)
+          wet = ctx.createGain();
+          wet.gain.value = 0.15;
+          var lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 1900;
+          var d1 = ctx.createDelay(0.2); d1.delayTime.value = 0.038;
+          var d2 = ctx.createDelay(0.2); d2.delayTime.value = 0.074;
+          var g1 = ctx.createGain(); g1.gain.value = 0.48;
+          var g2 = ctx.createGain(); g2.gain.value = 0.28;
+          wet.connect(lp);
+          lp.connect(d1); d1.connect(g1); g1.connect(master);
+          lp.connect(d2); d2.connect(g2); g2.connect(master);
+
+          // Ruido rosado suave para deslizamiento de regla y transiciones
+          var pLen = Math.floor(ctx.sampleRate * 1.0);
+          pinkBuf = ctx.createBuffer(1, pLen, ctx.sampleRate);
+          var pch = pinkBuf.getChannelData(0);
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var i = 0; i < pLen; i++) {
+            var w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            pch[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.08;
+            b6 = w * 0.115926;
+          }
+
+          // Ruido blanco moldeado para el chasquido seco y limpio del chocolate
+          var cLen = Math.floor(ctx.sampleRate * 0.35);
+          crispBuf = ctx.createBuffer(1, cLen, ctx.sampleRate);
+          var cch = crispBuf.getChannelData(0);
+          var prev = 0;
+          for (var j = 0; j < cLen; j++) {
+            var r = Math.random() * 2 - 1;
+            cch[j] = (r - 0.65 * prev) * 0.55;
+            prev = r;
+          }
+        }
+        if (master) master.gain.setTargetAtTime(0.56, ctx.currentTime, 0.012);
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      } catch (e) { return null; }
+    }
+
+    // Marimba de madera cálida (fundamental pura + 4.º armónico breve + 2.º filtrado)
+    function marimba(c, freq, t, dur, vol, sendWet) {
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.006);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o1.connect(g1); g1.connect(master);
+      if (sendWet !== false) g1.connect(wet);
+      o1.start(t); o1.stop(t + dur + 0.025);
+
+      if (freq * 4 < 7200) {
+        var o2 = c.createOscillator(), g2 = c.createGain();
+        o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 4, t);
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.linearRampToValueAtTime(vol * 0.14, t + 0.003);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.055, dur * 0.25));
+        o2.connect(g2); g2.connect(master);
+        o2.start(t); o2.stop(t + 0.07);
+      }
+
+      var o3 = c.createOscillator(), g3 = c.createGain();
+      o3.type = 'triangle'; o3.frequency.setValueAtTime(freq * 2, t);
+      var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3000, freq * 3.2);
+      g3.gain.setValueAtTime(0.0001, t);
+      g3.gain.linearRampToValueAtTime(vol * 0.08, t + 0.005);
+      g3.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.45);
+      o3.connect(lp); lp.connect(g3); g3.connect(master);
+      o3.start(t); o3.stop(t + dur * 0.5 + 0.02);
+    }
+
+    // Golpe seco de madera (cuerpo del quiebre o aviso suave)
+    function wood(c, f0, f1, t, dur, vol) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(45, f1), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+
+    // Chasquido quebradizo de tableta de chocolate (fractura en dos micro-impulsos + cuerpo breve)
+    function chocoCrack(c, t, pitch, vol) {
+      if (crispBuf) {
+        var s1 = c.createBufferSource(); s1.buffer = crispBuf;
+        var bp1 = c.createBiquadFilter(); bp1.type = 'bandpass';
+        bp1.frequency.setValueAtTime(2800 * pitch, t); bp1.Q.value = 2.6;
+        var g1 = c.createGain();
+        g1.gain.setValueAtTime(0.0001, t);
+        g1.gain.linearRampToValueAtTime(vol, t + 0.0018);
+        g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.024);
+        s1.connect(bp1); bp1.connect(g1); g1.connect(master); g1.connect(wet);
+        s1.start(t, Math.random() * 0.15, 0.032);
+
+        // Micro-fractura secundaria (+8 ms) que da textura orgánica real de cacao
+        var t2 = t + 0.008;
+        var s2 = c.createBufferSource(); s2.buffer = crispBuf;
+        var bp2 = c.createBiquadFilter(); bp2.type = 'bandpass';
+        bp2.frequency.setValueAtTime(4100 * pitch, t2); bp2.Q.value = 3.2;
+        var g2 = c.createGain();
+        g2.gain.setValueAtTime(0.0001, t2);
+        g2.gain.linearRampToValueAtTime(vol * 0.55, t2 + 0.0015);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t2 + 0.017);
+        s2.connect(bp2); bp2.connect(g2); g2.connect(master);
+        s2.start(t2, Math.random() * 0.15, 0.024);
+      }
+      wood(c, 370 * pitch, 145, t, 0.026, vol * 0.42);
+    }
+
+    // Toque delicado de un pedazo de chocolatina apoyándose en un plato de porcelana
+    function plateTap(c, t, pitch, vol) {
+      var f = 1480 * pitch;
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(f, t);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.0025);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.052);
+      o1.connect(g1); g1.connect(master); g1.connect(wet);
+      o1.start(t); o1.stop(t + 0.065);
+
+      // Parcial cerámico inarmónico fugaz (2.58x) muy contenido
+      var o2 = c.createOscillator(), g2 = c.createGain();
+      o2.type = 'sine'; o2.frequency.setValueAtTime(f * 2.58, t);
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.linearRampToValueAtTime(vol * 0.22, t + 0.002);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+      o2.connect(g2); g2.connect(master);
+      o2.start(t); o2.stop(t + 0.032);
+
+      wood(c, 220 * pitch, 110, t, 0.022, vol * 0.55);
+    }
+
+    // Deslizamiento suave (regla de 12 cuadritos o cambio de paso)
+    function brush(c, t, dur, f0, f1, vol) {
+      if (!pinkBuf) return;
+      var src = c.createBufferSource(); src.buffer = pinkBuf;
+      var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.9;
+      bp.frequency.setValueAtTime(f0, t);
+      bp.frequency.exponentialRampToValueAtTime(Math.max(120, f1), t + dur);
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(0.035, dur * 0.3));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t, Math.random() * 0.35, dur + 0.03);
+    }
+
+    return {
+      silence: function () {
+        if (ctx && master) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.015);
+      },
+      // Al activar el botón de sonido: confirmación cálida y discreta
+      unlock: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        marimba(c, 587.33, t, 0.22, 0.16);
+        marimba(c, 880.00, t + 0.075, 0.34, 0.18);
+      },
+      // Partir las chocolatinas en 2, 3, 4 o 6 partes
+      snap: function (parts) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var count = parts === 2 ? 1 : (parts === 3 ? 2 : (parts === 4 ? 2 : 3));
+        var basePitch = parts === 2 ? 0.92 : (parts === 3 ? 1.0 : (parts === 4 ? 1.08 : 1.18));
+        var tone = { 2: 440.0, 3: 523.25, 4: 587.33, 6: 659.25 }[parts] || 523.25;
+        for (var i = 0; i < count; i++) {
+          chocoCrack(c, t + i * 0.052, basePitch * (0.98 + i * 0.04), 0.24 - i * 0.025);
+        }
+        marimba(c, tone, t + 0.01, 0.13, 0.09, false);
+      },
+      // Repartir pedazos sobre los platos (sincronizado con la animación .deal)
+      deal: function (total, served, fair, isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        if (isReduced) {
+          plateTap(c, t, 1.0, 0.14);
+          plateTap(c, t + 0.07, 1.07, 0.13);
+          if (fair) {
+            marimba(c, 587.33, t + 0.14, 0.28, 0.18);
+            marimba(c, 783.99, t + 0.21, 0.34, 0.2);
+            marimba(c, 987.77, t + 0.28, 0.44, 0.21);
+          } else {
+            wood(c, 250, 185, t + 0.14, 0.09, 0.15);
+            wood(c, 200, 148, t + 0.23, 0.11, 0.14);
+          }
+          return;
+        }
+        var stagger = Math.min(0.09, 0.7 / Math.max(1, total));
+        var taps = Math.min(served, 10);
+        var step = served > taps ? (served - 1) / (taps - 1) : 1;
+        var scale = [0.96, 1.01, 1.05, 0.99, 1.04, 1.08];
+        for (var i = 0; i < taps; i++) {
+          var idx = Math.round(i * step);
+          var hitAt = t + idx * stagger + 0.36;
+          plateTap(c, hitAt, scale[i % scale.length], 0.115);
+        }
+        var endAt = t + total * stagger + 0.36;
+        if (fair) {
+          marimba(c, 587.33, endAt, 0.32, 0.18);
+          marimba(c, 739.99, endAt + 0.075, 0.36, 0.19);
+          marimba(c, 880.00, endAt + 0.15, 0.48, 0.21);
+        } else {
+          wood(c, 255, 190, endAt - 0.05, 0.09, 0.15);
+          wood(c, 205, 150, endAt + 0.05, 0.12, 0.14);
+        }
+      },
+      // Comparación sobre la regla de 12 cuadritos (Sara 2/3, Leo 3/4, «1 cuadrito más»)
+      ruler: function (isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        if (isReduced) {
+          marimba(c, 523.25, t, 0.24, 0.16);
+          marimba(c, 659.25, t + 0.09, 0.3, 0.18);
+          return;
+        }
+        brush(c, t + 0.02, 0.38, 480, 920, 0.14);
+        marimba(c, 523.25, t + 0.06, 0.36, 0.15);
+        brush(c, t + 0.27, 0.42, 540, 1080, 0.15);
+        marimba(c, 587.33, t + 0.32, 0.42, 0.17);
+        marimba(c, 880.00, t + 1.05, 0.44, 0.16);
+      },
+      // Contadores de chocolatinas y niños en M4
+      stepper: function (dir) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var up = dir > 0;
+        wood(c, up ? 360 : 280, up ? 220 : 170, t, 0.032, 0.11);
+        marimba(c, up ? 659.25 : 523.25, t + 0.004, 0.08, 0.075, false);
+      },
+      // «Repartir y comparar» en M4
+      tableDeal: function (res, kidsN, isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var n = isReduced ? 2 : Math.min(kidsN, 6);
+        for (var i = 0; i < n; i++) {
+          plateTap(c, t + i * 0.055, 0.96 + (i % 3) * 0.045, 0.095);
+        }
+        var resAt = isReduced ? t + 0.14 : t + 0.48;
+        if (!isReduced) brush(c, t + 0.36, 0.3, 520, 980, 0.12);
+        if (res === 'mas') {
+          marimba(c, 523.25, resAt, 0.32, 0.18);
+          marimba(c, 659.25, resAt + 0.075, 0.36, 0.19);
+          marimba(c, 783.99, resAt + 0.15, 0.42, 0.2);
+          marimba(c, 1046.50, resAt + 0.225, 0.56, 0.21);
+        } else if (res === 'igual') {
+          marimba(c, 523.25, resAt, 0.3, 0.15);
+          marimba(c, 783.99, resAt + 0.1, 0.36, 0.15);
+        } else {
+          wood(c, 255, 190, resAt, 0.085, 0.15);
+          wood(c, 205, 152, resAt + 0.095, 0.11, 0.14);
+        }
+      },
+      // Predicción guardada en M1 (neutral y cálida)
+      guess: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        wood(c, 280, 165, t, 0.035, 0.09);
+        marimba(c, 523.25, t + 0.01, 0.24, 0.16);
+        marimba(c, 659.25, t + 0.09, 0.32, 0.16);
+      },
+      // Razón correcta (M3, M4 y verificador docente)
+      ok: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        marimba(c, 523.25, t, 0.26, 0.18);
+        marimba(c, 659.25, t + 0.07, 0.32, 0.2);
+        marimba(c, 783.99, t + 0.14, 0.44, 0.2);
+      },
+      // Aviso suave (madera opaca, nunca estridente)
+      review: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        wood(c, 250, 185, t, 0.08, 0.15);
+        wood(c, 205, 150, t + 0.09, 0.105, 0.14);
+      },
+      // Pista solicitada
+      hint: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        marimba(c, 880.00, t, 0.26, 0.11);
+        marimba(c, 1174.66, t + 0.085, 0.4, 0.11);
+      },
+      // Celebración cálida al llegar al cierre / diploma (M5)
+      celebrate: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var arp = [349.23, 440.00, 523.25, 698.46, 880.00, 1046.50];
+        arp.forEach(function (f, i) {
+          marimba(c, f, t + i * 0.072, 0.44 + i * 0.08, 0.16 + (i === 5 ? 0.05 : 0));
+        });
+        [349.23, 440.00, 523.25, 783.99].forEach(function (f) {
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, t + 0.16);
+          g.gain.setValueAtTime(0.0001, t + 0.16);
+          g.gain.linearRampToValueAtTime(0.042, t + 0.36);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+          o.connect(g); g.connect(wet); g.connect(master);
+          o.start(t + 0.16); o.stop(t + 1.35);
+        });
+      },
+      // Cambio de momento o paso entre mesas
+      nav: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        brush(c, t, 0.075, 650, 1050, 0.1);
+        marimba(c, 587.33, t + 0.012, 0.1, 0.075, false);
+      },
+      // Micro-toque sutil para radios o diálogos
+      tick: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        wood(c, 330, 210, t, 0.024, 0.07);
+      },
+      // Descarga de diploma o registro
+      download: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        marimba(c, 698.46, t, 0.22, 0.16);
+        marimba(c, 1046.50, t + 0.085, 0.36, 0.18);
+      }
+    };
+  })();
+  function renderSoundBtn() {
+    var b = $('toggleSound'), on = !state.muted;
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido');
+    b.title = on ? 'Sonido activado' : 'Sonido silenciado';
+    var w = b.querySelector('.swave'), m = b.querySelector('.smute');
+    if (w) w.setAttribute('display', on ? 'inline' : 'none');
+    if (m) m.setAttribute('display', on ? 'none' : 'inline');
+  }
 
   // ---------- números: se lee coma o punto; se muestra coma decimal y signo menos tipográfico ----------
   function fmtNum(n, dec) {
@@ -689,14 +1056,24 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
 
   function wireShell() {
-    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go'), true); }); });
-    $('openTeacher').addEventListener('click', function () { $('teacher').showModal(); });
+    renderSoundBtn();
+    var sb = $('toggleSound');
+    if (sb) {
+      sb.addEventListener('click', function () {
+        state.muted = !state.muted; save(); renderSoundBtn();
+        if (!state.muted) { SFX.unlock(); announce('Efectos de sonido activados.'); }
+        else { SFX.silence(); announce('Efectos de sonido silenciados.'); }
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) { b.addEventListener('click', function () { SFX.nav(); go(b.getAttribute('data-go'), true); }); });
+    $('openTeacher').addEventListener('click', function () { SFX.tick(); $('teacher').showModal(); });
     $('closeTeacher').addEventListener('click', function () { $('teacher').close(); });
-    $('askReset').addEventListener('click', function () { $('confirm').showModal(); });
+    $('askReset').addEventListener('click', function () { SFX.tick(); $('confirm').showModal(); });
     $('keep').addEventListener('click', function () { $('confirm').close(); });
     $('wipe').addEventListener('click', function () { state = {}; save(); window.location.reload(); });
     $('vgo').addEventListener('click', function () {
       var r = codeRead($('vcode').value);
+      if (r.ok) SFX.ok(); else SFX.review();
       $('vout').innerHTML = '<span class="status ' + (r.ok ? 'ok' : 'review') + '">' + ICON[r.ok ? 'ok' : 'review'] + '<span>' + esc(r.msg) + '</span></span>';
     });
     $('vcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('vgo').click(); } });
@@ -704,6 +1081,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       var url = URL.createObjectURL(new Blob([recordText()], { type: 'text/plain;charset=utf-8' }));
       download(url, CAP.slug + '-trabajo-' + isoDay(new Date(state.endTime || Date.now())) + '.txt');
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      SFX.download();
     });
     var timer = null;
     $('studentName').addEventListener('input', function () { state.name = $('studentName').value; save(); window.clearTimeout(timer); timer = window.setTimeout(drawDiploma, 250); });
@@ -712,11 +1090,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       drawDiploma();
       window.setTimeout(function () {
         $('diploma').toBlob(function (blob) {
-          if (!blob) { $('diplomaStatus').textContent = 'No se pudo crear el diploma. Inténtalo otra vez.'; return; }
+          if (!blob) { SFX.review(); $('diplomaStatus').textContent = 'No se pudo crear el diploma. Inténtalo otra vez.'; return; }
           var url = URL.createObjectURL(blob);
           download(url, CAP.slug + '-diploma-' + isoDay(new Date(state.endTime || Date.now())) + '.png');
           window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
           state.diploma = true; save();
+          SFX.download();
           $('diplomaStatus').textContent = 'Diploma descargado.';
         }, 'image/png');
       }, 150);
@@ -1129,24 +1508,25 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   CAP.render = { m1: renderM1, m2: renderM2, m3: renderM3, m4: renderM4, m5: renderM5 };
 
   // ---------- acciones ----------
-  $('start').addEventListener('click', function () { go('m1', true); });
+  $('start').addEventListener('click', function () { SFX.nav(); go('m1', true); });
   document.querySelector('#m1 .opts').addEventListener('change', function (e) {
-    if (e.target.name === 'guess' && !GUESS[state.guess]) { state.guessDraft = e.target.value; save(); status('m1Status', '', ''); }
+    if (e.target.name === 'guess' && !GUESS[state.guess]) { SFX.tick(); state.guessDraft = e.target.value; save(); status('m1Status', '', ''); }
   });
   $('why').addEventListener('input', function () { if (!GUESS[state.guess]) { state.whyDraft = $('why').value; save(); } });
   $('saveGuess').addEventListener('click', function () {
     var r = document.querySelector('input[name=guess]:checked');
-    if (!r) { status('m1Status', 'review', 'Elige una opción antes de guardar.'); return; }
+    if (!r) { SFX.review(); status('m1Status', 'review', 'Elige una opción antes de guardar.'); return; }
     state.guess = r.value; state.why = $('why').value.trim(); state.guessAt = nowISO(); save();
-    anim = 'guess';
+    anim = 'guess'; SFX.guess();
     renderM1(); renderPath(); renderScene();
     $('toM2').focus({ preventScroll: true });
   });
-  $('toM2').addEventListener('click', function () { state.m2step = state.fair.sara ? state.m2step : 'sara'; save(); go('m2', true); });
+  $('toM2').addEventListener('click', function () { SFX.nav(); state.m2step = state.fair.sara ? state.m2step : 'sara'; save(); go('m2', true); });
   Array.prototype.forEach.call(document.querySelectorAll('.cut'), function (b) {
     b.addEventListener('click', function () {
       var w = state.m2step; if (w === 'compare') return;
       state.cut[w] = Number(b.getAttribute('data-n')); state.dealt[w] = null; save();
+      SFX.snap(state.cut[w]);
       status('m2Status', '', '');
       renderM2(); renderScene();
       announce('Cada chocolatina partida en ' + state.cut[w] + ' partes.');
@@ -1154,37 +1534,40 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   });
   $('share').addEventListener('click', function () {
     var w = state.m2step; if (w === 'compare') return;
-    if (!state.cut[w]) { status('m2Status', 'review', 'Primero elige en cuántas partes partir cada chocolatina.'); return; }
+    if (!state.cut[w]) { SFX.review(); status('m2Status', 'review', 'Primero elige en cuántas partes partir cada chocolatina.'); return; }
     var n = state.cut[w], d = deal(w, n);
     state.tries[w].push(n); state.dealt[w] = n;
     if (d.left === 0) state.fair[w] = n;
     save();
     anim = 'deal';
+    SFX.deal(d.total, d.each * TABLES[w].kids, d.left === 0, reduced);
     renderM2(); renderPath(); renderScene();
   });
   $('hintM2').addEventListener('click', function () {
     var w = state.m2step; if (w === 'compare') return;
     state.hints[w] = Math.min(hintMax(w), (state.hints[w] || 0) + 1); save();
+    SFX.hint();
     renderM2();
   });
   $('m2Go').addEventListener('click', function () {
     var w = state.m2step;
-    if (w === 'sara') { state.m2step = 'leo'; save(); renderM2(); renderScene(); $('m2Title').focus({ preventScroll: true }); window.scrollTo(0, 0); return; }
+    if (w === 'sara') { SFX.nav(); state.m2step = 'leo'; save(); renderM2(); renderScene(); $('m2Title').focus({ preventScroll: true }); window.scrollTo(0, 0); return; }
     if (w === 'leo' || !state.compared) {
       state.m2step = 'compare'; state.compared = true; save(); anim = 'compare';
+      SFX.ruler(reduced);
       renderM2(); renderPath(); renderScene();
       $('m2Title').focus({ preventScroll: true }); window.scrollTo(0, 0);
       return;
     }
-    go('m3', true);
+    SFX.nav(); go('m3', true);
   });
-  document.querySelector('#m3 .opts').addEventListener('change', function (e) { if (e.target.name === 'reason' && !state.reasonOk) { state.reason = e.target.value; save(); status('m3Status', '', ''); } });
+  document.querySelector('#m3 .opts').addEventListener('change', function (e) { if (e.target.name === 'reason' && !state.reasonOk) { SFX.tick(); state.reason = e.target.value; save(); status('m3Status', '', ''); } });
   $('checkReason').addEventListener('click', function () {
     var r = document.querySelector('input[name=reason]:checked');
-    if (!r) { status('m3Status', 'review', 'Elige una razón.'); return; }
+    if (!r) { SFX.review(); status('m3Status', 'review', 'Elige una razón.'); return; }
     state.reason = r.value; state.reasonTries.push(r.value);
-    if (r.value === 'falta') { state.reasonOk = true; save(); anim = 'missing'; renderM3(); renderPath(); renderScene(); $('own').focus({ preventScroll: true }); return; }
-    save();
+    if (r.value === 'falta') { state.reasonOk = true; save(); anim = 'missing'; SFX.ok(); renderM3(); renderPath(); renderScene(); $('own').focus({ preventScroll: true }); return; }
+    save(); SFX.review();
     var wrong = state.reasonTries.filter(function (v) { return v !== 'falta'; }).length;
     var msg = {
       pedazos: 'Contar pedazos no basta: un cuarto es más pequeño que un tercio. En la regla, 3 cuartos ocupan 9 cuadritos y 2 tercios ocupan 8.',
@@ -1195,10 +1578,13 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     status('m3Status', 'review', msg);
   });
   $('own').addEventListener('input', function () { state.own = $('own').value; save(); });
-  $('toM4').addEventListener('click', function () { state.own = $('own').value.trim(); save(); go('m4', true); });
+  $('toM4').addEventListener('click', function () { SFX.nav(); state.own = $('own').value.trim(); save(); go('m4', true); });
   function setAB(da, db) {
     if (state.tReasonOk) return;
-    state.a = Math.max(1, Math.min(9, state.a + da)); state.b = Math.max(2, Math.min(10, state.b + db)); save();
+    var na = Math.max(1, Math.min(9, state.a + da)), nb = Math.max(2, Math.min(10, state.b + db));
+    if (na === state.a && nb === state.b) return;
+    state.a = na; state.b = nb; save();
+    SFX.stepper(da + db);
     renderM4(); renderScene();
   }
   $('aMinus').addEventListener('click', function () { setAB(-1, 0); });
@@ -1210,20 +1596,21 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     state.trans.push(t);
     if (t.res === 'mas') { state.tOk = true; state.tA = t.a; state.tB = t.b; }
     save(); anim = 'table';
+    SFX.tableDeal(t.res, t.b, reduced);
     renderM4(); renderPath(); renderScene();
   });
-  document.querySelector('#m4Reason .opts').addEventListener('change', function (e) { if (e.target.name === 'treason' && !state.tReasonOk) { state.treason = e.target.value; save(); status('m4ReasonStatus', '', ''); } });
+  document.querySelector('#m4Reason .opts').addEventListener('change', function (e) { if (e.target.name === 'treason' && !state.tReasonOk) { SFX.tick(); state.treason = e.target.value; save(); status('m4ReasonStatus', '', ''); } });
   $('checkTReason').addEventListener('click', function () {
     var r = document.querySelector('input[name=treason]:checked');
-    if (!r) { status('m4ReasonStatus', 'review', 'Elige una razón.'); return; }
+    if (!r) { SFX.review(); status('m4ReasonStatus', 'review', 'Elige una razón.'); return; }
     state.treason = r.value; state.treasonTries.push(r.value);
-    if (r.value === 'falta') { state.tReasonOk = true; save(); renderM4(); renderPath(); $('toM5').focus({ preventScroll: true }); return; }
-    save();
+    if (r.value === 'falta') { state.tReasonOk = true; save(); SFX.ok(); renderM4(); renderPath(); $('toM5').focus({ preventScroll: true }); return; }
+    save(); SFX.review();
     status('m4ReasonStatus', 'review', r.value === 'chocolatinas'
       ? 'No basta: con 6 chocolatinas para 8 niños les tocaría igual que en la de Leo. Mira también cuántos niños hay.'
       : 'Es al revés: en tu mesa cada pedazo es ' + fr(1, state.tB) + ', más pequeño que ' + fr(1, 4) + '. Les toca más porque a cada uno le falta menos para la entera.');
   });
-  $('toM5').addEventListener('click', function () { go('m5', true); });
+  $('toM5').addEventListener('click', function () { SFX.celebrate(); go('m5', true); });
 
   // ---------- diploma y registro ----------
   CAP.diploma = function () {

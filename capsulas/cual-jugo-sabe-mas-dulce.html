@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FFtHBRMWZ2N8wU1JpUGZPJ2HpFd+9I7UGF4Lq6tlP7c='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://didaxislab.com/capsulas/cual-jugo-sabe-mas-dulce">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-idxzS36D0UqQjVf2rUmO8ug1okhEGhMfxSfNQHeDsm0='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Cuál jugo sabe más dulce? · Didaxis Lab</title>
 <meta name="description" content="Cápsula de matemáticas para sexto grado: descubre por qué sumar lo mismo a los dos ingredientes cambia el sabor de un jugo y prepara mezclas con el mismo sabor multiplicando la receta.">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -48,7 +49,7 @@
       "publisher": { "@type": "Organization", "name": "Didaxis Lab", "url": "https://didaxislab.com" },
       "isPartOf": { "@type": "Collection", "name": "Cápsulas de aprendizaje de Didaxis Lab" },
       "mentions": { "@type": "LearningResource", "name": "Fracciones Vivas", "learningResourceType": "Laboratorio interactivo", "url": "https://didaxislab.com/recursos/fracciones-vivas/" },
-      "accessMode": ["textual", "visual"],
+      "accessMode": ["textual", "visual", "auditory"],
       "accessModeSufficient": [{ "@type": "ItemList", "itemListElement": ["textual"] }],
       "accessibilityFeature": ["alternativeText", "readingOrder", "structuralNavigation", "highContrastDisplay"],
       "accessibilityHazard": ["noFlashingHazard", "noMotionSimulationHazard", "noSoundHazard"]
@@ -56,9 +57,9 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Didaxis Lab" },
-        { "@type": "ListItem", "position": 2, "name": "Cápsulas" },
-        { "@type": "ListItem", "position": 3, "name": "¿Cuál jugo sabe más dulce?" }
+        { "@type": "ListItem", "position": 1, "name": "Didaxis Lab", "item": "https://didaxislab.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Cápsulas", "item": "https://didaxislab.com/capsulas/" },
+        { "@type": "ListItem", "position": 3, "name": "¿Cuál jugo sabe más dulce?", "item": "https://didaxislab.com/capsulas/cual-jugo-sabe-mas-dulce" }
       ]
     }
   ]
@@ -82,8 +83,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 .brand:hover .bname{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .mark{flex:none;width:30px;height:30px}
 .bsub{min-width:0;padding-left:12px;border-left:2px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tbtn{margin-left:auto}
-.tbtn svg{flex:none;width:20px;height:20px}
+.top-actions{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.tbtn svg,.sbtn svg{flex:none;width:20px;height:20px}
+.sbtn{min-width:44px;padding:8px 11px}
+.sbtn[aria-pressed=false]{color:var(--muted);border-style:dashed}
+.sbtn[aria-pressed=true]{border-color:var(--cyan-a);color:var(--cyan-a);background:#F2FBFD}
 .path{flex:1 1 100%;order:3;padding:0 0 2px}
 .path ol{display:flex;justify-content:center;align-items:center;list-style:none;margin:0;padding:0}
 .path li{display:flex;align-items:center}
@@ -97,7 +101,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .slabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;font-weight:700;font-size:.95rem}
 @media(min-width:900px){.slabel{position:static;width:auto;height:auto;overflow:visible;clip:auto}.step:not([aria-current=step]):not(.done) .slabel{color:var(--muted)}}
 @media(max-width:479px){.bsub{display:none}}
-@media(max-width:350px){.tbtn .tlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.tbtn{padding:8px 11px}}
+@media(max-width:420px){.tbtn .tlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.tbtn{padding:8px 11px}}
 .app{max-width:1140px;margin:0 auto;padding:4px 16px 22px}
 .where{margin:3px 0 7px;text-align:center;color:var(--muted);font-size:.95rem;line-height:1.35}
 .temp{margin:8px 0;padding:10px 14px;border-radius:12px;background:#FFF6E5;border:2px solid var(--amber-a);font-weight:700}
@@ -211,7 +215,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div class="topin">
 <a class="brand" href="https://didaxislab.com/" target="_blank" rel="noopener"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M22 22L78 78M78 22L22 78" stroke="#1B2A5A" stroke-width="13" stroke-linecap="round"/><circle cx="20" cy="20" r="16" fill="#0BC0D8"/><circle cx="80" cy="20" r="16" fill="#0BC0D8"/><circle cx="80" cy="80" r="16" fill="#0BC0D8"/><circle cx="20" cy="80" r="16" fill="#0BC0D8"/></svg><span class="bname">Didaxis Lab</span><span class="sr-only"> (abre el sitio en otra pestaña)</span></a>
 <span class="bsub">¿Cuál jugo sabe más dulce?</span>
-<button class="btn btn-quiet btn-small tbtn" type="button" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.4V16c3.6 2.6 8.4 2.6 12 0v-4.6M21.5 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tlabel">Para docentes</span></button>
+<div class="top-actions"><button class="btn btn-quiet btn-small sbtn" type="button" id="toggleSound" aria-pressed="false" aria-label="Activar efectos de sonido" title="Sonido silenciado"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6.5 9H3v6h3.5L11 19Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="swave" d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" display="none"/><path class="smute" d="M15.5 9.5 20.5 14.5M20.5 9.5 15.5 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="btn btn-quiet btn-small tbtn" type="button" id="openTeacher"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9.5 12 5l10 4.5L12 14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11.4V16c3.6 2.6 8.4 2.6 12 0v-4.6M21.5 10v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tlabel">Para docentes</span></button></div>
 <nav class="path" id="path" aria-label="Momentos de la cápsula" hidden>
 <ol>
 <li><button class="step" type="button" data-go="m1"><span class="dot">1</span><span class="slabel">Anticipar</span><span class="sr-only sstate"></span></button></li>
@@ -420,6 +424,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (typeof state.name !== 'string') state.name = '';
     if (typeof state.ini !== 'string') state.ini = '';
     if (!state.hints || typeof state.hints !== 'object' || Array.isArray(state.hints)) state.hints = {};
+    if (typeof state.muted !== 'boolean') state.muted = true;
   }
   function save() {
     if (!storageOk) { $('temp').hidden = false; return; }
@@ -432,6 +437,298 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function nowISO() { return new Date().toISOString(); }
+
+  // ---------- sonido orgánico de jarras, líquidos y vidrio (Web Audio API · silenciado por defecto) ----------
+  var SFX = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null, wet = null, waterBuf = null;
+
+    function ready() {
+      if (!AC || state.muted) return null;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -18; comp.knee.value = 20; comp.ratio.value = 3.5;
+          comp.attack.value = 0.005; comp.release.value = 0.14;
+
+          master = ctx.createGain();
+          master.gain.value = 0.56;
+          master.connect(comp);
+          comp.connect(ctx.destination);
+
+          // Micro-espacio acústico limpio (cristal y cocina luminosa)
+          wet = ctx.createGain();
+          wet.gain.value = 0.17;
+          var lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 2300;
+          var d1 = ctx.createDelay(0.2); d1.delayTime.value = 0.036;
+          var d2 = ctx.createDelay(0.2); d2.delayTime.value = 0.071;
+          var g1 = ctx.createGain(); g1.gain.value = 0.48;
+          var g2 = ctx.createGain(); g2.gain.value = 0.28;
+          wet.connect(lp);
+          lp.connect(d1); d1.connect(g1); g1.connect(master);
+          lp.connect(d2); d2.connect(g2); g2.connect(master);
+
+          // Ruido rosado sedoso para chorro de líquido y remolino suave
+          var len = Math.floor(ctx.sampleRate * 1.1);
+          waterBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var ch = waterBuf.getChannelData(0);
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var i = 0; i < len; i++) {
+            var w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            ch[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.082;
+            b6 = w * 0.115926;
+          }
+        }
+        if (master) master.gain.setTargetAtTime(0.56, ctx.currentTime, 0.012);
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      } catch (e) { return null; }
+    }
+
+    // Arpa de vidrio / copa de agua cálida (sin estridencia, ataque suave)
+    function glass(c, freq, t, dur, vol, sendWet) {
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.008);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o1.connect(g1); g1.connect(master);
+      if (sendWet !== false) g1.connect(wet);
+      o1.start(t); o1.stop(t + dur + 0.03);
+
+      if (freq * 2 < 6800) {
+        var o2 = c.createOscillator(), g2 = c.createGain();
+        o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2, t);
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.linearRampToValueAtTime(vol * 0.14, t + 0.005);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.14, dur * 0.38));
+        o2.connect(g2); g2.connect(master);
+        o2.start(t); o2.stop(t + Math.min(0.16, dur * 0.42));
+      }
+    }
+
+    // Gota / burbuja acústica orgánica (barrido limpio de frecuencia)
+    function drop(c, t, f0, f1, dur, vol, sendWet) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(80, f1), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(0.006, dur * 0.2));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      if (sendWet) g.connect(wet);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+
+    // Chorro o remolino suave de líquido filtrado
+    function pour(c, t, dur, f0, f1, q, vol) {
+      if (!waterBuf) return;
+      var src = c.createBufferSource(); src.buffer = waterBuf;
+      var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q || 2.1;
+      bp.frequency.setValueAtTime(f0, t);
+      bp.frequency.exponentialRampToValueAtTime(Math.max(140, f1), t + dur);
+      var g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(0.035, dur * 0.3));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t, Math.random() * 0.45, dur + 0.03);
+    }
+
+    // Toque delicado de borde de vidrio (brindis o jarra)
+    function clink(c, t, freq, vol) {
+      var o1 = c.createOscillator(), g1 = c.createGain();
+      o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.0025);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      o1.connect(g1); g1.connect(master); g1.connect(wet);
+      o1.start(t); o1.stop(t + 0.16);
+
+      var o2 = c.createOscillator(), g2 = c.createGain();
+      o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2.72, t);
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.linearRampToValueAtTime(vol * 0.18, t + 0.002);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.036);
+      o2.connect(g2); g2.connect(master);
+      o2.start(t); o2.stop(t + 0.048);
+    }
+
+    // Golpe seco suave (aviso contenido, nunca estridente)
+    function knock(c, f0, f1, t, dur, vol) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      o.frequency.exponentialRampToValueAtTime(Math.max(50, f1), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+
+    return {
+      silence: function () {
+        if (ctx && master) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.015);
+      },
+      // Confirmación al activar sonido: gotita limpia + dos notas de copa de vidrio
+      unlock: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        drop(c, t, 520, 880, 0.065, 0.11, true);
+        glass(c, 587.33, t + 0.02, 0.28, 0.15);
+        glass(c, 880.00, t + 0.095, 0.4, 0.16);
+      },
+      // M2 y M4: agregar o quitar medio vaso de concentrado (denso/cálido) o agua (claro/ligero)
+      pourIngredient: function (part, dir, level) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        var up = dir > 0;
+        var lv = Math.max(0, Math.min(1, level || 0.35));
+        if (part === 'c') {
+          // Concentrado: cuerpo más denso, tono ámbar cálido
+          pour(c, t, 0.085, up ? 480 : 680, up ? 760 : 420, 2.2, 0.11);
+          drop(c, t + 0.012, up ? 310 + lv * 90 : 430 + lv * 80, up ? 520 + lv * 140 : 280 + lv * 60, 0.062, 0.14, true);
+          glass(c, 440 + lv * 160, t + 0.02, 0.14, 0.08, false);
+        } else {
+          // Agua: más ligera y cristalina
+          pour(c, t, 0.09, up ? 900 : 1250, up ? 1550 : 780, 2.4, 0.11);
+          drop(c, t + 0.01, up ? 500 + lv * 140 : 680 + lv * 120, up ? 880 + lv * 220 : 450 + lv * 90, 0.058, 0.13, true);
+          glass(c, 660 + lv * 220, t + 0.018, 0.15, 0.085, false);
+        }
+      },
+      // M1: guardar predicción y revelar la tira de sabor de Bruno
+      guessReveal: function (isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        pour(c, t, isReduced ? 0.14 : 0.38, 620, 1280, 1.8, 0.14);
+        var at = isReduced ? t + 0.05 : t + 0.24;
+        clink(c, at, 1320, 0.08);
+        glass(c, 523.25, at + 0.03, 0.32, 0.15);
+        glass(c, 659.25, at + 0.14, 0.42, 0.16);
+      },
+      // M2 y M4: probar el sabor de la jarra preparada
+      taste: function (res, isReduced) {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        // Remolino + toquecito de vaso al probar
+        pour(c, t, isReduced ? 0.12 : 0.34, 580, 1320, 1.9, 0.15);
+        drop(c, t + 0.06, 480, 780, 0.055, 0.09, true);
+        var at = isReduced ? t + 0.1 : t + 0.28;
+        if (res === 'igual') {
+          clink(c, at, 1568, 0.09);
+          glass(c, 523.25, at + 0.03, 0.38, 0.17);
+          glass(c, 659.25, at + 0.105, 0.42, 0.17);
+          glass(c, 783.99, at + 0.18, 0.48, 0.18);
+          glass(c, 1046.50, at + 0.255, 0.64, 0.19);
+        } else if (res === 'misma') {
+          clink(c, at, 1175, 0.08);
+          glass(c, 587.33, at + 0.03, 0.32, 0.15);
+          glass(c, 880.00, at + 0.13, 0.38, 0.14);
+        } else if (res === 'dulce') {
+          // Más dulce/concentrado: dos notas densas que se recogen
+          glass(c, 622.25, at, 0.2, 0.13, false);
+          knock(c, 260, 195, at + 0.11, 0.085, 0.14);
+          knock(c, 215, 160, at + 0.2, 0.105, 0.13);
+        } else {
+          // Más aguado: gota descendente ligera + aviso suave
+          drop(c, at, 760, 410, 0.09, 0.12, true);
+          knock(c, 240, 175, at + 0.11, 0.085, 0.14);
+          knock(c, 195, 145, at + 0.2, 0.105, 0.13);
+        }
+      },
+      // Razón válida (M3, M4 y verificador docente)
+      ok: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        clink(c, t, 1480, 0.075);
+        glass(c, 523.25, t + 0.015, 0.28, 0.16);
+        glass(c, 659.25, t + 0.09, 0.34, 0.17);
+        glass(c, 783.99, t + 0.165, 0.48, 0.18);
+      },
+      // Observación parcialmente cierta («tiene más agua», tipo info)
+      info: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        glass(c, 523.25, t, 0.24, 0.13, false);
+        glass(c, 587.33, t + 0.09, 0.28, 0.13, false);
+      },
+      // Aviso suave cuando la razón no sostiene o falta un dato
+      review: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        knock(c, 250, 185, t, 0.08, 0.15);
+        knock(c, 205, 150, t + 0.09, 0.105, 0.14);
+      },
+      // Pista solicitada: gotita cristalina
+      hint: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        drop(c, t, 680, 1080, 0.06, 0.09, true);
+        glass(c, 880.00, t + 0.02, 0.28, 0.11);
+        glass(c, 1174.66, t + 0.105, 0.42, 0.11);
+      },
+      // Celebración en M5: brindis suave de dos jarras + arpegio de copas
+      celebrate: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        clink(c, t, 1568, 0.095);
+        clink(c, t + 0.065, 1975, 0.075);
+        var arp = [392.00, 493.88, 587.33, 783.99, 987.77, 1174.66];
+        arp.forEach(function (f, i) {
+          glass(c, f, t + 0.08 + i * 0.072, 0.48 + i * 0.08, 0.145 + (i === 5 ? 0.04 : 0));
+        });
+        [392.00, 493.88, 587.33, 783.99].forEach(function (f) {
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, t + 0.22);
+          g.gain.setValueAtTime(0.0001, t + 0.22);
+          g.gain.linearRampToValueAtTime(0.036, t + 0.42);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.38);
+          o.connect(g); g.connect(wet); g.connect(master);
+          o.start(t + 0.22); o.stop(t + 1.42);
+        });
+      },
+      // Cambio de momento suave
+      nav: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        pour(c, t, 0.08, 700, 1180, 2.0, 0.09);
+        glass(c, 587.33, t + 0.014, 0.12, 0.075, false);
+      },
+      // Micro-toque para radios o diálogos
+      tick: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        knock(c, 330, 210, t, 0.024, 0.07);
+      },
+      // Confirmación al descargar diploma o trabajo
+      download: function () {
+        var c = ready(); if (!c) return;
+        var t = c.currentTime;
+        glass(c, 698.46, t, 0.24, 0.15);
+        glass(c, 1046.50, t + 0.085, 0.4, 0.16);
+      }
+    };
+  })();
+  function renderSoundBtn() {
+    var b = $('toggleSound'), on = !state.muted;
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido');
+    b.title = on ? 'Sonido activado' : 'Sonido silenciado';
+    var w = b.querySelector('.swave'), m = b.querySelector('.smute');
+    if (w) w.setAttribute('display', on ? 'inline' : 'none');
+    if (m) m.setAttribute('display', on ? 'none' : 'inline');
+  }
 
   // ---------- números: se lee coma o punto; se muestra coma decimal y signo menos tipográfico ----------
   function fmtNum(n, dec) {
@@ -690,14 +987,24 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
 
   function wireShell() {
-    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go'), true); }); });
-    $('openTeacher').addEventListener('click', function () { $('teacher').showModal(); });
+    renderSoundBtn();
+    var sb = $('toggleSound');
+    if (sb) {
+      sb.addEventListener('click', function () {
+        state.muted = !state.muted; save(); renderSoundBtn();
+        if (!state.muted) { SFX.unlock(); announce('Efectos de sonido activados.'); }
+        else { SFX.silence(); announce('Efectos de sonido silenciados.'); }
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (b) { b.addEventListener('click', function () { SFX.nav(); go(b.getAttribute('data-go'), true); }); });
+    $('openTeacher').addEventListener('click', function () { SFX.tick(); $('teacher').showModal(); });
     $('closeTeacher').addEventListener('click', function () { $('teacher').close(); });
-    $('askReset').addEventListener('click', function () { $('confirm').showModal(); });
+    $('askReset').addEventListener('click', function () { SFX.tick(); $('confirm').showModal(); });
     $('keep').addEventListener('click', function () { $('confirm').close(); });
     $('wipe').addEventListener('click', function () { state = {}; save(); window.location.reload(); });
     $('vgo').addEventListener('click', function () {
       var r = codeRead($('vcode').value);
+      if (r.ok) SFX.ok(); else SFX.review();
       $('vout').innerHTML = '<span class="status ' + (r.ok ? 'ok' : 'review') + '">' + ICON[r.ok ? 'ok' : 'review'] + '<span>' + esc(r.msg) + '</span></span>';
     });
     $('vcode').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('vgo').click(); } });
@@ -705,6 +1012,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       var url = URL.createObjectURL(new Blob([recordText()], { type: 'text/plain;charset=utf-8' }));
       download(url, CAP.slug + '-trabajo-' + isoDay(new Date(state.endTime || Date.now())) + '.txt');
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      SFX.download();
     });
     var timer = null;
     $('studentName').addEventListener('input', function () { state.name = $('studentName').value; save(); window.clearTimeout(timer); timer = window.setTimeout(drawDiploma, 250); });
@@ -713,11 +1021,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       drawDiploma();
       window.setTimeout(function () {
         $('diploma').toBlob(function (blob) {
-          if (!blob) { $('diplomaStatus').textContent = 'No se pudo crear el diploma. Inténtalo otra vez.'; return; }
+          if (!blob) { SFX.review(); $('diplomaStatus').textContent = 'No se pudo crear el diploma. Inténtalo otra vez.'; return; }
           var url = URL.createObjectURL(blob);
           download(url, CAP.slug + '-diploma-' + isoDay(new Date(state.endTime || Date.now())) + '.png');
           window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
           state.diploma = true; save();
+          SFX.download();
           $('diplomaStatus').textContent = 'Diploma descargado.';
         }, 'image/png');
       }, 150);
@@ -901,8 +1210,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function stepMix(m, part, d) {
     if (m === 2 ? state.ok2 : state.ok4) return;
     var mix = state['mix' + m], lim = MAX['m' + m];
-    mix[part] = Math.max(0.5, Math.min(part === 'c' ? lim[0] : lim[1], Math.round((mix[part] + d) * 2) / 2));
+    var next = Math.max(0.5, Math.min(part === 'c' ? lim[0] : lim[1], Math.round((mix[part] + d) * 2) / 2));
+    if (next === mix[part]) return;
+    mix[part] = next;
     save();
+    SFX.pourIngredient(part, d, (mix.c + mix.a) / (lim[0] + lim[1]));
     status('m' + m + 'Status', '', '');
     paintMix(m); renderScene();
   }
@@ -981,20 +1293,20 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   CAP.render = { m1: renderM1, m2: renderM2, m3: renderM3, m4: renderM4, m5: renderM5 };
 
   // ---------- acciones ----------
-  $('start').addEventListener('click', function () { go('m1', true); });
+  $('start').addEventListener('click', function () { SFX.nav(); go('m1', true); });
   document.querySelector('#m1 .opts').addEventListener('change', function (e) {
-    if (e.target.name === 'guess' && !GUESS[state.guess]) { state.guessDraft = e.target.value; save(); status('m1Status', '', ''); }
+    if (e.target.name === 'guess' && !GUESS[state.guess]) { SFX.tick(); state.guessDraft = e.target.value; save(); status('m1Status', '', ''); }
   });
   $('why').addEventListener('input', function () { if (!GUESS[state.guess]) { state.whyDraft = $('why').value; save(); } });
   $('saveGuess').addEventListener('click', function () {
     var r = document.querySelector('input[name=guess]:checked');
-    if (!r) { status('m1Status', 'review', 'Elige una opción antes de guardar.'); return; }
+    if (!r) { SFX.review(); status('m1Status', 'review', 'Elige una opción antes de guardar.'); return; }
     state.guess = r.value; state.why = $('why').value.trim(); state.guessAt = nowISO(); save();
-    anim = 'guess';
+    anim = 'guess'; SFX.guessReveal(reduced);
     renderM1(); renderPath(); renderScene();
     $('toM2').focus({ preventScroll: true });
   });
-  $('toM2').addEventListener('click', function () { go('m2', true); });
+  $('toM2').addEventListener('click', function () { SFX.nav(); go('m2', true); });
   [2, 4].forEach(function (m) {
     $('cMinus' + m).addEventListener('click', function () { stepMix(m, 'c', -0.5); });
     $('cPlus' + m).addEventListener('click', function () { stepMix(m, 'c', 0.5); });
@@ -1007,25 +1319,26 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   $('taste2').addEventListener('click', function () {
     if (state.ok2) return;
     var r = readMix(2);
-    if (r.err) { status('m2Status', 'review', r.err); return; }
+    if (r.err) { SFX.review(); status('m2Status', 'review', r.err); return; }
     state.mix2 = { c: r.c, a: r.a };
     var res = taste(r.c, r.a, 1, 2);
     state.tries2.push({ c: r.c, a: r.a, res: res, at: nowISO() });
     if (res === 'igual') state.ok2 = { c: r.c, a: r.a };
-    save(); anim = 'taste';
+    save(); anim = 'taste'; SFX.taste(res, reduced);
     renderM2(); renderPath(); renderScene();
     if (state.ok2) $('toM3').focus({ preventScroll: true });
   });
-  $('hintM2').addEventListener('click', function () { state.hints.m2 = Math.min(2, (state.hints.m2 || 0) + 1); save(); renderHints('m2'); });
-  $('hintM4').addEventListener('click', function () { state.hints.m4 = Math.min(2, (state.hints.m4 || 0) + 1); save(); renderHints('m4'); });
-  $('toM3').addEventListener('click', function () { go('m3', true); });
-  document.querySelector('#m3 .opts').addEventListener('change', function (e) { if (e.target.name === 'reason' && !state.reasonOk) { state.reason = e.target.value; save(); status('m3Status', '', ''); } });
+  $('hintM2').addEventListener('click', function () { state.hints.m2 = Math.min(2, (state.hints.m2 || 0) + 1); save(); SFX.hint(); renderHints('m2'); });
+  $('hintM4').addEventListener('click', function () { state.hints.m4 = Math.min(2, (state.hints.m4 || 0) + 1); save(); SFX.hint(); renderHints('m4'); });
+  $('toM3').addEventListener('click', function () { SFX.nav(); go('m3', true); });
+  document.querySelector('#m3 .opts').addEventListener('change', function (e) { if (e.target.name === 'reason' && !state.reasonOk) { SFX.tick(); state.reason = e.target.value; save(); status('m3Status', '', ''); } });
   $('checkReason').addEventListener('click', function () {
     var r = document.querySelector('input[name=reason]:checked');
-    if (!r) { status('m3Status', 'review', 'Elige una razón.'); return; }
+    if (!r) { SFX.review(); status('m3Status', 'review', 'Elige una razón.'); return; }
     state.reason = r.value; state.reasonTries.push(r.value);
-    if (r.value === 'prop') { state.reasonOk = true; save(); anim = 'reason'; renderM3(); renderPath(); renderScene(); $('own').focus({ preventScroll: true }); return; }
+    if (r.value === 'prop') { state.reasonOk = true; save(); anim = 'reason'; SFX.ok(); renderM3(); renderPath(); renderScene(); $('own').focus({ preventScroll: true }); return; }
     save();
+    if (r.value === 'parcial') SFX.info(); else SFX.review();
     var wrong = state.reasonTries.filter(function (v) { return v !== 'prop'; }).length;
     var msg = r.value === 'parcial'
       ? 'Es cierto, pero la jarra 2 y 3 también tenía más agua y supo más dulce. ¿Qué relación exacta se conservó?'
@@ -1034,26 +1347,27 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     status('m3Status', r.value === 'parcial' ? 'info' : 'review', msg);
   });
   $('own').addEventListener('input', function () { state.own = $('own').value; save(); });
-  $('toM4').addEventListener('click', function () { state.own = $('own').value.trim(); save(); go('m4', true); });
+  $('toM4').addEventListener('click', function () { SFX.nav(); state.own = $('own').value.trim(); save(); go('m4', true); });
   $('taste4').addEventListener('click', function () {
     if (state.ok4) return;
     var r = readMix(4);
-    if (r.err) { status('m4Status', 'review', r.err); return; }
+    if (r.err) { SFX.review(); status('m4Status', 'review', r.err); return; }
     state.mix4 = { c: r.c, a: r.a };
     var res = taste(r.c, r.a, 2, 3);
     state.tries4.push({ c: r.c, a: r.a, res: res, at: nowISO() });
     if (res === 'igual') state.ok4 = { c: r.c, a: r.a };
-    save(); anim = 'taste';
+    save(); anim = 'taste'; SFX.taste(res, reduced);
     renderM4(); renderPath(); renderScene();
     if (state.ok4) { announce($('mixDone').textContent); $('m4Reason').querySelector('legend').scrollIntoView({ block: 'nearest' }); }
   });
-  document.querySelector('#m4Reason .opts').addEventListener('change', function (e) { if (e.target.name === 'treason' && !state.tReasonOk) { state.treason = e.target.value; save(); status('m4ReasonStatus', '', ''); } });
+  document.querySelector('#m4Reason .opts').addEventListener('change', function (e) { if (e.target.name === 'treason' && !state.tReasonOk) { SFX.tick(); state.treason = e.target.value; save(); status('m4ReasonStatus', '', ''); } });
   $('checkTReason').addEventListener('click', function () {
     var r = document.querySelector('input[name=treason]:checked');
-    if (!r) { status('m4ReasonStatus', 'review', 'Elige una razón.'); return; }
+    if (!r) { SFX.review(); status('m4ReasonStatus', 'review', 'Elige una razón.'); return; }
     state.treason = r.value; state.treasonTries.push(r.value);
-    if (r.value === 'valida') { state.tReasonOk = true; save(); renderM4(); renderPath(); $('toM5').focus({ preventScroll: true }); return; }
+    if (r.value === 'valida') { state.tReasonOk = true; save(); SFX.ok(); renderM4(); renderPath(); $('toM5').focus({ preventScroll: true }); return; }
     save();
+    if (r.value === 'parcial') SFX.info(); else SFX.review();
     var k = state.ok4, wrong = state.treasonTries.filter(function (v) { return v !== 'valida'; }).length, msg;
     if (r.value === 'parcial') msg = 'Es cierto, pero también pasa en 3 y 4, que sabe más dulce. ¿Qué relación exacta conservaste?';
     else if (r.value === 'grande') msg = 'Tu jarra de ' + short(k) + ' tiene ' + num(k.c + k.a) + ' vasos, no 5, y sabe igual. El tamaño no decide el sabor.';
@@ -1061,7 +1375,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (wrong >= 2) msg += ' Mira tu jarra: ¿cómo pasaste de 2 y 3 a ' + short(k) + '?';
     status('m4ReasonStatus', r.value === 'parcial' ? 'info' : 'review', msg);
   });
-  $('toM5').addEventListener('click', function () { go('m5', true); });
+  $('toM5').addEventListener('click', function () { SFX.celebrate(); go('m5', true); });
 
   // ---------- diploma y registro ----------
   CAP.diploma = function () {
