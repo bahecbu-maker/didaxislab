@@ -507,7 +507,15 @@
     backdrop-filter:saturate(180%) blur(8px);position:sticky;top:0;z-index:30;}
   .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;}
   .brand{display:flex;align-items:center;gap:10px;min-height:44px;}
-  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;}
+  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;transform-origin:center;
+    transition:transform .52s cubic-bezier(.22,1,.36,1);}
+  .topbar .brand .logo-mark{animation:logoSpinIntro 1.4s cubic-bezier(.22,1,.36,1) .18s 1;}
+  .topbar .brand:hover .logo-mark{transform:rotate(90deg);}
+  @keyframes logoSpinIntro{
+    0%{transform:rotate(0deg) scale(1);}
+    38%{transform:rotate(235deg) scale(1.08);}
+    100%{transform:rotate(360deg) scale(1);}
+  }
   .brand .name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy);}
   .nav{display:flex;align-items:center;gap:22px;}
   .nav a{font-size:14.5px;font-weight:600;color:var(--muted);
@@ -579,8 +587,23 @@
   .hero-ctrl label{grid-column:1 / -1;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;
     font-variant-numeric:tabular-nums;}
   .hero-ctrl label b{display:inline-block;min-width:8ch;font-family:var(--mono);color:var(--navy);}
+  .hero-range-wrap{position:relative;display:flex;align-items:center;min-width:0;}
   .hero-ctrl input[type="range"]{width:100%;min-width:0;margin:0;accent-color:var(--cyan);cursor:pointer;height:24px;}
   .hero-ctrl input[type="range"]:focus{outline:none;}
+  .hero-slider-cue{position:absolute;top:50%;left:calc(8px + (100% - 16px) * var(--p, .708));
+    transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .28s ease;z-index:2;}
+  .hero-lab[data-slider-demo="1"] .hero-slider-cue{opacity:1;}
+  .hero-slider-ring{display:block;width:28px;height:28px;border-radius:50%;
+    background:rgba(11,192,216,.24);border:1.5px solid rgba(11,192,216,.75);
+    animation:heroSliderRing 1.1s ease-in-out infinite;}
+  .hero-slider-ptr{position:absolute;left:13px;top:11px;width:17px;height:17px;
+    filter:drop-shadow(0 1.5px 2px rgba(15,28,63,.28));
+    transform:scale(1);transition:transform .16s ease;}
+  .hero-lab[data-slider-grab="1"] .hero-slider-ptr{transform:scale(.9) translate(-1px,-1px);}
+  @keyframes heroSliderRing{
+    0%,100%{transform:scale(.84);opacity:.48;}
+    50%{transform:scale(1.16);opacity:.9;}
+  }
   .hero-ctrl:has(input:focus-visible) label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
   .hero-roots{min-width:12em;text-align:center;font-size:12px;font-weight:700;color:var(--amber-ink);background:var(--amber-soft);
     border:1px solid #EFDCBC;border-radius:999px;padding:3px 10px;white-space:nowrap;}
@@ -924,7 +947,8 @@
     html{scroll-behavior:auto;}
     *{transition:none!important;}
     .hero-halo{animation:none;opacity:0;}
-    .pv-halo,.pv-ripple{animation:none!important;}
+    .pv-halo,.pv-ripple,.topbar .brand .logo-mark,.hero-slider-ring{animation:none!important;}
+    .hero-slider-cue{display:none!important;}
     .fan-card{transition:none;} .games-btn:hover{transform:none;}
   }
 </style>
@@ -1011,7 +1035,15 @@
         <div class="hero-lab-bar">
           <div class="hero-ctrl">
             <label for="heroA">Apertura <b id="heroAVal">a = 0,5</b></label>
-            <input id="heroA" type="range" min="-1.2" max="1.2" step="0.01" value="0.5" aria-label="Apertura a de la parábola">
+            <div class="hero-range-wrap" id="heroRangeWrap">
+              <input id="heroA" type="range" min="-1.2" max="1.2" step="0.01" value="0.5" aria-label="Apertura a de la parábola">
+              <span class="hero-slider-cue" aria-hidden="true">
+                <span class="hero-slider-ring"></span>
+                <svg class="hero-slider-ptr" viewBox="0 0 24 24" fill="none">
+                  <path d="M5.5 3.2L19.5 11.4L13.1 13.1L10.3 19.2L5.5 3.2Z" fill="#1B2A5A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
             <span class="hero-roots" id="heroRoots">2 raíces reales</span>
           </div>
         </div>
@@ -1958,6 +1990,7 @@
     var tagTxt = document.getElementById("heroTagTxt");
     var eqEl = document.getElementById("heroEq");
     var aRange = document.getElementById("heroA");
+    var rangeWrap = document.getElementById("heroRangeWrap");
     var aValEl = document.getElementById("heroAVal");
     var rootsEl = document.getElementById("heroRoots");
 
@@ -2044,9 +2077,19 @@
       svg.setAttribute("aria-label", (a === 0 ? "Recta horizontal. Punto " : "Parábola. Vértice ") + label +
         ". " + eqEl.textContent + ". " + rootsEl.textContent + ". Usa las flechas para mover el punto.");
       aRange.value = String(a);
+      if (rangeWrap) {
+        rangeWrap.style.setProperty("--p", clamp((a + 1.2) / 2.4, 0, 1).toFixed(4));
+      }
     }
 
-    function touch() { lab.setAttribute("data-touched", "1"); }
+    var demoRaf = 0, demoTimer = 0;
+    function cancelHeroDemo() {
+      if (demoTimer) { clearTimeout(demoTimer); demoTimer = 0; }
+      if (demoRaf) { cancelAnimationFrame(demoRaf); demoRaf = 0; }
+      lab.removeAttribute("data-slider-demo");
+      lab.removeAttribute("data-slider-grab");
+    }
+    function touch() { cancelHeroDemo(); lab.setAttribute("data-touched", "1"); }
     function updateFromPointer(e) {
       var rect = svg.getBoundingClientRect();
       if (!rect.width || !rect.height) { return; }
@@ -2089,14 +2132,58 @@
       if (moved) { e.preventDefault(); touch(); render(); }
     });
 
+    aRange.addEventListener("pointerdown", cancelHeroDemo);
+    aRange.addEventListener("focus", cancelHeroDemo);
     aRange.addEventListener("input", function () {
       touch();
       state.a = Number(aRange.value);
       render();
     });
 
+    function easeInOut(u) {
+      return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    }
+
+    function runSliderDemo() {
+      if (reduce || lab.getAttribute("data-touched") === "1") { return; }
+      lab.setAttribute("data-slider-demo", "1");
+      var start = 0, DUR = 2700;
+      var a0 = 0.5, aNeg = -0.65, aPos = 0.95;
+      function frame(ts) {
+        if (!start) { start = ts; }
+        var p = (ts - start) / DUR;
+        if (p >= 1) {
+          state.a = a0;
+          render();
+          lab.removeAttribute("data-slider-grab");
+          lab.removeAttribute("data-slider-demo");
+          demoRaf = 0;
+          return;
+        }
+        if (p < 0.1) {
+          lab.setAttribute("data-slider-grab", p > 0.05 ? "1" : "0");
+          state.a = a0;
+        } else if (p < 0.52) {
+          lab.setAttribute("data-slider-grab", "1");
+          state.a = a0 + (aNeg - a0) * easeInOut((p - 0.1) / 0.42);
+        } else if (p < 0.82) {
+          lab.setAttribute("data-slider-grab", "1");
+          state.a = aNeg + (aPos - aNeg) * easeInOut((p - 0.52) / 0.30);
+        } else {
+          lab.setAttribute("data-slider-grab", p < 0.96 ? "1" : "0");
+          state.a = aPos + (a0 - aPos) * easeInOut((p - 0.82) / 0.18);
+        }
+        state.a = Math.round(state.a * 100) / 100;
+        render();
+        demoRaf = requestAnimationFrame(frame);
+      }
+      demoRaf = requestAnimationFrame(frame);
+    }
 
     render();
+    if (!reduce) {
+      demoTimer = setTimeout(runSliderDemo, 1150);
+    }
   })();
 
   /* ---------------------------------------------------------------
