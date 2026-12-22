@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Museo de Historia de las Matemáticas — vista en miniatura</title>
+<style>
+  /* Ocupa por completo el contenedor donde se inserte (portal o iframe). */
+  html,body{margin:0;height:100%;background:#0a090c;overflow:hidden}
+  #mini{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="mini" aria-label="Rotonda clásica del Museo de Matemáticas con el Gran Astrolabio girando bajo una bóveda estrellada"></canvas>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   MUSEO DE HISTORIA DE LAS MATEMÁTICAS (ATENEO) — miniatura en bucle (v2)
+   Rotonda clásica curva de tres niveles bajo bóveda de lapislázuli,
+   arquería de medio punto, ventanales crepusculares con haces de poniente,
+   damero radial de mármol reflejante y el Gran Astrolabio encendiendo sus
+   16 gemas en un ciclo fluido sin saltos ni shadowBlur por fotograma.
+   ═══════════════════════════════════════════════════════════════════════ */
+const W = 960, H = 600;                      // lienzo virtual 16:10
+const cv = document.getElementById('mini');
+const ctx = cv.getContext('2d');
+const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ajustar(){
+  const d = Math.min(2, devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect();
+  cv.width  = Math.max(1, Math.round(r.width  * d));
+  cv.height = Math.max(1, Math.round(r.height * d));
+  const e = Math.max(r.width / W, r.height / H) * d;
+  ctx.setTransform(e, 0, 0, e, (cv.width - W*e)/2, (cv.height - H*e)/2);
+}
+addEventListener('resize', ajustar);
+
+/* ── Sprites de halo pre-renderizados (cero blur costoso por cuadro) ─ */
+function crearHalo(c0, c1, c2){
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(48, 48, 2, 48, 48, 48);
+  gr.addColorStop(0, c0);
+  gr.addColorStop(0.42, c1);
+  gr.addColorStop(1, c2);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 96, 96);
+  return c;
+}
+const HALO_CYAN = crearHalo('rgba(232,255,252,0.96)', 'rgba(83,242,196,0.46)', 'rgba(83,242,196,0)');
+const HALO_GOLD = crearHalo('rgba(255,248,220,0.96)', 'rgba(244,198,112,0.46)', 'rgba(244,198,112,0)');
+const HALO_WARM = crearHalo('rgba(255,232,175,0.92)', 'rgba(255,152,72,0.34)', 'rgba(255,130,48,0)');
+
+function pintarHalo(sprite, x, y, r, alpha = 1){
+  if(alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+  ctx.restore();
+}
+
+/* ── Utilidades geométricas y deterministas ────────────────────────── */
+function seededRand(seed){
+  let s = seed % 2147483647;
+  if(s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+function easeInOut(u){
+  return u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+}
+function rr(x, y, w, h, r){
+  r = Math.max(0, Math.min(r, w/2, h/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r); ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h); ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r); ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+}
+
+// Curva de perspectiva de las galerías circulares en el eje horizontal
+function arcoY(x, yMid, curva){
+  const u = (x - W * 0.5) / (W * 0.5);
+  return yMid + u * u * curva;
+}
+
+function rot3D(x, y, z, rx, ry, rz){
+  let c = Math.cos(rz), s = Math.sin(rz);
+  let x1 = x*c - y*s, y1 = x*s + y*c, z1 = z;
+  c = Math.cos(rx); s = Math.sin(rx);
+  let y2 = y1*c - z1*s, z2 = y1*s + z1*c, x2 = x1;
+  c = Math.cos(ry); s = Math.sin(ry);
+  return { x: x2*c + z2*s, y: y2, z: -x2*s + z2*c };
+}
+
+const rng = seededRand(161803);
+const DOME_STARS = Array.from({ length: 52 }, () => {
+  const a = rng() * Math.PI;
+  const rad = 105 + rng() * 360;
+  return {
+    x: W * 0.5 + Math.cos(a) * rad * 1.15,
+    y: 40 + Math.sin(a) * 138,
+    r: 0.85 + rng() * 1.5,
+    p: rng() * Math.PI * 2
+  };
+});
+const DUST = Array.from({ length: 30 }, () => ({
+  x: 210 + rng() * 540,
+  y: 65 + rng() * 435,
+  vy: 5 + rng() * 11,
+  r: 1.0 + rng() * 1.8,
+  p: rng() * Math.PI * 2
+}));
+
+/* ── Línea de tiempo del bucle continuo (9.2 s) ────────────────────── */
+const CICLO = 9.2;
+const CX = 480, CY = 282;                    // centro del Gran Astrolabio
+// Arranca en t = 3.65 s (chispa viajando hacia el encendido final)
+let tCiclo = 3.65, reloj = 3.65;
+let gemsLit = 15, orb1Done = true, orb2Done = false;
+let finale = 0.25, gemFade = 1;
+let particles = [], floaters = [], sparkTrail = [];
+
+function spawnBurst(x, y, count, pal){
+  for(let i = 0; i < count; i++){
+    const a = Math.random() * Math.PI * 2;
+    const spd = 40 + Math.random() * 145;
+    particles.push({
+      x, y, vx: Math.cos(a)*spd, vy: Math.sin(a)*spd - 18,
+      life: 0.65 + Math.random()*0.48, maxLife: 1.13,
+      size: 2.2 + Math.random()*3.5, color: pal[i % pal.length]
+    });
+  }
+}
+function spawnRing(x, y, color, maxR){
+  particles.push({ ring: true, x, y, life: 0.78, maxLife: 0.78, color, maxR });
+}
+function spawnFloater(x, y, text, color){
+  floaters.push({ x, y, text, color, life: 1.45, maxLife: 1.45 });
+}
+
+function posChispa(u, desdeIzq){
+  const x0 = desdeIzq ? 168 : 792;
+  const y0 = desdeIzq ? 378 : 374;
+  const cx = desdeIzq ? 308 : 652;
+  const cy = 204;
+  const m = 1 - u;
+  return {
+    x: m*m*x0 + 2*m*u*cx + u*u*CX,
+    y: m*m*y0 + 2*m*u*cy + u*u*CY
+  };
+}
+
+/* ── Actualización ─────────────────────────────────────────────────── */
+function actualizar(dt){
+  reloj += dt;
+  const prevT = tCiclo;
+  tCiclo = (tCiclo + dt) % CICLO;
+
+  if(tCiclo < prevT){
+    orb1Done = false;
+    orb2Done = false;
+    gemsLit = 14;
+    sparkTrail = [];
+  }
+
+  for(const d of DUST){
+    d.y -= d.vy * dt;
+    d.x += Math.sin(reloj * 1.1 + d.p) * 5 * dt;
+    if(d.y < 55){ d.y = 495; d.x = 230 + ((d.p * 173) % 500); }
+  }
+
+  if(tCiclo < 1.85){
+    gemsLit = 14;
+    gemFade = 0;
+    finale += (0 - finale) * Math.min(1, dt * 4);
+    if(tCiclo >= 0.45){
+      const u = easeInOut((tCiclo - 0.45) / 1.4);
+      const p = posChispa(u, true);
+      if(Math.random() < 0.88) sparkTrail.push({ x: p.x, y: p.y, r: 5.4, life: 0.4, maxLife: 0.4, col: '#f7d37c' });
+    }
+  } else if(tCiclo < 4.55){
+    if(!orb1Done){
+      orb1Done = true;
+      spawnRing(CX, CY, '#74e2d5', 74);
+      spawnBurst(CX, CY, 18, ['#74e2d5', '#ffe4a3', '#ffffff']);
+      spawnFloater(CX, CY - 94, '✦ a² + b² = c²', '#ffe5a3');
+    }
+    gemsLit = 15;
+    gemFade = 0.5;
+    finale += (0.28 - finale) * Math.min(1, dt * 3.5);
+    if(tCiclo >= 3.0){
+      const u = easeInOut((tCiclo - 3.0) / 1.55);
+      const p = posChispa(u, false);
+      if(Math.random() < 0.88) sparkTrail.push({ x: p.x, y: p.y, r: 6.0, life: 0.44, maxLife: 0.44, col: '#74e2d5' });
+    }
+  } else if(tCiclo < 7.75){
+    if(!orb2Done){
+      orb2Done = true;
+      spawnRing(CX, CY, '#74e2d5', 145);
+      spawnRing(CX, CY, '#f7d37c', 102);
+      spawnBurst(CX, CY, 34, ['#74e2d5', '#f7d37c', '#ffefc2', '#ffffff']);
+      spawnFloater(CX, CY - 104, '✦ GRAN ASTROLABIO ACTIVO', '#fff0c2');
+    }
+    gemsLit = 16;
+    gemFade = 1;
+    finale += (1.0 - finale) * Math.min(1, dt * 4.5);
+  } else {
+    // Reposo suave: las dos últimas gemas y el aura se atenúan antes de reiniciar
+    const u = easeInOut((tCiclo - 7.75) / (CICLO - 7.75));
+    gemsLit = u < 0.5 ? 16 : 15;
+    gemFade = Math.max(0, 1 - u);
+    finale = Math.max(0, 1 - u * 1.15);
+  }
+
+  for(let i = sparkTrail.length - 1; i >= 0; i--){
+    sparkTrail[i].life -= dt;
+    if(sparkTrail[i].life <= 0) sparkTrail.splice(i, 1);
+  }
+  for(let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i];
+    p.life -= dt;
+    if(!p.ring){
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vx *= 0.95; p.vy *= 0.95;
+    }
+    if(p.life <= 0) particles.splice(i, 1);
+  }
+  for(let i = floaters.length - 1; i >= 0; i--){
+    floaters[i].life -= dt;
+    if(floaters[i].life <= 0) floaters.splice(i, 1);
+  }
+}
+
+/* ── Rotonda curva de 3 niveles, bóveda de lapislázuli y arquerías ─── */
+function rellenarBandaCurva(yTopMid, yBotMid, curvTop, curvBot, fillStyle){
+  ctx.fillStyle = fillStyle;
+  ctx.beginPath();
+  ctx.moveTo(0, yTopMid + curvTop);
+  ctx.quadraticCurveTo(CX, yTopMid - curvTop, W, yTopMid + curvTop);
+  ctx.lineTo(W, yBotMid + curvBot);
+  ctx.quadraticCurveTo(CX, yBotMid - curvBot, 0, yBotMid + curvBot);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function dibujarBovedaYMuros(){
+  // Fondo base de la rotonda
+  const bg = ctx.createRadialGradient(CX, 160, 28, CX, 320, 640);
+  bg.addColorStop(0, '#1d3a58');
+  bg.addColorStop(0.42, '#132236');
+  bg.addColorStop(0.78, '#1a1512');
+  bg.addColorStop(1, '#090707');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Bóveda artesonada de lapislázuli
+  ctx.save();
+  const domeG = ctx.createRadialGradient(CX, 38, 18, CX, 60, 500);
+  domeG.addColorStop(0, '#214878');
+  domeG.addColorStop(0.55, '#0b2142');
+  domeG.addColorStop(1, '#061224');
+  ctx.fillStyle = domeG;
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 206);
+  ctx.quadraticCurveTo(CX, 152, 0, 206);
+  ctx.closePath();
+  ctx.fill();
+
+  // Costillas doradas convergentes y casetones concéntricos
+  ctx.strokeStyle = 'rgba(232, 195, 126, 0.44)';
+  ctx.lineWidth = 2;
+  for(let i = -5; i <= 5; i++){
+    ctx.beginPath();
+    ctx.moveTo(CX + i * 24, 52);
+    ctx.quadraticCurveTo(CX + i * 68, 108, CX + i * 104, 200);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(232, 195, 126, 0.28)';
+  ctx.lineWidth = 1.6;
+  for(const ry of [92, 134, 174]){
+    ctx.beginPath();
+    ctx.ellipse(CX, 46, ry * 2.55, ry * 0.72, 0, 0.08, Math.PI - 0.08);
+    ctx.stroke();
+  }
+  for(const s of DOME_STARS){
+    const tw = 0.45 + 0.55 * Math.sin(reloj * 1.8 + s.p);
+    ctx.fillStyle = `rgba(255, 224, 152, ${(tw * 0.72).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Óculo acristalado con luz de atardecer
+  const ocG = ctx.createRadialGradient(CX, 38, 8, CX, 38, 126);
+  ocG.addColorStop(0, '#ffe0a3');
+  ocG.addColorStop(0.45, '#5b86b8');
+  ocG.addColorStop(1, '#12294a');
+  ctx.fillStyle = ocG;
+  ctx.beginPath(); ctx.ellipse(CX, 40, 126, 30, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#e8c37e';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+
+  // Tres niveles con curvatura arquitectónica real
+  // Piso 3: azul nocturno
+  rellenarBandaCurva(180, 262, 22, 18, '#0c1c34');
+  // Piso 2: verde jade oscuro
+  rellenarBandaCurva(262, 356, 18, 14, '#0d2b2b');
+  // Planta Baja: terracota / nogal cálido
+  const p0G = ctx.createLinearGradient(0, 350, 0, 482);
+  p0G.addColorStop(0, '#3e2317');
+  p0G.addColorStop(1, '#180f0b');
+  rellenarBandaCurva(356, 474, 14, 8, p0G);
+
+  // Ventanales crepusculares con luz cálida de poniente en el Piso 3
+  for(const wx of [195, 342, 480, 618, 765]){
+    const wyBot = arcoY(wx, 250, 16);
+    const wyTop = wyBot - 44;
+    const isWest = wx < 420;
+    ctx.save();
+    const wg = ctx.createLinearGradient(wx, wyTop - 16, wx, wyBot);
+    if(isWest){
+      wg.addColorStop(0, 'rgba(255, 198, 118, 0.72)');
+      wg.addColorStop(0.6, 'rgba(245, 134, 78, 0.46)');
+      wg.addColorStop(1, 'rgba(78, 92, 140, 0.28)');
+    } else {
+      wg.addColorStop(0, 'rgba(255, 192, 128, 0.36)');
+      wg.addColorStop(1, 'rgba(54, 92, 142, 0.24)');
+    }
+    ctx.fillStyle = wg;
+    ctx.beginPath();
+    ctx.arc(wx, wyTop, 21, Math.PI, 0);
+    ctx.lineTo(wx + 21, wyBot); ctx.lineTo(wx - 21, wyBot); ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(232, 195, 126, 0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    // Parteluces finos de latón
+    ctx.beginPath();
+    ctx.moveTo(wx, wyTop - 21); ctx.lineTo(wx, wyBot);
+    ctx.moveTo(wx - 21, wyTop + 14); ctx.lineTo(wx + 21, wyTop + 14);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Arquería de medio punto en el Piso 2 (clave visual del Ateneo)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(222, 198, 152, 0.42)';
+  ctx.lineWidth = 4;
+  for(const ax of [164, 322, 480, 638, 796]){
+    const ay = arcoY(ax, 304, 15);
+    ctx.beginPath();
+    ctx.arc(ax, ay, 58, Math.PI * 1.06, Math.PI * 1.94);
+    ctx.stroke();
+    // Clave dorada en el ápice de cada arco
+    ctx.fillStyle = '#e8c37e';
+    ctx.fillRect(ax - 4, ay - 62, 8, 10);
+  }
+  ctx.restore();
+
+  // Cornisas curvas doradas, frisos oscuros y barandales de vidrio y nogal
+  const niveles = [
+    { y: 180, c: 22, barandal: false },
+    { y: 262, c: 18, barandal: true },
+    { y: 356, c: 14, barandal: true }
+  ];
+  for(const lv of niveles){
+    if(lv.barandal){
+      // Friso oscuro bajo el balcón
+      ctx.strokeStyle = 'rgba(10, 14, 22, 0.85)';
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(0, lv.y + lv.c + 7);
+      ctx.quadraticCurveTo(CX, lv.y - lv.c + 7, W, lv.y + lv.c + 7);
+      ctx.stroke();
+
+      // Vidrio translúcido del barandal
+      ctx.strokeStyle = 'rgba(154, 218, 236, 0.18)';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(0, lv.y + lv.c - 10);
+      ctx.quadraticCurveTo(CX, lv.y - lv.c - 10, W, lv.y + lv.c - 10);
+      ctx.stroke();
+
+      // Pasamanos de nogal
+      ctx.strokeStyle = '#5c3820';
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.moveTo(0, lv.y + lv.c - 18);
+      ctx.quadraticCurveTo(CX, lv.y - lv.c - 18, W, lv.y + lv.c - 18);
+      ctx.stroke();
+    }
+
+    // Filete de latón en la cornisa
+    ctx.strokeStyle = '#dfb56a';
+    ctx.lineWidth = lv.barandal ? 3 : 4;
+    ctx.beginPath();
+    ctx.moveTo(0, lv.y + lv.c);
+    ctx.quadraticCurveTo(CX, lv.y - lv.c, W, lv.y + lv.c);
+    ctx.stroke();
+  }
+}
+
+function dibujarGaleriasYColumnas(){
+  // Nichos museográficos iluminados en Planta Baja
+  const niches = [
+    { x: 168, active: tCiclo < 1.9 },
+    { x: 792, active: tCiclo >= 2.8 && tCiclo < 4.7 }
+  ];
+  for(const n of niches){
+    ctx.save();
+    pintarHalo(HALO_WARM, n.x, 392, 72, n.active ? 0.55 : 0.28);
+
+    // Marco dorado del retrato al óleo
+    ctx.fillStyle = '#1b1410';
+    ctx.strokeStyle = n.active ? '#ffe59f' : '#c99c52';
+    ctx.lineWidth = 3.2;
+    rr(n.x - 26, 362, 52, 64, 4);
+    ctx.fill(); ctx.stroke();
+
+    // Silueta pictórica cálida interior
+    const pg = ctx.createRadialGradient(n.x, 384, 3, n.x, 394, 28);
+    pg.addColorStop(0, '#c89e68');
+    pg.addColorStop(1, '#2a1c14');
+    ctx.fillStyle = pg;
+    ctx.fillRect(n.x - 21, 367, 42, 54);
+    ctx.fillStyle = 'rgba(248, 226, 188, 0.68)';
+    ctx.beginPath(); ctx.arc(n.x, 385, 8.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(n.x, 408, 15, 13, 0, Math.PI, 0); ctx.fill();
+
+    // Pedestal clásico frente al retrato
+    ctx.fillStyle = '#d4c8b0';
+    ctx.fillRect(n.x - 16, 434, 32, 34);
+    ctx.fillStyle = '#e8c37e';
+    ctx.fillRect(n.x - 19, 432, 38, 4);
+    ctx.restore();
+  }
+
+  // Columnas acanaladas clásicas
+  const cols = [
+    { x: 64,  w: 44, y0: 170, y1: 526, fg: true },
+    { x: 896, w: 44, y0: 170, y1: 526, fg: true },
+    { x: 266, w: 24, y0: 186, y1: 472, fg: false },
+    { x: 694, w: 24, y0: 186, y1: 472, fg: false }
+  ];
+  for(const c of cols){
+    ctx.save();
+    const cg = ctx.createLinearGradient(c.x - c.w/2, 0, c.x + c.w/2, 0);
+    cg.addColorStop(0, c.fg ? '#6e6352' : '#4f473c');
+    cg.addColorStop(0.32, c.fg ? '#e4d8c2' : '#b2a690');
+    cg.addColorStop(0.68, c.fg ? '#baa990' : '#857a68');
+    cg.addColorStop(1, '#3b332a');
+    ctx.fillStyle = cg;
+    ctx.fillRect(c.x - c.w/2, c.y0, c.w, c.y1 - c.y0);
+
+    // Acanaladuras verticales
+    ctx.strokeStyle = 'rgba(28, 22, 16, 0.28)';
+    ctx.lineWidth = 1.4;
+    for(let k = -2; k <= 2; k++){
+      const fx = c.x + k * (c.w * 0.16);
+      ctx.beginPath(); ctx.moveTo(fx, c.y0 + 12); ctx.lineTo(fx, c.y1 - 12); ctx.stroke();
+    }
+
+    // Capitel y basa con anillos de bronce
+    ctx.fillStyle = '#cbbba0';
+    ctx.fillRect(c.x - c.w*0.66, c.y0 - 6, c.w*1.32, 12);
+    ctx.fillRect(c.x - c.w*0.66, c.y1 - 10, c.w*1.32, 14);
+    ctx.fillStyle = '#e8c37e';
+    ctx.fillRect(c.x - c.w*0.58, c.y0 + 6, c.w*1.16, 4);
+    ctx.fillRect(c.x - c.w*0.58, c.y1 - 14, c.w*1.16, 4);
+
+    // Aplique luminoso cálido en columnas frontales
+    if(c.fg){
+      const lx = c.x + (c.x < CX ? 26 : -26), ly = 330;
+      pintarHalo(HALO_WARM, lx, ly, 38, 0.72);
+      ctx.fillStyle = '#fff3cc';
+      ctx.beginPath(); ctx.arc(lx, ly, 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/* ── Suelo de mármol ajedrezado radial, reflejo y estrado central ──── */
+function dibujarSueloYEstrado(){
+  ctx.save();
+  // Base del suelo
+  ctx.fillStyle = '#12151e';
+  ctx.fillRect(0, 466, W, H - 466);
+
+  // Damero radial de mármol marfil y azul noche (propio del shader del Ateneo)
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 466, W, H - 466);
+  ctx.clip();
+
+  const rings = [165, 238, 324, 428, 560];
+  const segs = 16;
+  for(let r = 0; r < rings.length - 1; r++){
+    const r0 = rings[r], r1 = rings[r + 1];
+    for(let s = 0; s < segs; s++){
+      const a0 = (s / segs) * Math.PI * 2;
+      const a1 = ((s + 1) / segs) * Math.PI * 2;
+      const lightTile = (r + s) % 2 === 0;
+      ctx.fillStyle = lightTile ? 'rgba(206, 192, 166, 0.22)' : 'rgba(18, 28, 44, 0.72)';
+      ctx.beginPath();
+      ctx.moveTo(CX + Math.cos(a0)*r0, 528 + Math.sin(a0)*r0*0.24);
+      ctx.lineTo(CX + Math.cos(a0)*r1, 528 + Math.sin(a0)*r1*0.24);
+      ctx.lineTo(CX + Math.cos(a1)*r1, 528 + Math.sin(a1)*r1*0.24);
+      ctx.lineTo(CX + Math.cos(a1)*r0, 528 + Math.sin(a1)*r0*0.24);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  // Anillos y radios de latón incrustados
+  ctx.strokeStyle = 'rgba(232, 195, 126, 0.28)';
+  ctx.lineWidth = 1.6;
+  for(const rx of rings){
+    ctx.beginPath(); ctx.ellipse(CX, 528, rx, rx * 0.24, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  for(let i = 0; i < segs; i++){
+    const a = (i / segs) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(CX + Math.cos(a)*165, 528 + Math.sin(a)*165*0.24);
+    ctx.lineTo(CX + Math.cos(a)*560, 528 + Math.sin(a)*560*0.24);
+    ctx.stroke();
+  }
+
+  // Proyección cálida del sol de poniente sobre el mármol izquierdo
+  const sunG = ctx.createRadialGradient(268, 514, 10, 268, 514, 150);
+  sunG.addColorStop(0, 'rgba(255, 178, 96, 0.22)');
+  sunG.addColorStop(1, 'rgba(255, 140, 60, 0)');
+  ctx.fillStyle = sunG;
+  ctx.beginPath(); ctx.ellipse(268, 514, 160, 42, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Reflejo luminoso del Gran Astrolabio sobre el mármol
+  pintarHalo(HALO_CYAN, CX, 528, 170, 0.24 + finale * 0.22);
+  pintarHalo(HALO_GOLD, CX, 526, 120, 0.16 + finale * 0.15);
+  ctx.restore();
+
+  // Estrado central de mármol oscuro y bronce con rosa de los vientos y π
+  ctx.fillStyle = '#1b1817';
+  ctx.strokeStyle = '#d8b068';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(CX, 522, 162, 37, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#0f2232';
+  ctx.strokeStyle = '#f2cc81';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(CX, 514, 116, 25, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(247, 211, 124, 0.58)';
+  ctx.lineWidth = 1.4;
+  for(let i = 0; i < 8; i++){
+    const a = (i / 8) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(CX, 514);
+    ctx.lineTo(CX + Math.cos(a) * 96, 514 + Math.sin(a) * 20);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#ffdc8d';
+  ctx.font = 'italic 700 26px Georgia, serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('π', CX, 514);
+
+  // Postes de latón y cordones burdeos del estrado
+  const posts = [-150, -86, 0, 86, 150];
+  ctx.strokeStyle = '#731d25';
+  ctx.lineWidth = 4;
+  for(let i = 0; i < posts.length - 1; i++){
+    const x1 = CX + posts[i], x2 = CX + posts[i + 1];
+    const y1 = 528 + (1 - Math.abs(posts[i]) / 160) * 19;
+    const y2 = 528 + (1 - Math.abs(posts[i + 1]) / 160) * 19;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1 - 24);
+    ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 - 12, x2, y2 - 24);
+    ctx.stroke();
+  }
+  for(const px of posts){
+    const x = CX + px;
+    const y = 528 + (1 - Math.abs(px) / 160) * 19;
+    ctx.strokeStyle = '#e8c37e';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 28); ctx.stroke();
+    ctx.fillStyle = '#ffe5a3';
+    ctx.beginPath(); ctx.arc(x, y - 29, 4, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function dibujarHacesVolumetricos(){
+  ctx.save();
+  // Haz cenital desde el óculo
+  const hg = ctx.createLinearGradient(CX, 44, CX, 505);
+  hg.addColorStop(0, `rgba(255, 224, 160, ${(0.18 + finale * 0.10).toFixed(3)})`);
+  hg.addColorStop(0.55, `rgba(116, 226, 213, ${(0.06 + finale * 0.08).toFixed(3)})`);
+  hg.addColorStop(1, 'rgba(116, 226, 213, 0)');
+  ctx.fillStyle = hg;
+  ctx.beginPath();
+  ctx.moveTo(CX - 94, 44); ctx.lineTo(CX + 94, 44);
+  ctx.lineTo(CX + 216, 512); ctx.lineTo(CX - 216, 512);
+  ctx.closePath();
+  ctx.fill();
+
+  // Haz oblicuo cálido desde los ventanales de poniente (izquierda)
+  const wg = ctx.createLinearGradient(180, 210, 420, 520);
+  wg.addColorStop(0, 'rgba(255, 190, 110, 0.16)');
+  wg.addColorStop(0.65, 'rgba(255, 166, 86, 0.05)');
+  wg.addColorStop(1, 'rgba(255, 166, 86, 0)');
+  ctx.fillStyle = wg;
+  ctx.beginPath();
+  ctx.moveTo(174, 210); ctx.lineTo(362, 200);
+  ctx.lineTo(445, 520); ctx.lineTo(190, 520);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+/* ── El Gran Astrolabio 3D proyectado (cero shadowBlur) ────────────── */
+function dibujarEngranaje(x, y, r, teeth, rot, fill, stroke){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.beginPath();
+  for(let i = 0; i < teeth; i++){
+    const a0 = (i / teeth) * Math.PI * 2;
+    const a1 = ((i + 0.35) / teeth) * Math.PI * 2;
+    const a2 = ((i + 0.5) / teeth) * Math.PI * 2;
+    const a3 = ((i + 0.85) / teeth) * Math.PI * 2;
+    const ri = r - 4, ro = r + 4.5;
+    i ? ctx.lineTo(Math.cos(a0)*ri, Math.sin(a0)*ri) : ctx.moveTo(Math.cos(a0)*ri, Math.sin(a0)*ri);
+    ctx.lineTo(Math.cos(a1)*ro, Math.sin(a1)*ro);
+    ctx.lineTo(Math.cos(a2)*ro, Math.sin(a2)*ro);
+    ctx.lineTo(Math.cos(a3)*ri, Math.sin(a3)*ri);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = stroke; ctx.lineWidth = 4.5; ctx.stroke();
+  ctx.strokeStyle = fill;   ctx.lineWidth = 2;   ctx.stroke();
+
+  const spokes = teeth > 14 ? 6 : 4;
+  ctx.strokeStyle = stroke; ctx.lineWidth = 2.4;
+  for(let i = 0; i < spokes; i++){
+    const a = (i / spokes) * Math.PI * 2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * (r - 5), Math.sin(a) * (r - 5)); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function dibujarAnillo3D(cx, cy, R, rx, ry, rz, color, width, backHalf, ticks){
+  const N = 68;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  let abierto = false;
+  for(let i = 0; i <= N; i++){
+    const a = (i / N) * Math.PI * 2;
+    const p = rot3D(Math.cos(a) * R, 0, Math.sin(a) * R, rx, ry, rz);
+    const drawHere = backHalf ? p.z < 0 : p.z >= 0;
+    if(drawHere){
+      if(!abierto){ ctx.beginPath(); ctx.moveTo(cx + p.x, cy + p.y); abierto = true; }
+      else ctx.lineTo(cx + p.x, cy + p.y);
+    } else if(abierto){
+      ctx.stroke();
+      abierto = false;
+    }
+  }
+  if(abierto) ctx.stroke();
+
+  if(ticks){
+    ctx.strokeStyle = 'rgba(255, 240, 194, 0.72)';
+    ctx.lineWidth = 1.4;
+    for(let i = 0; i < 24; i++){
+      const a = (i / 24) * Math.PI * 2;
+      const p1 = rot3D(Math.cos(a) * (R - 5), 0, Math.sin(a) * (R - 5), rx, ry, rz);
+      const p2 = rot3D(Math.cos(a) * (R + 4), 0, Math.sin(a) * (R + 4), rx, ry, rz);
+      if((backHalf && p1.z < 0) || (!backHalf && p1.z >= 0)){
+        ctx.beginPath(); ctx.moveTo(cx + p1.x, cy + p1.y); ctx.lineTo(cx + p2.x, cy + p2.y); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function dibujarCinturonGemas(cx, cy, backHalf){
+  const R = 156, tiltX = 0.24, spinY = reloj * 0.26;
+  dibujarAnillo3D(cx, cy + 36, R, tiltX, spinY, 0, '#0c233a', 14, backHalf, false);
+  dibujarAnillo3D(cx, cy + 30, R, tiltX, spinY, 0, '#d8b068', 2.2, backHalf, false);
+  dibujarAnillo3D(cx, cy + 42, R, tiltX, spinY, 0, '#d8b068', 2.2, backHalf, false);
+
+  // Las 16 gemas cian con sprite de halo pre-renderizado
+  for(let i = 0; i < 16; i++){
+    const a = (i / 16) * Math.PI * 2;
+    const p = rot3D(Math.cos(a) * (R + 2), 0, Math.sin(a) * (R + 2), tiltX, spinY, 0);
+    if((backHalf && p.z < 0) || (!backHalf && p.z >= 0)){
+      const lit = i < gemsLit;
+      const gx = cx + p.x, gy = cy + 36 + p.y;
+      if(lit){
+        const br = i >= 14 ? (0.45 + gemFade * 0.55) : 0.85;
+        pintarHalo(HALO_CYAN, gx, gy, (backHalf ? 12 : 16) + finale * 4, br * (backHalf ? 0.55 : 0.82));
+      }
+      ctx.fillStyle = lit ? '#70ffe2' : '#12263a';
+      ctx.strokeStyle = lit ? '#fff4cf' : '#8b6e3e';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(gx, gy, backHalf ? 4.2 : 5.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
+}
+
+function dibujarAstrolabio(){
+  const bob = Math.sin(reloj * 1.15) * 5.5;
+  const cy = CY + bob;
+  const m = reloj * (0.48 + finale * 0.34);
+
+  // Columna de latón que sostiene el astrolabio desde el óculo
+  const rodG = ctx.createLinearGradient(CX - 5, 0, CX + 5, 0);
+  rodG.addColorStop(0, '#785522');
+  rodG.addColorStop(0.5, '#f8dc94');
+  rodG.addColorStop(1, '#5e4017');
+  ctx.fillStyle = rodG;
+  ctx.fillRect(CX - 4, 46, 8, cy - 164);
+
+  // Aura trasera del núcleo cristalino
+  pintarHalo(HALO_CYAN, CX, cy, 132 + finale * 44, 0.42 + finale * 0.28);
+  pintarHalo(HALO_GOLD, CX, cy, 86 + finale * 26, 0.26 + finale * 0.24);
+
+  // MITAD TRASERA de anillos armilares y cinturón de 16 gemas
+  dibujarCinturonGemas(CX, cy, true);
+  dibujarAnillo3D(CX, cy, 136, 1.18, m * 0.35 + 0.5, 0.32, '#b88940', 8, true, true);
+  dibujarAnillo3D(CX, cy, 108, -0.78, -m * 0.45 - 0.4, 0.22, '#d8aa54', 5.5, true, false);
+  if(finale > 0.12){
+    dibujarAnillo3D(CX, cy, 120, 0.48, m * 0.72, -0.3, `rgba(111, 255, 224, ${(finale * 0.75).toFixed(3)})`, 2.4, true, false);
+  }
+
+  // Tren de engranajes (rueda central + dos satélites laterales 1:-3)
+  dibujarEngranaje(CX, cy, 52, 18, m * 0.85, '#ffe5a3', '#c88c38');
+  dibujarEngranaje(CX - 70, cy, 20, 8, -m * 2.55 + 0.2, '#f4b072', '#a85a26');
+  dibujarEngranaje(CX + 70, cy, 20, 8, -m * 2.55 + 0.2, '#f4b072', '#a85a26');
+
+  // Cristal central tallado (bipirámide octogonal facetada)
+  ctx.save();
+  ctx.translate(CX, cy);
+  const cw = 30 + finale * 4, ch = 46 + finale * 4;
+  pintarHalo(HALO_CYAN, 0, 0, 58 + finale * 24, 0.65 + finale * 0.3);
+
+  ctx.beginPath();
+  ctx.moveTo(0, -ch); ctx.lineTo(cw, 0); ctx.lineTo(0, ch); ctx.lineTo(-cw, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#18b8be';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, -ch); ctx.lineTo(-cw * 0.35, 0); ctx.lineTo(-cw, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#c8fff9';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, -ch); ctx.lineTo(cw * 0.35, 0); ctx.lineTo(-cw * 0.35, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#53f2c4';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(0, ch); ctx.lineTo(cw, 0); ctx.lineTo(cw * 0.35, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#085b74';
+  ctx.fill();
+
+  ctx.strokeStyle = '#e8fffc';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -ch); ctx.lineTo(cw, 0); ctx.lineTo(0, ch); ctx.lineTo(-cw, 0);
+  ctx.closePath();
+  ctx.stroke();
+
+  for(const s of [-1, 1]){
+    ctx.strokeStyle = '#ffe199';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.ellipse(0, s * (ch + 12), 20, 6, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // MITAD FRONTAL de anillos armilares y cinturón de 16 gemas
+  dibujarAnillo3D(CX, cy, 108, -0.78, -m * 0.45 - 0.4, 0.22, '#f8d88a', 6, false, false);
+  dibujarAnillo3D(CX, cy, 136, 1.18, m * 0.35 + 0.5, 0.32, '#e8be6c', 9, false, true);
+  if(finale > 0.12){
+    dibujarAnillo3D(CX, cy, 120, 0.48, m * 0.72, -0.3, `rgba(143, 255, 236, ${(finale * 0.92).toFixed(3)})`, 2.8, false, false);
+  }
+  dibujarCinturonGemas(CX, cy, false);
+
+  // Esfera orbital brillante girando alrededor del astrolabio
+  const op = rot3D(Math.cos(m * 1.4) * 120, 0, Math.sin(m * 1.4) * 120, 0.48, m * 0.72, -0.3);
+  pintarHalo(HALO_GOLD, CX + op.x, cy + op.y, 18, 0.85);
+  ctx.fillStyle = '#fff5d2';
+  ctx.beginPath(); ctx.arc(CX + op.x, cy + op.y, 5.8, 0, Math.PI * 2); ctx.fill();
+}
+
+function dibujarEfectos(){
+  // Motas de polvo flotando en el haz cenital
+  for(const d of DUST){
+    const a = 0.18 + 0.28 * Math.sin(reloj * 2 + d.p);
+    ctx.fillStyle = `rgba(255, 232, 178, ${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Estela y orbe de energía que viaja desde las galerías al astrolabio
+  for(const tr of sparkTrail){
+    const r = tr.life / tr.maxLife;
+    ctx.save();
+    ctx.globalAlpha = r * 0.75;
+    ctx.fillStyle = tr.col;
+    ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  if((tCiclo >= 0.45 && tCiclo < 1.85) || (tCiclo >= 3.0 && tCiclo < 4.55)){
+    const izq = tCiclo < 1.85;
+    const u = izq ? easeInOut((tCiclo - 0.45) / 1.4) : easeInOut((tCiclo - 3.0) / 1.55);
+    const p = posChispa(u, izq);
+    pintarHalo(izq ? HALO_GOLD : HALO_CYAN, p.x, p.y, 24, 0.92);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Partículas y ondas
+  ctx.save();
+  for(const pt of particles){
+    const r = pt.life / pt.maxLife;
+    if(pt.ring){
+      ctx.strokeStyle = pt.color;
+      ctx.globalAlpha = r * 0.85;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, (1 - r) * pt.maxR + 12, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      ctx.globalAlpha = Math.max(0, r);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * (0.4 + r * 0.6), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Textos flotantes
+  ctx.font = '900 22px system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for(const fl of floaters){
+    const u = 1 - fl.life / fl.maxLife;
+    ctx.globalAlpha = Math.min(1, fl.life * 2);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(12, 9, 7, 0.92)';
+    ctx.lineWidth = 6;
+    ctx.strokeText(fl.text, fl.x, fl.y - u * 34);
+    ctx.fillStyle = fl.color;
+    ctx.fillText(fl.text, fl.x, fl.y - u * 34);
+  }
+  ctx.restore();
+}
+
+/* ── Única placa museográfica de nogal y bronce (arriba derecha) ───── */
+function dibujarPlacaBronce(){
+  const rw = 294, rh = 64, rx = W - rw - 26, ry = 24;
+  const formula = gemsLit < 15 ? 'a² + b² = c²' : (gemsLit === 15 ? '∫ f(x) dx' : 'eⁱπ + 1 = 0');
+  const full = gemsLit === 16;
+
+  ctx.save();
+  rr(rx, ry, rw, rh, 14);
+  const g = ctx.createLinearGradient(0, ry, 0, ry + rh);
+  g.addColorStop(0, 'rgba(38, 28, 19, 0.94)');
+  g.addColorStop(1, 'rgba(14, 10, 8, 0.96)');
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.strokeStyle = full ? 'rgba(116, 226, 213, 0.85)' : 'rgba(232, 195, 126, 0.72)';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Remaches dorados en las 4 esquinas
+  ctx.fillStyle = 'rgba(244, 208, 134, 0.78)';
+  for(const [px, py] of [[rx+10, ry+10], [rx+rw-10, ry+10], [rx+10, ry+rh-10], [rx+rw-10, ry+rh-10]]){
+    ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Contador 16/16 a la izquierda
+  ctx.font = '800 18px system-ui, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = full ? '#74e2d5' : '#f6cf7a';
+  ctx.fillText(`✦ ${gemsLit}/16`, rx + 18, ry + 28);
+
+  // Fórmula histórica protagonista a la derecha
+  ctx.font = 'italic 700 28px Georgia, serif';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = full ? '#9ef5ea' : '#fff3d6';
+  ctx.fillText(formula, rx + rw - 18, ry + 28);
+
+  // Barra de progreso dorada integrada al pie de la placa
+  const bx = rx + 18, by = ry + rh - 14, bw = rw - 36;
+  rr(bx, by, bw, 5, 3);
+  ctx.fillStyle = 'rgba(8, 6, 5, 0.82)';
+  ctx.fill();
+  const prog = (gemsLit / 16) * bw;
+  rr(bx, by, prog, 5, 3);
+  const pg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+  pg.addColorStop(0, '#c98e32');
+  pg.addColorStop(1, full ? '#74e2d5' : '#fff0ba');
+  ctx.fillStyle = pg;
+  ctx.fill();
+  ctx.restore();
+}
+
+function dibujar(){
+  dibujarBovedaYMuros();
+  dibujarGaleriasYColumnas();
+  dibujarSueloYEstrado();
+  dibujarHacesVolumetricos();
+  dibujarAstrolabio();
+  dibujarEfectos();
+  dibujarPlacaBronce();
+
+  // Viñeta museográfica suave
+  const v = ctx.createRadialGradient(W/2, H*0.48, H*0.42, W/2, H*0.48, W*0.82);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(6, 4, 3, 0.50)');
+  ctx.fillStyle = v;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/* ── Bucle con pausa inteligente para la rejilla de juegos ─────────── */
+let activo = true, raf = 0, previo = performance.now();
+
+function bucle(ahora){
+  if(!activo){ raf = 0; return; }
+  const dt = Math.min(0.05, (ahora - previo) / 1000);
+  previo = ahora;
+  actualizar(dt);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+function reanudar(){
+  if(lento || activo) return;
+  activo = true;
+  previo = performance.now();
+  if(!raf) raf = requestAnimationFrame(bucle);
+}
+function pausar(){
+  activo = false;
+  if(raf){ cancelAnimationFrame(raf); raf = 0; }
+}
+
+addEventListener('message', e => {
+  if(e.data && e.data.type === 'didaxis-preview'){
+    e.data.active ? reanudar() : pausar();
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  document.hidden ? pausar() : reanudar();
+});
+
+ajustar();
+if(lento){
+  // Fotograma representativo con el Gran Astrolabio encendido
+  tCiclo = 5.4; gemsLit = 16; gemFade = 1; finale = 1; orb1Done = true; orb2Done = true;
+  actualizar(0.016);
+  dibujar();
+} else {
+  actualizar(0.016);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+</script>
+</body>
+</html>

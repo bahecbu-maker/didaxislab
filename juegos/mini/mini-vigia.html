@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigía — Coordenadas en la oscuridad — vista en miniatura</title>
+<style>
+  /* Ocupa por completo el contenedor donde se inserte (portal o iframe). */
+  html,body{margin:0;height:100%;background:#04070d;overflow:hidden}
+  #mini{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="mini" aria-label="Plano cartesiano holográfico en una plaza nocturna donde el Vigía dispara luz a las coordenadas de una Sombra oculta"></canvas>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   VIGÍA · COORDENADAS EN LA OSCURIDAD — miniatura en bucle (v2)
+   En la plaza nocturna, las Sombras permanecen ocultas en la oscuridad:
+   solo delatan su posición con ondas sonoras rojas y ojos tenues hasta
+   que un relámpago o el disparo de luz las revela y disuelve. La mira
+   dorada recorre un ciclo cerrado continuo entre (4, 3) y (−3, −2) sin
+   saltos ni shadowBlur, guiada por las ondas verdes de Hipatia.
+   ═══════════════════════════════════════════════════════════════════════ */
+const W = 960, H = 600;                      // lienzo virtual 16:10
+const cv = document.getElementById('mini');
+const ctx = cv.getContext('2d');
+const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ajustar(){
+  const d = Math.min(2, devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect();
+  cv.width  = Math.max(1, Math.round(r.width  * d));
+  cv.height = Math.max(1, Math.round(r.height * d));
+  const e = Math.max(r.width / W, r.height / H) * d;
+  ctx.setTransform(e, 0, 0, e, (cv.width - W*e)/2, (cv.height - H*e)/2);
+}
+addEventListener('resize', ajustar);
+
+/* ── Sprites de halo pre-renderizados (cero blur costoso por cuadro) ─ */
+function crearHalo(c0, c1, c2){
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(48, 48, 2, 48, 48, 48);
+  gr.addColorStop(0, c0);
+  gr.addColorStop(0.4, c1);
+  gr.addColorStop(1, c2);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 96, 96);
+  return c;
+}
+const HALO_CYAN  = crearHalo('rgba(232,253,255,0.96)', 'rgba(130,231,255,0.48)', 'rgba(130,231,255,0)');
+const HALO_EMBER = crearHalo('rgba(255,244,196,0.96)', 'rgba(255,148,54,0.48)',  'rgba(255,110,20,0)');
+const HALO_GREEN = crearHalo('rgba(225,255,200,0.94)', 'rgba(148,236,118,0.42)', 'rgba(120,220,100,0)');
+const HALO_RED   = crearHalo('rgba(255,175,140,0.92)', 'rgba(225,48,92,0.42)',   'rgba(180,20,60,0)');
+
+function pintarHalo(sprite, x, y, r, alpha = 1){
+  if(alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+  ctx.restore();
+}
+
+/* ── Proyección táctica del plano cartesiano (-6..6, -4..4) ────────── */
+const MIN_X = -6, MAX_X = 6, MIN_Y = -4, MAX_Y = 4;
+function toS(gx, gy, h = 0){
+  const d = 17.5 + gy * 0.85;
+  const sc = 1120 / d;
+  return {
+    x: W * 0.5 + gx * sc * 0.96,
+    y: 338 - gy * sc * 0.62 - h * sc * 0.88,
+    s: sc / 64
+  };
+}
+
+const TARGETS = [
+  { x:  4, y:  3, pts: '+150' },
+  { x: -3, y: -2, pts: '+180' }
+];
+const LANDMARKS = [
+  { x: -4, y:  3, label: 'Pozo' },
+  { x:  5, y: -2, label: 'Estatua' }
+];
+
+/* ── Utilidades deterministas ──────────────────────────────────────── */
+function seededRand(seed){
+  let s = seed % 2147483647;
+  if(s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+function easeInOut(u){
+  return u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+}
+function rr(x, y, w, h, r){
+  r = Math.max(0, Math.min(r, w/2, h/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r); ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h); ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r); ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+}
+
+const rng = seededRand(7071);
+const ASH = Array.from({ length: 28 }, () => ({
+  x: rng() * W,
+  y: 120 + rng() * 440,
+  vx: 8 + rng() * 14,
+  vy: -4 - rng() * 10,
+  r: 1.0 + rng() * 1.6,
+  p: rng() * Math.PI * 2
+}));
+const EMBERS = Array.from({ length: 12 }, () => ({
+  dx: (rng() - 0.5) * 18,
+  t: rng(),
+  spd: 0.45 + rng() * 0.55
+}));
+// Adoquines húmedos alrededor del origen (0,0) que reflejan el fuego del brasero
+const COBBLES = Array.from({ length: 34 }, () => {
+  const a = rng() * Math.PI * 2;
+  const rad = 0.45 + rng() * 2.15;
+  return {
+    gx: Math.cos(a) * rad,
+    gy: Math.sin(a) * rad,
+    rw: 6 + rng() * 8,
+    rh: 3 + rng() * 4,
+    wet: 0.25 + rng() * 0.55
+  };
+});
+
+/* ── Línea de tiempo del bucle cerrado continuo (8.4 s) ────────────── */
+const CICLO = 8.4;
+// Arranca en t = 1.92 s (proyectil de luz en pleno vuelo hacia (4, 3))
+let tCiclo = 1.92, reloj = 1.92;
+let aim = { x: 4, y: 3 };
+let hit1 = false, hit2 = false;
+let lightning = 0, recoil = 0;
+let particles = [], floaters = [], pillars = [], boltTrail = [];
+
+function spawnBurst(sx, sy, count){
+  const pal = ['#ffffff', '#82e7ff', '#bdf393', '#ffe3a6'];
+  for(let i = 0; i < count; i++){
+    const a = Math.random() * Math.PI * 2;
+    const spd = 48 + Math.random() * 170;
+    particles.push({
+      x: sx, y: sy,
+      vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 36,
+      life: 0.65 + Math.random() * 0.45, maxLife: 1.1,
+      size: 2.4 + Math.random() * 3.6,
+      color: pal[i % pal.length]
+    });
+  }
+}
+function spawnImpact(gx, gy, pts){
+  const pTop = toS(gx, gy, 0.85);
+  particles.push({ ring: true, gx, gy, life: 0.78, maxLife: 0.78, color: '#82e7ff' });
+  pillars.push({ gx, gy, life: 0.70, maxLife: 0.70 });
+  spawnBurst(pTop.x, pTop.y, 28);
+  floaters.push({ x: pTop.x, y: pTop.y - 34, text: pts, color: '#c9f7ff', life: 1.35, maxLife: 1.35 });
+}
+
+function posProyectil(u, tgt){
+  const p0 = toS(0, 0, 0.68);
+  const p2 = toS(tgt.x, tgt.y, 0.52);
+  const mx = (p0.x + p2.x) * 0.5;
+  const my = Math.min(p0.y, p2.y) - 54;
+  const m = 1 - u;
+  return {
+    x: m*m*p0.x + 2*m*u*mx + u*u*p2.x,
+    y: m*m*p0.y + 2*m*u*my + u*u*p2.y
+  };
+}
+
+/* ── Actualización ─────────────────────────────────────────────────── */
+function actualizar(dt){
+  reloj += dt;
+  const prevT = tCiclo;
+  tCiclo = (tCiclo + dt) % CICLO;
+
+  if(tCiclo < prevT){
+    hit1 = false;
+    hit2 = false;
+    boltTrail = [];
+  }
+
+  for(const a of ASH){
+    a.x += a.vx * dt;
+    a.y += a.vy * dt + Math.sin(reloj * 1.6 + a.p) * 5 * dt;
+    if(a.x > W + 10) a.x = -10;
+    if(a.y < 100) a.y = 560;
+  }
+  for(const e of EMBERS){
+    e.t = (e.t + e.spd * dt) % 1;
+  }
+
+  recoil *= Math.exp(-dt * 12);
+
+  // Relámpago breve en t = 4.65..5.15 s (revela fugazmente la Sombra 2 en la oscuridad)
+  if(tCiclo >= 4.65 && tCiclo < 5.15){
+    const lt = (tCiclo - 4.65) / 0.5;
+    lightning = lt < 0.16 ? lt / 0.16 : lt < 0.34 ? 0.25 : lt < 0.5 ? 0.85 : Math.max(0, 1 - (lt - 0.5) / 0.5) * 0.85;
+  } else {
+    lightning = 0;
+  }
+
+  // Trayectoria cerrada continua de la mira: (-3,-2) -> (4,3) -> disparo -> (-3,-2) -> disparo
+  if(tCiclo < 1.25){
+    const u = easeInOut(tCiclo / 1.25);
+    aim.x = TARGETS[1].x + (TARGETS[0].x - TARGETS[1].x) * u;
+    aim.y = TARGETS[1].y + (TARGETS[0].y - TARGETS[1].y) * u;
+  } else if(tCiclo < 1.60){
+    aim.x = TARGETS[0].x; aim.y = TARGETS[0].y;
+  } else if(tCiclo < 2.22){
+    if(prevT < 1.60) recoil = 1;
+    aim.x = TARGETS[0].x; aim.y = TARGETS[0].y;
+    const u = (tCiclo - 1.60) / 0.62;
+    const p = posProyectil(u, TARGETS[0]);
+    if(Math.random() < 0.9) boltTrail.push({ x: p.x, y: p.y, r: 6.4, life: 0.34, maxLife: 0.34 });
+  } else if(tCiclo < 4.20){
+    aim.x = TARGETS[0].x; aim.y = TARGETS[0].y;
+    if(!hit1){
+      hit1 = true;
+      spawnImpact(TARGETS[0].x, TARGETS[0].y, TARGETS[0].pts);
+    }
+  } else if(tCiclo < 5.45){
+    const u = easeInOut((tCiclo - 4.20) / 1.25);
+    aim.x = TARGETS[0].x + (TARGETS[1].x - TARGETS[0].x) * u;
+    aim.y = TARGETS[0].y + (TARGETS[1].y - TARGETS[0].y) * u;
+  } else if(tCiclo < 5.80){
+    aim.x = TARGETS[1].x; aim.y = TARGETS[1].y;
+  } else if(tCiclo < 6.42){
+    if(prevT < 5.80) recoil = 1;
+    aim.x = TARGETS[1].x; aim.y = TARGETS[1].y;
+    const u = (tCiclo - 5.80) / 0.62;
+    const p = posProyectil(u, TARGETS[1]);
+    if(Math.random() < 0.9) boltTrail.push({ x: p.x, y: p.y, r: 6.4, life: 0.34, maxLife: 0.34 });
+  } else {
+    aim.x = TARGETS[1].x; aim.y = TARGETS[1].y;
+    if(!hit2){
+      hit2 = true;
+      spawnImpact(TARGETS[1].x, TARGETS[1].y, TARGETS[1].pts);
+    }
+  }
+
+  for(let i = boltTrail.length - 1; i >= 0; i--){
+    boltTrail[i].life -= dt;
+    if(boltTrail[i].life <= 0) boltTrail.splice(i, 1);
+  }
+  for(let i = pillars.length - 1; i >= 0; i--){
+    pillars[i].life -= dt;
+    if(pillars[i].life <= 0) pillars.splice(i, 1);
+  }
+  for(let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i];
+    p.life -= dt;
+    if(!p.ring){
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vy += 120 * dt;
+      p.vx *= 0.96;
+    }
+    if(p.life <= 0) particles.splice(i, 1);
+  }
+  for(let i = floaters.length - 1; i >= 0; i--){
+    floaters[i].life -= dt;
+    if(floaters[i].life <= 0) floaters.splice(i, 1);
+  }
+}
+
+/* ── Fondo nocturno, ruinas, campanario de Hipatia y ondas de radio ── */
+function dibujarFondo(){
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, lightning > 0.05 ? '#203252' : '#050914');
+  g.addColorStop(0.32, lightning > 0.05 ? '#162440' : '#0a1222');
+  g.addColorStop(0.55, '#070b14');
+  g.addColorStop(1, '#03050a');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  if(lightning > 0.04){
+    const lg = ctx.createRadialGradient(236, 60, 10, 236, 60, 440);
+    lg.addColorStop(0, `rgba(202, 224, 255, ${(lightning * 0.48).toFixed(3)})`);
+    lg.addColorStop(1, 'rgba(30, 50, 90, 0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, 260);
+
+    // Rayo quebrado lejano
+    ctx.save();
+    ctx.strokeStyle = `rgba(232, 245, 255, ${(lightning * 0.92).toFixed(3)})`;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(234, 0); ctx.lineTo(220, 46); ctx.lineTo(238, 86); ctx.lineTo(224, 142);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Luna creciente tenue
+  ctx.save();
+  pintarHalo(HALO_EMBER, 710, 96, 54, 0.16);
+  ctx.fillStyle = 'rgba(244, 232, 202, 0.72)';
+  ctx.beginPath(); ctx.arc(710, 96, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#080e1c';
+  ctx.beginPath(); ctx.arc(703, 93, 13.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Siluetas de colinas y casas en ruinas
+  ctx.fillStyle = '#04070e';
+  ctx.beginPath();
+  ctx.moveTo(0, 212);
+  ctx.lineTo(0, 155); ctx.lineTo(68, 142); ctx.lineTo(118, 162);
+  ctx.lineTo(156, 128); ctx.lineTo(212, 136); ctx.lineTo(246, 168);
+  ctx.lineTo(350, 174); ctx.lineTo(420, 166); ctx.lineTo(540, 166);
+  ctx.lineTo(620, 174); ctx.lineTo(718, 158); ctx.lineTo(768, 128);
+  ctx.lineTo(834, 142); ctx.lineTo(886, 124); ctx.lineTo(W, 146);
+  ctx.lineTo(W, 212); ctx.closePath();
+  ctx.fill();
+
+  // Campanario de Hipatia al norte (x = 480)
+  ctx.save();
+  ctx.fillStyle = '#070b14';
+  ctx.strokeStyle = 'rgba(130, 168, 210, 0.18)';
+  ctx.lineWidth = 1.4;
+  ctx.fillRect(458, 96, 44, 98);
+  ctx.strokeRect(458, 96, 44, 98);
+  ctx.beginPath();
+  ctx.moveTo(450, 96); ctx.lineTo(480, 54); ctx.lineTo(510, 96);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // Transmisión de Hipatia (ondas verdes descendiendo cuando envía clave)
+  const transmitting = (tCiclo < 1.55) || (tCiclo >= 4.20 && tCiclo < 5.75);
+  const hPulse = 0.68 + 0.32 * Math.sin(reloj * 8.5);
+  pintarHalo(HALO_GREEN, 480, 114, transmitting ? 46 : 26, (transmitting ? 0.78 : 0.34) * hPulse);
+
+  if(transmitting){
+    ctx.strokeStyle = 'rgba(189, 243, 147, 0.55)';
+    ctx.lineWidth = 2;
+    for(let i = 0; i < 3; i++){
+      const u = ((reloj * 1.3 + i / 3) % 1);
+      const rad = 16 + u * 54;
+      ctx.globalAlpha = (1 - u) * 0.65;
+      ctx.beginPath();
+      ctx.arc(480, 116, rad, Math.PI * 0.18, Math.PI * 0.82);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Ventana del campanario y ojos brillantes de Hipatia
+  ctx.fillStyle = '#0e1c16';
+  rr(471, 105, 18, 22, 8);
+  ctx.fill();
+  ctx.fillStyle = '#d6ffad';
+  ctx.beginPath();
+  ctx.arc(477, 114, 2.2, 0, Math.PI * 2);
+  ctx.arc(483, 114, 2.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Niebla baja sobre la plaza
+  const fg = ctx.createRadialGradient(W*0.5, 340, 40, W*0.5, 340, 480);
+  fg.addColorStop(0, 'rgba(22, 42, 68, 0.22)');
+  fg.addColorStop(1, 'rgba(4, 7, 13, 0)');
+  ctx.fillStyle = fg;
+  ctx.fillRect(0, 180, W, 420);
+}
+
+/* ── Plano cartesiano holográfico y adoquines húmedos ──────────────── */
+function dibujarPlanoHolografico(){
+  const tl = toS(MIN_X, MAX_Y), tr = toS(MAX_X, MAX_Y);
+  const br = toS(MAX_X, MIN_Y), bl = toS(MIN_X, MIN_Y);
+
+  ctx.save();
+  // Plaza empedrada oscura bajo el visor
+  ctx.fillStyle = 'rgba(7, 16, 30, 0.58)';
+  ctx.beginPath();
+  ctx.moveTo(tl.x, tl.y); ctx.lineTo(tr.x, tr.y);
+  ctx.lineTo(br.x, br.y); ctx.lineTo(bl.x, bl.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Reflejo cálido del fuego sobre adoquines húmedos alrededor de (0, 0)
+  const orig = toS(0, 0);
+  const flk = 0.88 + 0.12 * Math.sin(reloj * 14) + 0.06 * Math.sin(reloj * 29);
+  pintarHalo(HALO_EMBER, orig.x - 16, orig.y + 8, 155, 0.34 * flk);
+
+  for(const cb of COBBLES){
+    const p = toS(cb.gx, cb.gy);
+    const dist = Math.hypot(cb.gx + 0.25, cb.gy);
+    const glow = Math.max(0, 1 - dist / 2.6) * cb.wet * flk;
+    ctx.fillStyle = `rgba(255, 178, 96, ${(glow * 0.28).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, cb.rw * p.s, cb.rh * p.s, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Cuadrícula cian
+  for(let gx = MIN_X; gx <= MAX_X; gx++){
+    const a = toS(gx, MIN_Y), b = toS(gx, MAX_Y);
+    ctx.strokeStyle = gx === 0 ? 'rgba(130, 231, 255, 0.88)' : 'rgba(72, 198, 240, 0.22)';
+    ctx.lineWidth = gx === 0 ? 2.8 : 1.1;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  for(let gy = MIN_Y; gy <= MAX_Y; gy++){
+    const a = toS(MIN_X, gy), b = toS(MAX_X, gy);
+    ctx.strokeStyle = gy === 0 ? 'rgba(130, 231, 255, 0.88)' : 'rgba(72, 198, 240, 0.22)';
+    ctx.lineWidth = gy === 0 ? 2.8 : 1.1;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  // Puntos de intersección
+  ctx.fillStyle = 'rgba(154, 236, 255, 0.38)';
+  for(let gx = MIN_X; gx <= MAX_X; gx++){
+    for(let gy = MIN_Y; gy <= MAX_Y; gy++){
+      const p = toS(gx, gy);
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 * p.s, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Onda de radar circular expandiéndose desde (0, 0)
+  const radR = ((reloj * 1.85) % 6.6);
+  const radA = Math.max(0, 1 - radR / 6.6) * 0.40;
+  if(radA > 0.02){
+    ctx.strokeStyle = `rgba(130, 231, 255, ${radA.toFixed(3)})`;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for(let i = 0; i <= 48; i++){
+      const a = (i / 48) * Math.PI * 2;
+      const p = toS(Math.cos(a) * radR, Math.sin(a) * radR);
+      i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  // Guías doradas punteadas desde los ejes hacia la mira activa
+  const tgt = toS(aim.x, aim.y);
+  const onX = toS(aim.x, 0);
+  const onY = toS(0, aim.y);
+  ctx.strokeStyle = 'rgba(255, 196, 98, 0.72)';
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath(); ctx.moveTo(onX.x, onX.y); ctx.lineTo(tgt.x, tgt.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(onY.x, onY.y); ctx.lineTo(tgt.x, tgt.y); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Números de los ejes
+  const rxInt = Math.round(aim.x), ryInt = Math.round(aim.y);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for(let gx = MIN_X; gx <= MAX_X; gx++){
+    if(gx === 0) continue;
+    const p = toS(gx, 0);
+    const hi = gx === rxInt;
+    ctx.font = hi ? '800 18px system-ui, sans-serif' : '700 14px system-ui, sans-serif';
+    ctx.fillStyle = hi ? '#ffd690' : 'rgba(180, 236, 250, 0.82)';
+    ctx.fillText(gx < 0 ? '−' + Math.abs(gx) : String(gx), p.x, p.y + 18);
+  }
+  for(let gy = MIN_Y; gy <= MAX_Y; gy++){
+    if(gy === 0) continue;
+    const p = toS(0, gy);
+    const hi = gy === ryInt;
+    ctx.font = hi ? '800 18px system-ui, sans-serif' : '700 14px system-ui, sans-serif';
+    ctx.fillStyle = hi ? '#ffd690' : 'rgba(180, 236, 250, 0.82)';
+    ctx.fillText(gy < 0 ? '−' + Math.abs(gy) : String(gy), p.x - 22, p.y);
+  }
+
+  // Letras X e Y
+  const pxE = toS(MAX_X + 0.45, 0), pyN = toS(0, MAX_Y + 0.45);
+  ctx.font = 'italic 700 22px Georgia, serif';
+  ctx.fillStyle = '#eafcff';
+  ctx.fillText('x', pxE.x, pxE.y);
+  ctx.fillText('y', pyN.x + 18, pyN.y + 6);
+
+  // Hitos de referencia (Pozo, Estatua)
+  for(const lm of LANDMARKS){
+    const p = toS(lm.x, lm.y);
+    const top = toS(lm.x, lm.y, 0.9);
+    ctx.strokeStyle = 'rgba(130, 231, 255, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(top.x, top.y); ctx.stroke();
+    ctx.fillStyle = '#82e7ff';
+    ctx.beginPath();
+    ctx.moveTo(top.x, top.y - 6); ctx.lineTo(top.x + 5, top.y);
+    ctx.lineTo(top.x, top.y + 6); ctx.lineTo(top.x - 5, top.y);
+    ctx.closePath(); ctx.fill();
+
+    ctx.font = '700 12px system-ui, sans-serif';
+    const tw = ctx.measureText(lm.label).width + 14;
+    rr(top.x - tw/2, top.y - 28, tw, 18, 5);
+    ctx.fillStyle = 'rgba(6, 10, 18, 0.80)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(214, 176, 116, 0.46)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#f2ead9';
+    ctx.fillText(lm.label, top.x, top.y - 18.5);
+  }
+  ctx.restore();
+}
+
+/* ── El Vigía detallado y el Brasero en (0, 0) ─────────────────────── */
+function dibujarVigiaYBrasero(){
+  const p = toS(0, 0);
+  const bx = p.x - 26, by = p.y + 10;
+
+  ctx.save();
+  // Anillo rúnico cian alrededor de (0, 0)
+  ctx.strokeStyle = 'rgba(130, 231, 255, 0.58)';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 36, 18, 0, 0, Math.PI * 2); ctx.stroke();
+
+  // Capa y capucha del Vigía con brillo lateral del fuego
+  const capeG = ctx.createLinearGradient(p.x - 16, p.y - 30, p.x + 16, p.y);
+  capeG.addColorStop(0, '#3a2a24');
+  capeG.addColorStop(0.5, '#19202e');
+  capeG.addColorStop(1, '#0e131e');
+  ctx.fillStyle = capeG;
+  ctx.strokeStyle = 'rgba(130, 231, 255, 0.36)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(p.x - 16, p.y + 5);
+  ctx.quadraticCurveTo(p.x - 13, p.y - 22, p.x - 10, p.y - 36);
+  ctx.quadraticCurveTo(p.x, p.y - 54, p.x + 10, p.y - 36);
+  ctx.quadraticCurveTo(p.x + 13, p.y - 22, p.x + 16, p.y + 5);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Visor luminoso cian en el rostro (con sprite de halo)
+  pintarHalo(HALO_CYAN, p.x, p.y - 38, 16, 0.55);
+  ctx.fillStyle = '#aef4ff';
+  ctx.fillRect(p.x - 6.5, p.y - 39.5, 13, 3.2);
+
+  // Ballesta de luz con arco tensado y retroceso al disparar
+  const tgt = toS(aim.x, aim.y, 0.3);
+  const ang = Math.atan2(tgt.y - (p.y - 24), tgt.x - p.x);
+  ctx.save();
+  ctx.translate(p.x - Math.cos(ang) * recoil * 5, p.y - 24 - Math.sin(ang) * recoil * 5);
+  ctx.rotate(ang);
+  // Cuerpo de madera y bronce
+  ctx.strokeStyle = '#d6b074';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-2, 0); ctx.lineTo(24, 0); ctx.stroke();
+  // Arco metálico
+  ctx.strokeStyle = '#9aa8ba';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(15, 0, 12, -1.12, 1.12); ctx.stroke();
+  // Cuerda tensada
+  ctx.strokeStyle = 'rgba(220, 240, 255, 0.65)';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(15 + Math.cos(-1.12)*12, Math.sin(-1.12)*12);
+  ctx.lineTo(4, 0);
+  ctx.lineTo(15 + Math.cos(1.12)*12, Math.sin(1.12)*12);
+  ctx.stroke();
+  // Flecha de luz cargada (oculta justo después de disparar)
+  if(recoil < 0.3){
+    ctx.strokeStyle = '#9cf0ff';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(26, 0); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Brasero metálico y la Última Llama
+  ctx.fillStyle = '#24262c';
+  ctx.strokeStyle = '#9a7542';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(bx - 11, by - 12); ctx.lineTo(bx + 11, by - 12);
+  ctx.lineTo(bx + 7, by - 4); ctx.lineTo(bx - 7, by - 4);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(bx - 6, by - 4); ctx.lineTo(bx - 10, by + 6);
+  ctx.moveTo(bx + 6, by - 4); ctx.lineTo(bx + 10, by + 6);
+  ctx.stroke();
+
+  const sway = Math.sin(reloj * 13) * 3;
+  const fh = 26 + Math.sin(reloj * 17) * 4;
+  pintarHalo(HALO_EMBER, bx, by - 22, 34, 0.78);
+
+  ctx.fillStyle = '#ff9b3e';
+  ctx.beginPath();
+  ctx.moveTo(bx - 8, by - 12);
+  ctx.quadraticCurveTo(bx - 10, by - 24, bx + sway, by - 12 - fh);
+  ctx.quadraticCurveTo(bx + 10, by - 24, bx + 8, by - 12);
+  ctx.closePath(); ctx.fill();
+
+  ctx.fillStyle = '#fff0b2';
+  ctx.beginPath();
+  ctx.moveTo(bx - 4, by - 13);
+  ctx.quadraticCurveTo(bx - 4, by - 20, bx + sway * 0.5, by - 13 - fh * 0.58);
+  ctx.quadraticCurveTo(bx + 4, by - 20, bx + 4, by - 13);
+  ctx.closePath(); ctx.fill();
+
+  for(const em of EMBERS){
+    const ex = bx + em.dx + Math.sin(reloj * 4 + em.dx) * 4;
+    const ey = by - 18 - em.t * 52;
+    ctx.fillStyle = `rgba(255, 196, 98, ${(1 - em.t).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(ex, ey, 1.8 * (1 - em.t * 0.5), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ── Mira dorada y Sombra oculta en la oscuridad ───────────────────── */
+function dibujarMira(){
+  const p = toS(aim.x, aim.y);
+  const pulse = 1 + Math.sin(reloj * 5) * 0.06;
+  const rx = 24 * p.s * pulse, ry = 13 * p.s * pulse;
+
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.strokeStyle = '#ffbe55';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+  for(let i = 0; i < 4; i++){
+    const a = i * Math.PI / 2 + reloj * 0.65;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * rx * 1.15, Math.sin(a) * ry * 1.15);
+    ctx.lineTo(Math.cos(a) * rx * 1.55, Math.sin(a) * ry * 1.55);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#ffe7b8';
+  ctx.beginPath(); ctx.arc(0, 0, 3.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function dibujarSombra(tgt, revealAmt, dissolveAmt, showSoundCue){
+  const p = toS(tgt.x, tgt.y);
+  const sc = p.s;
+  const sway = Math.sin(reloj * 3.2) * 3.2;
+  const h = 76 * sc * (1 - dissolveAmt * 0.25);
+
+  ctx.save();
+  ctx.translate(p.x, p.y);
+
+  // Antes del disparo: ondas sonoras rojas en el suelo (escucha espacial) y ojos tenues
+  if(showSoundCue && dissolveAmt === 0){
+    for(let i = 0; i < 2; i++){
+      const u = (reloj * 0.9 + i * 0.5) % 1;
+      const rad = (12 + u * 44) * sc;
+      ctx.strokeStyle = `rgba(255, 92, 112, ${((1 - u) * 0.62).toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 0, rad, rad * 0.54, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  // Silueta espectral: solo visible durante el relámpago o al recibir el impacto de luz
+  if(revealAmt > 0.02){
+    ctx.save();
+    ctx.globalAlpha = revealAmt;
+    pintarHalo(dissolveAmt > 0 ? HALO_CYAN : HALO_RED, 0, -34 * sc, 54 * sc, dissolveAmt > 0 ? 0.62 : 0.42);
+
+    ctx.fillStyle = dissolveAmt > 0 ? '#182f42' : '#090610';
+    ctx.strokeStyle = dissolveAmt > 0 ? '#82e7ff' : 'rgba(235, 58, 126, 0.85)';
+    ctx.lineWidth = dissolveAmt > 0 ? 3 : 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-22 * sc, 0);
+    ctx.quadraticCurveTo(-18 * sc, -h * 0.5, -13 * sc + sway, -h * 0.85);
+    ctx.quadraticCurveTo(sway, -h * 1.12, 13 * sc + sway, -h * 0.85);
+    ctx.quadraticCurveTo(18 * sc, -h * 0.5, 22 * sc, 0);
+    ctx.quadraticCurveTo(0, -8 * sc, -22 * sc, 0);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Ojos encendidos en rojo-ámbar: palpitan levemente en la oscuridad y se apagan al disolverse
+  const eyeAlpha = dissolveAmt > 0 ? Math.max(0, 1 - dissolveAmt * 1.4) : (showSoundCue ? 0.55 + 0.35 * Math.sin(reloj * 4.2) : 0);
+  if(eyeAlpha > 0.04){
+    ctx.save();
+    ctx.globalAlpha = eyeAlpha;
+    pintarHalo(HALO_RED, sway, -h * 0.78, 18 * sc, 0.55);
+    ctx.fillStyle = '#ffbb55';
+    ctx.beginPath();
+    ctx.arc(-5.5 * sc + sway, -h * 0.78, 2.6 * sc, 0, Math.PI * 2);
+    ctx.arc( 5.5 * sc + sway, -h * 0.78, 2.6 * sc, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function dibujarProyectilYEfectos(){
+  // Estela del proyectil de luz
+  for(const tr of boltTrail){
+    const r = tr.life / tr.maxLife;
+    ctx.fillStyle = `rgba(130, 231, 255, ${(r * 0.72).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Proyectil activo en vuelo
+  let boltPos = null;
+  if(tCiclo >= 1.60 && tCiclo < 2.22) boltPos = posProyectil((tCiclo - 1.60) / 0.62, TARGETS[0]);
+  else if(tCiclo >= 5.80 && tCiclo < 6.42) boltPos = posProyectil((tCiclo - 5.80) / 0.62, TARGETS[1]);
+
+  if(boltPos){
+    pintarHalo(HALO_CYAN, boltPos.x, boltPos.y, 34, 0.95);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(boltPos.x, boltPos.y, 5.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Pilares verticales de luz al disolver una Sombra
+  for(const pl of pillars){
+    const r = pl.life / pl.maxLife;
+    const p = toS(pl.gx, pl.gy);
+    const w = (18 + (1 - r) * 26) * p.s;
+    const pg = ctx.createLinearGradient(0, p.y, 0, p.y - 230);
+    pg.addColorStop(0, `rgba(175, 245, 255, ${(r * 0.80).toFixed(3)})`);
+    pg.addColorStop(0.6, `rgba(92, 212, 255, ${(r * 0.35).toFixed(3)})`);
+    pg.addColorStop(1, 'rgba(92, 212, 255, 0)');
+    ctx.fillStyle = pg;
+    ctx.fillRect(p.x - w, p.y - 230, w * 2, 230);
+  }
+
+  // Partículas y anillos expansivos
+  ctx.save();
+  for(const pt of particles){
+    const r = pt.life / pt.maxLife;
+    if(pt.ring){
+      const p = toS(pt.gx, pt.gy);
+      const rad = (1 - r) * 112 * p.s + 12;
+      ctx.strokeStyle = pt.color;
+      ctx.globalAlpha = r * 0.9;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, rad, rad * 0.54, 0, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      ctx.globalAlpha = Math.max(0, r);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * (0.4 + r * 0.6), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // Ceniza nocturna
+  for(const a of ASH){
+    ctx.fillStyle = 'rgba(180, 210, 235, 0.24)';
+    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Puntajes flotantes
+  ctx.font = '900 24px system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for(const fl of floaters){
+    const u = 1 - fl.life / fl.maxLife;
+    ctx.globalAlpha = Math.min(1, fl.life * 2);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(4, 7, 13, 0.92)';
+    ctx.lineWidth = 6;
+    ctx.strokeText(fl.text, fl.x, fl.y - u * 36);
+    ctx.fillStyle = fl.color;
+    ctx.fillText(fl.text, fl.x, fl.y - u * 36);
+  }
+  ctx.restore();
+}
+
+/* ── Única píldora unificada: Hipatia + Coordenada (arriba derecha) ── */
+function dibujarPildora(){
+  const cur = tCiclo < 4.20 ? TARGETS[0] : TARGETS[1];
+  const xTxt = cur.x < 0 ? '−' + Math.abs(cur.x) : String(cur.x);
+  const yTxt = cur.y < 0 ? '−' + Math.abs(cur.y) : String(cur.y);
+  const rw = 228, rh = 62, rx = W - rw - 26, ry = 24;
+  const transmitting = (tCiclo < 1.55) || (tCiclo >= 4.20 && tCiclo < 5.75);
+
+  ctx.save();
+  rr(rx, ry, rw, rh, 14);
+  const bg = ctx.createLinearGradient(0, ry, 0, ry + rh);
+  bg.addColorStop(0, 'rgba(17, 25, 42, 0.94)');
+  bg.addColorStop(1, 'rgba(8, 13, 23, 0.95)');
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(214, 176, 116, 0.72)';
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+
+  // Esquinas de bronce decorativas
+  ctx.fillStyle = '#ecd09a';
+  for(const [px, py] of [[rx+9, ry+9], [rx+rw-9, ry+9], [rx+9, ry+rh-9], [rx+rw-9, ry+rh-9]]){
+    ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Medallón de Hipatia a la izquierda
+  const ox = rx + 34, oy = ry + rh / 2;
+  if(transmitting) pintarHalo(HALO_GREEN, ox, oy, 26, 0.55);
+  ctx.fillStyle = '#102238';
+  ctx.strokeStyle = transmitting ? '#bdf393' : '#d6b074';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.arc(ox, oy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  // Rostro en forma de corazón de la lechuza de campanario
+  ctx.fillStyle = '#f3eadb';
+  ctx.beginPath();
+  ctx.moveTo(ox, oy - 7);
+  ctx.bezierCurveTo(ox - 12, oy - 13, ox - 14, oy + 5, ox, oy + 12);
+  ctx.bezierCurveTo(ox + 14, oy + 5, ox + 12, oy - 13, ox, oy - 7);
+  ctx.fill();
+  ctx.fillStyle = '#090d14';
+  ctx.beginPath(); ctx.arc(ox - 4.6, oy - 1, 2.4, 0, Math.PI * 2); ctx.arc(ox + 4.6, oy - 1, 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#bdf393';
+  ctx.beginPath(); ctx.arc(ox - 4.6, oy - 1.5, 1.0, 0, Math.PI * 2); ctx.arc(ox + 4.6, oy - 1.5, 1.0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d6b074';
+  ctx.beginPath(); ctx.moveTo(ox - 2.2, oy + 2); ctx.lineTo(ox + 2.2, oy + 2); ctx.lineTo(ox, oy + 6.5); ctx.closePath(); ctx.fill();
+
+  // Coordenada protagonista en grande
+  const cx = rx + 144, cy = ry + rh / 2 + 1;
+  ctx.font = '900 32px system-ui, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(242, 233, 216, 0.55)'; ctx.fillText('(', cx - 50, cy - 1);
+  ctx.fillStyle = '#82e7ff';                   ctx.fillText(xTxt, cx - 23, cy);
+  ctx.fillStyle = '#d6b074';                   ctx.fillText(',', cx + 4, cy + 2);
+  ctx.fillStyle = '#ffe3a6';                   ctx.fillText(yTxt, cx + 30, cy);
+  ctx.fillStyle = 'rgba(242, 233, 216, 0.55)'; ctx.fillText(')', cx + 55, cy - 1);
+  ctx.restore();
+}
+
+function dibujar(){
+  dibujarFondo();
+  dibujarPlanoHolografico();
+
+  // Sombra 1 en (4, 3): oculta en la oscuridad (ondas sonoras + ojos), revelada y disuelta al impacto
+  if(tCiclo < 3.25){
+    const d1 = tCiclo < 2.22 ? 0 : Math.min(1, (tCiclo - 2.22) / 0.95);
+    const rev1 = tCiclo < 2.22 ? 0 : Math.max(0, 1 - d1);
+    dibujarSombra(TARGETS[0], rev1, d1, tCiclo < 2.22);
+  }
+
+  dibujarMira();
+  dibujarVigiaYBrasero();
+
+  // Sombra 2 en (-3, -2): oculta, revelada brevemente por el relámpago (t=4.65..5.15) y disuelta al impacto
+  if(tCiclo >= 4.25 && tCiclo < 7.45){
+    const d2 = tCiclo < 6.42 ? 0 : Math.min(1, (tCiclo - 6.42) / 0.95);
+    const rev2 = tCiclo < 6.42 ? lightning * 0.82 : Math.max(0, 1 - d2);
+    dibujarSombra(TARGETS[1], rev2, d2, tCiclo < 6.42);
+  }
+
+  dibujarProyectilYEfectos();
+  dibujarPildora();
+
+  // Viñeta nocturna suave
+  const v = ctx.createRadialGradient(W/2, H*0.48, H*0.42, W/2, H*0.48, W*0.84);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(2, 4, 9, 0.56)');
+  ctx.fillStyle = v;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/* ── Bucle con pausa inteligente para la rejilla de juegos ─────────── */
+let activo = true, raf = 0, previo = performance.now();
+
+function bucle(ahora){
+  if(!activo){ raf = 0; return; }
+  const dt = Math.min(0.05, (ahora - previo) / 1000);
+  previo = ahora;
+  actualizar(dt);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+function reanudar(){
+  if(lento || activo) return;
+  activo = true;
+  previo = performance.now();
+  if(!raf) raf = requestAnimationFrame(bucle);
+}
+function pausar(){
+  activo = false;
+  if(raf){ cancelAnimationFrame(raf); raf = 0; }
+}
+
+addEventListener('message', e => {
+  if(e.data && e.data.type === 'didaxis-preview'){
+    e.data.active ? reanudar() : pausar();
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  document.hidden ? pausar() : reanudar();
+});
+
+ajustar();
+if(lento){
+  // Fotograma representativo con la mira en (4, 3), el proyectil en vuelo y la señal roja de la Sombra
+  tCiclo = 1.92; aim.x = 4; aim.y = 3;
+  actualizar(0.016);
+  dibujar();
+} else {
+  actualizar(0.016);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+</script>
+</body>
+</html>

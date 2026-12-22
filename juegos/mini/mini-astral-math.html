@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astral Math 2.3 — vista en miniatura</title>
+<style>
+  /* Ocupa por completo el contenedor donde se inserte (portal o iframe). */
+  html,body{margin:0;height:100%;background:#020510;overflow:hidden}
+  #mini{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<canvas id="mini" aria-label="Nave espacial en un corredor holográfico fijando y destruyendo el dron con la expresión matemática correcta"></canvas>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   ASTRAL MATH 2.3 — miniatura en bucle (v2)
+   La nave Valkiria-π MK II recorre el corredor holográfico del Sector I
+   bajo la nebulosa y el planeta anillado, alinea su mira lock-on sobre
+   la tarjeta correcta con tipografía matemática real (potencias y raíces
+   con barra) y enlaza dos oleadas rápidas con salto warp sin tiempos
+   muertos ni desenfoques pesados.
+   ═══════════════════════════════════════════════════════════════════════ */
+const W = 960, H = 600;                      // lienzo virtual 16:10
+const cv = document.getElementById('mini');
+const ctx = cv.getContext('2d');
+const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ajustar(){
+  const d = Math.min(2, devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect();
+  cv.width  = Math.max(1, Math.round(r.width  * d));
+  cv.height = Math.max(1, Math.round(r.height * d));
+  const e = Math.max(r.width / W, r.height / H) * d;
+  ctx.setTransform(e, 0, 0, e, (cv.width - W*e)/2, (cv.height - H*e)/2);
+}
+addEventListener('resize', ajustar);
+
+/* ── Sprites de halo y destello anamórfico pre-renderizados ────────── */
+function crearHalo(c0, c1, c2){
+  const c = document.createElement('canvas');
+  c.width = c.height = 96;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(48, 48, 2, 48, 48, 48);
+  gr.addColorStop(0, c0);
+  gr.addColorStop(0.4, c1);
+  gr.addColorStop(1, c2);
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 96, 96);
+  return c;
+}
+function crearDestelloAnamorfico(){
+  const c = document.createElement('canvas');
+  c.width = 160; c.height = 64;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(80, 32, 2, 80, 32, 30);
+  rg.addColorStop(0, 'rgba(255,255,255,0.98)');
+  rg.addColorStop(0.45, 'rgba(56,189,248,0.62)');
+  rg.addColorStop(1, 'rgba(56,189,248,0)');
+  g.fillStyle = rg;
+  g.fillRect(0, 0, 160, 64);
+
+  const hg = g.createLinearGradient(0, 32, 160, 32);
+  hg.addColorStop(0, 'rgba(56,189,248,0)');
+  hg.addColorStop(0.32, 'rgba(125,211,252,0.45)');
+  hg.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+  hg.addColorStop(0.68, 'rgba(125,211,252,0.45)');
+  hg.addColorStop(1, 'rgba(56,189,248,0)');
+  g.fillStyle = hg;
+  g.fillRect(0, 29, 160, 6);
+  return c;
+}
+const HALO_CYAN = crearHalo('rgba(232,250,255,0.96)', 'rgba(56,189,248,0.45)',  'rgba(56,189,248,0)');
+const HALO_MINT = crearHalo('rgba(236,255,248,0.96)', 'rgba(52,211,153,0.48)',  'rgba(52,211,153,0)');
+const FLARE_NOZZLE = crearDestelloAnamorfico();
+
+function pintarHalo(sprite, x, y, r, alpha = 1){
+  if(alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+  ctx.restore();
+}
+
+/* ── Proyección 3D del corredor holográfico ────────────────────────── */
+function proj(wx, wy, wz){
+  const dz = Math.max(1.5, 22.0 - wz);
+  const f = 840;
+  return {
+    x: W * 0.5 + (wx * f) / dz,
+    y: 148 + ((11.2 - wy) * f * 0.45) / dz,
+    s: 18.5 / dz
+  };
+}
+
+/* ── Renderizador compacto de tokens matemáticos (potencias y raíces) */
+const T = {
+  txt: v => ({ t: 'txt', v: String(v) }),
+  pow: (b, e) => ({ t: 'pow', b: String(b), e: String(e) }),
+  sqrt: v => ({ t: 'sqrt', v: String(v) })
+};
+function medirTokens(tokens, sz){
+  let total = 0;
+  for(const tk of tokens){
+    if(tk.t === 'txt'){
+      ctx.font = `900 ${sz}px system-ui, sans-serif`;
+      total += ctx.measureText(tk.v).width;
+    } else if(tk.t === 'pow'){
+      ctx.font = `900 ${sz}px system-ui, sans-serif`;
+      const bw = ctx.measureText(tk.b).width;
+      ctx.font = `900 ${Math.round(sz * 0.62)}px system-ui, sans-serif`;
+      total += bw + ctx.measureText(tk.e).width + 2;
+    } else if(tk.t === 'sqrt'){
+      ctx.font = `900 ${sz}px system-ui, sans-serif`;
+      total += sz * 0.54 + ctx.measureText(tk.v).width + 8;
+    }
+  }
+  return total;
+}
+function dibujarTokens(tokens, cx, cy, sz, color){
+  const total = medirTokens(tokens, sz);
+  let x = cx - total * 0.5;
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+
+  for(const tk of tokens){
+    if(tk.t === 'txt'){
+      ctx.font = `900 ${sz}px system-ui, sans-serif`;
+      ctx.fillText(tk.v, x, cy);
+      x += ctx.measureText(tk.v).width;
+    } else if(tk.t === 'pow'){
+      ctx.font = `900 ${sz}px system-ui, sans-serif`;
+      ctx.fillText(tk.b, x, cy);
+      x += ctx.measureText(tk.b).width + 1;
+      const eSz = Math.round(sz * 0.62);
+      ctx.font = `900 ${eSz}px system-ui, sans-serif`;
+      ctx.fillText(tk.e, x, cy - sz * 0.30);
+      x += ctx.measureText(tk.e).width + 1;
+    } else if(tk.t === 'sqrt'){
+      ctx.font = `900 ${sz}px system-ui, sans-serif`;
+      const rw = ctx.measureText(tk.v).width;
+      const rW = sz * 0.52;
+      const topY = cy - sz * 0.44;
+      const botY = cy + sz * 0.34;
+      ctx.lineWidth = Math.max(2, sz * 0.085);
+      ctx.lineJoin = 'miter';
+      ctx.beginPath();
+      ctx.moveTo(x + 2, cy + sz * 0.04);
+      ctx.lineTo(x + rW * 0.36, botY);
+      ctx.lineTo(x + rW * 0.88, topY);
+      ctx.lineTo(x + rW + rw + 6, topY);
+      ctx.stroke();
+      ctx.fillText(tk.v, x + rW + 2, cy + 2);
+      x += rW + rw + 8;
+    }
+  }
+}
+
+const LANES = [-6.7, -2.23, 2.23, 6.7];
+const WAVES = [
+  {
+    tag: 'SECTOR I · POTENCIAS',
+    prompt: [T.pow('2', '4'), T.txt(' − 3 · 2')],
+    targetIdx: 2,
+    cards: [[T.txt('26')], [T.txt('2')], [T.txt('10')], [T.txt('16')]],
+    pts: '+200 ×2'
+  },
+  {
+    tag: 'SECTOR I · RAÍCES EXACTAS',
+    prompt: [T.sqrt('81'), T.txt(' − '), T.sqrt('16')],
+    targetIdx: 1,
+    cards: [[T.sqrt('65')], [T.txt('5')], [T.txt('13')], [T.txt('65')]],
+    pts: '+300 ×3'
+  }
+];
+
+/* ── Utilidades deterministas ──────────────────────────────────────── */
+function seededRand(seed){
+  let s = seed % 2147483647;
+  if(s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+function easeInOut(u){
+  return u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+}
+function easeOut(u){
+  return 1 - Math.pow(1 - u, 3);
+}
+function cutRect(x, y, w, h, c){
+  ctx.beginPath();
+  ctx.moveTo(x + c, y); ctx.lineTo(x + w - c, y);
+  ctx.lineTo(x + w, y + c); ctx.lineTo(x + w, y + h - c);
+  ctx.lineTo(x + w - c, y + h); ctx.lineTo(x + c, y + h);
+  ctx.lineTo(x, y + h - c); ctx.lineTo(x, y + c);
+  ctx.closePath();
+}
+
+const rng = seededRand(230519);
+const FAR_STARS = Array.from({ length: 84 }, () => ({
+  x: rng() * W,
+  y: rng() * 320,
+  r: 0.65 + rng() * 1.45,
+  p: rng() * Math.PI * 2,
+  warm: rng() > 0.78
+}));
+const STREAM_STARS = Array.from({ length: 44 }, () => ({
+  x: (rng() < 0.5 ? -1 : 1) * (8 + rng() * 18),
+  y: -2 + rng() * 11,
+  z: -28 + rng() * 44,
+  spd: 15 + rng() * 18,
+  sz: 1.2 + rng() * 1.8
+}));
+const ASTEROIDS = Array.from({ length: 6 }, (_, i) => ({
+  x: (i % 2 === 0 ? -1 : 1) * (10.8 + rng() * 5.2),
+  y: 1.5 + rng() * 5.2,
+  z: -24 + i * 7.4,
+  spd: 5.5 + rng() * 4,
+  rad: 14 + rng() * 15,
+  rot: rng() * Math.PI * 2,
+  vrot: (rng() - 0.5) * 1.3
+}));
+
+/* ── Línea de tiempo ágil sin tiempos muertos (6.4 s = 2 oleadas) ──── */
+const WAVE_DUR = 3.2;
+const CICLO = WAVE_DUR * 2;
+// Arranca en t = 2.02 s (nave fijada en 10 y láseres gemelos en vuelo)
+let tCiclo = 2.02, reloj = 2.02;
+let ship = { x: LANES[2], vx: 0, roll: 0, recoil: 0, muzzle: 0 };
+let waveIdx = 0, waveZ = -1.3, hitDone = false, fired = false;
+let warpBoost = 0, panelPulse = 0;
+let lasers = [], shards = [], shockwaves = [], floaters = [], trails = [], warpRings = [];
+
+function spawnExplosion(wx, wy, wz, color, count){
+  const p = proj(wx, wy, wz);
+  shockwaves.push({ wx, wy, wz, life: 0.48, maxLife: 0.48, color });
+  for(let i = 0; i < count; i++){
+    const a = Math.random() * Math.PI * 2;
+    const spd = 48 + Math.random() * 180;
+    shards.push({
+      x: p.x, y: p.y,
+      vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+      rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 12,
+      sz: 3.4 + Math.random() * 5.4,
+      life: 0.52 + Math.random() * 0.36, maxLife: 0.88,
+      color: i % 3 === 0 ? '#ffffff' : color
+    });
+  }
+}
+
+/* ── Actualización ─────────────────────────────────────────────────── */
+function actualizar(dt){
+  reloj += dt;
+  const prevT = tCiclo;
+  tCiclo = (tCiclo + dt) % CICLO;
+
+  const wNow = tCiclo < WAVE_DUR ? 0 : 1;
+  const localT = tCiclo - wNow * WAVE_DUR;
+
+  if(tCiclo < prevT || wNow !== waveIdx){
+    waveIdx = wNow;
+    hitDone = false;
+    fired = false;
+    lasers = [];
+  }
+
+  const WDATA = WAVES[waveIdx];
+  const tgtX = LANES[WDATA.targetIdx];
+  const startX = LANES[WAVES[1 - waveIdx].targetIdx];
+
+  // Desplazamiento cerrado entre carriles 2 y 1 sin saltos al reiniciar
+  const prevX = ship.x;
+  if(localT < 1.15){
+    const u = easeInOut(localT / 1.15);
+    ship.x = startX + (tgtX - startX) * u;
+  } else {
+    ship.x = tgtX + Math.sin(reloj * 2.8) * 0.12;
+  }
+  const vx = (ship.x - prevX) / Math.max(0.001, dt);
+  ship.vx += (vx - ship.vx) * Math.min(1, dt * 11);
+  ship.roll += (Math.max(-0.42, Math.min(0.42, -ship.vx * 0.044)) - ship.roll) * Math.min(1, dt * 13);
+  ship.recoil *= Math.exp(-dt * 15);
+  ship.muzzle = Math.max(0, ship.muzzle - dt);
+  panelPulse = Math.max(0, panelPulse - dt * 2.0);
+  warpBoost = Math.max(0, warpBoost - dt * 2.4);
+
+  // Entrada rápida warp de la formación + avance continuo
+  if(localT < 0.45){
+    waveZ = -20.0 + easeOut(localT / 0.45) * 11.2;
+  } else {
+    waveZ = -8.8 + ((localT - 0.45) / 1.85) * 8.2;
+  }
+
+  // Disparo gemelo en localT = 1.82 s
+  if(!fired && localT >= 1.82 && localT < 2.28){
+    fired = true;
+    ship.recoil = 0.36;
+    ship.muzzle = 0.12;
+    lasers.push({ x: ship.x - 1.04, z: 8.6 }, { x: ship.x + 1.04, z: 8.6 });
+  }
+
+  // Impacto en localT = 2.28 s -> 0.92 s de explosión + warp hacia la siguiente oleada
+  if(!hitDone && localT >= 2.28){
+    hitDone = true;
+    lasers = [];
+    panelPulse = 1.0;
+    warpBoost = 2.6;
+    const pHit = proj(tgtX, 0.2, waveZ);
+    spawnExplosion(tgtX, 0.2, waveZ, '#34d399', 26);
+    floaters.push({ x: pHit.x, y: pHit.y - 46, text: WDATA.pts, color: '#fde68a', life: 1.05, maxLife: 1.05 });
+    for(let i = 0; i < 4; i++){
+      if(i !== WDATA.targetIdx){
+        spawnExplosion(LANES[i], 0.2, waveZ - (i % 2) * 1.2, '#38bdf8', 7);
+      }
+    }
+    warpRings.push({ z: -22, life: 0.78, maxLife: 0.78 });
+  }
+
+  for(let i = lasers.length - 1; i >= 0; i--){
+    lasers[i].z -= 32 * dt;
+    if(lasers[i].z < waveZ - 0.6) lasers.splice(i, 1);
+  }
+
+  if(Math.random() < 0.88){
+    for(const sx of [-0.42, 0.42]){
+      trails.push({ x: ship.x + sx, z: 11.1, vz: 11 + warpBoost * 7, life: 0.26, maxLife: 0.26 });
+    }
+  }
+  for(let i = trails.length - 1; i >= 0; i--){
+    trails[i].life -= dt;
+    trails[i].z += trails[i].vz * dt;
+    if(trails[i].life <= 0) trails.splice(i, 1);
+  }
+
+  const sMult = 1 + warpBoost * 1.9;
+  for(const st of STREAM_STARS){
+    st.z += st.spd * sMult * dt;
+    if(st.z > 16) st.z = -28;
+  }
+  for(const as of ASTEROIDS){
+    as.z += as.spd * sMult * dt;
+    as.rot += as.vrot * dt;
+    if(as.z > 16) as.z = -24;
+  }
+  for(let i = warpRings.length - 1; i >= 0; i--){
+    warpRings[i].life -= dt;
+    warpRings[i].z += 46 * dt;
+    if(warpRings[i].life <= 0 || warpRings[i].z > 18) warpRings.splice(i, 1);
+  }
+  for(let i = shards.length - 1; i >= 0; i--){
+    const sh = shards[i];
+    sh.life -= dt;
+    sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+    sh.vx *= 0.96; sh.vy *= 0.96;
+    sh.rot += sh.vrot * dt;
+    if(sh.life <= 0) shards.splice(i, 1);
+  }
+  for(let i = shockwaves.length - 1; i >= 0; i--){
+    shockwaves[i].life -= dt;
+    if(shockwaves[i].life <= 0) shockwaves.splice(i, 1);
+  }
+  for(let i = floaters.length - 1; i >= 0; i--){
+    floaters[i].life -= dt;
+    if(floaters[i].life <= 0) floaters.splice(i, 1);
+  }
+}
+
+/* ── Espacio profundo, nebulosa, gigante anillado y asteroides ─────── */
+function dibujarEspacio(){
+  const bg = ctx.createRadialGradient(W * 0.25, H * 0.22, 20, W * 0.5, H * 0.45, W * 0.85);
+  bg.addColorStop(0, '#0d264d');
+  bg.addColorStop(0.42, '#061128');
+  bg.addColorStop(1, '#020510');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Frentes de nebulosa cian y magenta
+  const n1 = ctx.createRadialGradient(205, 152, 10, 205, 152, 295);
+  n1.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+  n1.addColorStop(0.55, 'rgba(30, 80, 170, 0.11)');
+  n1.addColorStop(1, 'rgba(2, 5, 16, 0)');
+  ctx.fillStyle = n1;
+  ctx.fillRect(0, 0, W, 380);
+
+  const n2 = ctx.createRadialGradient(750, 165, 12, 750, 165, 265);
+  n2.addColorStop(0, 'rgba(244, 114, 182, 0.16)');
+  n2.addColorStop(0.5, 'rgba(56, 189, 248, 0.12)');
+  n2.addColorStop(1, 'rgba(2, 5, 16, 0)');
+  ctx.fillStyle = n2;
+  ctx.fillRect(0, 0, W, 380);
+
+  // Estrellas distantes
+  for(const s of FAR_STARS){
+    const tw = 0.45 + 0.55 * Math.sin(reloj * 2.1 + s.p);
+    ctx.fillStyle = s.warm
+      ? `rgba(255, 212, 166, ${(tw * 0.72).toFixed(3)})`
+      : `rgba(186, 232, 255, ${(tw * 0.78).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Planeta gigante anillado del Sector I (horizonte derecho)
+  const px = 782 - ship.x * 2.4, py = 176;
+  ctx.save();
+  ctx.translate(px, py);
+
+  ctx.save();
+  ctx.rotate(-0.28);
+  ctx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
+  ctx.lineWidth = 14;
+  ctx.beginPath(); ctx.ellipse(0, 0, 152, 34, 0, Math.PI, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  pintarHalo(HALO_CYAN, 0, 0, 102, 0.36);
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.clip();
+  const pg = ctx.createLinearGradient(-74, -50, 74, 60);
+  pg.addColorStop(0, '#5cd4ff');
+  pg.addColorStop(0.45, '#195c96');
+  pg.addColorStop(0.85, '#071b3b');
+  pg.addColorStop(1, '#020918');
+  ctx.fillStyle = pg;
+  ctx.fillRect(-76, -76, 152, 152);
+  ctx.fillStyle = 'rgba(186, 238, 255, 0.16)';
+  ctx.fillRect(-76, -34, 152, 14);
+  ctx.fillRect(-76, 4, 152, 10);
+  ctx.fillStyle = 'rgba(6, 20, 48, 0.26)';
+  ctx.fillRect(-76, -12, 152, 11);
+  ctx.restore();
+
+  ctx.save();
+  ctx.rotate(-0.28);
+  ctx.strokeStyle = 'rgba(155, 224, 255, 0.58)';
+  ctx.lineWidth = 14;
+  ctx.beginPath(); ctx.ellipse(0, 0, 152, 34, 0, 0, Math.PI); ctx.stroke();
+  ctx.strokeStyle = 'rgba(232, 248, 255, 0.45)';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(0, 0, 132, 29, 0, 0, Math.PI); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+
+  // Corriente de estrellas 3D
+  for(const st of STREAM_STARS){
+    const p1 = proj(st.x, st.y, st.z);
+    const p0 = proj(st.x, st.y, st.z - (0.75 + warpBoost * 1.6));
+    ctx.strokeStyle = `rgba(180, 232, 255, ${Math.min(0.88, p1.s * 0.56).toFixed(3)})`;
+    ctx.lineWidth = Math.max(1, st.sz * p1.s * 0.7);
+    ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+  }
+
+  // Asteroides laterales
+  for(const as of ASTEROIDS){
+    const p = proj(as.x, as.y, as.z);
+    if(p.x < -60 || p.x > W + 60) continue;
+    const rad = as.rad * p.s * 0.7;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(as.rot);
+    ctx.fillStyle = '#1b263c';
+    ctx.strokeStyle = 'rgba(104, 182, 228, 0.36)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for(let i = 0; i < 7; i++){
+      const a = (i / 7) * Math.PI * 2;
+      const rr2 = rad * (0.76 + (i % 2) * 0.28);
+      i ? ctx.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) : ctx.moveTo(Math.cos(a) * rr2, Math.sin(a) * rr2);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/* ── Corredor holográfico táctico ──────────────────────────────────── */
+function dibujarCorredor(){
+  const zFar = -22, zNear = 14, xEdge = 9.7;
+
+  ctx.save();
+  const fl = proj(-xEdge, 0, zFar), fr = proj(xEdge, 0, zFar);
+  const nr = proj(xEdge, 0, zNear), nl = proj(-xEdge, 0, zNear);
+  const cg = ctx.createLinearGradient(0, fl.y, 0, H);
+  cg.addColorStop(0, 'rgba(6, 18, 42, 0.05)');
+  cg.addColorStop(0.4, 'rgba(10, 32, 68, 0.34)');
+  cg.addColorStop(1, 'rgba(12, 42, 86, 0.52)');
+  ctx.fillStyle = cg;
+  ctx.beginPath();
+  ctx.moveTo(fl.x, fl.y); ctx.lineTo(fr.x, fr.y);
+  ctx.lineTo(nr.x, nr.y); ctx.lineTo(nl.x, nl.y);
+  ctx.closePath();
+  ctx.fill();
+
+  const xs = [-xEdge, -4.46, 0, 4.46, xEdge];
+  for(const gx of xs){
+    const a = proj(gx, 0, zFar), b = proj(gx, 0, zNear);
+    const isRail = Math.abs(gx) === xEdge;
+    ctx.strokeStyle = isRail ? 'rgba(56, 189, 248, 0.82)' : 'rgba(56, 189, 248, 0.22)';
+    ctx.lineWidth = isRail ? 3.4 : 1.4;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  const offset = (reloj * (7.2 + warpBoost * 9)) % 3.0;
+  for(let gz = zFar + offset; gz <= zNear; gz += 3.0){
+    const a = proj(-xEdge, 0, gz), b = proj(xEdge, 0, gz);
+    const alpha = Math.max(0.05, Math.min(0.45, (gz - zFar) / 28));
+    ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  // Línea de defensa en z = 6.2
+  const bl = proj(-xEdge, 0, 6.2), br = proj(xEdge, 0, 6.2);
+  ctx.strokeStyle = 'rgba(251, 113, 133, 0.58)';
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([12, 8]);
+  ctx.beginPath(); ctx.moveTo(bl.x, bl.y); ctx.lineTo(br.x, br.y); ctx.stroke();
+  ctx.setLineDash([]);
+
+  for(const wr of warpRings){
+    const r = wr.life / wr.maxLife;
+    const p = proj(0, 0.4, wr.z);
+    ctx.strokeStyle = `rgba(125, 211, 252, ${(r * 0.80).toFixed(3)})`;
+    ctx.lineWidth = 3.8;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, 260 * p.s, 118 * p.s, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ── Haz holográfico Lock-On, drones con escudo hexagonal y tarjetas ─ */
+function dibujarHazMira(){
+  const WDATA = WAVES[waveIdx];
+  const tgtX = LANES[WDATA.targetIdx];
+  const locked = !hitDone && Math.abs(ship.x - tgtX) < 1.15;
+  const p0 = proj(ship.x, 0, 8.6);
+  const zEnd = locked ? waveZ : -18;
+  const p1 = proj(ship.x, 0, zEnd);
+
+  ctx.save();
+  const bg = ctx.createLinearGradient(0, p0.y, 0, p1.y);
+  bg.addColorStop(0, locked ? 'rgba(52, 211, 153, 0.56)' : 'rgba(56, 189, 248, 0.30)');
+  bg.addColorStop(1, locked ? 'rgba(52, 211, 153, 0.14)' : 'rgba(56, 189, 248, 0.04)');
+  ctx.fillStyle = bg;
+  const w0 = locked ? 19 : 11, w1 = locked ? 9 : 4;
+  ctx.beginPath();
+  ctx.moveTo(p0.x - w0, p0.y); ctx.lineTo(p0.x + w0, p0.y);
+  ctx.lineTo(p1.x + w1, p1.y); ctx.lineTo(p1.x - w1, p1.y);
+  ctx.closePath();
+  ctx.fill();
+
+  if(locked){
+    const pt = proj(tgtX, 0.2, waveZ);
+    const rad = 54 * pt.s;
+    ctx.save();
+    ctx.translate(pt.x, pt.y);
+    ctx.rotate(reloj * 2.2);
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 3.2;
+    for(let i = 0; i < 4; i++){
+      const a0 = i * Math.PI / 2 + 0.2;
+      ctx.beginPath(); ctx.arc(0, 0, rad, a0, a0 + 0.85); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function dibujarDronesYTarjetas(){
+  if(hitDone) return;
+  const WDATA = WAVES[waveIdx];
+  const tgtX = LANES[WDATA.targetIdx];
+
+  for(let i = 0; i < 4; i++){
+    const wx = LANES[i] + Math.sin(reloj * 1.4 + i * 1.5) * 0.18;
+    const wz = waveZ - (i % 2) * 1.25;
+    const wy = 0.2 + Math.cos(reloj * 2.4 + i) * 0.12;
+    const p = proj(wx, wy, wz);
+    const sc = p.s;
+    const isLocked = i === WDATA.targetIdx && Math.abs(ship.x - tgtX) < 1.15;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+
+    // Resplandor bajo el dron
+    pintarHalo(isLocked ? HALO_MINT : HALO_CYAN, 0, 0, 56 * sc, isLocked ? 0.52 : 0.36);
+
+    // Dron Interceptor Hexagonal (Sector I) con facetas sombreadas
+    const dw = 40 * sc, dh = 19 * sc;
+    ctx.fillStyle = '#18243b';
+    ctx.strokeStyle = isLocked ? '#6ee7b7' : '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-dw * 1.28, -dh * 0.22); ctx.lineTo(dw * 1.28, -dh * 0.22);
+    ctx.lineTo(dw * 1.06, dh * 0.72); ctx.lineTo(-dw * 1.06, dh * 0.72);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Casco hexagonal con faceta superior iluminada
+    ctx.fillStyle = '#5a7296';
+    ctx.beginPath();
+    ctx.moveTo(0, -dh); ctx.lineTo(dw * 0.58, 0); ctx.lineTo(0, dh * 1.05); ctx.lineTo(-dw * 0.58, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8aa4c8';
+    ctx.beginPath();
+    ctx.moveTo(0, -dh); ctx.lineTo(0, 0); ctx.lineTo(-dw * 0.58, 0);
+    ctx.closePath(); ctx.fill();
+
+    // Núcleo luminoso frontal
+    ctx.fillStyle = isLocked ? '#6ee7b7' : '#7dd3fc';
+    ctx.beginPath(); ctx.arc(0, dh * 0.26, 6.8 * sc, 0, Math.PI * 2); ctx.fill();
+
+    // Escudo hexagonal Fresnel sutil sobre el dron objetivo
+    if(isLocked){
+      ctx.save();
+      ctx.strokeStyle = 'rgba(110, 231, 183, 0.48)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for(let h = 0; h < 6; h++){
+        const a = (h / 6) * Math.PI * 2 + reloj * 0.8;
+        const hx = Math.cos(a) * dw * 1.38, hy = Math.sin(a) * dh * 1.65;
+        h ? ctx.lineTo(hx, hy) : ctx.moveTo(hx, hy);
+      }
+      ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Tarjeta matemática HD flotando sobre el dron (más grande y nítida)
+    const boost = isLocked ? 1.09 : 1.0;
+    const cw = 144 * sc * boost;
+    const ch = 74 * sc * boost;
+    const cy = -62 * sc - (isLocked ? 6 : 0);
+
+    cutRect(-cw / 2, cy - ch / 2, cw, ch, Math.max(6, 11 * sc));
+    const cardG = ctx.createLinearGradient(0, cy - ch/2, 0, cy + ch/2);
+    cardG.addColorStop(0, 'rgba(10, 22, 48, 0.96)');
+    cardG.addColorStop(1, 'rgba(4, 10, 24, 0.98)');
+    ctx.fillStyle = cardG;
+    ctx.fill();
+    ctx.strokeStyle = isLocked ? '#34d399' : '#38bdf8';
+    ctx.lineWidth = isLocked ? 3.4 : 2.3;
+    ctx.stroke();
+
+    // Tipografía matemática real con raíz y superíndice
+    const fontSz = Math.round(37 * sc * boost);
+    dibujarTokens(WDATA.cards[i], 0, cy + 1, fontSz, isLocked ? '#ecfdf5' : '#ffffff');
+    ctx.restore();
+  }
+}
+
+/* ── Nave protagonista Valkiria-π MK II con destellos anamórficos ──── */
+function dibujarNave(){
+  const p = proj(ship.x, 0.1 + Math.sin(reloj * 3.8) * 0.08, 10.0 + ship.recoil);
+  const sc = p.s;
+
+  // Estelas de plasma de los propulsores
+  for(const tr of trails){
+    const r = tr.life / tr.maxLife;
+    const pt = proj(tr.x, 0.05, tr.z);
+    ctx.fillStyle = `rgba(56, 189, 248, ${(r * 0.56).toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, (8 + (1 - r) * 8) * pt.s * 0.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(ship.roll);
+  ctx.scale(sc * 0.78, sc * 0.78);
+
+  // Conos de empuje y destellos anamórficos horizontales (como nozzle23)
+  const flk = 0.88 + 0.14 * Math.sin(reloj * 30);
+  for(const tx of [-22, 22]){
+    ctx.fillStyle = '#9ce9ff';
+    ctx.beginPath();
+    ctx.moveTo(tx - 8, 28); ctx.lineTo(tx + 8, 28);
+    ctx.lineTo(tx, 60 + 14 * flk + warpBoost * 12);
+    ctx.closePath(); ctx.fill();
+
+    const fw = (76 + warpBoost * 16) * flk, fh = 32 * flk;
+    ctx.drawImage(FLARE_NOZZLE, tx - fw/2, 34 - fh/2, fw, fh);
+  }
+
+  // Alas barridas oscuras con paneles metálicos
+  ctx.fillStyle = '#18243a';
+  ctx.strokeStyle = '#60a5fa';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -58);
+  ctx.lineTo(24, -14);
+  ctx.lineTo(96, 24);
+  ctx.lineTo(92, 38);
+  ctx.lineTo(28, 28);
+  ctx.lineTo(18, 34);
+  ctx.lineTo(-18, 34);
+  ctx.lineTo(-28, 28);
+  ctx.lineTo(-92, 38);
+  ctx.lineTo(-96, 24);
+  ctx.lineTo(-24, -14);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Turbinas laterales articuladas (wingPods)
+  for(const sx of [-1, 1]){
+    ctx.fillStyle = '#263652';
+    ctx.strokeStyle = '#7dd3fc';
+    ctx.lineWidth = 1.4;
+    ctx.fillRect(sx * 64 - 6, 4, 12, 32);
+    ctx.strokeRect(sx * 64 - 6, 4, 12, 32);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(sx * 64 - 2.5, 10, 5, 18);
+  }
+
+  // Cañones gemelos en las alas
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(-52, -28, 7, 42);
+  ctx.fillRect( 45, -28, 7, 42);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(-51, -32, 5, 8);
+  ctx.fillRect( 46, -32, 5, 8);
+
+  // Destello anamórfico en la boca de los cañones al disparar
+  if(ship.muzzle > 0){
+    const mA = ship.muzzle / 0.12;
+    ctx.save();
+    ctx.globalAlpha = mA;
+    for(const cx of [-48.5, 48.5]){
+      ctx.drawImage(FLARE_NOZZLE, cx - 44 * mA, -34 - 18 * mA, 88 * mA, 36 * mA);
+    }
+    ctx.restore();
+  }
+
+  // Fuselaje central blanco-plata con luz lateral
+  ctx.fillStyle = '#e6eefb';
+  ctx.beginPath();
+  ctx.moveTo(0, -66); ctx.lineTo(18, 12); ctx.lineTo(12, 32);
+  ctx.lineTo(-12, 32); ctx.lineTo(-18, 12);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#b4c6df';
+  ctx.beginPath();
+  ctx.moveTo(0, -66); ctx.lineTo(18, 12); ctx.lineTo(12, 32); ctx.lineTo(0, 32);
+  ctx.closePath(); ctx.fill();
+
+  // Franjas cian luminosas en las alas
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-26, 2); ctx.lineTo(-76, 26);
+  ctx.moveTo( 26, 2); ctx.lineTo( 76, 26);
+  ctx.stroke();
+
+  // Cabina de cristal cian brillante con reflejo diagonal
+  const capG = ctx.createLinearGradient(0, -34, 0, 10);
+  capG.addColorStop(0, '#9be3ff');
+  capG.addColorStop(1, '#0c4a6e');
+  ctx.fillStyle = capG;
+  ctx.beginPath();
+  ctx.moveTo(0, -36); ctx.lineTo(10, -4); ctx.lineTo(0, 12); ctx.lineTo(-10, -4);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+  ctx.beginPath();
+  ctx.moveTo(-2, -28); ctx.lineTo(3, -12); ctx.lineTo(-2, -8); ctx.lineTo(-6, -16);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function dibujarLaseresYEfectos(){
+  ctx.save();
+  for(const l of lasers){
+    const pHead = proj(l.x, 0.1, l.z - 2.3);
+    const pTail = proj(l.x, 0.1, l.z + 1.3);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.48)';
+    ctx.lineWidth = 11 * pHead.s;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(pTail.x, pTail.y); ctx.lineTo(pHead.x, pHead.y); ctx.stroke();
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 3.6 * pHead.s;
+    ctx.beginPath(); ctx.moveTo(pTail.x, pTail.y); ctx.lineTo(pHead.x, pHead.y); ctx.stroke();
+  }
+
+  for(const sw of shockwaves){
+    const r = sw.life / sw.maxLife;
+    const p = proj(sw.wx, sw.wy, sw.wz);
+    const rad = (1 - r) * 128 * p.s + 14;
+    ctx.strokeStyle = sw.color;
+    ctx.globalAlpha = r * 0.9;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, rad, rad * 0.56, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  for(const sh of shards){
+    const r = sh.life / sh.maxLife;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, r);
+    ctx.translate(sh.x, sh.y);
+    ctx.rotate(sh.rot);
+    ctx.fillStyle = sh.color;
+    const s = sh.sz * (0.4 + r * 0.6);
+    ctx.beginPath();
+    ctx.moveTo(0, -s); ctx.lineTo(s * 0.8, 0); ctx.lineTo(0, s); ctx.lineTo(-s * 0.8, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  ctx.font = '900 26px ui-monospace, SFMono-Regular, monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for(const fl of floaters){
+    const u = 1 - fl.life / fl.maxLife;
+    ctx.globalAlpha = Math.min(1, fl.life * 2);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(2, 5, 16, 0.92)';
+    ctx.lineWidth = 6;
+    ctx.strokeText(fl.text, fl.x, fl.y - u * 42);
+    ctx.fillStyle = fl.color;
+    ctx.fillText(fl.text, fl.x, fl.y - u * 42);
+  }
+  ctx.restore();
+}
+
+/* ── Visor periférico + Única consola central de Misión con escudos ── */
+function dibujarHUD(){
+  // Arcos periféricos diegéticos de cabina
+  const sway = Math.max(-10, Math.min(10, -ship.vx * 1.4));
+  ctx.save();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.34)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(46, 120 + sway); ctx.quadraticCurveTo(10, 300 + sway, 46, 480 + sway);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(W - 46, 120 - sway); ctx.quadraticCurveTo(W - 10, 300 - sway, W - 46, 480 - sway);
+  ctx.stroke();
+  ctx.restore();
+
+  // Consola central única y limpia (con tipografía matemática real + 4 escudos al pie)
+  const WDATA = WAVES[waveIdx];
+  const mw = 376, mh = 86, mx = (W - mw) / 2, my = 18;
+  const ok = panelPulse > 0.1;
+
+  ctx.save();
+  cutRect(mx, my, mw, mh, 15);
+  const mg = ctx.createLinearGradient(0, my, 0, my + mh);
+  mg.addColorStop(0, 'rgba(10, 24, 52, 0.94)');
+  mg.addColorStop(1, 'rgba(5, 12, 28, 0.92)');
+  ctx.fillStyle = mg;
+  ctx.fill();
+  ctx.strokeStyle = ok ? '#34d399' : 'rgba(56, 189, 248, 0.72)';
+  ctx.lineWidth = ok ? 3.2 : 2.2;
+  ctx.stroke();
+
+  // Filete superior y marcas laterales
+  ctx.fillStyle = ok ? '#34d399' : '#38bdf8';
+  ctx.fillRect(mx + 24, my, mw - 48, 3);
+  ctx.fillRect(mx + 5, my + 24, 3.5, mh - 48);
+  ctx.fillRect(mx + mw - 8.5, my + 24, 3.5, mh - 48);
+
+  // Etiqueta del sector
+  ctx.font = '800 12px ui-monospace, SFMono-Regular, monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = ok ? '#6ee7b7' : '#7dd3fc';
+  ctx.fillText(WDATA.tag, W / 2, my + 19);
+
+  // Expresión matemática real (con potencias o raíces con barra)
+  dibujarTokens(WDATA.prompt, W / 2, my + 48, 34, '#ffffff');
+
+  // 4 barras finas de escudo esmeralda integradas en el borde inferior
+  const segW = 36, gap = 8, totW = segW * 4 + gap * 3;
+  const sx0 = W / 2 - totW / 2, sy0 = my + mh - 11;
+  ctx.fillStyle = '#34d399';
+  for(let i = 0; i < 4; i++){
+    const ex = sx0 + i * (segW + gap);
+    ctx.beginPath();
+    ctx.moveTo(ex + 3, sy0); ctx.lineTo(ex + segW, sy0);
+    ctx.lineTo(ex + segW - 3, sy0 + 5); ctx.lineTo(ex, sy0 + 5);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function dibujar(){
+  dibujarEspacio();
+  dibujarCorredor();
+  dibujarHazMira();
+  dibujarDronesYTarjetas();
+  dibujarNave();
+  dibujarLaseresYEfectos();
+  dibujarHUD();
+
+  // Viñeta espacial suave
+  const v = ctx.createRadialGradient(W/2, H*0.48, H*0.44, W/2, H*0.48, W*0.84);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(1, 3, 10, 0.48)');
+  ctx.fillStyle = v;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/* ── Bucle con pausa inteligente para la rejilla de juegos ─────────── */
+let activo = true, raf = 0, previo = performance.now();
+
+function bucle(ahora){
+  if(!activo){ raf = 0; return; }
+  const dt = Math.min(0.05, (ahora - previo) / 1000);
+  previo = ahora;
+  actualizar(dt);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+function reanudar(){
+  if(lento || activo) return;
+  activo = true;
+  previo = performance.now();
+  if(!raf) raf = requestAnimationFrame(bucle);
+}
+function pausar(){
+  activo = false;
+  if(raf){ cancelAnimationFrame(raf); raf = 0; }
+}
+
+addEventListener('message', e => {
+  if(e.data && e.data.type === 'didaxis-preview'){
+    e.data.active ? reanudar() : pausar();
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  document.hidden ? pausar() : reanudar();
+});
+
+ajustar();
+if(lento){
+  // Fotograma representativo con la nave fijando la tarjeta 10 y láseres en vuelo
+  tCiclo = 2.02; waveIdx = 0; ship.x = LANES[2]; waveZ = -1.3; fired = true;
+  lasers = [{ x: ship.x - 1.04, z: 3.9 }, { x: ship.x + 1.04, z: 3.9 }];
+  actualizar(0.016);
+  dibujar();
+} else {
+  actualizar(0.016);
+  dibujar();
+  raf = requestAnimationFrame(bucle);
+}
+</script>
+</body>
+</html>
