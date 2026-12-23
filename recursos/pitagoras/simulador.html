@@ -7,15 +7,48 @@
        impide que un CDN o una plataforma de publicación le inyecte telemetría. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
   <title>Pitágoras Interactivo — Didaxis Lab</title>
-  <meta name="description" content="Laboratorio interactivo del teorema de Pitágoras: deforma un triángulo rectángulo, mira los cuadrados sobre sus lados y escribe tu conjetura antes de que aparezca la fórmula. Dos demostraciones visuales, 8 retos progresivos y modo docente. Funciona sin conexión.">
   <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
        Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
-  <meta name="citation_title" content="Pitágoras Interactivo (v2.0)" />
+  <meta name="citation_title" content="Pitágoras Interactivo (v2.1)" />
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique" />
-  <meta name="citation_publication_date" content="2026/11" />
+  <meta name="citation_publication_date" content="2026/12" />
   <!--
     ============================================================
-      PITÁGORAS INTERACTIVO — Didaxis Lab · v2.0 publicable
+      PITÁGORAS INTERACTIVO — Didaxis Lab · v2.1 (auditoría, diciembre 2026)
+      (Las notas internas «v2.1 UI» y «v2.3.x» que siguen son ajustes de
+       interfaz de la serie 2.0; esta versión pública es la 2.1.)
+
+      NOVEDADES v2.1 — sincronía simulador ↔ retos y pregunta de cierre:
+        1. PREGUNTA DE CIERRE VISIBLE. Al acertar, la tarjeta ya NO se colapsa
+           (refreshChallengesUI la cerraba a los 700 ms y el mini-ítem de
+           argumentación nunca se veía). El reto queda abierto hasta responder
+           la pregunta de cierre; entonces se desbloquea el siguiente y aparece
+           «Continuar con el Reto N». refreshChallengesUI ya no abre ni cierra.
+        2. «CATETOS EXACTOS» SIEMPRE VISIBLE, bajo el lienzo. Vivía en la vista
+           avanzada, cuyo botón se había retirado: la única forma precisa de
+           construir quedó oculta (causa de fondo del bloqueo del reto 3).
+        3. ARRASTRE EN PASOS DE 0,5 (conmutable a libre) y LONGITUDES DE a Y b
+           rotuladas en el lienzo. La hipotenusa se rotula solo con su letra:
+           su longitud se deduce de c² — esa es la tarea del estudiante.
+        4. INCÓGNITA OCULTA: si el triángulo coincide con el modelo de un reto de
+           construcción abierto (3 u 8), el lienzo, la tabla, la fórmula y los
+           anuncios muestran c² = ?. La construcción modela; el cálculo es del
+           estudiante; al acertar, el simulador confirma el resultado.
+        5. CONSTRUCCIÓN CONGELADA: lograda una vez, la casilla de respuesta no
+           vuelve a bloquearse aunque se mueva el triángulo.
+        6. ESTADO DEL RETO junto a «Catetos exactos» (en móvil simulador y retos
+           están en pestañas distintas) + botones «Construir en el simulador» /
+           «Ver el reto».
+        7. ENCUADRE AUTOMÁTICO (triángulo + 3 cuadrados), cuadrícula en unidades
+           anclada en C, escala estable al cambiar el tamaño del lienzo
+           (ResizeObserver; antes un cateto de 8 pasaba a 7,3 al girar el móvil).
+        8. RETO 8 con datos nuevos: P(1, 2) y Q(4, 7) → √34 ≈ 5,83. Antes eran
+           catetos 6 y 8 con respuesta 10, idéntico al reto 3. Acepta raíces.
+        9. Pistas de nivel 3 sin la respuesta final; respuestas en campos de
+           texto con coma decimal; paso 2 del reto 4 distingue medir de calcular;
+           Enter del paso 2 comprueba ese paso; el contador de exploración cuenta
+           formas distintas; DBA del panel docente verificados (8.º DBA 7,
+           9.º DBA 5, 10.º DBA 4).
       (v2.1 UI: header simplificado, footer con versión, zoom siempre
        visible junto a "Herramientas", "Modo docente" reubicado bajo
        el header y arriba de retos, texto de retos sin recortes.)
@@ -113,14 +146,16 @@
     /* RESET Y BASE                                                  */
     /* ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* v2.1: el atributo hidden siempre gana a los display de componentes */
+    [hidden] { display: none !important; }
 
     :root {
       --white:    #FFFFFF;
       --blue:     #1B2A5A;        /* Navy Didaxis                          */
       --cyan:     #0BC0D8;        /* Cian marca — SOLO relleno/acento      */
-      --cyan-dk:  #0E7888;        /* Cian accesible — con texto (WCAG AA)  */
+      --cyan-dk:  #067D8E;        /* Cian accesible — con texto (WCAG AA)  */
       --amber:    #F59E0B;
-      --gray:     #5A6275;
+      --gray:     #6B7280;
       --gray-lt:  #9CA3AF;
       --red:      #DC2626;
       --grid:     #E5E7EB;
@@ -700,6 +735,8 @@
     }
 
     #mainCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    /* v2.1: ninguna regla de altura hace que el lienzo empuje a su contenedor */
+    .canvas-wrapper { min-height: 0; }
 
     /* Hotspots invisibles sobre los cuadrados (tooltip a² / b² / c²) */
     .sq-hotspot {
@@ -939,10 +976,11 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 10px 16px;
-      display: none;
+      display: flex;            /* v2.1: SIEMPRE visible — es la herramienta de construcción */
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .measure-bar > label {
       display: inline-flex;
@@ -964,7 +1002,8 @@
       color: var(--blue);
       min-width: 22px;
     }
-    .measure-bar input[type="number"] {
+    .measure-bar input[type="number"],
+    .measure-bar input.measure-input {
       width: 78px;
       height: 44px;
       padding: 6px 8px;
@@ -979,7 +1018,8 @@
       background: var(--white);
       text-align: center;
     }
-    .measure-bar input[type="number"]:focus { border-color: var(--cyan-dk); }
+    .measure-bar input[type="number"]:focus,
+    .measure-bar input.measure-input:focus { border-color: var(--cyan-dk); }
 
     .measure-step {
       width: 44px;
@@ -1130,7 +1170,8 @@
     }
 
     .challenge-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .challenge-input-row input[type="number"] {
+    .challenge-input-row input[type="number"],
+    .challenge-input-row input.ans-input {
       flex: 1;
       min-width: 100px;
       height: 44px;
@@ -1143,7 +1184,8 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .challenge-input-row input[type="number"]:focus { border-color: var(--cyan-dk); }
+    .challenge-input-row input[type="number"]:focus,
+    .challenge-input-row input.ans-input:focus { border-color: var(--cyan-dk); }
 
     .btn-check {
       display: inline-flex;
@@ -1487,9 +1529,9 @@
       }
       .canvas-area { flex: none; height: auto; min-height: 0; }
       .canvas-wrapper {
-        height: 55vw;
-        min-height: 260px;
-        max-height: 480px;
+        height: 80vw;          /* v2.1: el lienzo es la herramienta principal en la pestaña Simulador */
+        min-height: 300px;
+        max-height: 520px;
       }
       .challenges-panel {
         flex: none;
@@ -1504,7 +1546,8 @@
       body.mobile-view-sim   .challenges-panel { display: none; }
 
       .measure-bar { padding: 8px 10px; gap: 8px; }
-      .measure-bar input[type="number"] { width: 70px; }
+      .measure-bar input[type="number"],
+      .measure-bar input.measure-input { width: 64px; }
       .formula-bar { padding: 10px 14px; font-size: 0.92rem; }
       .challenge-card h3 {
         font-size: 0.78rem;
@@ -2196,7 +2239,7 @@
     .build-check.ok .icon { color: var(--cyan-dk); }
 
     /* Bloqueo del input de respuesta hasta que se construya el triángulo */
-    .challenge-card[data-need-build="1"]:not(.build-ok) .challenge-input-row input[type="number"] {
+    .challenge-card[data-need-build="1"]:not(.build-ok) .challenge-input-row input {
       background: #F5F6F8;
       color: var(--gray);
       cursor: not-allowed;
@@ -2262,6 +2305,80 @@
       .area-cell .area-value { font-size: 1rem; }
       .area-cell .area-label { font-size: 0.68rem; }
       .formula-bar.protagonist .formula-text { font-size: 1.05rem; }
+    }
+
+    /* ============================================================
+       v2.1 — SINCRONÍA SIMULADOR ↔ RETOS
+       ============================================================ */
+    /* Barra «Catetos exactos»: estado del reto de construcción activo */
+    .measure-bar .reto-hud {
+      flex-basis: 100%;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; border-radius: 8px;
+      background: #FFF7E6; border: 1.5px solid #F5C451;
+      font-size: 0.8rem; line-height: 1.4; color: var(--blue);
+    }
+    .measure-bar .reto-hud[hidden] { display: none; }
+    .measure-bar .reto-hud.ok { background: #DBF6F3; border-color: #7BD3C8; color: #055E56; }
+    .reto-hud .hud-tag {
+      font-weight: 800; font-size: 0.72rem; letter-spacing: .04em; text-transform: uppercase;
+      background: var(--blue); color: var(--white); border-radius: 999px; padding: 2px 8px;
+    }
+    .reto-hud .hud-text { flex: 1 1 220px; min-width: 0; }
+    .btn-mini {
+      min-height: 36px; padding: 6px 12px; border-radius: 8px;
+      border: 1.5px solid var(--blue); background: var(--white); color: var(--blue);
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-mini:hover, .btn-mini:focus-visible { background: var(--blue); color: var(--white); }
+    .btn-mini:focus-visible { outline: 3px solid var(--cyan-dk); outline-offset: 2px; }
+    .mobile-only { display: none !important; }
+    @media (max-width: 900px) { .mobile-only { display: inline-flex !important; } }
+
+    .measure-bar .snap-toggle[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+    @media (max-width: 560px) {
+      .measure-bar { gap: 8px 10px; }
+      .measure-bar > label { flex-basis: 100%; }
+      .measure-bar .measure-group { gap: 4px; }
+      .measure-bar .measure-step { width: 40px; height: 40px; }
+      .measure-bar input.measure-input { width: 50px; height: 40px; padding: 4px; }
+    }
+    .measure-bar.flash { box-shadow: 0 0 0 3px var(--cyan); transition: box-shadow .2s; }
+    .measure-label-hint { font-weight: 500; color: var(--gray); font-size: 0.72rem; }
+    /* En escritorio la barra ocupa una sola fila: más alto para el lienzo */
+    @media (min-width: 901px) {
+      .measure-bar { padding: 8px 14px; }
+      .measure-bar .measure-hint { display: none; }
+    }
+
+    /* Botón «Construir en el simulador» dentro de la tarjeta */
+    .build-check { flex-wrap: wrap; }
+    .build-check .bc-text { flex: 1 1 180px; min-width: 0; }
+
+    /* Pregunta de cierre: la tarjeta resuelta queda abierta hasta responderla */
+    .challenge-card.pending-close { border-color: var(--amber); }
+    .close-note {
+      display: flex; gap: 8px; align-items: flex-start;
+      font-size: 0.8rem; font-weight: 600; color: #7A4B00;
+      background: #FFF7E6; border-radius: 8px; padding: 8px 10px; margin: 6px 0 2px;
+    }
+    .close-note .icon { width: 16px; height: 16px; flex: none; color: #B45309; margin-top: 1px; }
+    .btn-next-challenge {
+      margin-top: 8px; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 0;
+      background: var(--blue); color: var(--white); font-family: inherit; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-next-challenge:hover { background: #24387a; }
+    .btn-next-challenge:focus-visible { outline: 3px solid var(--cyan-dk); outline-offset: 2px; }
+    .challenge-card, .canvas-area, .completion-banner { scroll-margin-top: 70px; }
+    .model-note { font-size: 0.78rem; color: var(--gray); margin: -4px 0 8px; line-height: 1.45; }
+    @media (prefers-reduced-motion: no-preference) {
+      .arg-host.attention .arg-fieldset { animation: argPulse 1.2s ease-out 2; }
+      @keyframes argPulse {
+        0% { box-shadow: 0 0 0 0 rgba(245,158,11,.55); }
+        100% { box-shadow: 0 0 0 10px rgba(245,158,11,0); }
+      }
     }
   </style>
 </head>
@@ -2637,9 +2754,9 @@
             </button>
           </div>
           <button class="btn-center" data-action="center-triangle"
-                  aria-label="Centrar el triángulo en el canvas">
+                  aria-label="Encuadrar: centrar el triángulo y sus tres cuadrados en el lienzo">
             <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-crosshair"/></svg>
-            Centrar triángulo
+            Encuadrar
           </button>
         </div>
 
@@ -2717,6 +2834,57 @@
         </div>
       </div>
 
+      <!-- v2.1 — CATETOS EXACTOS: siempre visible, justo bajo el lienzo.
+           Antes vivía en la "vista avanzada", cuyo botón se retiró: la única
+           forma de construir con precisión quedó oculta (causa del bloqueo del
+           reto 3). Aquí también aparece el estado del reto de construcción. -->
+      <div class="measure-bar" id="measureBar" aria-label="Catetos exactos del triángulo">
+        <div class="reto-hud" id="retoHud" role="status" aria-live="polite" hidden></div>
+
+        <label id="lblMeasure">
+          <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-keyboard"/></svg>
+          Catetos exactos
+        </label>
+
+        <div class="measure-group" role="group" aria-labelledby="lblMeasure">
+          <span class="measure-tag" aria-hidden="true">a =</span>
+          <button class="measure-step" data-action="step" data-target="a" data-dir="-1"
+                  aria-label="Disminuir cateto a en 0,5">
+            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg>
+          </button>
+          <input type="text" id="inputA" class="measure-input"
+                 inputmode="decimal" autocomplete="off" value="3"
+                 aria-label="Cateto a. Escribe la medida o usa las flechas: pasos de 0,5; con Shift, pasos de 5." />
+          <button class="measure-step" data-action="step" data-target="a" data-dir="1"
+                  aria-label="Aumentar cateto a en 0,5">
+            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+
+        <div class="measure-group" role="group" aria-labelledby="lblMeasure">
+          <span class="measure-tag" aria-hidden="true">b =</span>
+          <button class="measure-step" data-action="step" data-target="b" data-dir="-1"
+                  aria-label="Disminuir cateto b en 0,5">
+            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg>
+          </button>
+          <input type="text" id="inputB" class="measure-input"
+                 inputmode="decimal" autocomplete="off" value="4"
+                 aria-label="Cateto b. Escribe la medida o usa las flechas: pasos de 0,5; con Shift, pasos de 5." />
+          <button class="measure-step" data-action="step" data-target="b" data-dir="1"
+                  aria-label="Aumentar cateto b en 0,5">
+            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn-mini snap-toggle" id="btnSnap" data-action="toggle-snap"
+                aria-pressed="true"
+                title="Al arrastrar los vértices, los catetos avanzan de 0,5 en 0,5">
+          Arrastre en pasos de 0,5
+        </button>
+
+        <span class="measure-hint">Escribe a y b (admite coma decimal), usa ± o arrastra los vértices A y B. El lienzo muestra la longitud de los catetos y el área de los tres cuadrados.</span>
+      </div>
+
       <!-- v1.1b — MODO EXPLORACIÓN: tabla de áreas en vivo + conjetura -->
       <section class="explore-panel" id="explorePanel" aria-labelledby="exploreTitle">
         <div class="explore-header">
@@ -2791,48 +2959,6 @@
         </div>
       </div>
 
-      <!-- Barra de medidas exactas (adv-only) -->
-      <div class="measure-bar adv-only" aria-label="Ajuste de medidas exactas">
-        <label id="lblMeasure">
-          <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-keyboard"/></svg>
-          Medidas exactas
-        </label>
-
-        <div class="measure-group" role="group" aria-labelledby="lblMeasure">
-          <span class="measure-tag" aria-hidden="true">a =</span>
-          <button class="measure-step" data-action="step" data-target="a" data-dir="-1"
-                  aria-label="Disminuir cateto a">
-            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg>
-          </button>
-          <input type="number" id="inputA"
-                 inputmode="decimal"
-                 min="0.5" max="99" step="0.5" value="3"
-                 aria-label="Cateto a (medida). Usa flechas para ajustar en 0,5. Con Shift, pasos de 5." />
-          <button class="measure-step" data-action="step" data-target="a" data-dir="1"
-                  aria-label="Aumentar cateto a">
-            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
-          </button>
-        </div>
-
-        <div class="measure-group" role="group" aria-labelledby="lblMeasure">
-          <span class="measure-tag" aria-hidden="true">b =</span>
-          <button class="measure-step" data-action="step" data-target="b" data-dir="-1"
-                  aria-label="Disminuir cateto b">
-            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg>
-          </button>
-          <input type="number" id="inputB"
-                 inputmode="decimal"
-                 min="0.5" max="99" step="0.5" value="4"
-                 aria-label="Cateto b (medida). Usa flechas para ajustar en 0,5. Con Shift, pasos de 5." />
-          <button class="measure-step" data-action="step" data-target="b" data-dir="1"
-                  aria-label="Aumentar cateto b">
-            <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
-          </button>
-        </div>
-
-        <span class="measure-hint">Escribe los valores (admite coma decimal) o usa los botones ± / ↑↓ para ajustar.</span>
-      </div>
-
     </section>
 
     <!-- COLUMNA DERECHA: RETOS con progresión revelada -->
@@ -2853,10 +2979,10 @@
           <svg class="icon challenge-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
         </button>
         <div class="challenge-body" id="body1">
-          <p class="challenge-text">Ajusta los vértices para construir un triángulo donde <strong>a = 3</strong> y <strong>b = 4</strong> unidades. ¿Cuál es el valor de <strong>c</strong>?</p>
+          <p class="challenge-text">Construye un triángulo con <strong>a = 3</strong> y <strong>b = 4</strong> unidades (arrastra los vértices o escribe las medidas en <strong>Catetos exactos</strong>, debajo del lienzo). El lienzo te da el área del cuadrado sobre la hipotenusa. ¿Cuál es la <strong>longitud</strong> de <strong>c</strong>?</p>
           <div class="solve-host" id="solve1"></div>
           <div class="challenge-input-row">
-            <input type="number" step="0.01" inputmode="decimal" placeholder="Tu respuesta…" id="ans1" aria-label="Respuesta reto 1" />
+            <input type="text" class="ans-input" inputmode="decimal" autocomplete="off" placeholder="Tu respuesta…" id="ans1" aria-label="Respuesta reto 1" />
             <button class="btn-check" data-action="check" data-num="1" aria-label="Comprobar reto 1">
               <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
               Comprobar
@@ -2887,7 +3013,7 @@
         <div class="challenge-body" id="body2">
           <p class="challenge-text">Si el cuadrado sobre un cateto mide <strong>36</strong> y el cuadrado sobre la hipotenusa mide <strong>100</strong>, ¿cuánto mide el cuadrado sobre el otro cateto?</p>
           <div class="challenge-input-row">
-            <input type="number" step="0.01" inputmode="decimal" placeholder="Tu respuesta…" id="ans2" aria-label="Respuesta reto 2" />
+            <input type="text" class="ans-input" inputmode="decimal" autocomplete="off" placeholder="Tu respuesta…" id="ans2" aria-label="Respuesta reto 2" />
             <button class="btn-check" data-action="check" data-num="2" aria-label="Comprobar reto 2">
               <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
               Comprobar
@@ -2916,15 +3042,17 @@
           <svg class="icon challenge-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
         </button>
         <div class="challenge-body" id="body3">
-          <p class="challenge-text">Un avión vuela <strong>8 km</strong> al este y luego <strong>6 km</strong> al norte. Construye tú mismo el triángulo que representa este trayecto en el simulador. ¿Qué distancia recta lo separa de su punto de partida?</p>
-          <!-- v1.1b: verificación en vivo de que el estudiante construyó los catetos -->
+          <p class="challenge-text">Un avión vuela <strong>8 km</strong> al este y luego <strong>6 km</strong> al norte. <strong>Paso 1:</strong> modela el trayecto en el simulador (1 unidad = 1 km). <strong>Paso 2:</strong> calcula qué distancia en línea recta lo separa de su punto de partida.</p>
+          <p class="model-note">Mientras resuelves, el lienzo oculta el área del cuadrado de la hipotenusa (c² = ?): la calculas tú y, al acertar, el simulador te la confirma.</p>
+          <!-- v2.1: verificación de construcción; una vez lograda queda CONGELADA -->
           <div class="build-check" id="buildCheck3" role="status" aria-live="polite">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
-            <span id="buildCheck3Msg">Construye en el simulador un triángulo con catetos de <strong>8</strong> y <strong>6</strong> (en cualquier orden).</span>
+            <span class="bc-text" id="buildCheck3Msg">¿Qué tramos son los catetos? Constrúyelos en el simulador.</span>
+            <button type="button" class="btn-mini" data-action="goto-sim" data-num="3">Construir en el simulador</button>
           </div>
           <div class="solve-host" id="solve3"></div>
           <div class="challenge-input-row">
-            <input type="number" step="0.01" inputmode="decimal" placeholder="Tu respuesta…" id="ans3"
+            <input type="text" class="ans-input" inputmode="decimal" autocomplete="off" placeholder="Tu respuesta…" id="ans3"
                    aria-label="Respuesta reto 3" disabled />
             <button class="btn-check" data-action="check" data-num="3" aria-label="Comprobar reto 3" disabled>
               <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
@@ -2957,10 +3085,11 @@
 
           <!-- ═══ Etapa A · construir c = 2a ═══ -->
           <div class="sub-stage" id="stage4a">
-            <p class="challenge-text"><strong>Paso 1 de 3.</strong> Construye en el simulador un triángulo rectángulo cuya <strong>hipotenusa mida exactamente el doble</strong> de uno de sus catetos (c = 2a). Usa las medidas exactas si el arrastre no te da precisión.</p>
+            <p class="challenge-text"><strong>Paso 1 de 3.</strong> Construye en el simulador un triángulo rectángulo cuya <strong>hipotenusa mida el doble</strong> de su cateto menor (c = 2a). Fija el cateto menor en <strong>Catetos exactos</strong> y ve cambiando el otro mientras observas la razón c ÷ a.</p>
             <div class="build-check" id="buildCheck4a" role="status" aria-live="polite">
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
-              <span id="buildCheck4aMsg">Ajusta el triángulo hasta que c ÷ (cateto menor) sea 2.</span>
+              <span class="bc-text" id="buildCheck4aMsg">Ajusta el triángulo hasta que c ÷ (cateto menor) sea 2.</span>
+              <button type="button" class="btn-mini" data-action="goto-sim" data-num="4">Construir en el simulador</button>
             </div>
           </div>
 
@@ -2989,7 +3118,7 @@
               <path d="M 58 112 A 40 40 0 0 0 54 96" fill="none" stroke="#B45309" stroke-width="2.5"/>
               <text x="66" y="104" font-size="13" font-weight="700" fill="#B45309">30°</text>
               <text x="100" y="60" font-size="13" font-weight="700" fill="#1B2A5A" transform="rotate(-25.6 100 60)">c (hipotenusa)</text>
-              <text x="92" y="127" font-size="13" font-weight="700" fill="#0E7888">x = cateto adyacente</text>
+              <text x="92" y="127" font-size="13" font-weight="700" fill="#067D8E">x = cateto adyacente</text>
               <text x="12" y="14" font-size="12.5" font-weight="700" fill="#1B2A5A">x / c  =  cos 30°</text>
             </svg>
             <div class="challenge-input-row">
@@ -3077,7 +3206,7 @@
           <p class="challenge-text">En una rampa de acceso, la <strong>hipotenusa mide 10 m</strong> y <strong>un cateto mide 8 m</strong>. ¿Cuánto mide el otro cateto?</p>
           <div class="solve-host" id="solve6"></div>
           <div class="challenge-input-row">
-            <input type="number" step="0.01" inputmode="decimal" placeholder="Tu respuesta…" id="ans6"
+            <input type="text" class="ans-input" inputmode="decimal" autocomplete="off" placeholder="Tu respuesta…" id="ans6"
                    aria-label="Respuesta reto 6" />
             <button class="btn-check" data-action="check" data-num="6" aria-label="Comprobar reto 6">
               <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
@@ -3149,7 +3278,7 @@
         </div>
       </article>
 
-      <article class="challenge-card locked" id="card8" data-num="8">
+      <article class="challenge-card locked" id="card8" data-num="8" data-need-build="1">
         <button type="button" class="challenge-head" data-action="expand-challenge" data-num="8"
                 aria-expanded="false" aria-controls="body8" aria-disabled="true">
           <span class="challenge-status" aria-hidden="true">
@@ -3159,14 +3288,15 @@
           <svg class="icon challenge-chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
         </button>
         <div class="challenge-body" id="body8">
-          <p class="challenge-text">Los puntos <strong>P(1, 2)</strong> y <strong>Q(7, 10)</strong> están en el plano. ¿Qué distancia los separa en línea recta? <em>Pista: activa «Coordenadas», calcula Δx y Δy, y construye un triángulo con esos catetos.</em></p>
+          <p class="challenge-text">Los puntos <strong>P(1, 2)</strong> y <strong>Q(4, 7)</strong> están en el plano. ¿Qué distancia los separa en línea recta? <strong>Paso 1:</strong> activa las coordenadas, ubica P y Q y calcula las diferencias Δx y Δy. <strong>Paso 2:</strong> construye un triángulo con esos catetos y calcula la distancia. Puedes responder con decimales o con una raíz (por ejemplo, <code>√20</code>).</p>
           <div class="build-check" id="buildCheck8" role="status" aria-live="polite">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
-            <span id="buildCheck8Msg">Construye en el simulador un triángulo con catetos de <strong>6</strong> y <strong>8</strong> (en cualquier orden).</span>
+            <span class="bc-text" id="buildCheck8Msg">¿Cuánto miden Δx y Δy? Constrúyelos como catetos en el simulador.</span>
+            <button type="button" class="btn-mini" data-action="goto-sim" data-num="8" data-coords="1">Ver P y Q en el simulador</button>
           </div>
           <div class="solve-host" id="solve8"></div>
           <div class="challenge-input-row">
-            <input type="number" step="0.01" inputmode="decimal" placeholder="Tu respuesta…" id="ans8"
+            <input type="text" class="ans-input" inputmode="decimal" autocomplete="off" placeholder="Tu respuesta…" id="ans8"
                    aria-label="Respuesta reto 8" disabled />
             <button class="btn-check" data-action="check" data-num="8" aria-label="Comprobar reto 8" disabled>
               <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
@@ -3200,7 +3330,7 @@
             <span class="quote">a² + b² = c² — la suma de las áreas de los cuadrados sobre los catetos es igual al área del cuadrado sobre la hipotenusa.</span>
           </div>
           <div class="completion-synthesis">
-            <strong>Qué dominaste:</strong> sumaste los cuadrados de los catetos (a² + b²) y aplicaste la raíz cuadrada al resultado para hallar la hipotenusa (c). También usaste la relación inversa (c² − a² = b²) y reconociste que la razón entre catetos y hipotenusa se conserva en cualquier triángulo semejante.
+            <strong>Qué dominaste:</strong> modelaste situaciones con triángulos rectángulos, sumaste los cuadrados de los catetos (a² + b²) y extrajiste la raíz para hallar la hipotenusa (c). Usaste la relación inversa (b² = c² − a²), el recíproco para decidir si un triángulo es rectángulo, la distancia entre dos puntos —aunque el resultado sea irracional— y reconociste que la razón entre un cateto y la hipotenusa se conserva en triángulos semejantes.
           </div>
           <div class="completion-transfer">
             <strong>Siguiente paso:</strong> aplica este mismo razonamiento a distancias reales — desde la diagonal de una pantalla hasta la ruta más corta entre dos calles perpendiculares. Cualquier ángulo recto en el mundo obedece esta relación.
@@ -3247,7 +3377,7 @@
   </main>
 
   <footer class="identity-footer" role="contentinfo">
-    <a href="https://didaxislab.com/recursos/pitagoras/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Pitágoras Interactivo v2.0 ·
+    <a href="https://didaxislab.com/recursos/pitagoras/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Pitágoras Interactivo v2.1 ·
     Héctor Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
 
@@ -3308,7 +3438,7 @@
   // Paleta
   const C_BLUE    = '#1B2A5A';
   const C_CYAN    = '#0BC0D8';    // solo relleno/acento
-  const C_CYAN_DK = '#0E7888';    // cian accesible con texto
+  const C_CYAN_DK = '#067D8E';    // cian accesible con texto
   const C_AMBER   = '#F59E0B';
   const C_GRID    = '#E5E7EB';
   const C_WHITE   = '#FFFFFF';
@@ -3323,7 +3453,12 @@
   let savedZoom    = null;
 
   let dragging  = null;   // 'A' | 'B' | 'pan' | null
+  // v2.1 — ajuste del arrastre: los catetos avanzan de 0,5 en 0,5 (null = libre).
+  // Con medidas "limpias" las áreas se suman de cabeza (36 + 64 = 100) y los
+  // retos de construcción dejan de exigir puntería de píxel.
+  let snapStep  = 0.5;
   let hoveredSq = null;   // 'a' | 'b' | 'c' | null
+  let hiddenC2  = 0;      // v2.1: nº del reto cuya incógnita (c²) se oculta ahora mismo; 0 = ninguno
   let focusedSq = null;   // cuadrado con foco de teclado (tooltip)
 
   // Formato numérico colombiano: coma decimal. Se usa en TODO lo que el
@@ -3334,6 +3469,16 @@
     const d = typeof digits === 'number' ? digits : 2;
     const clean = Math.abs(num) < 1e-9 ? 0 : num;
     return clean.toFixed(d).replace('.', ',');
+  }
+  // v2.1 — igual que fmtDec pero sin ceros sobrantes: 36 (no 36,00), 6,5, 8,06.
+  // Las medidas construidas en pasos de 0,5 se leen como números "limpios".
+  function fmtNum(num, maxDigits) {
+    if (num === null || num === undefined || !isFinite(num)) return '—';
+    const d = typeof maxDigits === 'number' ? maxDigits : 2;
+    let t = (Math.abs(num) < 1e-9 ? 0 : num).toFixed(d);
+    if (t.indexOf('.') >= 0) t = t.replace(/0+$/, '').replace(/\.$/, '');
+    if (t === '-0') t = '0';
+    return t.replace('.', ',');
   }
 
   // Persistencia mínima (solo flags de UX)
@@ -3351,7 +3496,8 @@
     attempts: { 1: 0,     2: 0,     3: 0,     4: 0,     5: 0,     6: 0,     7: 0,     8: 0     },
     manipulations: 0,            // cuántas veces se ha cambiado el triángulo
     // ——— v2.0c ———
-    sub4: { a: false, b: false, aval: null },   // etapas del reto 4 fragmentado (aval = cateto congelado en 4a)
+    sub4: { a: false, b: false, aval: null, bval: null },   // etapas del reto 4 (aval/bval = catetos congelados en 4a)
+    build: { 3: false, 8: false },              // v2.1: construcción lograda (queda CONGELADA: ya no se re-bloquea)
     arg:  { 1:false,2:false,3:false,4:false,5:false,6:false,7:false,8:false }, // mini-ítems de argumentación
     just: { 5: '', 6: '', 7: '' },              // justificaciones escritas de los retos-trampa
     reflection: '',                              // metacognición final: "¿qué cambió en tu manera de pensar?"
@@ -3387,6 +3533,11 @@
         if (parsed.sub4.b === true) progressState.sub4.b = true;
         const av = Number(parsed.sub4.aval);
         if (isFinite(av) && av > 0) progressState.sub4.aval = av;
+        const bv = Number(parsed.sub4.bval);
+        if (isFinite(bv) && bv > 0) progressState.sub4.bval = bv;
+      }
+      if (parsed.build && typeof parsed.build === 'object') {
+        for (const k of [3, 8]) if (parsed.build[k] === true) progressState.build[k] = true;
       }
       if (parsed.arg && typeof parsed.arg === 'object') {
         for (const k of [1,2,3,4,5,6,7,8]) if (parsed.arg[k] === true) progressState.arg[k] = true;
@@ -3424,7 +3575,8 @@
       progressState.arg[k] = false;
     }
     progressState.manipulations = 0;
-    progressState.sub4 = { a: false, b: false, aval: null };
+    progressState.sub4 = { a: false, b: false, aval: null, bval: null };
+    progressState.build = { 3: false, 8: false };
     progressState.just = { 5: '', 6: '', 7: '' };
     progressState.reflection = '';
     progressState.errStats = {};
@@ -3447,7 +3599,7 @@
   //  Zoom
   // ============================================================
   let zoomLevel = 1.0;
-  const ZOOM_MIN = 0.25;
+  const ZOOM_MIN = 0.15;   // v2.1: permite encuadrar catetos de hasta 30 unidades
   const ZOOM_MAX = 4.0;
 
   function changeZoom(delta) {
@@ -3488,6 +3640,68 @@
     invalidateSquaresCache();
     scheduleRender();
     updateHotspots();
+  }
+
+  // ============================================================
+  //  v2.1 — ENCUADRE AUTOMÁTICO: triángulo + 3 cuadrados a la vista.
+  //  Un 8-6-10 con sus cuadrados ocupa unas 20 × 22 unidades y el lienzo
+  //  muestra 14: sin encuadre, el modelo del reto 3 quedaba cortado.
+  // ============================================================
+  function figureBounds() {
+    const sq = getSquares();
+    const pts = [vertexA, vertexB, vertexC];
+    ['A', 'B', 'C'].forEach(k => { if (sq[k]) sq[k].forEach(p => pts.push(p)); });
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(p => {
+      if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+    });
+    return { minX, minY, maxX, maxY };
+  }
+  function figureOverflows() {
+    const { w, h } = getLogicalSize();
+    const bb = figureBounds();
+    return bb.minX < 2 || bb.minY < 2 || bb.maxX > w - 2 || bb.maxY > h - 2;
+  }
+  //  opts.allowGrow → también acerca si la figura quedó diminuta.
+  //  opts.force     → encuadre pedido por el usuario (botón «Encuadrar»).
+  function fitView(opts) {
+    opts = opts || {};
+    if (demoActive || demoStaticActive || perigalInteractive) return;
+    const { w, h } = getLogicalSize();
+    if (w < 40 || h < 40) return;
+    const M = 30;   // deja sitio a los rótulos que quedan fuera de los cuadrados pequeños
+    let bb = figureBounds();
+    const bw = bb.maxX - bb.minX, bh = bb.maxY - bb.minY;
+    if (!(bw > 1 && bh > 1)) return;
+    const fit = Math.min((w - 2 * M) / bw, (h - 2 * M) / bh);
+    let target = zoomLevel;
+    if (opts.force)                        target = Math.min(2.5, zoomLevel * fit);
+    else if (fit < 1)                      target = zoomLevel * fit;            // desborda: alejar
+    else if (opts.allowGrow && fit > 1.5)  target = Math.min(3, Math.max(zoomLevel, zoomLevel * fit * 0.85));
+    target = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, target));
+    const f = target / zoomLevel;
+    if (Math.abs(f - 1) > 1e-6) {
+      vertexA = { x: vertexC.x + (vertexA.x - vertexC.x) * f, y: vertexC.y + (vertexA.y - vertexC.y) * f };
+      vertexB = { x: vertexC.x + (vertexB.x - vertexC.x) * f, y: vertexC.y + (vertexB.y - vertexC.y) * f };
+      zoomLevel = target;
+      document.getElementById('zoomLabel').textContent = Math.round(zoomLevel * 100) + '%';
+      invalidateSquaresCache();
+    }
+    bb = figureBounds();
+    translateVertices(w / 2 - (bb.minX + bb.maxX) / 2, h / 2 - (bb.minY + bb.maxY) / 2);
+    snapCToLattice();
+    scheduleRender();
+    updateHotspots();
+  }
+  // Con coordenadas activas, C se asienta en un punto de coordenadas enteras:
+  // los vértices muestran coordenadas "limpias" y Δx, Δy se leen sin decimales.
+  function snapCToLattice() {
+    if (!showCoords) return;
+    const u = toUnitCoords(vertexC);
+    const ppu = getPxPerUnit() * zoomLevel;
+    const rx = Math.round(u.x), ry = Math.round(u.y);
+    translateVertices((rx - u.x) * ppu, -(ry - u.y) * ppu);
   }
 
   function scalePoint(p, cx, cy, factor) {
@@ -3742,8 +3956,8 @@
     saveUserTriangle();
 
     if (currentDemo === 'perigal') {
-      // Perigal usa TU triángulo (la disección es general). Solo lo centramos.
-      centerTriangle();
+      // Perigal usa TU triángulo (la disección es general). Solo lo encuadramos.
+      fitView({ allowGrow: true });
       const data = computePerigal(vertexA, vertexB, vertexC);
       const err = data.ok ? perigalAutotest(data) : data.err;
       if (err) {
@@ -3763,6 +3977,7 @@
       document.body.classList.add('perigal-running');
     } else {
       setPresetVertices(3, 4, true);  // el Pulso es canónico: orientación estándar
+      fitView({ allowGrow: true });
     }
 
     syncMeasureInputs();
@@ -4027,11 +4242,33 @@
     const w = wrapper.clientWidth;
     const h = wrapper.clientHeight;
     if (w < 1 || h < 1) return false;
+    // v2.1: la escala (px por unidad) depende del tamaño del lienzo. Antes, al
+    // girar el móvil o cambiar el layout, un cateto de 8 pasaba a medir 7,3.
+    // Ahora se conservan las LONGITUDES en unidades y la posición relativa.
+    const old = getLogicalSize();
+    const oldPpu = getPxPerUnit();
+    const hadTri = Math.hypot(vertexA.x - vertexC.x, vertexA.y - vertexC.y) > 1;
     canvas.width  = Math.max(1, Math.floor(w * dpr));
     canvas.height = Math.max(1, Math.floor(h * dpr));
     canvas.style.width  = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (hadTri && old.w >= 40 && old.h >= 40 && (Math.abs(old.w - w) > 0.5 || Math.abs(old.h - h) > 0.5)) {
+      const f = getPxPerUnit() / oldPpu;
+      const remap = (v, c0, c1) => ({ x: c1.x + (v.x - c0.x) * f, y: c1.y + (v.y - c0.y) * f });
+      const c0 = { ...vertexC };
+      const c1 = { x: c0.x / old.w * w, y: c0.y / old.h * h };
+      vertexA = remap(vertexA, c0, c1);
+      vertexB = remap(vertexB, c0, c1);
+      vertexC = c1;
+      if (savedVertexA && savedVertexC) {            // triángulo guardado durante una demo
+        const s0 = { ...savedVertexC };
+        const s1 = { x: s0.x / old.w * w, y: s0.y / old.h * h };
+        savedVertexA = remap(savedVertexA, s0, s1);
+        savedVertexB = remap(savedVertexB, s0, s1);
+        savedVertexC = s1;
+      }
+    }
     invalidateSquaresCache();
     return true;
   }
@@ -4041,18 +4278,30 @@
     setPresetVertices(3, 4);
     // marcar preset inicial "3-4" activo
     markPresetActive('3-4');
+    fitView({ allowGrow: true });
+    syncMeasureInputs();
     scheduleRender();
     updateHotspots();
   }
 
   let resizeRaf = null;
-  window.addEventListener('resize', () => {
+  function onCanvasBoxChange() {
     if (resizeRaf) return;
     resizeRaf = requestAnimationFrame(() => {
       resizeRaf = null;
-      if (resizeCanvas()) { scheduleRender(); updateHotspots(); }
+      if (resizeCanvas()) {
+        if (figureOverflows()) fitView();
+        scheduleRender(); updateHotspots();
+      }
     });
-  });
+  }
+  window.addEventListener('resize', onCanvasBoxChange);
+  // v2.1: el contenedor del lienzo cambia de alto sin que cambie la ventana
+  // (se oculta el panel de exploración al revelar la fórmula, aparece el
+  // estado del reto…). Sin este observador el lienzo quedaba desajustado.
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(onCanvasBoxChange).observe(canvas.parentElement);
+  }
 
   let renderRaf = null;
   function scheduleRender() {
@@ -4113,6 +4362,7 @@
   function applyPreset(a, b, key) {
     if (demoActive || demoStaticActive) stopDemo(false);
     setPresetVertices(a, b);
+    fitView({ allowGrow: true });
     syncMeasureInputs();
     if (key) markPresetActive(key);
     flashPresetTransition();
@@ -4123,6 +4373,7 @@
   function applyIsosceles() {
     if (demoActive || demoStaticActive) stopDemo(false);
     setPresetVertices(5, 5);   // v2.0b: conserva la orientación actual
+    fitView({ allowGrow: true });
     syncMeasureInputs();
     markPresetActive('iso');
     flashPresetTransition();
@@ -4138,15 +4389,17 @@
     const normalized = rawValue.replace(',', '.').trim();
     const n = parseFloat(normalized);
     if (!isFinite(n) || isNaN(n)) return null;
-    return Math.max(0.5, Math.min(99, n));
+    if (n <= 0) return null;
+    return Math.max(0.5, Math.min(30, n));
   }
 
   function syncMeasureInputs() {
     const { a, b } = getSideLengths();
     const inA = document.getElementById('inputA');
     const inB = document.getElementById('inputB');
-    if (document.activeElement !== inA) inA.value = parseFloat(a.toFixed(2));
-    if (document.activeElement !== inB) inB.value = parseFloat(b.toFixed(2));
+    // v2.1: campos de texto con coma decimal colombiana (6,5), no type=number
+    if (document.activeElement !== inA) inA.value = fmtNum(a, 2);
+    if (document.activeElement !== inB) inB.value = fmtNum(b, 2);
   }
 
   function onMeasureInput() {
@@ -4159,6 +4412,7 @@
     // Editar medidas manualmente rompe la coincidencia con presets
     clearPresetActive();
     setPresetVertices(a, b);
+    fitView({ allowGrow: true });
     scheduleRender();
     registerManipulation();
   }
@@ -4168,8 +4422,12 @@
     const step = big ? 5 : 0.5;
     const current = parseMeasure(inp.value);
     if (current === null) return;
-    const next = Math.max(0.5, Math.min(99, current + dir * step));
-    inp.value = parseFloat(next.toFixed(2));
+    // v2.1: desde un valor libre (p. ej. 6,23) el primer paso lleva al múltiplo de 0,5 vecino
+    let next = big ? current + dir * step
+                   : (dir > 0 ? Math.floor(current / 0.5 + 1e-9) * 0.5 + 0.5
+                              : Math.ceil(current / 0.5 - 1e-9) * 0.5 - 0.5);
+    next = Math.max(0.5, Math.min(30, next));
+    inp.value = fmtNum(next, 2);
     onMeasureInput();
   }
 
@@ -4190,21 +4448,41 @@
   // ============================================================
   //  Cuadrícula
   // ============================================================
+  // v2.1 — cuadrícula EN UNIDADES (antes: cada 20 px, sin relación con las
+  // medidas). Se ancla en C (o en el origen si las coordenadas están activas):
+  // en la orientación estándar los catetos caen sobre las líneas y se pueden
+  // CONTAR los cuadritos de a² y b² — el teorema con material concreto.
+  let gridUnits = 1;
   function drawGrid() {
     const { w, h } = getLogicalSize();
-    const step = 20;
+    const ppu = getPxPerUnit() * zoomLevel;
+    let k = 1;
+    while (ppu * k < 12 && k < 100) k = (k === 1) ? 2 : (k === 2 ? 5 : k * 2);
+    gridUnits = k;
+    const step = ppu * k;
+    if (!(step > 2)) return;
+    const o = showCoords ? coordsOrigin() : vertexC;
+    const x0 = ((o.x % step) + step) % step;
+    const y0 = ((o.y % step) + step) % step;
     ctx.strokeStyle = C_GRID;
     ctx.lineWidth   = 0.8;
     ctx.beginPath();
-    for (let x = 0; x <= w; x += step) {
-      ctx.moveTo(x + 0.5, 0);
-      ctx.lineTo(x + 0.5, h);
+    for (let x = x0; x <= w; x += step) {
+      const X = Math.round(x) + 0.5;
+      ctx.moveTo(X, 0); ctx.lineTo(X, h);
     }
-    for (let y = 0; y <= h; y += step) {
-      ctx.moveTo(0, y + 0.5);
-      ctx.lineTo(w, y + 0.5);
+    for (let y = y0; y <= h; y += step) {
+      const Y = Math.round(y) + 0.5;
+      ctx.moveTo(0, Y); ctx.lineTo(w, Y);
     }
     ctx.stroke();
+    // Leyenda discreta: cuánto vale un cuadrito
+    ctx.save();
+    ctx.font = `600 11px ${cssFontStack()}`;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = '#6B7280';
+    ctx.fillText('cuadrito = ' + k + (k === 1 ? ' unidad' : ' unidades'), w - 8, h - 6);
+    ctx.restore();
   }
 
   // ============================================================
@@ -4243,6 +4521,14 @@
     if (!corners) return;
     const cx = squareCenter(corners).x;
     const cy = squareCenter(corners).y;
+    // v2.1: en cuadrados pequeños el área se corre hacia el borde exterior para
+    // dejar sitio al rótulo de longitud, que va pegado al lado del triángulo.
+    const sideLenPx = Math.hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y);
+    const inMid  = { x: (corners[0].x + corners[1].x) / 2, y: (corners[0].y + corners[1].y) / 2 };
+    const outMid = { x: (corners[2].x + corners[3].x) / 2, y: (corners[2].y + corners[3].y) / 2 };
+    const tLbl = sideLenPx < 110 ? 0.66 : 0.5;
+    let lx = inMid.x * (1 - tLbl) + outMid.x * tLbl;
+    let ly = inMid.y * (1 - tLbl) + outMid.y * tLbl;
 
     ctx.save();
     if (scaleFactor && scaleFactor !== 1) {
@@ -4267,16 +4553,23 @@
     if (label && area !== null && area !== undefined) {
       const len = Math.hypot(corners[1].x - corners[0].x, corners[1].y - corners[0].y);
       const fontSize = Math.max(13, Math.min(18, len * 0.18));
-      const txt = label + '² = ' + fmtDec(area, 2);
+      // v2.1: area puede ser '?' (incógnita oculta mientras se resuelve un reto)
+      const txt = label + '² = ' + (typeof area === 'number' ? fmtNum(area, 2) : area);
       ctx.font         = `700 ${fontSize}px ${cssFontStack()}`;
+      if (sideLenPx < 72 && sideLenPx > 1) {
+        // Cuadrado diminuto: el área se escribe justo FUERA de su borde exterior
+        const nx = (outMid.x - inMid.x) / sideLenPx, ny = (outMid.y - inMid.y) / sideLenPx;
+        const ext = Math.abs(nx) * ctx.measureText(txt).width / 2 + Math.abs(ny) * fontSize / 2 + 5;
+        lx = outMid.x + nx * ext; ly = outMid.y + ny * ext;
+      }
       ctx.textAlign    = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineWidth   = 4;
       ctx.strokeStyle = 'rgba(255,255,255,0.95)';
       ctx.lineJoin    = 'round';
-      ctx.strokeText(txt, cx, cy);
+      ctx.strokeText(txt, lx, ly);
       ctx.fillStyle = C_BLUE;
-      ctx.fillText(txt, cx, cy);
+      ctx.fillText(txt, lx, ly);
     }
     ctx.restore();
   }
@@ -4320,6 +4613,54 @@
   }
 
   // ============================================================
+  //  v2.1 — LONGITUDES DE LOS CATETOS SOBRE EL LIENZO
+  //  Antes el lienzo solo mostraba áreas: para construir un cateto de 6 había
+  //  que buscar a² = 36. Ahora a y b (lo que el estudiante CONSTRUYE) se leen
+  //  como longitudes. La hipotenusa se rotula solo con su letra: su longitud
+  //  es lo que el estudiante debe DEDUCIR del área c² (c = √c²).
+  // ============================================================
+  function pathRoundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function drawPill(txt, x, y, color) {
+    ctx.save();
+    ctx.font = `700 12.5px ${cssFontStack()}`;
+    const pw = ctx.measureText(txt).width + 12, ph = 20;
+    pathRoundRect(x - pw / 2, y - ph / 2, pw, ph, 10);
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.fill();
+    ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, x, y + 0.5);
+    ctx.restore();
+  }
+  function drawSideLabels() {
+    const la = Math.hypot(vertexA.x - vertexC.x, vertexA.y - vertexC.y);
+    const lb = Math.hypot(vertexB.x - vertexC.x, vertexB.y - vertexC.y);
+    const lc = Math.hypot(vertexA.x - vertexB.x, vertexA.y - vertexB.y);
+    if (la < 1 || lb < 1 || lc < 1) return;
+    const { a, b } = getSideLengths();
+    const uA = { x: (vertexA.x - vertexC.x) / la, y: (vertexA.y - vertexC.y) / la };
+    const uB = { x: (vertexB.x - vertexC.x) / lb, y: (vertexB.y - vertexC.y) / lb };
+    // Cada rótulo va SOBRE el propio lado, como una cota: no compite con el
+    // área (centro del cuadrado) ni con las letras de los vértices (hacia fuera).
+    void uA; void uB;
+    const mA = { x: (vertexA.x + vertexC.x) / 2, y: (vertexA.y + vertexC.y) / 2 };
+    const mB = { x: (vertexB.x + vertexC.x) / 2, y: (vertexB.y + vertexC.y) / 2 };
+    const mC = { x: (vertexA.x + vertexB.x) / 2, y: (vertexA.y + vertexB.y) / 2 };
+    drawPill('a = ' + fmtNum(a, 2), mA.x, mA.y, C_CYAN_DK);
+    drawPill('b = ' + fmtNum(b, 2), mB.x, mB.y, C_CYAN_DK);
+    drawPill('c', mC.x, mC.y, C_BLUE);
+  }
+
+  // ============================================================
   //  v2.0b — CAPA DE COORDENADAS (la distancia ES Pitágoras)
   //  Origen fijo en pantalla, eje y hacia ARRIBA (convención matemática).
   // ============================================================
@@ -4354,12 +4695,33 @@
     pgDrawLabel('0', o.x - 10, o.y + 12, 12);
     [['A', vertexA], ['B', vertexB], ['C', vertexC]].forEach(([name, v]) => {
       const u = toUnitCoords(v);
-      pgDrawLabel(name + ' (' + fmtDec(u.x, 1) + '; ' + fmtDec(u.y, 1) + ')',
+      pgDrawLabel(name + ' (' + fmtNum(u.x, 1) + '; ' + fmtNum(u.y, 1) + ')',
                   v.x, v.y + 26, 12.5);
     });
+    // v2.1: con el reto 8 abierto, P y Q aparecen en el plano para leer Δx y Δy
+    const c8 = document.getElementById('card8');
+    if (c8 && !c8.classList.contains('locked') && !progressState.done[8]) {
+      const ppu = getPxPerUnit() * zoomLevel;
+      const toPx = (x, y) => ({ x: o.x + x * ppu, y: o.y - y * ppu });
+      const P = toPx(1, 2), Q = toPx(4, 7);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(180,83,9,0.7)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(Q.x, Q.y); ctx.stroke();
+      ctx.setLineDash([]);
+      [[P, 'P(1, 2)'], [Q, 'Q(4, 7)']].forEach(([pt, txt]) => {
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#B45309'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      });
+      ctx.restore();
+      pgDrawLabel('P(1, 2)', P.x + 30, P.y + 2, 12.5);
+      pgDrawLabel('Q(4, 7)', Q.x + 30, Q.y + 2, 12.5);
+    }
   }
   function toggleCoords() {
     showCoords = !showCoords;
+    if (showCoords && !(demoActive || demoStaticActive || perigalInteractive)) snapCToLattice();
     const btn = document.getElementById('btnToggleCoords');
     if (btn) btn.setAttribute('aria-pressed', showCoords ? 'true' : 'false');
     announce(showCoords
@@ -4382,15 +4744,22 @@
     ctx.lineWidth   = 2.5;
     ctx.stroke();
     const txt = label;
+    // v2.1: la letra se coloca hacia FUERA del triángulo (en el hueco que dejan
+    // los cuadrados en cada vértice), para no tapar los rótulos de los lados.
+    const gx = (vertexA.x + vertexB.x + vertexC.x) / 3, gy = (vertexA.y + vertexB.y + vertexC.y) / 3;
+    let dx = v.x - gx, dy = v.y - gy;
+    const dl = Math.hypot(dx, dy);
+    if (dl < 1e-6) { dx = 0; dy = -1; } else { dx /= dl; dy /= dl; }
+    const tx = v.x + dx * (r + 10), ty = v.y + dy * (r + 10);
     ctx.font         = `700 13px ${cssFontStack()}`;
     ctx.textAlign    = 'center';
-    ctx.textBaseline = 'bottom';
+    ctx.textBaseline = 'middle';
     ctx.lineWidth   = 3;
     ctx.strokeStyle = 'rgba(255,255,255,0.95)';
     ctx.lineJoin    = 'round';
-    ctx.strokeText(txt, v.x, v.y - r - 3);
+    ctx.strokeText(txt, tx, ty);
     ctx.fillStyle = C_BLUE;
-    ctx.fillText(txt, v.x, v.y - r - 3);
+    ctx.fillText(txt, tx, ty);
   }
 
   // ============================================================
@@ -4402,7 +4771,7 @@
   function updateFormulaBar() {
     const { a, b, c } = getSideLengths();
     const a2 = a * a, b2 = b * b, c2 = c * c;
-    const text = `a² + b² = c²  →  ${fmtDec(a2, 2)} + ${fmtDec(b2, 2)} = ${fmtDec(c2, 2)}`;
+    const text = `a² + b² = c²  →  ${fmtNum(a2, 2)} + ${fmtNum(b2, 2)} = ${hiddenC2 ? '? (calcúlalo tú)' : fmtNum(c2, 2)}`;
     const ok = Math.abs(a2 + b2 - c2) < 0.5;
     const symbol = ok ? 'ok' : 'approx';
 
@@ -4435,11 +4804,13 @@
     positionHotspot('hotC', sq.C, Math.max(24, sideLen(sq.C) * 0.6));
     // Labels accesibles actualizados con área
     document.getElementById('hotA').setAttribute(
-      'aria-label', `Cuadrado sobre el cateto a. Área = a² = ${fmtDec(a*a, 2)} unidades cuadradas`);
+      'aria-label', `Cuadrado sobre el cateto a (a = ${fmtNum(a, 2)}). Área = a² = ${fmtNum(a*a, 2)} unidades cuadradas`);
     document.getElementById('hotB').setAttribute(
-      'aria-label', `Cuadrado sobre el cateto b. Área = b² = ${fmtDec(b*b, 2)} unidades cuadradas`);
+      'aria-label', `Cuadrado sobre el cateto b (b = ${fmtNum(b, 2)}). Área = b² = ${fmtNum(b*b, 2)} unidades cuadradas`);
     document.getElementById('hotC').setAttribute(
-      'aria-label', `Cuadrado sobre la hipotenusa c. Área = c² = ${fmtDec(c*c, 2)} unidades cuadradas`);
+      'aria-label', hiddenC2
+        ? 'Cuadrado sobre la hipotenusa c. Su área está oculta mientras resuelves el reto ' + hiddenC2 + '.'
+        : `Cuadrado sobre la hipotenusa c. Área = c² = ${fmtNum(c*c, 2)} unidades cuadradas`);
   }
   function sideLen(corners) {
     if (!corners) return 0;
@@ -4467,9 +4838,9 @@
     const { a, b, c } = getSideLengths();
     const tip = document.getElementById('sqTooltip');
     let text;
-    if (sq === 'a') text = `Área = a² = ${fmtDec(a*a, 2)} u²`;
-    else if (sq === 'b') text = `Área = b² = ${fmtDec(b*b, 2)} u²`;
-    else text = `Área = c² = ${fmtDec(c*c, 2)} u²`;
+    if (sq === 'a') text = `a = ${fmtNum(a, 2)} · Área = a² = ${fmtNum(a*a, 2)} u²`;
+    else if (sq === 'b') text = `b = ${fmtNum(b, 2)} · Área = b² = ${fmtNum(b*b, 2)} u²`;
+    else text = hiddenC2 ? 'Área = c² = ? — calcúlala tú en el reto' : `Área = c² = ${fmtNum(c*c, 2)} u²`;
     tip.textContent = text;
     tip.style.left = atX + 'px';
     tip.style.top  = atY + 'px';
@@ -4619,7 +4990,7 @@
     if (rawT >= t0 + 5 * seg) {
       const O = pgCentroid(d.Qc);
       const { c } = getSideLengths();
-      pgDrawLabel('c² = ' + fmtDec(c * c, 2) + '  ·  sin huecos ni solapes', O.x, O.y - d.cLen * 0.58, 15);
+      pgDrawLabel((hiddenUnknownChallenge() ? 'a² + b² = c²' : 'c² = ' + fmtNum(c * c, 2)) + '  ·  sin huecos ni solapes', O.x, O.y - d.cLen * 0.58, 15);
       phaseMsg = 'c² quedó embaldosado exactamente con a² y b². Eso ES la demostración: a² + b² = c².';
     }
     if (phaseMsg) {
@@ -4655,7 +5026,7 @@
     if (step >= 6) {
       const O = pgCentroid(d.Qc);
       const { c } = getSideLengths();
-      pgDrawLabel('c² = ' + fmtDec(c * c, 2) + '  ·  sin huecos ni solapes', O.x, O.y - d.cLen * 0.58, 15);
+      pgDrawLabel((hiddenUnknownChallenge() ? 'a² + b² = c²' : 'c² = ' + fmtNum(c * c, 2)) + '  ·  sin huecos ni solapes', O.x, O.y - d.cLen * 0.58, 15);
     }
     pgFinish();
   }
@@ -4760,6 +5131,7 @@
   function render(timestamp, demoT) {
     const { w, h } = getLogicalSize();
     if (w < 1 || h < 1) return;
+    hiddenC2 = hiddenUnknownChallenge();   // v2.1: vale también para la disección (usa tu triángulo)
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = C_WHITE;
     ctx.fillRect(0, 0, w, h);
@@ -4784,9 +5156,10 @@
       const hC = (hoveredSq === 'c' || focusedSq === 'c');
       drawSquarePoly(cornersA, 11,192,216, hA ? 0.46 : 0.28, C_CYAN, 'a', a*a, 1);
       drawSquarePoly(cornersB, 11,192,216, hB ? 0.46 : 0.28, C_CYAN, 'b', b*b, 1);
-      drawSquarePoly(cornersC, 27,42,90,   hC ? 0.42 : 0.25, C_BLUE, 'c', c*c, 1);
+      drawSquarePoly(cornersC, 27,42,90,   hC ? 0.42 : 0.25, C_BLUE, 'c', hiddenC2 ? '?' : c*c, 1);
       drawTriangle();
       drawRightAngleMark();
+      drawSideLabels();      // v2.1: longitudes de a y b
       drawVertex(vertexA, 'A');
       drawVertex(vertexB, 'B');
       drawVertex(vertexC, 'C');
@@ -4796,6 +5169,7 @@
       updateAreasTable();
       updateBuildCheck();
       updateSub4aCheck();   // v2.0c: verificación relacional del paso 4a
+      updateRetoHud();      // v2.1: estado del reto de construcción junto a «Catetos exactos»
     }
   }
 
@@ -4835,7 +5209,7 @@
       ctx.textAlign    = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = C_WHITE;
-      ctx.fillText(`c² = ${fmtDec(c*c, 2)}`, cC.x, cC.y);
+      ctx.fillText(`c² = ${fmtNum(c*c, 2)}`, cC.x, cC.y);
     }
     drawTriangle();
     drawRightAngleMark();
@@ -4961,7 +5335,7 @@
 
       ctx.font         = `600 14px ${cssFontStack()}`;
       const { a: sa, b: sb, c: sc } = getSideLengths();
-      const detail = `${fmtDec(sa*sa, 2)} + ${fmtDec(sb*sb, 2)} = ${fmtDec(sc*sc, 2)}`;
+      const detail = `${fmtNum(sa*sa, 2)} + ${fmtNum(sb*sb, 2)} = ${fmtNum(sc*sc, 2)}`;
       ctx.lineWidth = 4;
       ctx.strokeText(detail, textX, textY + Math.round(Math.min(lw, lh) * 0.07));
       ctx.fillStyle = C_CYAN_DK;
@@ -4974,7 +5348,7 @@
         ctx.font         = `700 20px ${cssFontStack()}`;
         ctx.textAlign    = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(fmtDec(sc*sc, 2), cC.x, cC.y);
+        ctx.fillText(fmtNum(sc*sc, 2), cC.x, cC.y);
       }
       updateFormulaBar();
       return;
@@ -5080,13 +5454,13 @@
     // θ tal que AB queda horizontal con C por encima (verificado numéricamente)
     const th = Math.atan2(-la, lb) + Math.PI;
     setRotationDeg(((th * 180 / Math.PI) % 360 + 360) % 360);
-    centerTriangle();
+    fitView({ allowGrow: true });
     announce('Hipotenusa en horizontal. Observa: el teorema se cumple igual — no depende de la orientación.');
   }
   function orientUpsideDown() {
     if (demoActive || demoStaticActive || perigalInteractive) return;
     setRotationDeg(180);
-    centerTriangle();
+    fitView({ allowGrow: true });
     announce('Triángulo boca abajo. Los cuadrados y la relación a² + b² = c² no cambian.');
   }
 
@@ -5109,6 +5483,50 @@
     if (Math.hypot(p.x - vertexA.x, p.y - vertexA.y) <= R) return 'A';
     if (Math.hypot(p.x - vertexB.x, p.y - vertexB.y) <= R) return 'B';
     return null;
+  }
+
+  // v2.1 — arrastre con AJUSTE: el cateto movido avanza en pasos de snapStep
+  // (0,5 por defecto). El otro cateto conserva su longitud y gira con el
+  // ángulo recto, como antes (constrainRightAngle).
+  function snapLeg(which) {
+    if (!snapStep) return;
+    const v = which === 'A' ? vertexA : vertexB;
+    const dx = v.x - vertexC.x, dy = v.y - vertexC.y;
+    const l = Math.hypot(dx, dy);
+    if (l < 1e-6) return;
+    const ppu = getPxPerUnit() * zoomLevel;
+    const units = Math.max(snapStep, Math.round(l / ppu / snapStep) * snapStep);
+    v.x = vertexC.x + dx / l * units * ppu;
+    v.y = vertexC.y + dy / l * units * ppu;
+  }
+  function dragVertexTo(which, p) {
+    if (which === 'A') { vertexA.x = p.x; vertexA.y = p.y; }
+    else               { vertexB.x = p.x; vertexB.y = p.y; }
+    constrainRightAngle(which);
+    snapLeg(which);
+    invalidateSquaresCache(); syncMeasureInputs();
+    clearPresetActive();
+    registerManipulation();
+  }
+  function endDrag() {
+    const was = dragging;
+    dragging = null; panLast = null;
+    if (was === 'A' || was === 'B') {
+      if (figureOverflows()) fitView();          // que el modelo no quede cortado
+      announceDebounced();
+    } else if (was === 'pan' && showCoords && snapStep) {
+      snapCToLattice();
+      scheduleRender(); updateHotspots();
+    }
+  }
+  function toggleSnap() {
+    snapStep = snapStep ? null : 0.5;
+    const b = document.getElementById('btnSnap');
+    if (b) {
+      b.setAttribute('aria-pressed', snapStep ? 'true' : 'false');
+      b.textContent = snapStep ? 'Arrastre en pasos de 0,5' : 'Arrastre libre';
+    }
+    announce(snapStep ? 'Arrastre en pasos de 0,5 activado.' : 'Arrastre libre: los catetos toman cualquier valor.');
   }
 
   let panLast = null;
@@ -5164,16 +5582,8 @@
     }
     const p = canvasCoords(e.clientX, e.clientY);
     if (dragging && !(demoActive || demoStaticActive)) {
-      if (dragging === 'A') {
-        vertexA.x = p.x; vertexA.y = p.y; constrainRightAngle('A');
-        invalidateSquaresCache(); syncMeasureInputs();
-        clearPresetActive();
-        registerManipulation();
-      } else if (dragging === 'B') {
-        vertexB.x = p.x; vertexB.y = p.y; constrainRightAngle('B');
-        invalidateSquaresCache(); syncMeasureInputs();
-        clearPresetActive();
-        registerManipulation();
+      if (dragging === 'A' || dragging === 'B') {
+        dragVertexTo(dragging, p);
       } else if (dragging === 'pan' && panLast) {
         translateVertices(p.x - panLast.x, p.y - panLast.y);
         panLast = p;
@@ -5197,10 +5607,12 @@
 
   canvas.addEventListener('mouseup',   () => {
     if (perigalInteractive) { perigalPointerUp(); canvas.style.cursor = 'default'; return; } // v2.0a
-    dragging = null; panLast = null; canvas.style.cursor = 'grab';
+    endDrag();
+    canvas.style.cursor = 'grab';
   });
   canvas.addEventListener('mouseleave',() => {
-    dragging = null; panLast = null; hoveredSq = null; canvas.style.cursor = 'grab';
+    endDrag();
+    hoveredSq = null; canvas.style.cursor = 'grab';
     if (!focusedSq) hideSqTooltip();
     scheduleRender();
   });
@@ -5243,16 +5655,8 @@
     // preventDefault SOLO si arrastramos un vértice (evita atrapar el scroll en pan)
     if (dragging === 'A' || dragging === 'B') e.preventDefault();
     const p = canvasCoords(e.touches[0].clientX, e.touches[0].clientY);
-    if (dragging === 'A') {
-      vertexA.x = p.x; vertexA.y = p.y; constrainRightAngle('A');
-      invalidateSquaresCache(); syncMeasureInputs();
-      clearPresetActive();
-      registerManipulation();
-    } else if (dragging === 'B') {
-      vertexB.x = p.x; vertexB.y = p.y; constrainRightAngle('B');
-      invalidateSquaresCache(); syncMeasureInputs();
-      clearPresetActive();
-      registerManipulation();
+    if (dragging === 'A' || dragging === 'B') {
+      dragVertexTo(dragging, p);
     } else if (dragging === 'pan' && panLast) {
       translateVertices(p.x - panLast.x, p.y - panLast.y);
       panLast = p;
@@ -5262,7 +5666,7 @@
 
   canvas.addEventListener('touchend', () => {
     if (perigalInteractive) { perigalPointerUp(); return; }  // v2.0a
-    dragging = null; panLast = null;
+    endDrag();
   });
 
   // Rueda del mouse — zoom (solo en vista avanzada; si no, delegamos al scroll)
@@ -5300,6 +5704,7 @@
       clearPresetActive();
     });
     sl.addEventListener('change', () => {
+      if (figureOverflows()) fitView();   // v2.1: que la figura rotada no se salga
       announce('Triángulo rotado a ' + Math.round(getRotationDeg()) + ' grados. El ángulo recto se conserva.');
     });
   })();
@@ -5378,15 +5783,40 @@
     6: { answer: 6, relTol: 0.01, absTol: 0.05, askedFor: 'leg', c: 10, a: 8 },
     7: { type: 'decision', correct: 'si',
          verify: [ { id: 'ver7a', answer: 25, tol: 0.01 } ] },
-    // Reto 8: distancia entre P(1,2) y Q(7,10) → Δx=6, Δy=8, d=10
-    8: { answer: 10, relTol: 0.01, absTol: 0.1, askedFor: 'distance', dx: 6, dy: 8 }
+    // Reto 8 (v2.1): distancia entre P(1,2) y Q(4,7) → Δx=3, Δy=5, d=√34≈5,83.
+    // Antes era P(1,2)–Q(7,10): catetos 6 y 8 y respuesta 10, IDÉNTICO al reto 3
+    // (quien lo resolvió, escribía 10 sin pensar). Ahora el resultado es
+    // irracional: enlaza con el reto 7 y con los números irracionales (8.º).
+    8: { answer: Math.sqrt(34), relTol: 0.01, absTol: 0.05, askedFor: 'distance', dx: 3, dy: 5 }
   };
 
   // Retos que exigen construir el triángulo en el simulador antes de responder.
+  // v2.1: con «Catetos exactos» siempre visible y el arrastre en pasos de 0,5,
+  // la construcción es exacta; la tolerancia solo cubre el arrastre libre.
   const CHALLENGE_BUILD = {
-    3: { legs: [8, 6], tol: 0.4 },  // en cualquier orden; tolerancia gruesa (arrastre manual)
-    8: { legs: [6, 8], tol: 0.4 }   // v2.0b: catetos Δx=6 y Δy=8 — la distancia ES Pitágoras
+    3: { legs: [8, 6], tol: 0.3 },  // en cualquier orden
+    8: { legs: [3, 5], tol: 0.3 }   // catetos Δx = 3 y Δy = 5 — la distancia ES Pitágoras
   };
+  function legsMatch(spec) {
+    const { a, b } = getSideLengths();
+    const t = spec.legs, tol = spec.tol;
+    return (Math.abs(a - t[0]) <= tol && Math.abs(b - t[1]) <= tol)
+        || (Math.abs(a - t[1]) <= tol && Math.abs(b - t[0]) <= tol);
+  }
+  // v2.1 — INCÓGNITA OCULTA: si el triángulo coincide con el modelo de un reto
+  // de construcción abierto y sin resolver, el lienzo oculta c². Así la
+  // construcción no "dicta" la respuesta: el estudiante modela, calcula y
+  // solo al acertar el simulador le confirma el resultado.
+  function hiddenUnknownChallenge() {
+    for (const k of Object.keys(CHALLENGE_BUILD)) {
+      const n = parseInt(k, 10);
+      if (progressState.done[n]) continue;
+      const card = document.getElementById('card' + n);
+      if (!card || card.classList.contains('locked')) continue;
+      if (legsMatch(CHALLENGE_BUILD[n])) return n;
+    }
+    return 0;
+  }
 
   // v2.0b: elección Sí/No de los retos de decisión (transitoria, por reto)
   const decisionChoice = {};
@@ -5399,42 +5829,42 @@
     1: {
       L1: 'Piensa en áreas: el cuadrado sobre c debe equilibrarse con los cuadrados sobre a y b.',
       L2: 'Calcula primero a² y b², súmalos, y después aplica una operación para pasar de c² a c.',
-      L3: 'Paso a paso: 3² = 9; 4² = 16; 9 + 16 = 25; √25 = 5. Entonces c = 5.'
+      L3: 'Casi todo el camino: 3² = 9 y 4² = 16; 9 + 16 = 25, así que c² = 25 (es el área que ves en el lienzo). El último paso es tuyo: ¿qué número multiplicado por sí mismo da 25?'
     },
     2: {
       L1: '¿Qué relación hay entre a² + b² y c²? Aquí te dan un cuadrado de cateto y el de la hipotenusa.',
       L2: 'Si conoces c² y uno de los cuadrados de un cateto, el otro cuadrado se obtiene RESTANDO, no sumando.',
-      L3: 'Paso a paso: b² = c² − a² = 100 − 36 = 64. La respuesta es 64 (el área del otro cuadrado).'
+      L3: 'Casi todo el camino: b² = c² − a² = 100 − 36. Haz esa resta: el resultado ya es la respuesta, porque se pide el ÁREA del cuadrado (b²), no el lado.'
     },
     3: {
       L1: 'El avión hace un trayecto en L. La distancia recta «cierra» un triángulo rectángulo.',
       L2: 'Identifica cuáles son los catetos (los tramos que forman el ángulo recto) y cuál será la hipotenusa.',
-      L3: 'Paso a paso: 8² = 64; 6² = 36; 64 + 36 = 100; √100 = 10. Está a 10 km del origen.'
+      L3: 'Casi todo el camino: los catetos son los tramos de 8 y 6 km. 8² = 64 y 6² = 36; c² = 64 + 36 = 100. Falta un paso: la raíz cuadrada de 100.'
     },
     4: {
-      L1: 'Estas pidiendo una razón (número entre 0 y 1). No depende del tamaño del triángulo, solo de sus ángulos.',
+      L1: 'Se te pide una razón (un número entre 0 y 1). No depende del tamaño del triángulo, solo de sus ángulos.',
       L2: 'Si un cateto es c/2, aplica el teorema al otro cateto x: x² = c² − (c/2)². Simplifica x/c.',
-      L3: 'Paso a paso: x² = c² − c²/4 = 3c²/4 → x = c·√3/2. Por tanto x/c = √3/2 ≈ 0,866.'
+      L3: 'Casi todo el camino: x² = c² − c²/4 = 3c²/4, así que x = (√3/2)·c. Divide x entre c: la c se cancela y queda un número fijo. ¿Cuál es? (usa la calculadora para su decimal).'
     },
     5: {
       L1: 'El teorema tiene un RECÍPROCO: si la igualdad a² + b² = c² NO se cumple, el triángulo NO es rectángulo.',
       L2: 'Calcula por separado 3² + 4² y 6². Compara los dos resultados: ¿son iguales?',
-      L3: 'Paso a paso: 3² + 4² = 9 + 16 = 25, pero 6² = 36. Como 25 ≠ 36, el triángulo NO es rectángulo. Respuesta: No, con 25 y 36 en las casillas.'
+      L3: 'Casi todo el camino: 3² + 4² = 9 + 16 = 25 y 6² = 36. Compara: ¿25 es igual a 36? Escribe esos dos valores en las casillas y decide con el recíproco: si la igualdad falla, ¿qué puedes concluir?'
     },
     6: {
       L1: 'Lee con cuidado: te dan la HIPOTENUSA (el lado mayor) y un cateto. La incógnita es un cateto.',
       L2: 'Cuando la incógnita es un cateto NO se suma: se resta. b² = c² − a². Luego, raíz.',
-      L3: 'Paso a paso: b² = 10² − 8² = 100 − 64 = 36; b = √36 = 6. El otro cateto mide 6.'
+      L3: 'Casi todo el camino: b² = 10² − 8² = 100 − 64 = 36. El último paso es tuyo: b = √36.'
     },
     7: {
       L1: 'El teorema habla de LONGITUDES, no de números enteros. Cualquier longitud positiva vale.',
       L2: 'Eleva al cuadrado cada cateto: (√2)² y (√23)². Recuerda: elevar al cuadrado deshace la raíz.',
-      L3: 'Paso a paso: (√2)² = 2; (√23)² = 23; 2 + 23 = 25 = 5². Se cumple el teorema: SÍ existe. Respuesta: Sí, con 25 en la casilla.'
+      L3: 'Casi todo el camino: (√2)² = 2 y (√23)² = 23; 2 + 23 = 25. Y la hipotenusa: 5² = 25. Compara los dos lados de la igualdad y decide si el triángulo existe.'
     },
     8: {
-      L1: 'Activa el botón «Coordenadas». La distancia entre dos puntos «cierra» un triángulo rectángulo cuyos catetos son las DIFERENCIAS de coordenadas.',
-      L2: 'Δx = 7 − 1 = 6 y Δy = 10 − 2 = 8. Construye en el simulador un triángulo con esos catetos y mira su hipotenusa.',
-      L3: 'Paso a paso: d = √(Δx² + Δy²) = √(6² + 8²) = √(36 + 64) = √100 = 10. La fórmula de distancia ES el teorema de Pitágoras.'
+      L1: 'Pulsa «Ver P y Q en el simulador». La distancia entre dos puntos «cierra» un triángulo rectángulo cuyos catetos son las DIFERENCIAS de coordenadas (cuenta los cuadritos).',
+      L2: 'Δx = 4 − 1 y Δy = 7 − 2. Construye un triángulo con esos catetos: su hipotenusa es la distancia PQ. Luego aplica c² = a² + b².',
+      L3: 'Casi todo el camino: Δx = 3 y Δy = 5, así que d² = 9 + 25 = 34 y d = √34. Te falta el decimal: está entre 5 (√25) y 6 (√36); usa la calculadora o escribe √34.'
     }
   };
 
@@ -5481,9 +5911,18 @@
   // Devuelve el valor numérico de la respuesta según reto (admite coma decimal)
   function parseAnswer(num, raw) {
     if (num === 4) return parseChallenge4Answer(raw);
-    const s = String(raw).replace(',', '.').trim();
-    const n = parseFloat(s);
-    return isFinite(n) ? n : NaN;
+    const s = String(raw).trim().toLowerCase().replace(/\s+/g, '').replace(',', '.');
+    if (!s) return NaN;
+    // v2.1: raíces "√34", "2√5", "raiz(34)", "sqrt34" (útil en el reto 8)
+    const r = s.match(/^(\d+(?:\.\d+)?)?(?:√|sqrt|ra[ií]z|root)\(?(\d+(?:\.\d+)?)\)?$/);
+    if (r) {
+      const k = r[1] ? parseFloat(r[1]) : 1;
+      const v = k * Math.sqrt(parseFloat(r[2]));
+      return isFinite(v) ? v : NaN;
+    }
+    // Solo número puro (evita leer "5abc" como 5)
+    if (/^-?\d+(?:\.\d+)?$/.test(s) || /^-?\.\d+$/.test(s)) return parseFloat(s);
+    return NaN;
   }
 
   // Comparación con tolerancia mixta (relativa + mínimo absoluto)
@@ -5506,7 +5945,9 @@
     sumo_deltas:       'Sumó Δx + Δy como si fuera la distancia',
     longitud_por_area: 'Dio la longitud del lado cuando se pedía el área del cuadrado',
     reciproco_afirmo:  'Afirmó que era rectángulo sin verificar la igualdad (recíproco)',
-    mito_enteros:      'Negó el triángulo por tener lados no enteros'
+    mito_enteros:      'Negó el triángulo por tener lados no enteros',
+    deltas_mal:        'Usó coordenadas en lugar de diferencias (Δx, Δy)',
+    medida_por_calculo:'Copió la medida aproximada del dibujo en lugar de calcular'
   };
   function recordErrStat(key, msg) {
     progressState.errStats[key] = (progressState.errStats[key] || 0) + 1;
@@ -5535,16 +5976,22 @@
       }
     }
 
-    // ——— v2.0b · Reto 8: distancia entre puntos (la fórmula ES Pitágoras) ———
+    // ——— Reto 8 (v2.1): P(1,2) y Q(4,7) → Δx = 3, Δy = 5, d = √34 ———
     if (num === 8) {
-      if (withinTol(value, 14, { relTol: 0, absTol: 0.2 })) {
-        return recordErrStat('sumo_deltas', 'Sumaste las diferencias (6 + 8). La distancia usa los <strong>cuadrados</strong>: d = √(Δx² + Δy²).');
+      if (withinTol(value, 8, { relTol: 0, absTol: 0.1 })) {
+        return recordErrStat('sumo_deltas', 'Sumaste las diferencias (3 + 5): ese es el recorrido en L. La distancia en línea recta usa los <strong>cuadrados</strong>: d = √(Δx² + Δy²).');
       }
-      if (withinTol(value, 100, { relTol: 0.01, absTol: 0.5 })) {
-        return recordErrStat('falta_raiz', 'Eso es Δx² + Δy² = 36 + 64 = 100 — es decir, <strong>d²</strong>. Falta la raíz cuadrada.');
+      if (withinTol(value, 34, { relTol: 0.01, absTol: 0.3 })) {
+        return recordErrStat('falta_raiz', 'Eso es Δx² + Δy² = 9 + 25 = 34 — es decir, <strong>d²</strong>. Falta la raíz cuadrada.');
       }
-      if (withinTol(value, 2, { relTol: 0, absTol: 0.2 })) {
-        return recordErrStat('resto_lados', 'Restaste 8 − 6. Los catetos son las <strong>diferencias de coordenadas</strong>: Δx = 7 − 1 = 6 y Δy = 10 − 2 = 8.');
+      if (withinTol(value, 2, { relTol: 0, absTol: 0.1 })) {
+        return recordErrStat('resto_lados', 'Restaste 5 − 3. Los catetos son las <strong>diferencias de coordenadas</strong>: Δx = 4 − 1 y Δy = 7 − 2; luego se suman sus cuadrados.');
+      }
+      if (withinTol(value, Math.sqrt(65), { relTol: 0.01, absTol: 0.05 }) || withinTol(value, Math.sqrt(5), { relTol: 0.01, absTol: 0.03 })) {
+        return recordErrStat('deltas_mal', 'Usaste las coordenadas de un punto como catetos. Los catetos son las <strong>diferencias</strong>: Δx = 4 − 1 y Δy = 7 − 2.');
+      }
+      if (withinTol(value, 6, { relTol: 0, absTol: 0.05 }) || withinTol(value, 5, { relTol: 0, absTol: 0.05 })) {
+        return '√34 no es un número entero: está entre √25 = 5 y √36 = 6. Escríbelo con al menos un decimal o como <code>√34</code>.';
       }
     }
 
@@ -5607,7 +6054,7 @@
     const levels = [];
     levels.push({ tag: 'Pista 1 · conceptual', text: H.L1 });
     if (attempts >= 2) levels.push({ tag: 'Pista 2 · procedimental', text: H.L2 });
-    if (attempts >= 3) levels.push({ tag: 'Pista 3 · procedimiento completo', text: H.L3 });
+    if (attempts >= 3) levels.push({ tag: 'Pista 3 · casi todo el procedimiento', text: H.L3 });
     stack.innerHTML = levels.map(l =>
       '<div class="hint-item"><strong>' + l.tag + '</strong>' + l.text + '</div>'
     ).join('');
@@ -5630,23 +6077,23 @@
   }
 
   // Al fallar, deshabilitamos "Comprobar" hasta que el input cambie.
+  // v2.1: la marca data-fail-lock evita que la verificación de construcción
+  // (que corre en cada cuadro) vuelva a habilitar el botón por su cuenta.
+  function isBuilt(num) {
+    return !CHALLENGE_BUILD[num] || !!progressState.build[num] || !!progressState.done[num];
+  }
   function lockCheckUntilInputChanges(num) {
     const input = document.getElementById('ans' + num);
     const btn = document.querySelector('[data-action="check"][data-num="' + num + '"]');
     if (!input || !btn) return;
-    // Para reto 3 con construcción exigida, solo desbloqueamos si además el buildOK sigue en pie.
     btn.disabled = true;
+    btn.dataset.failLock = '1';
     const lastValue = input.value;
     const onChange = () => {
-      if (input.value !== lastValue) {
-        // Retos con construcción exigida (3 y 8) tienen bloqueo adicional
-        if (CHALLENGE_BUILD[num]) {
-          const card = document.getElementById('card' + num);
-          if (!card.classList.contains('build-ok')) return;
-        }
-        btn.disabled = false;
-        input.removeEventListener('input', onChange);
-      }
+      if (input.value === lastValue) return;
+      delete btn.dataset.failLock;
+      btn.disabled = !isBuilt(num);
+      input.removeEventListener('input', onChange);
     };
     input.addEventListener('input', onChange);
   }
@@ -5660,7 +6107,7 @@
       case 2:
         return 'Correcto: usaste la relación inversa <strong>b² = c² − a²</strong> (100 − 36 = 64). Sirve siempre que conozcas la hipotenusa y un cateto.';
       case 3:
-        return 'Correcto: modelizaste el trayecto como un triángulo rectángulo con catetos 8 y 6. Aplicaste 8² + 6² = 100 y √100 = 10. Ese modelo funciona para cualquier trayecto en ángulo recto.';
+        return 'Correcto: modelizaste el trayecto como un triángulo rectángulo con catetos 8 y 6 (este y norte son perpendiculares). Aplicaste 8² + 6² = 100 y √100 = 10 km. Mira el lienzo: ahora muestra c² = 100 y confirma tu cálculo.';
       case 4:
         return 'Correcto: llegaste a <strong>√3/2 ≈ 0,866</strong>. Lo importante: esa razón no depende del tamaño del triángulo, solo de sus ángulos. Es constante en todos los triángulos semejantes.';
       case 5:
@@ -5670,79 +6117,96 @@
       case 7:
         return 'Correcto: (√2)² + (√23)² = 2 + 23 = 25 = 5². <strong>Sí</strong> existe: el teorema trabaja con longitudes, no con números enteros. Las ternas como 3-4-5 son casos especiales, no la regla.';
       case 8:
-        return 'Correcto: Δx = 6, Δy = 8 y √(36 + 64) = <strong>10</strong>. Acabas de descubrir que la fórmula de distancia entre dos puntos <strong>ES</strong> el teorema de Pitágoras: d = √(Δx² + Δy²).';
+        return 'Correcto: Δx = 3, Δy = 5 y d = √(9 + 25) = <strong>√34 ≈ 5,83</strong>. La fórmula de distancia entre dos puntos <strong>ES</strong> el teorema de Pitágoras: d = √(Δx² + Δy²) — y el resultado no tiene que ser entero. El lienzo ya muestra c² = 34.';
       default:
         return 'Correcto: aplicaste bien el razonamiento.';
     }
   }
 
+  // ============================================================
+  //  v2.1 — PROGRESIÓN CON PREGUNTA DE CIERRE
+  //  Un reto queda CERRADO cuando está resuelto Y su pregunta de cierre
+  //  (mini-ítem de argumentación) fue respondida. El siguiente reto se
+  //  desbloquea al cerrar el anterior. Antes, al acertar, refreshChallengesUI
+  //  colapsaba la tarjeta a los 700 ms y la pregunta de cierre nunca se veía.
+  //  Regla nueva: refreshChallengesUI SOLO actualiza estados y candados;
+  //  nunca abre ni cierra tarjetas. Abrir/cerrar es decisión del estudiante
+  //  (chevron) o del botón «Continuar» tras la pregunta de cierre.
+  // ============================================================
+  function isClosed(n) { return !!(progressState.done[n] && progressState.arg[n]); }
+  function computeFrontier() {
+    for (let n = 1; n <= TOTAL_CHALLENGES; n++) if (!isClosed(n)) return n;
+    return TOTAL_CHALLENGES + 1;
+  }
+  function allClosed() {
+    for (let n = 1; n <= TOTAL_CHALLENGES; n++) if (!isClosed(n)) return false;
+    return true;
+  }
+  function setCardExpanded(n, on) {
+    const card = document.getElementById('card' + n);
+    if (!card || (on && card.classList.contains('locked'))) return;
+    card.classList.toggle('expanded', on);
+    const head = card.querySelector('.challenge-head');
+    if (head) head.setAttribute('aria-expanded', String(on));
+    if (on) buildSolveFor(n);
+  }
+
   function refreshChallengesUI() {
+    currentChallenge = computeFrontier();
     for (let n = 1; n <= TOTAL_CHALLENGES; n++) {
       const card = document.getElementById('card' + n);
       const head = card.querySelector('.challenge-head');
-      const body = card.querySelector('.challenge-body');
       const statusUse = card.querySelector('.challenge-status svg use');
       const statusIcon = card.querySelector('.challenge-status svg');
 
-      // Estado por defecto
       card.classList.remove('locked');
       statusIcon.classList.remove('status-lock', 'status-open', 'status-done');
 
-      if (challengesDone[n]) {
-        // completado
-        statusUse.setAttribute('href', '#i-check');
-        statusIcon.classList.add('status-done');
-        head.removeAttribute('aria-disabled');
-      } else if (n === currentChallenge) {
-        // activo
-        statusUse.setAttribute('href', '#i-circle');
-        statusIcon.classList.add('status-open');
-        head.removeAttribute('aria-disabled');
-      } else if (n < currentChallenge) {
-        // ya resuelto pero por algún motivo no marcado (defensivo)
-        statusUse.setAttribute('href', '#i-check');
-        statusIcon.classList.add('status-done');
-        head.removeAttribute('aria-disabled');
-      } else {
-        // bloqueado
+      if (n > currentChallenge) {
+        // bloqueado: aún no se ha cerrado el reto anterior
         card.classList.add('locked');
+        card.classList.remove('expanded', 'pending-close');
         statusUse.setAttribute('href', '#i-lock');
         statusIcon.classList.add('status-lock');
         head.setAttribute('aria-disabled', 'true');
         head.setAttribute('aria-expanded', 'false');
-        card.classList.remove('expanded');
         continue;
       }
-
-      // v2.0c: sección post-resolución visible en retos ya completados
+      head.removeAttribute('aria-disabled');
+      if (challengesDone[n]) {
+        statusUse.setAttribute('href', '#i-check');
+        statusIcon.classList.add('status-done');
+      } else {
+        statusUse.setAttribute('href', '#i-circle');
+        statusIcon.classList.add('status-open');
+      }
       card.classList.toggle('done', !!challengesDone[n]);
+      card.classList.toggle('pending-close', !!challengesDone[n] && !progressState.arg[n]);
       if (challengesDone[n]) buildArgItem(n);
-      if (n === currentChallenge) buildSolveFor(n);   // andamio del reto activo
-
-      // Expansión: SOLO el reto activo (o el último desbloqueado) queda expandido.
-      const shouldExpand = (n === currentChallenge) && !challengesDone[n];
-      card.classList.toggle('expanded', shouldExpand);
-      head.setAttribute('aria-expanded', String(shouldExpand));
+      if (n === currentChallenge && !challengesDone[n]) buildSolveFor(n);
+      head.setAttribute('aria-expanded', String(card.classList.contains('expanded')));
     }
+    updateRetoHud();
   }
 
-  function unlockNextChallenge() {
-    // Buscar el siguiente no-hecho después del actual
-    for (let n = currentChallenge + 1; n <= TOTAL_CHALLENGES; n++) {
-      if (!challengesDone[n]) {
-        currentChallenge = n;
-        refreshChallengesUI();
-        // Enfocar el head del nuevo reto para lectores de pantalla
-        setTimeout(() => {
-          const nextHead = document.querySelector(`#card${n} .challenge-head`);
-          if (nextHead) nextHead.focus();
-        }, 300);
-        return;
+  // Botón «Continuar» de la pregunta de cierre: cierra este reto y abre el siguiente.
+  function goToNextChallenge(num) {
+    const smooth = prefersReducedMotion.matches ? 'auto' : 'smooth';
+    setCardExpanded(num, false);
+    const next = num + 1;
+    if (next <= TOTAL_CHALLENGES) {
+      setCardExpanded(next, true);
+      const card = document.getElementById('card' + next);
+      if (card) {
+        card.scrollIntoView({ behavior: smooth, block: 'start' });
+        const head = card.querySelector('.challenge-head');
+        if (head) setTimeout(() => head.focus({ preventScroll: true }), 250);
       }
+      announce('Reto ' + next + ' abierto.');
+    } else {
+      const banner = document.getElementById('completionBanner');
+      if (banner) banner.scrollIntoView({ behavior: smooth, block: 'start' });
     }
-    // Todos hechos
-    currentChallenge = TOTAL_CHALLENGES + 1;
-    refreshChallengesUI();
   }
 
   function expandChallenge(num) {
@@ -5750,15 +6214,8 @@
     if (!card) return;
     // Los retos bloqueados no se abren.
     if (card.classList.contains('locked')) return;
-    buildSolveFor(num);          // v2.0c: andamio algebraico (si aplica)
-    // v2.3 — Acordeón independiente: alterna SOLO este reto (abrir/cerrar).
-    // Así el estudiante puede desplegar un reto ya logrado para repasarlo
-    // sin colapsar el reto activo en el que está trabajando, y puede volver
-    // a cerrarlo con el mismo botón.
-    const willExpand = !card.classList.contains('expanded');
-    card.classList.toggle('expanded', willExpand);
-    const head = card.querySelector('.challenge-head');
-    if (head) head.setAttribute('aria-expanded', String(willExpand));
+    // Acordeón independiente: alterna SOLO este reto (abrir/cerrar).
+    setCardExpanded(num, !card.classList.contains('expanded'));
   }
 
   // v2.0b — éxito compartido entre retos numéricos y de decisión
@@ -5773,18 +6230,27 @@
     if (hintStack) hintStack.classList.remove('show');
     const attLine = document.getElementById('attempts' + num);
     if (attLine) attLine.classList.remove('show');
-    const wasDone = challengesDone[num];
     challengesDone[num] = true;
     progressState.done[num] = true;
     saveProgress();
-    if (!wasDone && num === currentChallenge) {
-      setTimeout(unlockNextChallenge, 700);
-    } else {
-      refreshChallengesUI();
-    }
     card.classList.add('done');       // v2.0c: habilita la sección post-resolución
     buildArgItem(num);                 // v2.0c: mini-ítem de argumentación
-    if (Object.values(challengesDone).every(Boolean)) showCompletionBanner();
+    refreshChallengesUI();             // v2.1: actualiza estados SIN colapsar la tarjeta
+    setCardExpanded(num, true);
+    scheduleRender();                  // v2.1: el lienzo deja de ocultar c² y confirma el resultado
+    if (!progressState.arg[num]) {
+      // Lleva la vista a la pregunta de cierre (queda justo bajo el feedback)
+      const host = document.getElementById('arg' + num);
+      if (host) {
+        host.classList.add('attention');
+        setTimeout(() => host.classList.remove('attention'), 2600);
+        setTimeout(() => host.scrollIntoView({
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' }), 120);
+      }
+      announce('Correcto. Ahora responde la pregunta de cierre para cerrar el reto' +
+               (num < TOTAL_CHALLENGES ? ' y desbloquear el siguiente.' : '.'));
+    }
+    if (allClosed()) showCompletionBanner();
   }
 
   function challengeFailUI(num, card, fb, msg) {
@@ -5861,7 +6327,7 @@
          solved: 'c = √(a² + b²)' },
     6: { unknown: 'b', known: 'c = 10 (hipotenusa) y a = 8',
          solved: 'b = √(c² − a²)' },
-    8: { unknown: 'c', label: 'd', known: 'Δx = 6 y Δy = 8 (los catetos)',
+    8: { unknown: 'c', label: 'd', known: 'Δx y Δy (los catetos)',
          solved: 'd = √(Δx² + Δy²)' }
   };
   function buildSolveFor(num) {
@@ -5913,7 +6379,7 @@
       { t: 'Como a² + b² = c², despejé: b² = c² − a² = 100 − 36 = 64.', ok: true,
         why: 'Correcto: justificas con el despeje de la ecuación, válido siempre que conozcas c² y un cateto.' },
       { t: 'Tomé un poco más de la mitad de c², porque los catetos se reparten la hipotenusa.', ok: false,
-        why: 'Los catetos no "se reparten" c²  a partes iguales: la partición depende del triángulo.' }
+        why: 'Los catetos no "se reparten" c² a partes iguales: la partición depende del triángulo.' }
     ],
     3: [
       { t: 'El avión recorrió 8 + 6 = 14, así que está a 14 km.', ok: false,
@@ -5956,12 +6422,12 @@
         why: 'Conclusión correcta con argumento inválido: 2-3-5 incluye un 5 y ni siquiera forma triángulo.' }
     ],
     8: [
-      { t: 'La distancia es Δx + Δy = 14, porque hay que recorrer ambos tramos.', ok: false,
-        why: 'Eso es el recorrido en L. La distancia en línea recta es la hipotenusa.' },
-      { t: 'Δx = 6 y Δy = 8 son los catetos; la distancia es la hipotenusa: √(36 + 64) = 10.', ok: true,
-        why: 'Correcto: la fórmula de distancia ES el teorema de Pitágoras aplicado a Δx y Δy.' },
-      { t: 'La fórmula de distancia es otra fórmula: no tiene relación con Pitágoras.', ok: false,
-        why: 'Es EXACTAMENTE Pitágoras: d² = Δx² + Δy², con Δx y Δy como catetos.' }
+      { t: 'La distancia es Δx + Δy = 3 + 5 = 8, porque hay que recorrer ambos tramos.', ok: false,
+        why: 'Eso es el recorrido en L. La distancia en línea recta es la hipotenusa, y siempre es más corta que la suma de los catetos.' },
+      { t: 'Δx = 3 y Δy = 5 son los catetos; la distancia es la hipotenusa: √(9 + 25) = √34 ≈ 5,83.', ok: true,
+        why: 'Correcto: la fórmula de distancia ES el teorema de Pitágoras aplicado a Δx y Δy, aunque el resultado no sea entero.' },
+      { t: 'Como √34 no es un número exacto, la distancia entre P y Q no se puede calcular.', ok: false,
+        why: 'La distancia existe y mide √34, un número irracional (≈ 5,83). Recuerda el reto 7: el teorema trabaja con cualquier longitud.' }
     ]
   };
 
@@ -5975,7 +6441,11 @@
       host.innerHTML = '<div class="arg-done"><svg class="icon" aria-hidden="true" focusable="false" style="color:var(--cyan-dk)"><use href="#i-check"/></svg> Justificación argumentada correctamente.</div>';
       return;
     }
-    let html = '<fieldset class="arg-fieldset"><legend>Para cerrar: ¿cuál afirmación <strong>justifica</strong> tu resultado?</legend>';
+    const unlockTxt = num < TOTAL_CHALLENGES
+      ? 'Respóndela para cerrar este reto y desbloquear el Reto ' + (num + 1) + '.'
+      : 'Respóndela para cerrar el recorrido.';
+    let html = '<p class="close-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><strong>Pregunta de cierre.</strong> ' + unlockTxt + '</span></p>'
+             + '<fieldset class="arg-fieldset"><legend>¿Cuál afirmación <strong>justifica</strong> tu resultado?</legend>';
     opts.forEach((o, i) => {
       html += '<label class="arg-option"><input type="radio" name="argOpt' + num + '" value="' + i + '"> <span>' + o.t + '</span></label>';
     });
@@ -6000,7 +6470,33 @@
       saveProgress();
       fb.className = 'challenge-feedback show ok';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false" style="color:var(--cyan-dk)"><use href="#i-check"/></svg><span class="msg">' + opt.why + '</span>';
-      announce('Justificación correcta.');
+      // v2.1: el reto queda CERRADO y el siguiente se desbloquea. La tarjeta
+      // sigue abierta (el estudiante lee la explicación) y él decide continuar.
+      const host = document.getElementById('arg' + num);
+      if (host) {
+        host.querySelectorAll('input[name="argOpt' + num + '"]').forEach(r => { r.disabled = true; });
+        const btnConfirm = host.querySelector('.btn-arg');
+        if (btnConfirm) btnConfirm.remove();
+        const note = host.querySelector('.close-note');
+        if (note) note.remove();
+        // El botón va al final de la sección post-resolución: en los retos 5–7
+        // queda después de la justificación escrita, que así no se salta.
+        const zone = host.closest('.post-solve') || host;
+        if (!zone.querySelector('.btn-next-challenge')) {
+          const nb = document.createElement('button');
+          nb.type = 'button';
+          nb.className = 'btn-next-challenge';
+          nb.setAttribute('data-action', 'next-challenge');
+          nb.setAttribute('data-num', String(num));
+          nb.innerHTML = (num < TOTAL_CHALLENGES ? 'Continuar con el Reto ' + (num + 1) : 'Ver tu cierre del recorrido')
+                       + ' <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>';
+          zone.appendChild(nb);
+        }
+      }
+      refreshChallengesUI();
+      announce('Justificación correcta. Reto ' + num + ' cerrado' +
+               (num < TOTAL_CHALLENGES ? '; se desbloqueó el Reto ' + (num + 1) + '.' : '.'));
+      if (allClosed()) showCompletionBanner();
     } else {
       fb.className = 'challenge-feedback show fail';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><span class="msg">' + opt.why + ' Elige otra afirmación.</span>';
@@ -6021,13 +6517,11 @@
     const input  = document.getElementById('ans' + num);
     const raw    = input.value;
 
-    // Bloqueo por construcción exigida (reto 3)
-    if (CHALLENGE_BUILD[num] && !card.classList.contains('build-ok')) {
-      const spec = CHALLENGE_BUILD[num];
+    // Bloqueo por construcción exigida (retos 3 y 8)
+    if (!isBuilt(num)) {
       fb.className = 'challenge-feedback show fail';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>'
-                   + '<span class="msg">Primero construye el triángulo en el simulador (catetos de '
-                   + spec.legs[0] + ' y ' + spec.legs[1] + ').</span>';
+                   + '<span class="msg">Primero construye el modelo en el simulador (paso 1).</span>';
       return;
     }
 
@@ -6036,7 +6530,7 @@
     if (!isFinite(value) || isNaN(value)) {
       fb.className = 'challenge-feedback show fail';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>'
-                   + '<span class="msg">Por favor ingresa un número (o para el reto 4, la forma «raíz(3)/2» también vale).</span>';
+                   + '<span class="msg">Escribe un número (con coma o punto decimal). También valen raíces como <code>√34</code>' + (num === 4 ? ' o la forma <code>√3/2</code>' : '') + '.</span>';
       return;
     }
 
@@ -6076,8 +6570,8 @@
     const cellB = document.getElementById('areaValB');
     const cellC = document.getElementById('areaValC');
     if (!cellA || !cellB || !cellC) return;
-    const f = v => fmtDec(v, 2);
-    const nextA = f(a2), nextB = f(b2), nextC = f(c2);
+    const f = v => fmtNum(v, 2);
+    const nextA = f(a2), nextB = f(b2), nextC = hiddenC2 ? '?' : f(c2);
     if (cellA.textContent !== nextA) {
       cellA.textContent = nextA;
       pulseCell('areaCellA');
@@ -6101,7 +6595,14 @@
   }
 
   // Cuenta la manipulación del triángulo (para habilitar "Ya tengo una idea")
+  let lastShapeKey = '';
   function registerManipulation() {
+    // v2.1: cuenta FORMAS distintas (no cada evento del puntero): antes un solo
+    // arrastre sumaba decenas de "cambios" y habilitaba la conjetura sin explorar.
+    const { a, b } = getSideLengths();
+    const key = fmtNum(a, 1) + '|' + fmtNum(b, 1);
+    if (key === lastShapeKey) { updateBuildCheck(); return; }
+    lastShapeKey = key;
     progressState.manipulations = (progressState.manipulations || 0) + 1;
     // Guardar cada X para no saturar el storage
     if (progressState.manipulations % 5 === 0) saveProgress();
@@ -6225,14 +6726,16 @@
     sC.hidden = !st.b;
     if (st.a && st.aval) {
       const span = document.getElementById('sub4aVal');
-      if (span) span.textContent = fmtDec(+st.aval, st.aval % 1 ? 2 : 0);
+      if (span) span.textContent = fmtNum(+st.aval, 2);
     }
     if (st.a) {
       const box = document.getElementById('buildCheck4a');
       const msg = document.getElementById('buildCheck4aMsg');
       if (box) box.classList.add('ok');
-      if (msg) msg.innerHTML = '¡Construido! Tu hipotenusa duplica al cateto menor (a = <strong>'
-        + fmtDec(+st.aval, 2) + '</strong>). Continúa con el paso 2.';
+      if (msg) msg.innerHTML = '¡Construido! Tu hipotenusa es (casi) el doble del cateto menor (a = <strong>'
+        + fmtNum(+st.aval, 2) + '</strong>). Continúa con el paso 2.';
+      const gb = box && box.querySelector('[data-action="goto-sim"]');
+      if (gb) gb.hidden = true;
     }
   }
 
@@ -6250,13 +6753,15 @@
     const ratio = c / mn;
     if (Math.abs(ratio - 2) <= 0.03) {
       progressState.sub4.a = true;
-      progressState.sub4.aval = Math.round(mn * 100) / 100;  // congela a
+      progressState.sub4.aval = Math.round(mn * 100) / 100;            // congela a
+      progressState.sub4.bval = Math.round(Math.max(a, b) * 100) / 100; // y la medida del otro cateto
       saveProgress();
       refreshSub4UI();
+      updateRetoHud();
       announce('Paso 1 superado: la hipotenusa mide el doble del cateto menor. Se habilitó el paso 2.');
     } else {
-      const next = 'Ajusta hasta que c ÷ cateto menor = 2. Ahora: c = ' + fmtDec(c, 2)
-                 + ', cateto menor = ' + fmtDec(mn, 2) + ' → razón ' + fmtDec(ratio, 2) + '.';
+      const next = 'Ajusta hasta que c ÷ cateto menor = 2. Ahora: c ≈ ' + fmtNum(c, 2)
+                 + ', cateto menor = ' + fmtNum(mn, 2) + ' → razón ≈ ' + fmtNum(ratio, 2) + '.';
       if (msg.textContent !== next) msg.textContent = next;
     }
   }
@@ -6293,20 +6798,28 @@
                    + '<span class="msg">Escribe el decimal o la forma exacta <code>a√3</code>.</span>';
       return;
     }
-    if (Math.abs(v - target) <= Math.max(0.02, target * 0.015)) {
+    // v2.1: tolerancia estrecha. El paso 1 acepta un dibujo APROXIMADO
+    // (c ÷ a entre 1,97 y 2,03), así que la medida del otro cateto en el lienzo
+    // ronda a·√3 sin ser a·√3: aquí se pide el valor que exige el teorema.
+    if (Math.abs(v - target) <= Math.max(0.015, target * 0.005)) {
       progressState.sub4.b = true;
       saveProgress();
       fb.className = 'challenge-feedback show ok';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false" style="color:var(--cyan-dk)"><use href="#i-check"/></svg>'
                    + '<span class="msg">Correcto: x² = c² − a² = (2a)² − a² = 3a² → x = a·√3 ≈ '
-                   + fmtDec(target, 2) + '. Sigue con el paso 3.</span>';
+                   + fmtNum(target, 2) + '. Sigue con el paso 3.</span>';
       refreshSub4UI();
       announce('Paso 2 superado. Se habilitó el paso 3: la razón.');
       return;
     }
     // diagnóstico específico del paso
     let msg = 'Aún no. Aplica el teorema: x² = c² − a², con c = 2a.';
-    if (Math.abs(v - a0 * 2) <= Math.max(0.02, a0 * 0.04)) {
+    const b0 = progressState.sub4.bval || 0;
+    if (b0 && Math.abs(v - b0) <= 0.011) {
+      msg = recordErrStat('medida_por_calculo', 'Ese número es la <strong>medida de tu dibujo</strong> (≈ ' + fmtNum(b0, 2) + '). Tu construcción es aproximada; el teorema da el valor exacto: x² = (2a)² − a² = 3a², x = a·√3. Escríbelo así o con dos decimales.');
+    } else if (Math.abs(v - target) <= 0.08) {
+      msg = 'Muy cerca. Escribe el resultado con <strong>dos decimales</strong> o en forma exacta (<code>a√3</code>) para distinguir el cálculo de la medición.';
+    } else if (Math.abs(v - a0 * 2) <= Math.max(0.02, a0 * 0.04)) {
       msg = recordErrStat('confusion_lado', 'Eso es la hipotenusa (2a). El OTRO cateto sale de x² = c² − a² = 3a².');
     } else if (Math.abs(v - 3 * a0 * a0) <= Math.max(0.5, 3 * a0 * a0 * 0.02)) {
       msg = recordErrStat('falta_raiz', 'Eso es x² (= 3a²). Falta la raíz cuadrada: x = a·√3.');
@@ -6333,27 +6846,116 @@
     const box  = document.getElementById('buildCheck' + n);
     if (!spec || !card || !msg || !box) return;
 
+    const unlocked = !card.classList.contains('locked');
+    const match = legsMatch(spec);
+    // v2.1: la construcción se CONGELA al lograrse. Antes, cualquier cambio
+    // posterior del triángulo volvía a bloquear la casilla de respuesta.
+    if (match && unlocked && !progressState.build[n] && !progressState.done[n]) {
+      progressState.build[n] = true;
+      saveProgress();
+      announce('Reto ' + n + ': modelo construido. Ya puedes escribir tu respuesta.');
+    }
+    const built = isBuilt(n);
+    card.classList.toggle('build-ok', built);
+    box.classList.toggle('ok', built);
+
     const { a, b } = getSideLengths();
-    const t = spec.legs; // en cualquier orden
-    const ok = (Math.abs(a - t[0]) <= spec.tol && Math.abs(b - t[1]) <= spec.tol)
-            || (Math.abs(a - t[1]) <= spec.tol && Math.abs(b - t[0]) <= spec.tol);
+    const t = spec.legs;
+    const what = n === 3 ? 'los tramos de <strong>' + t[0] + '</strong> y <strong>' + t[1] + '</strong> km'
+                         : 'Δx = <strong>' + Math.min(t[0], t[1]) + '</strong> y Δy = <strong>' + Math.max(t[0], t[1]) + '</strong>';
+    let html;
+    if (progressState.done[n]) {
+      html = 'Modelo construido y reto resuelto.';
+    } else if (built && match) {
+      html = '¡Modelo listo! Catetos ' + what + '. El lienzo oculta c² mientras calculas: escribe tu respuesta.';
+    } else if (built) {
+      html = 'Ya construiste el modelo (' + what + '). Puedes responder.';
+    } else if (unlocked) {
+      html = (n === 3 ? '¿Qué tramos son los catetos? Constrúyelos en el simulador.'
+                      : 'Calcula Δx y Δy y constrúyelos como catetos en el simulador.')
+           + ' Ahora tienes a = <strong>' + fmtNum(a, 2) + '</strong> y b = <strong>' + fmtNum(b, 2) + '</strong>.';
+    } else {
+      html = msg.innerHTML;
+    }
+    if (box.dataset.last !== html) { msg.innerHTML = html; box.dataset.last = html; }
+    const gb = box.querySelector('[data-action="goto-sim"]');
+    if (gb) gb.hidden = built;
 
     const ansInput = document.getElementById('ans' + n);
     const btnChk   = document.querySelector('[data-action="check"][data-num="' + n + '"]');
+    if (ansInput) ansInput.disabled = !built;
+    if (btnChk)   btnChk.disabled   = !built || btnChk.dataset.failLock === '1';
+  }
 
-    if (ok) {
-      card.classList.add('build-ok');
-      box.classList.add('ok');
-      msg.innerHTML = '¡Bien! Triángulo construido con catetos <strong>' + fmtDec(a, 1) + '</strong> y <strong>' + fmtDec(b, 1) + '</strong>. Ahora responde.';
-      if (ansInput) ansInput.disabled = false;
-      if (btnChk)   btnChk.disabled   = false;
-    } else {
-      card.classList.remove('build-ok');
-      box.classList.remove('ok');
-      msg.innerHTML = 'Construye en el simulador un triángulo con catetos de <strong>' + t[0] + '</strong> y <strong>' + t[1] + '</strong> (en cualquier orden). Ahora tienes <strong>' + fmtDec(a, 1) + '</strong> y <strong>' + fmtDec(b, 1) + '</strong>.';
-      if (ansInput) ansInput.disabled = true;
-      if (btnChk)   btnChk.disabled   = true;
+  // ============================================================
+  //  v2.1 — ESTADO DEL RETO JUNTO A «CATETOS EXACTOS»
+  //  En móvil el simulador y los retos viven en pestañas distintas: quien
+  //  construía en «Simulador» no veía el mensaje del reto. Ahora el estado
+  //  del reto de construcción activo se ve justo encima de los controles.
+  // ============================================================
+  let lastHudHtml = '';
+  function updateRetoHud() {
+    const hud = document.getElementById('retoHud');
+    if (!hud) return;
+    const n = currentChallenge;
+    let html = '', ok = false;
+    const card = document.getElementById('card' + n);
+    const open = card && !card.classList.contains('locked');
+    if (open && (n === 3 || n === 8) && !progressState.done[n]) {
+      const spec = CHALLENGE_BUILD[n];
+      const { a, b } = getSideLengths();
+      const match = legsMatch(spec);
+      const target = n === 3 ? 'el trayecto de 8 km al este y 6 km al norte (1 unidad = 1 km)'
+                             : 'un triángulo con catetos Δx y Δy (los de P y Q)';
+      if (match) {
+        ok = true;
+        html = '¡Modelo listo! c² está oculto: calcúlalo tú y escribe la respuesta en el reto ' + n + '.';
+      } else if (progressState.build[n]) {
+        html = 'Ya construiste el modelo del reto ' + n + '. Vuelve al reto para responder.';
+      } else {
+        html = 'Modela ' + target + '. Ahora: a = ' + fmtNum(a, 2) + ', b = ' + fmtNum(b, 2) + '.';
+      }
+    } else if (open && n === 4 && !progressState.sub4.a && !progressState.done[4]) {
+      const { a, b, c } = getSideLengths();
+      const mn = Math.min(a, b);
+      html = 'Paso 1: logra que la hipotenusa sea el doble del cateto menor. Ahora: c ≈ ' + fmtNum(c, 2)
+           + ' y cateto menor = ' + fmtNum(mn, 2) + ' → c ÷ a ≈ ' + fmtNum(c / mn, 2) + ' (meta: 2).';
     }
+    if (!html) {
+      if (!hud.hidden) hud.hidden = true;
+      lastHudHtml = '';
+      return;
+    }
+    const full = '<span class="hud-tag">Reto ' + n + '</span><span class="hud-text">' + html + '</span>'
+               + '<button type="button" class="btn-mini mobile-only" data-action="goto-reto" data-num="' + n + '">Ver el reto</button>';
+    if (full !== lastHudHtml) { hud.innerHTML = full; lastHudHtml = full; }
+    hud.classList.toggle('ok', ok);
+    if (hud.hidden) hud.hidden = false;
+  }
+
+  // «Construir en el simulador»: lleva al lienzo (en móvil cambia de pestaña).
+  function gotoSim(el) {
+    if (el && el.getAttribute('data-coords') === '1' && !showCoords) toggleCoords();
+    if (window.matchMedia('(max-width: 900px)').matches) setMobileView('sim');
+    const smooth = prefersReducedMotion.matches ? 'auto' : 'smooth';
+    setTimeout(() => {
+      const area = document.querySelector('.canvas-area');
+      if (area) area.scrollIntoView({ behavior: smooth, block: 'start' });
+      const bar = document.getElementById('measureBar');
+      if (bar) { bar.classList.add('flash'); setTimeout(() => bar.classList.remove('flash'), 1400); }
+      if (!pointerCoarse.matches) {
+        const inA = document.getElementById('inputA');
+        if (inA) inA.focus({ preventScroll: true });
+      }
+    }, 60);
+  }
+  // «Ver el reto»: vuelve a la tarjeta del reto (en móvil cambia de pestaña).
+  function gotoReto(n) {
+    if (window.matchMedia('(max-width: 900px)').matches) setMobileView('retos');
+    setCardExpanded(n, true);
+    const card = document.getElementById('card' + n);
+    if (card) setTimeout(() => card.scrollIntoView({
+      behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' }), 60);
   }
 
   // ============================================================
@@ -6394,7 +6996,7 @@
       const hs   = document.getElementById('hints' + n);
       const al   = document.getElementById('attempts' + n);
       const ans  = document.getElementById('ans' + n);
-      if (card) card.classList.remove('correct', 'incorrect', 'build-ok');
+      if (card) card.classList.remove('correct', 'incorrect', 'build-ok', 'pending-close', 'expanded');
       if (fb) { fb.className = 'challenge-feedback'; fb.innerHTML = ''; }
       if (hs) { hs.className = 'hint-stack'; hs.innerHTML = ''; }
       if (al) { al.classList.remove('show'); }
@@ -6411,6 +7013,7 @@
         card.classList.remove('done');
         const arg = card.querySelector('.arg-host');
         if (arg) { arg.innerHTML = ''; delete arg.dataset.built; }
+        card.querySelectorAll('.btn-next-challenge').forEach(btn => btn.remove());
         const sh = card.querySelector('.solve-host');
         if (sh) { sh.innerHTML = ''; delete sh.dataset.built; }
         card.querySelectorAll('.just-textarea').forEach(t => { t.value = ''; });
@@ -6424,14 +7027,18 @@
     if (m4a) m4a.textContent = 'Ajusta el triángulo hasta que c ÷ (cateto menor) sea 2.';
     const a4b = document.getElementById('ans4b'); if (a4b) a4b.value = '';
     const f4b = document.getElementById('fb4b'); if (f4b) { f4b.className = 'challenge-feedback'; f4b.innerHTML = ''; }
+    const g4 = document.querySelector('#buildCheck4a [data-action="goto-sim"]'); if (g4) g4.hidden = false;
+    document.querySelectorAll('[data-action="check"]').forEach(b => { delete b.dataset.failLock; b.disabled = false; });
     currentChallenge = 1;
     document.getElementById('completionBanner')?.classList.remove('show');
 
     // Vuelve al modo exploración
     restoreExploreMode();
     refreshChallengesUI();
+    setCardExpanded(1, true);
     updateAreasTable();
     updateBuildCheck();
+    scheduleRender();
     announce('Progreso reiniciado. Estamos de nuevo en modo exploración.');
   }
 
@@ -6521,17 +7128,21 @@
 
     if (!force && !isFirst && !changedA && !changedB && !changedOK) return;
 
+    // v2.1: paridad con el lienzo — se anuncian los catetos y el ÁREA c²
+    // (la longitud de c es lo que el estudiante debe deducir).
+    const c2txt = hiddenC2 ? 'área sobre la hipotenusa oculta mientras resuelves el reto'
+                           : 'área sobre la hipotenusa c² = ' + fmtNum(c2, 2);
     let msg;
     if (isFirst || force) {
-      msg = `Cateto a = ${aR}, cateto b = ${bR}, hipotenusa c = ${cR}. `
-          + (ok ? 'La ecuación se cumple.' : 'La ecuación es aproximada.');
+      msg = `Cateto a = ${fmtNum(aR, 1)}, cateto b = ${fmtNum(bR, 1)}, ${c2txt}.`;
     } else {
       const parts = [];
-      if (changedA) parts.push(`Cateto a = ${aR}`);
-      if (changedB) parts.push(`Cateto b = ${bR}`);
-      parts.push(`hipotenusa c = ${cR}`);
-      msg = parts.join(', ') + '. ' + (ok ? 'La ecuación se cumple.' : 'La ecuación es aproximada.');
+      if (changedA) parts.push(`Cateto a = ${fmtNum(aR, 1)}`);
+      if (changedB) parts.push(`Cateto b = ${fmtNum(bR, 1)}`);
+      parts.push(c2txt);
+      msg = parts.join(', ') + '.';
     }
+    void cR;
 
     lastAnnouncedA  = aR;
     lastAnnouncedB  = bR;
@@ -6639,7 +7250,7 @@
     {
       icon: '#i-vertex',
       title: 'Explora y conjetura',
-      desc: 'Arrastra los vértices <strong>A</strong> o <strong>B</strong> y observa la tabla de <strong>áreas en vivo</strong>. ¿Hay algún patrón entre a², b² y c²? La fórmula está oculta a propósito: primero descubre.'
+      desc: 'Arrastra los vértices <strong>A</strong> o <strong>B</strong> (los catetos cambian de 0,5 en 0,5) o escribe sus medidas en <strong>Catetos exactos</strong>, debajo del lienzo. Observa las <strong>áreas en vivo</strong>: ¿hay algún patrón entre a², b² y c²? La fórmula está oculta a propósito: primero descubre.'
     },
     {
       icon: '#i-sparkle',
@@ -6649,7 +7260,7 @@
     {
       icon: '#i-target',
       title: 'Resuelve los retos',
-      desc: 'Los retos se desbloquean en orden. Si fallas, recibirás <strong>diagnóstico</strong> del error y <strong>pistas escalonadas</strong> (conceptual → procedimental → procedimiento completo). El reto del piloto pide que <strong>construyas</strong> el triángulo tú mismo.'
+      desc: 'Cada reto termina con una <strong>pregunta de cierre</strong>: al responderla se desbloquea el siguiente. Si fallas, recibirás <strong>diagnóstico</strong> y <strong>pistas escalonadas</strong>. En los retos de construcción (el piloto, c = 2a y la distancia) primero <strong>modelas</strong> en el simulador y luego calculas: mientras tanto, el lienzo oculta la incógnita.'
     }
   ];
   let onboardStep = 0;
@@ -6816,6 +7427,18 @@
       case 'arg-check':
         checkArgItem(parseInt(el.getAttribute('data-num'), 10));
         break;
+      case 'next-challenge':      // v2.1
+        goToNextChallenge(parseInt(el.getAttribute('data-num'), 10));
+        break;
+      case 'goto-sim':            // v2.1
+        gotoSim(el);
+        break;
+      case 'goto-reto':           // v2.1
+        gotoReto(parseInt(el.getAttribute('data-num'), 10));
+        break;
+      case 'toggle-snap':         // v2.1
+        toggleSnap();
+        break;
       case 'solvefor':
         chooseSolveFor(parseInt(el.getAttribute('data-num'), 10), el.getAttribute('data-var'));
         break;
@@ -6865,7 +7488,7 @@
         resetZoom();
         break;
       case 'center-triangle':
-        centerTriangle();
+        fitView({ force: true });   // v2.1: encuadra triángulo + cuadrados
         break;
       case 'step': {
         const t   = el.getAttribute('data-target');
@@ -7057,10 +7680,7 @@
     if (!ini) return { ok: false, err: 'Escribe entre 1 y 3 letras.' };
     let mask = 0;
     for (let i = 1; i <= TOTAL_CHALLENGES; i++) if (progressState.done[i]) mask |= (1 << (i - 1));
-    /* Día del calendario local del estudiante (Marco v2.1, anexo D.4): se cuenta con las partes
-       locales de la fecha y el verificador lo muestra con las partes UTC, sin convertir de zona. */
-    const hoyLocal = new Date();
-    const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
+    const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
     const pay = codeB36((CODE_RESOURCE_ID * 256 + mask) * 10000 + days, 5);
     return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay) };
   }
@@ -7093,7 +7713,7 @@
   function buildTraceText() {
     const alias = (document.getElementById('traceAlias') || {}).value || '';
     const L = [];
-    L.push('DIDAXIS LAB — PITÁGORAS INTERACTIVO v2.0');
+    L.push('DIDAXIS LAB — PITÁGORAS INTERACTIVO v2.1');
     L.push('Traza local de trabajo · Generada en el dispositivo del estudiante');
     L.push('Fecha: ' + new Date().toLocaleString('es-CO'));
     L.push('Estudiante: ' + (alias.trim() || 'Sin identificar'));
@@ -7133,7 +7753,7 @@
       L.push('   - ' + (ERR_LABELS[k] || k) + ': ' + progressState.errStats[k]);
     });
     L.push('');
-    L.push('Didaxis Lab · Pitágoras Interactivo v2.0 · Héctor Banquez Buendía · CC BY 4.0');
+    L.push('Didaxis Lab · Pitágoras Interactivo v2.1 · Héctor Banquez Buendía · CC BY 4.0');
     L.push('https://didaxislab.com/recursos/pitagoras/');
     return L.join('\n');
   }
@@ -7235,6 +7855,9 @@
   document.querySelectorAll('.challenge-input-row input, .verify-row .verify-input').forEach(inp =>
     inp.addEventListener('keydown', e => {
       if (e.key !== 'Enter') return;
+      // v2.1: Enter en el paso 2 del reto 4 comprueba ESE paso (antes
+      // disparaba la comprobación del paso 3 con la casilla vacía).
+      if (inp.id === 'ans4b') { checkSub4b(); return; }
       const card = inp.closest('.challenge-card');
       if (card) checkChallenge(parseInt(card.getAttribute('data-num'), 10));
     })
@@ -7272,12 +7895,9 @@
     updateFullscreenAria();
 
     // v1.1b: reconstruir estado pedagógico
-    // 1) currentChallenge: primer reto no completado
-    currentChallenge = 1;
-    for (let n = 1; n <= TOTAL_CHALLENGES; n++) {
-      if (!progressState.done[n]) { currentChallenge = n; break; }
-      if (n === TOTAL_CHALLENGES) currentChallenge = TOTAL_CHALLENGES + 1;
-    }
+    // 1) v2.1: el reto activo es el primero que no está CERRADO
+    //    (resuelto + pregunta de cierre respondida)
+    currentChallenge = computeFrontier();
 
     // 2) Si había una conjetura previa, precargar el textarea y abrir bloque
     if (progressState.conjecture && progressState.conjecture.trim().length) {
@@ -7306,14 +7926,16 @@
     }
 
     refreshChallengesUI();
+    // v2.1: al cargar, solo queda abierto el reto activo
+    for (let n = 1; n <= TOTAL_CHALLENGES; n++) setCardExpanded(n, n === currentChallenge);
 
     // 5) Estado inicial de áreas, botones y check de construcción
     updateAreasTable();
     updateIdeaButtonState();
     updateBuildCheck();
 
-    // 6) Si TODOS los retos ya estaban resueltos en sesión previa → banner
-    if (Object.values(progressState.done).every(Boolean)) {
+    // 6) Si TODOS los retos ya estaban cerrados en sesión previa → banner
+    if (allClosed()) {
       showCompletionBanner();
     }
 
@@ -7632,14 +8254,14 @@
       <section role="tabpanel" id="tpanel-res" aria-labelledby="ttab-res">
         <h3>Ficha del recurso</h3>
         <p><strong>Pitágoras Interactivo</strong> · Simulador de un solo archivo, offline. Grados 7.º–11.º (énfasis 8.º–9.º). Duración sugerida: 20–45 min por sesión.</p>
-        <p><strong>Alineación DBA (V.2):</strong> 8.º — DBA 7 (describe el teorema con material concreto y lo aplica para calcular lados) · 9.º — DBA 5 (usa teoremas para estrategias de medición y valida procesos) · 10.º — DBA 4 (razones trigonométricas: el Paso 3 del Reto 4 construye cos 30°).</p>
+        <p><strong>Alineación DBA (V.2, MEN 2016):</strong> 8.º — DBA 7: identifica regularidades y argumenta propiedades de figuras geométricas a partir de teoremas y las aplica en situaciones reales (evidencia: aplica el teorema de Pitágoras para calcular cualquier lado de un triángulo rectángulo) · 9.º — DBA 5: utiliza los teoremas de Tales y Pitágoras para proponer y justificar estrategias de medición y cálculo de longitudes (retos 3, 6 y 8) · 10.º — DBA 4: razones y funciones trigonométricas (el Paso 3 del Reto 4 construye cos 30°). Los retos 7 y 8 conectan además con los números irracionales.</p>
         <p><strong>Competencias ICFES Saber 11:</strong> Interpretación y representación (34 %) — exploración y tabla de áreas · Formulación y ejecución (43 %) — retos 1–4, 6 y 8 · Argumentación (23 %) — mini-ítems de justificación, retos de decisión 5 y 7 y justificaciones escritas.</p>
         <p><strong>Ruta sugerida (50 min):</strong> exploración libre y conjetura (10) → demostración: Pulso y <em>Disección de Perigal</em>, ideal en modo interactivo (10) → retos 1–4 (15) → retos-trampa 5–8 (10) → síntesis y ticket de salida (5).</p>
         <p><strong>Atajos:</strong> Alt+D abre este panel. El <em>modo proyección</em> (arriba) amplía la tipografía y oculta el panel de retos para el tablero.</p>
       </section>
 
       <!-- v2.0e: pestaña "Soluciones" retirada — el modo docente ya no incluye respuestas. -->
-      <section id="tpanel-sol" hidden aria-hidden="true">
+      <section role="tabpanel" id="tpanel-sol" aria-labelledby="ttab-sol" hidden aria-hidden="true">
         <!-- Sección vacía preservada para compatibilidad con IDs referenciados. -->
       </section>
 
@@ -7689,7 +8311,7 @@
     <li>Tres listones miden <strong>3, 4 y 6 m</strong>. ¿Forman un triángulo rectángulo? Decide (Sí / No) y <strong>justifica con los cuadrados</strong>. <div class="ps-space"></div></li>
     <li>La hipotenusa mide <strong>10 m</strong> y un cateto <strong>8 m</strong>. Halla el otro cateto. ¡Cuidado con sumar! <div class="ps-space"></div></li>
     <li>¿Puede existir un triángulo rectángulo con hipotenusa <strong>5</strong> y catetos <strong>√2</strong> y <strong>√23</strong>? Decide y justifica. <div class="ps-space"></div></li>
-    <li>Calcula la distancia entre <strong>P(1, 2)</strong> y <strong>Q(7, 10)</strong>. Dibuja el triángulo rectángulo que usa tu cálculo. <div class="ps-space tall"></div></li>
+    <li>Calcula la distancia entre <strong>P(1, 2)</strong> y <strong>Q(4, 7)</strong>. Dibuja el triángulo rectángulo que usa tu cálculo y expresa el resultado como raíz y como decimal. <div class="ps-space tall"></div></li>
   </ol>
   <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
 </section>
