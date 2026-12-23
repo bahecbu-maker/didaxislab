@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>ASTRAL MATH 2.7 — Cabina Táctica & Hangar Orbital</title>
+<title>ASTRAL MATH 3.0 — Cabina Táctica & Hangar Orbital</title>
 <style>
 :root {
 --bg-deep: #020510;
@@ -1452,15 +1452,215 @@ body.show24>div:not(#viewport){visibility:hidden!important}
 #dock24 #bossTools26 button{height:35px;background:#081a31;color:var(--ship);border-color:var(--ship);font:700 13px system-ui}
 #dock24 #bossTools26 button[hidden]{display:none}
 @media(max-height:620px){#dock24 header{top:1%;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;width:98%}#dock24 small{display:none}#dock24 h2{font-size:16px}#dock24 #fleet25 button{height:35px;min-width:34px}#fleet25,#bossTools26{margin:0}#dock24 footer{bottom:2%}#dock24 footer span{display:none}}
+#start-overlay{background:linear-gradient(180deg,#03091cc9,transparent 32%,transparent 72%,#010514df);backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;overflow:auto;align-items:flex-start}
+#start-overlay.visible{animation:overlayIn .5s ease-out}
+#bridge28{width:min(1520px,100%);height:100%;min-height:630px;display:flex;flex-direction:column;padding:0 4%;color:#f4f8ff;margin:auto}
+#bridge28 button,#options28 button{cursor:pointer;font-family:inherit}
+#bridge28 button:focus-visible,#options28 button:focus-visible{outline:3px solid white;outline-offset:3px}
+.nav28,.tools28,.nav28 h1,.layout28,.foot28,.chartHead28,.eyebrow28,#difficulty-selector{display:flex;align-items:center}
+.nav28,.foot28,.chartHead28,.eyebrow28{justify-content:space-between}
+.nav28{height:clamp(68px,10vh,104px);border-bottom:1px solid #94c7ff35}
+.nav28 h1{font-weight:950;font-size:clamp(22px,2.3vw,35px);font-style:italic;letter-spacing:-.055em;line-height:1}
+.nav28 h1 em{color:#7beaff;margin-left:.18em}
+.nav28 h1 svg{width:1.54em;margin-right:.42em}
+.tools28{gap:10px}
+#bridge28 .tools28 button,#bridge28 #inspect24{border:1px solid #9dc6ff47;display:flex;align-items:center;justify-content:center;gap:9px;min-width:42px;height:42px;color:#e3f5ff;background:#0a1529b8;border-radius:10px;font-size:14px;font-weight:650;padding:0 10px;text-decoration:none}
+#bridge28 #inspect24{padding:0 16px}
+.tools28 svg,#preview28 svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;width:20px;height:20px}
+#bridge28 .tools28 button:hover,#bridge28 #inspect24:hover{background:#1c3a5a;border-color:#acf0ff}
+.layout28{flex:1;gap:3%;padding:clamp(14px,3vh,40px) 0}
+.chart28{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;max-height:850px}
+.chartHead28{padding-top:1.3vh;align-items:flex-end}
+.eyebrow28,#hangar-cleared,.foot28,#preview28 span{font:700 11px var(--font-mono);letter-spacing:.13em;color:#a9c1dc}
+.chartHead28 .eyebrow28{color:#7feaff;gap:10px;justify-content:start}
+.chartHead28 .eyebrow28:before{content:'';width:28px;height:2px;background:#63e4ff}
+.chartHead28 h2{font-size:clamp(29px,3.4vw,54px);font-weight:760;letter-spacing:-.045em;line-height:1.2;margin-top:6px}
+#hangar-cleared{letter-spacing:.04em;padding-bottom:6px;color:#d6edff}
+#sector-grid{position:relative;flex:1;min-height:392px;isolation:isolate}
+#route28{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#sector-grid .sector-card{all:unset;cursor:pointer;text-align:center;display:block;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:var(--orb);height:var(--orb);border-radius:50%;--orb:clamp(74px,min(8.7vw,13vh),145px)}
+#sector-grid .sector-card:before{display:none}
+#sector-grid .sector-card:after{content:'';position:absolute;inset:-15%;border-radius:50%;border:1px solid transparent;transition:box-shadow .25s;pointer-events:none}
+#sector-grid .sector-card:is(:hover,.selected):after{border-color:var(--s-col);box-shadow:0 0 26px color-mix(in srgb,var(--s-col) 44%,transparent),inset 0 0 24px color-mix(in srgb,var(--s-col) 21%,transparent)}
+#sector-grid .selected i{position:absolute;inset:-22%;border-radius:100%;border:2px dashed var(--s-col);mask-image:conic-gradient(black 9%,transparent 9% 25%,black 25% 34%,transparent 34% 50%,black 50% 59%,transparent 59% 75%,black 75% 84%,transparent 84%);animation:radar28 26s linear infinite}
+@keyframes radar28{to{transform:rotate(360deg)}}
+.planetLabel28{position:absolute;left:50%;transform:translateX(-50%);top:125%;display:block;min-width:max-content;padding:4px 9px;border-radius:7px;background:#030b1cb8;color:white;font-weight:650;font-size:clamp(13px,1.16vw,18px);text-shadow:0 1px 6px #000}
+.planetLabel28 b{display:block;color:var(--s-col);font:700 11px var(--font-mono);letter-spacing:.12em;margin-bottom:2px}
+.cleared .planetLabel28 b:after{content:' ✓';color:#50ffbf}
+#sector-grid [data-sector="inf"]{--orb:clamp(52px,5.8vw,90px)}
+.portal28{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle,#140927 35%,#571664 62%,#ff9cee 70%,transparent 72%);box-shadow:0 0 22px #fb55c987;font:500 calc(var(--orb)*.74) Georgia;text-shadow:0 0 14px #ff7ddc}
+.brief28{width:clamp(348px,32%,448px);border:1px solid var(--accent-border);border-radius:20px;overflow:hidden;box-shadow:0 16px 60px #0005;--pad:clamp(17px,1.8vw,29px)}
+.file28,.launch28{padding:var(--pad);background:#071225f7}
+.file28{padding-bottom:16px;border-top:3px solid var(--accent);background:linear-gradient(120deg,var(--accent-glow),transparent 75%),#061125f7}
+#zone28{color:var(--accent-bright)}
+#waves28{letter-spacing:0}
+#dest28{font-size:clamp(24px,2vw,31px);line-height:1.13;letter-spacing:-.04em;margin:10px 0}
+#goal28{color:#c7daef;font-size:14px;line-height:1.47;min-height:3em}
+#preview28{position:relative;display:block;border:0;width:100%;height:clamp(123px,19vh,198px);background:linear-gradient(0deg,#040b1ef5,transparent 30%);border-block:1px solid var(--accent-border)}
+#preview28 span{position:absolute;bottom:10px;left:0;width:100%;color:#e0ebff;letter-spacing:.09em}
+#preview28 svg{color:var(--accent-bright);position:absolute;top:9px;right:10px}
+#preview28:hover{box-shadow:inset 0 0 24px var(--accent-glow)}
+.launch28{padding-top:14px}
+#best28{color:#cfe1f8;font-size:13px;margin-bottom:18px;line-height:1.3}
+#difficulty-selector{gap:5px;margin:9px 0 16px}
+#difficulty-selector button{color:#c7dcf5;background:#0b1930;flex:1;padding:9px 1px;clip-path:none;border:1px solid #243e5e;border-radius:8px;text-transform:none;letter-spacing:0;font-weight:650;font-size:13px}
+#difficulty-selector small{display:block;font-weight:500;margin-top:2px;opacity:.86}
+#difficulty-selector .selected,#difficulty-selector button:hover{color:white;border-color:var(--accent);background:var(--accent-glow)}
+#btn-start{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:50px;border:0;background:linear-gradient(100deg,var(--accent-bright),var(--accent));color:#041124;font-size:17px;font-weight:800;border-radius:10px;box-shadow:0 0 20px var(--accent-glow)}
+#btn-start:after{content:'→';font-size:23px}
+#btn-start:hover{filter:brightness(1.16)}
+.foot28{height:50px;border-top:1px solid #94c7ff35;letter-spacing:.06em;font-size:10px}
+.foot28 b{color:#5ce2fc;margin:0 4px}
+.foot28 span:nth-child(2){font:14px var(--font-ui);letter-spacing:0;color:#dbe9ff}
+#options28{margin:auto;width:min(350px,93vw);padding:22px;border:1px solid var(--accent-border);border-radius:16px;background:#07142b;color:white}
+#options28::backdrop{background:#020716ba}
+#options28 button{padding:12px;color:white;border:1px solid #385270;border-radius:10px;background:#0e203c}
+#options28>button{margin-top:12px;width:100%}
+#options28 .on{border-color:var(--accent);color:var(--accent-bright)}
+#options28 form{float:right}
+#options28 form button{font-size:20px;padding:2px 11px}
+@keyframes entry28{from{opacity:0;transform:translateY(14px)}}
+.file28,.launch28,#end-overlay.visible .modal-card{animation:entry28 .45s ease-out}
+#learn28{margin:12px 0;border-left:3px solid var(--accent);background:#102440;padding:12px 15px;font-size:14px;color:#dfedff;line-height:1.5}
+#learn28 strong{color:var(--accent-bright);display:block;margin-bottom:2px}
+#end-overlay .comp-pct{white-space:nowrap}
+#end-overlay .modal-card{background:linear-gradient(140deg,#101f39f7,#030b1cf7);max-width:780px;border-radius:18px;clip-path:none}
+#end-overlay .error-log-title{font-size:12px}
+#end-overlay .summary-box{background:#0c203b}
+@media(max-width:950px){#bridge28{padding:0 2.6%}.layout28{gap:2%}.brief28{width:326px}.foot28 span:nth-child(2){display:none}.planetLabel28{min-width:116px;font-size:13px;line-height:1.12}}
+@media(max-width:790px){
+#bridge28{min-height:0;height:auto;padding:0 4% 24px}
+.layout28{display:block;padding:12px 0}
+.nav28{height:59px}.tools28{gap:5px}.nav28 h1{font-size:clamp(15px,4.8vw,23px)}
+#bridge28 .tools28 button,#bridge28 #inspect24{min-width:33px;height:35px;padding:0 6px;font-size:11px;gap:3px}
+.tools28 svg{width:16px;height:16px}
+.chartHead28 h2{font-size:24px;margin:2px 0 0}.chartHead28{padding:0}
+#hangar-cleared,.eyebrow28{font-size:10px}
+#sector-grid{min-height:0;height:clamp(300px,77vw,424px);margin:0 auto;width:100%;max-width:560px}
+#sector-grid .sector-card{--orb:clamp(42px,13vw,70px)}
+#sector-grid [data-sector="inf"]{--orb:clamp(37px,10vw,55px)}
+.planetLabel28{padding:3px;min-width:100px;top:121%;font-size:12px}
+.planetLabel28 b{font-size:9px}
+.brief28{max-width:560px;margin:auto;width:100%;--pad:14px}
+.file28{padding-bottom:10px}
+#goal28{min-height:0;font-size:13px}
+#dest28{font-size:22px;margin:6px 0}
+#preview28{height:105px}
+#preview28 span{font-size:10px;bottom:5px}
+.launch28{padding-top:9px}
+#best28{margin-bottom:9px;font-size:12px}
+#difficulty-selector{margin:6px 0 10px}
+#difficulty-selector button{padding:6px 1px;font-size:12px}
+#btn-start{min-height:43px}
+.foot28{height:30px;font-size:9px}
+#end-overlay .end-hero{flex-direction:row;text-align:left}
+#end-overlay .end-hero h2{font-size:1.16rem}
+}
+@media(max-width:370px){#inspect24 svg{display:none}.tools28{gap:3px}.planetLabel28{font-size:11px;min-width:89px}}
+@media(prefers-reduced-motion:reduce){#start-overlay.visible,#sector-grid .selected i,.file28,.launch28,#end-overlay.visible .modal-card{animation:none}}
+@media(max-width:790px){
+.chart28{height:auto;display:block}
+#sector-grid{flex:none;height:clamp(302px,77vw,435px);margin-bottom:6px}
+#bridge28{margin:0 auto}
+}
+#start-overlay{overscroll-behavior:contain}
+#bridge28 #sector-grid button:focus-visible{outline:2px solid #fff;outline-offset:8px}
+#bridge28 .sector-card.cleared .planetLabel28 b:after{color:#65ffbf}
+#bridge28 .sector-card:hover .planetLabel28{color:var(--s-col)}
+#bridge28 .sector-card.selected .planetLabel28{box-shadow:0 0 0 1px var(--accent-border)}
+@media(min-width:791px) and (max-width:1060px){
+#sector-grid .sector-card{--orb:clamp(55px,7.7vw,77px)}
+#sector-grid [data-sector=inf]{--orb:46px}
+}
+@media(max-width:520px){
+#sector-grid [data-sector=s4] .planetLabel28{min-width:139px}
+.foot28{letter-spacing:0}
+}
+@media(max-width:355px){.nav28 h1 svg{display:none}#bridge28 .tools28 button{min-width:31px}}
+@keyframes panel28{from{opacity:0;transform:translateX(8%)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){
+#start-overlay.visible .chartHead28{animation:entry28 .6s ease-out}
+#start-overlay.visible #route28{animation:overlayIn 1s ease-out}
+#start-overlay.visible .nav28 h1{animation:entry28 .45s ease-out}
+#start-overlay.visible .file28{animation:panel28 .48s ease-out}
+#end-overlay.visible .comp-fill{animation:bar28 .8s ease-out;transform-origin:left}
+}
+@keyframes bar28{from{transform:scaleX(0)}}
+@media(max-width:790px){
+#sector-grid [data-sector=s4] .planetLabel28{white-space:nowrap}
+#sector-grid{margin-bottom:12px}
+#bridge28 .planetLabel28{line-height:1.17}
+#start-overlay{background:linear-gradient(#03091c88,transparent 25%,transparent 75%,#020817a6)}
+#preview28{height:112px}
+}
+@media(max-width:355px){#sector-grid [data-sector=s4] .planetLabel28{min-width:136px}}
+#best28{color:#c2d8ef}
+#end-overlay .comp-grid{gap:14px 22px}
+#end-overlay .comp-head{font-size:13px;align-items:flex-start}
+#end-overlay .comp-track{height:7px;border-radius:6px}
+#end-overlay .comp-track .comp-fill{border-radius:6px}
+#end-overlay .error-row .e-why{font-size:13px;color:#c7d9ef}
+#end-overlay .end-hero h2{line-height:1.2}
+@media(max-height:690px) and (min-width:791px){#bridge28{min-height:618px}.foot28{height:36px}}
+
 </style>
-</head>
+<style>
+.ability-btn,#btn-touch-fire{touch-action:none}
+#aim29:not([hidden]){display:flex;align-items:center;gap:12px;padding:6px 14px;background:linear-gradient(105deg,#06162ef7,#07132ee8);border:1px solid var(--accent-border);border-left:3px solid var(--accent);clip-path:var(--cut-sm);pointer-events:none;width:max-content;max-width:100%;align-self:flex-start}
+#aim29 small{color:var(--accent);font:800 10px var(--font-mono);letter-spacing:.12em}
+#aim29 strong{font:750 clamp(18px,2.6vh,26px) system-ui;white-space:pre;color:white}
+@media(max-height:490px){#aim29:not([hidden]){padding:2px 8px}}
+@media(max-width:600px){
+ .hud-bottom-left{width:calc(100% - 84px)}
+ .ability-dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+ .ability-btn{min-width:0;min-height:50px;justify-content:center;padding:5px 2px;gap:3px}
+ .ab-info{min-width:0}
+ .ab-ring-wrap,.ab-ring-svg{width:22px;height:22px}
+ .ab-head{font-size:9px;letter-spacing:0}
+ .ab-name{font-size:10px;letter-spacing:0}
+ .hud-hint{display:none}
+ #aim29 strong{font-size:18px}
+}
+@media(max-width:350px){.ab-ring-wrap{display:none}#aim29:not([hidden]){gap:6px;padding:6px}}
+</style><style>#ships30{margin-bottom:9px}
+#models30,#choice30{display:flex;gap:5px;justify-content:center;margin:5px auto}
+#dock24 #ships30 button,.open30,#log30 button{background:#09192fee;color:#d5eaff;font:700 13px system-ui;border:1px solid #466583;cursor:pointer;border-radius:9px;min-height:38px;height:auto;padding:7px 13px}
+#dock24 #models30 button[aria-pressed=true]{background:var(--ship);border-color:white;color:#05182c}
+#dock24 #choice30 button{color:var(--ship);border-color:var(--ship)}
+#dock24 #equip30:disabled{cursor:default;border-color:#3b516e}
+#log30{background:radial-gradient(ellipse at top left,#12375a,transparent 48%),#061226;color:#f0f7ff;width:min(548px,94vw);max-height:88dvh;border:1px solid #4983a8;border-radius:19px;padding:0;box-shadow:0 24px 85px #000b;font:14px system-ui;overscroll-behavior:contain;touch-action:pan-y}
+#log30::backdrop{background:#020713ce}
+#log30 header,#reward30,.skill30,.score30{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#log30 header{position:sticky;top:0;background:#0a1d36;padding:15px 20px;border-bottom:1px solid #35516c}
+#log30 h2{font-size:22px;margin:3px 0}
+#log30 small,#log30 h3{font:700 11px var(--font-mono);letter-spacing:.09em;color:#8beaff}
+#log30 h3{margin:18px 0 5px;text-transform:uppercase}
+#career30{padding:12px 20px}
+#log30 p{font-size:13px;line-height:1.5;color:#c2d5ec;margin:10px 0}
+#log30 b,#reward30 b{color:#ffda85}
+.score30 b{font-size:18px;white-space:nowrap}
+.skill30{border-bottom:1px solid #ffffff16;padding:6px 0;font-size:13px}
+.skill30 div{display:flex;gap:4px}
+.skill30 i{display:grid;place-items:center;font:bold 15px system-ui;width:22px;height:22px;border-radius:5px;background:#182f4b;color:#91abc9}
+.skill30 i[data-k="1"]{color:#81ffce;background:#104339}
+.skill30 i[data-k="0"]{color:#ffa0b6;background:#502445}
+#reward30{background:linear-gradient(110deg,#242436,#101f39);border:1px solid #655136;border-radius:12px;padding:10px 15px;color:#e2ebff;font-size:13px}
+#reward30 b{display:block;font-size:15px;margin-bottom:3px}
+@media(max-width:540px){#dock24 footer{width:98%;max-width:98%}#dock24 #models30 button{font-size:11px;padding:5px;flex:1}#dock24 footer>span{font-size:11px}#career30{padding:10px 13px}.skill30 i{width:18px}.skill30{font-size:12px}}
+@media(max-height:560px){#dock24 #ships30:not([hidden]){display:flex;justify-content:center;gap:5px;margin:0}#dock24 footer{bottom:1%;width:98%}#dock24 footer>span{display:none}#dock24 nav{margin:0}#dock24 #ships30 button{font-size:11px;padding:4px 7px;min-height:34px}#models30,#choice30{margin:4px 0}#dock24 nav button{height:36px}}
+</style></head>
 <body class="in-menu">
 <div id="viewport"></div>
 <dialog id="dock24" aria-labelledby="title24">
 <header><small>HANGAR ORBITAL　/　MK III</small><h2 id="title24">VALKIRIA-π</h2><div id="fleet25" role="group" aria-label="Elegir nave"><button aria-label="Valkiria">π</button><button aria-label="Sector I">I</button><button aria-label="Sector II">II</button><button aria-label="Sector III">III</button><button aria-label="Sector IV">IV</button></div><div id="bossTools26"><button id="switch26" hidden>Ver nodriza</button><button id="cycle26" hidden title="Cambiar de fase">Fase 1 / 3</button></div></header>
-<footer><span>Arrastra para girar la nave y cambiar la inclinación</span>
+<footer><div id="ships30">
+<div id="models30" aria-label="Naves pilotables" role="group"></div>
+<div id="choice30"><button id="equip30"></button><button class="open30">Bitácora</button></div>
+</div><span>Arrastra para girar la nave y cambiar la inclinación</span>
 <nav><button aria-label="Girar a la izquierda">↶</button><button aria-label="Girar a la derecha">↷</button><button>Vista inicial</button><button>Volver</button></nav></footer>
 </dialog>
+<dialog id="log30" aria-labelledby="heading30"><header><div><small>ARCHIVO DE VUELO</small><h2 id="heading30">Bitácora del piloto</h2></div><button aria-label="Cerrar bitácora" onclick="this.closest('dialog').close()">✕</button></header>
+<div id="career30"></div></dialog>
 <!-- Visor Periférico Diegético de Cabina -->
 <div id="cockpit-visor" aria-hidden="true">
 <svg class="visor-arc left" id="visor-left" viewBox="0 0 64 420" fill="none">
@@ -1561,6 +1761,7 @@ body.show24>div:not(#viewport){visibility:hidden!important}
 </div>
 <div class="hud-bottom">
 <div class="hud-bottom-left">
+<div id="aim29" hidden><small>EN MIRA</small><strong></strong></div>
 <div class="ability-dock" id="ability-dock">
 <button id="ab-dash" class="ability-btn" type="button" title="Evasión lateral con giro 360° (Shift o doble toque A/D)">
 <div class="ab-ring-wrap">
@@ -1619,130 +1820,57 @@ body.show24>div:not(#viewport){visibility:hidden!important}
 <div id="feedback-toast"></div>
 <!-- Hangar Orbital: Menú Principal de Sectores -->
 <div id="start-overlay" class="overlay visible">
-<div class="modal-card">
-<div class="hangar-top">
-<div class="hangar-brand">
-<div class="hangar-logo">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 22 19 12 15 2 19 12 2"/></svg>
+<main id="bridge28">
+<header class="nav28">
+<h1><svg viewBox="0 0 52 48" aria-hidden="true"><path fill="#77ecff" d="M26 1 47 44 26 33 6 44Z"/><path fill="#0a1532" d="m26 15 9 19-9-5-9 5z"/><ellipse cx="26" cy="28" rx="26" ry="6.6" fill="none" stroke="white" stroke-width="2" transform="rotate(-22 26 28)"/></svg>ASTRAL<em>MATH</em></h1>
+<div class="tools28">
+<button id="inspect24" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="m12 2 9 17-9-4-9 4zM12 3v12m-4 4-1 3m9-3 1 3"/></svg>Mi flota</button>
+<button id="prefs28" aria-label="Ajustes" title="Ajustes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 6h5m5 0h10M2 12h11m5 0h4M2 18h3m5 0h12"/><circle cx="9.5" cy="6" r="2.4"/><circle cx="15.5" cy="12" r="2.4"/><circle cx="7.5" cy="18" r="2.4"/></svg></button>
+<button id="btn-fs-menu" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg id="fs-ico-menu" viewBox="0 0 24 24"></svg><span id="btn-fs-menu-lbl" hidden></span></button>
+</div></header>
+<div class="layout28">
+<section class="chart28">
+<div class="chartHead28"><div><div class="eyebrow28">MAPA GALÁCTICO</div><h2>Elige tu destino</h2></div><span id="hangar-cleared"></span></div>
+<div id="sector-grid" role="group" aria-label="Destinos">
+<svg id="route28" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" fill="none">
+<g stroke="#93caff" stroke-opacity=".17" stroke-width="1"><ellipse cx="500" cy="300" rx="412" ry="241"/><ellipse cx="500" cy="300" rx="398" ry="230"/><ellipse cx="500" cy="300" rx="215" ry="126"/><path d="M500 20V580M22 300H978" stroke-dasharray="1 8"/></g>
+<path d="M183 216 Q330 52 645 111 Q900 141 816 372 Q696 556 338 463 Q120 410 183 216Z" stroke="#adcfff" stroke-width="1.8" stroke-opacity=".6" stroke-dasharray="5 9"/>
+<g fill="#a1dafb"><circle cx="380" cy="114" r="3"/><circle cx="716" cy="475" r="3"/><circle cx="801" cy="186" r="3"/></g>
+</svg>
+<button class="sector-card" data-sector="s1" style="--x:18.3%;--y:36%;--s-col:#38bdf8"><i></i><span class="planetLabel28"><b>SECTOR I</b>Cálculo táctico</span></button>
+<button class="sector-card" data-sector="s2" style="--x:64.5%;--y:18.5%;--s-col:#34d399"><i></i><span class="planetLabel28"><b>SECTOR II</b>Frontera real</span></button>
+<button class="sector-card" data-sector="s3" style="--x:81.6%;--y:62%;--s-col:#c084fc"><i></i><span class="planetLabel28"><b>SECTOR III</b>Plano complejo</span></button>
+<button class="sector-card" data-sector="s4" style="--x:33.8%;--y:77.16%;--s-col:#fbbf24"><i></i><span class="planetLabel28"><b>SECTOR IV</b>Estructuras y funciones</span></button>
+<button class="sector-card" data-sector="inf" style="--x:49%;--y:45%;--s-col:#f472b6"><i></i><span class="portal28" aria-hidden="true">∞</span><span class="planetLabel28"><b></b>Infinito</span></button>
 </div>
-<div class="hangar-brand-txt">
-<span class="modal-badge">ASTRAL MATH 2.7 // HANGAR ORBITAL</span>
-<button id="inspect24" type="button" aria-haspopup="dialog">Explorar naves ↗</button>
+</section>
+<section class="brief28" aria-label="Misión seleccionada">
+<div class="file28">
+<div class="eyebrow28"><b id="zone28"></b><span id="waves28"></span></div>
+<h2 id="dest28" aria-live="polite"></h2>
+<p id="goal28"></p>
 </div>
+<button id="preview28" aria-label="Inspeccionar nave nodriza" title="Inspeccionar nave"><span id="vessel28"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+<div class="launch28">
+<div id="best28"></div>
+<div class="eyebrow28">DIFICULTAD</div>
+<div id="difficulty-selector" role="group" aria-label="Dificultad">
+<button class="mode-btn" data-diff="cadete" aria-pressed="false">Cadete<small>Suave</small></button>
+<button class="mode-btn selected" data-diff="piloto" aria-pressed="true">Piloto<small>Estándar</small></button>
+<button class="mode-btn" data-diff="comandante" aria-pressed="false">Comandante<small>Veloz</small></button>
 </div>
-<div class="hangar-pills">
-<span class="telem-pill"><span class="dot-live"></span><span id="hangar-cleared">SECTORES: 0/4</span></span>
-<button id="btn-fs-menu" class="hud-btn" type="button" title="Pantalla completa (F)">
-<span class="led"></span>
-<svg id="fs-ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-<span id="btn-fs-menu-lbl">Full Screen</span>
-</button>
+<button id="btn-start">Iniciar misión</button>
+</div></section>
 </div>
+<footer class="foot28"><span>DIDAXIS LAB <b> / </b> ASTRAL MATH 3.0</span><span>Selecciona un planeta para ver su misión</span><span>◈ &nbsp; JUEGO SIN CONEXIÓN</span></footer>
+</main>
 </div>
-<h1>Selecciona tu Destino Estelar</h1>
-<p>
-Al seleccionar un sector, el visor orbital proyecta su planeta y facción 3D en vivo. El motor adaptativo detecta errores y genera <strong>oleadas de refuerzo</strong> personalizadas antes del Jefe.
-</p>
-<div class="sector-grid" id="sector-grid">
-<button class="sector-card selected" data-sector="s1" style="--s-col:#38bdf8;" type="button">
-<div class="sector-top">
-<div class="sector-ico">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h6M8 5v6M14 8h6M5 17l5-5M5 12l5 5M14 15h6"/><circle cx="17" cy="12" r="0.8" fill="currentColor"/><circle cx="17" cy="18" r="0.8" fill="currentColor"/></svg>
-</div>
-<div class="sector-head-wrap">
-<div class="sector-head">
-<span class="sector-num">Sector I · Cian</span>
-<span class="sector-clear-tag">✓ DESPEJADO</span>
-</div>
-<div class="sector-name">Cálculo Táctico</div>
-</div>
-</div>
-<div class="sector-desc">Enteros, jerarquía, paréntesis, potencias, raíces y fracciones con distractores reales.</div>
-<div class="sector-meta"><span>6 oleadas + Jefe ARITMÓN</span><span>3 comp.</span></div>
-<div class="sector-record" id="rec-s1"></div>
-</button>
-<button class="sector-card" data-sector="s2" style="--s-col:#34d399;" type="button">
-<div class="sector-top">
-<div class="sector-ico">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 21 9 12 22 3 9 12 2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
-</div>
-<div class="sector-head-wrap">
-<div class="sector-head">
-<span class="sector-num">Sector II · Esmeralda</span>
-<span class="sector-clear-tag">✓ DESPEJADO</span>
-</div>
-<div class="sector-name">Frontera Real</div>
-</div>
-</div>
-<div class="sector-desc">Discriminación múltiple: irracionales, racionales disfrazados, primos y múltiplos.</div>
-<div class="sector-meta"><span>6 oleadas + Jefe CANTOR-∞</span><span>3 comp.</span></div>
-<div class="sector-record" id="rec-s2"></div>
-</button>
-<button class="sector-card" data-sector="s3" style="--s-col:#c084fc;" type="button">
-<div class="sector-top">
-<div class="sector-ico">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="12" x2="18" y2="6" stroke-width="2.4"/><circle cx="18" cy="6" r="2" fill="currentColor"/></svg>
-</div>
-<div class="sector-head-wrap">
-<div class="sector-head">
-<span class="sector-num">Sector III · Violeta</span>
-<span class="sector-clear-tag">✓ DESPEJADO</span>
-</div>
-<div class="sector-name">Plano Complejo</div>
-</div>
-</div>
-<div class="sector-desc">Imaginarios puros, potencias de i, conjugados, módulos y expresiones reales ocultas.</div>
-<div class="sector-meta"><span>6 oleadas + Jefe GAUSS-i</span><span>3 comp.</span></div>
-<div class="sector-record" id="rec-s3"></div>
-</button>
-<button class="sector-card" data-sector="s4" style="--s-col:#fbbf24;" type="button">
-<div class="sector-top">
-<div class="sector-ico">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19h18M5 21V3"/><path d="M6 17 C10 17 12 6 19 5" stroke-width="2.3"/></svg>
-</div>
-<div class="sector-head-wrap">
-<div class="sector-head">
-<span class="sector-num">Sector IV · Ámbar</span>
-<span class="sector-clear-tag">✓ DESPEJADO</span>
-</div>
-<div class="sector-name">Estructuras y Funciones</div>
-</div>
-</div>
-<div class="sector-desc">Equivalencias algebraicas, pendientes, dominios de racionales y tipos de función.</div>
-<div class="sector-meta"><span>6 oleadas + Jefe EULER-f</span><span>3 comp.</span></div>
-<div class="sector-record" id="rec-s4"></div>
-</button>
-<button class="sector-card infinite-card" data-sector="inf" style="--s-col:#f472b6;" type="button">
-<div class="sector-top">
-<div class="sector-ico">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-</div>
-<div class="sector-head-wrap">
-<div class="sector-head">
-<span class="sector-num">∞ Modo Infinito · Mixto Galáctico</span>
-<span class="sector-clear-tag">★ VETERANO</span>
-</div>
-<div class="sector-name">Supervivencia Galáctica</div>
-</div>
-</div>
-<div class="sector-desc">Combina los 4 sectores en ciclos crecientes con <strong>Eventos Relámpago (+50% pts)</strong>, refuerzo adaptativo automático y un Jefe cada 6 oleadas.</div>
-<div class="sector-meta"><span>Oleadas ilimitadas · Récord persistente</span><span>Jefe cada 6 oleadas</span></div>
-<div class="sector-record" id="rec-inf"></div>
-</button>
-</div>
-<div class="mode-row" id="difficulty-selector">
-<button class="mode-btn" data-diff="cadete" type="button">Cadete · Suave</button>
-<button class="mode-btn selected" data-diff="piloto" type="button">Piloto · Estándar</button>
-<button class="mode-btn" data-diff="comandante" type="button">Comandante · Veloz</button>
-</div>
-<div class="toggle-row">
-<button id="toggle-quality-menu" class="toggle-chip on" type="button">💎 Gráficos: ALTO</button>
-<button id="toggle-bloom-menu" class="toggle-chip on" type="button">✨ Bloom 3D: ON</button>
-<button id="toggle-music-menu" class="toggle-chip on" type="button">🎵 Música: ON</button>
-</div>
-<button id="btn-start" class="btn-primary" type="button">▶ INICIAR DESPEGUE · SECTOR I</button>
-</div>
-</div>
+<dialog id="options28" aria-label="Ajustes del hangar">
+<form method="dialog"><button aria-label="Cerrar ajustes">×</button></form>
+<h2>Ajustes</h2>
+<button id="toggle-quality-menu"></button><button id="toggle-bloom-menu"></button><button id="toggle-music-menu"></button>
+</dialog>
+
 <!-- Pausa Táctica con Guía de Controles -->
 <div id="pause-overlay" class="overlay">
 <div class="modal-card" style="max-width: 460px; text-align: center;">
@@ -1797,12 +1925,14 @@ Al seleccionar un sector, el visor orbital proyecta su planeta y facción 3D en 
 <div class="s-lbl">Racha Máx.</div>
 </div>
 </div>
+<div id="reward30"><div></div><button class="open30">Bitácora</button></div>
+<div id="learn28"></div>
 <div class="comp-panel" id="comp-panel">
-<div class="error-log-title">Telemetría por Competencia Matemática</div>
+<div class="error-log-title">Aciertos por competencia</div>
 <div class="comp-grid" id="comp-stats-body"></div>
 </div>
 <div class="error-log">
-<div class="error-log-title">Bitácora de Errores y Aclaraciones</div>
+<div class="error-log-title">Errores y explicaciones</div>
 <div id="error-log-body"></div>
 </div>
 <div class="btn-row">
@@ -2268,9 +2398,9 @@ ctx.moveTo(W - pad - cut - 64, H - pad - 14);
 ctx.lineTo(W - pad - cut - 14, H - pad - 14);
 ctx.stroke();
 ctx.restore();
-let baseSize = 82;
+let baseSize = 102;
 let totalW = tokens.reduce((acc, tk) => acc + measureToken(ctx, tk, baseSize), 0);
-while (totalW > W - 86 && baseSize > 36) {
+while (totalW > W - 86 && baseSize > 22) {
 baseSize -= 4;
 totalW = tokens.reduce((acc, tk) => acc + measureToken(ctx, tk, baseSize), 0);
 }
@@ -2374,12 +2504,14 @@ ringCol: [0.98, 0.8, 0.42], planetPos: [-19, -10, -56], planetScale: 14.8, ringT
 }
 };
 function buildUniqueOptions(correctOpt, candidateDistractors) {
-const seen = new Set([correctOpt.key]);
+const visible29=ts=>tokensToPlain(ts).replace(/\s+/g,'').replace(/−/g,'-');
+const seen=new Set([visible29(correctOpt.tokens)]);
 const finalOpts = [correctOpt];
 for (const d of candidateDistractors) {
 if (finalOpts.length >= 4) break;
-if (!seen.has(d.key)) {
-seen.add(d.key);
+const displayed=visible29(d.tokens);
+if (!seen.has(displayed)) {
+seen.add(displayed);
 finalOpts.push(d);
 }
 }
@@ -2390,7 +2522,7 @@ const key = String(val);
 off = off > 0 ? -off : -off + 1;
 if (!seen.has(key)) {
 seen.add(key);
-finalOpts.push({ key, tokens: numToken(val), target: false, reason: 'Desviación de cálculo.' });
+finalOpts.push({ key, tokens: numToken(val), target: false, reason: 'Revisa la operación y compara el resultado con la respuesta correcta.' });
 }
 }
 return shuffle(finalOpts);
@@ -2811,8 +2943,8 @@ const UNDEF_AT_M2_TRAPS = [
 { tokens: [T.txt('2x + 4')], reason: 'Un polinomio está definido en todo ℝ.' }
 ];
 const LINEAR_FN_POOL = [
-{ tokens: [T.txt('y = 3x − 2')], missReason: 'y = 3x − 2 es lineal (grado 1).' },
-{ tokens: [T.txt('y = −x + 4')], missReason: 'y = −x + 4 es lineal.' },
+{ tokens: [T.txt('y = 3x − 2')], missReason: 'y = 3x − 2 es de primer grado.' },
+{ tokens: [T.txt('y = −x + 4')], missReason: 'y = −x + 4 es de primer grado.' },
 { tokens: [T.txt('y = '), T.frac('x', '2')], missReason: 'y = x/2 = (1/2)x es lineal.' },
 { tokens: [T.txt('y = 5x')], missReason: 'y = 5x es una función lineal.' }
 ];
@@ -2859,7 +2991,7 @@ options: buildUniqueOptions(
 };
 }
 if (wave === 4) {
-return buildMultiWave('CLASIFICACIÓN DE FUNCIONES', [T.txt('Destruye SOLO las funciones LINEALES')], LINEAR_FN_POOL, NON_LINEAR_TRAPS, 2);
+return buildMultiWave('CLASIFICACIÓN DE FUNCIONES', [T.txt('Destruye SOLO las funciones de PRIMER GRADO')], LINEAR_FN_POOL, NON_LINEAR_TRAPS, 2);
 }
 if (wave === 5) {
 return buildMultiWave('DOMINIO RACIONAL', [T.txt('Destruye SOLO las INDEFINIDAS en x = −2')], UNDEF_AT_M2_VALID, UNDEF_AT_M2_TRAPS, 2);
@@ -3005,7 +3137,7 @@ options: buildUniqueOptions(
 [
 { key: 'd1', tokens: [T.pow('x', '2'), T.txt(` + ${a * a}`)], target: false, reason: `No omitas el doble producto +${2 * a}x en (x + ${a})².` },
 { key: 'd2', tokens: [T.pow('x', '2'), T.txt(` + ${a}x + ${a * a}`)], target: false, reason: `El término central es el DOBLE producto: 2·${a}x = ${2 * a}x.` },
-{ key: 'd3', tokens: [T.pow('x', '2'), T.txt(` + ${2 * a}x + ${2 * a}`)], target: false, reason: `El término independiente es ${a}² = ${a * a}, no 2·${a}.` }
+{ key: 'd3', tokens: [T.pow('x', '2'), T.txt(` + ${2 * a}x + ${a}`)], target: false, reason: `El término independiente es ${a}² = ${a * a}, no ${a}.` }
 ]
 )
 };
@@ -3966,7 +4098,13 @@ function loft24(P,N,C,sections,color,n=8){
  const a=loops[0],b=loops.at(-1);
  for(let i=2;i<n;i++){tri(a[0],a[i],a[i-1]);tri(b[0],b[i-1],b[i])}
 }
-function createPlayerHullMesh(){
+function createPlayerHullMesh(type=0){
+ const [pearl24,amber24,steel24,ice24,glass24]=[
+ [[.91,.95,1],[1,.37,.045],[.37,.49,.65],[.24,.94,1],[.07,.57,.92]],
+ [[.08,.62,.57],[1,.72,.18],[.5,.91,.82],[.68,1,.84],[.035,.32,.45]],
+ [[.34,.14,.68],[1,.22,.64],[.82,.72,1],[1,.59,.89],[.45,.18,.92]],
+ [[.98,.49,.06],[.99,.92,.63],[.74,.19,.065],[.92,1,1],[.04,.28,.46]]
+ ][type];
  const P=[],N=[],C=[],loft=(c,s,n)=>loft24(P,N,C,s,c,n);
  const box=(...a)=>addBox(P,N,C,...a);
  loft(ink24,[[-2.19,0,0,.045,.04],[-.55,0,0,.52,.27],[.58,0,0,.71,.31],[1.36,0,0,.51,.23]]);
@@ -3987,12 +4125,36 @@ function createPlayerHullMesh(){
  for(let i=2;i<a.length;i++){tri(a[0],a[i-1],a[i]);tri(b[0],b[i],b[i-1])}
  for(let i=0;i<a.length;i++){let j=(i+1)%a.length;tri(a[i],b[i],b[j]);tri(a[i],b[j],a[j])}
  }
+ if(type===1){
+ // Alas de flecha invertida
+ plate([[.31,-.54],[2.17,-1.32],[2.29,-.86],[1.48,.86],[.4,1.31]],.04,.18,ink24);
+ plate([[.42,-.45],[2.15,-1.22],[2.17,-.87],[1.36,.63],[.45,.89]],.089,.07,pearl24);
+ plate([[.45,-.39],[2.15,-1.19],[2.15,-1.07],[.43,-.22]],.108,.02,amber24);
+ loft(steel24,[[-1.44,2.14*s,.08,.03,.03],[-.85,2.1*s,.1,.15,.14],[.87,1.46*s,.21,.1,.31]],6);
+ }else if(type===2){
+ // Doble cuchilla
+ for(let j=0;j<2;j++){
+ const z=j*.99;
+ plate([[.36,z-1.46],[2.32,z+.02],[2.24,z+.42],[.42,z-.04]],.045,.15,ink24);
+ plate([[.49,z-1.26],[2.28,z+.06],[2.21,z+.27],[.46,z-.18]],.097,.062,pearl24);
+ plate([[.55,z-1.15],[2.23,z+.08],[2.19,z+.17],[.48,z-.94]],.116,.024,amber24);
+ }
+ loft(steel24,[[-.19,s*2.13,.08,.05,.05],[.41,s*2.1,.16,.12,.15],[1.38,s*2.21,.18,.087,.39]],6);
+ }else if(type===3){
+ // Delta solar con quillas dorsales
+ plate([[.23,-1.68],[2.29,.77],[2.18,1.41],[.42,1.09]],.05,.19,ink24);
+ plate([[.31,-1.49],[2.23,.79],[2.13,1.19],[.44,.91]],.102,.07,pearl24);
+ plate([[.44,-1.17],[2.16,.81],[2.12,.99],[.51,-.78]],.124,.024,amber24);
+ for(let j=0;j<3;j++)plate([[.65,.03+j*.21],[1.54,.58+j*.19],[1.55,.67+j*.19],[.65,.14+j*.21]],.13,.026,steel24);
+ loft(amber24,[[-.36,s*.68,.1,.08,.08],[.85,s*1.22,.41,.076,.49],[1.5,s*1.44,.69,.04,.24]],6);
+ }else{
  plate([[.32,-1.03],[2.25,.73],[2.26,1.4],[1.22,1.08],[.34,1.31]],.038,.173,ink24);
  plate([[.48,-.78],[2.21,.77],[2.19,1.07],[1.22,.56],[.5,.11]],.084,.066,pearl24);
  plate([[.55,-.42],[2.21,.9],[2.2,1.03],[.55,-.2]],.095,.016,amber24);
  plate([[.53,.03],[1.55,.71],[1.49,1.09],[.52,.84]],.069,.044,steel24);
  plate([[.63,.59],[1.49,.92],[1.46,1.02],[.61,.79]],.081,.016,ink24);
  plate([[1.82,1.045],[2.19,1.19],[2.19,1.27],[1.82,1.12]],.069,.04,ice24);
+ }
  loft(pearl24,[[-1.02,s*.35,.11,.034,.06],[.04,x,.13,.24,.21],[.94,x,.12,.217,.195],[1.22,x,.09,.19,.17]]);
  loft(ink24,[[.13,x,.299,.13,.043],[1.11,x,.268,.125,.038]]);
  for(let j=0;j<4;j++)box(x,.346-j*.006,.32+j*.16,.21,.024,.065,steel24);
@@ -4409,7 +4571,7 @@ function createWingPodMesh(){
  return buildMeshVAO(P,N,C)
 }
 const MESHES = {
-playerHull: createPlayerHullMesh(),
+playerHull: [0,1,2,3].map(createPlayerHullMesh),
 wingPod: createWingPodMesh(),
 cannon: createCannonMesh(),
 flame: createConeMesh(0.16, 1.2, [0.55, 0.92, 1.0]),
@@ -4707,10 +4869,58 @@ const SECTOR_ORDER = ['s1', 's2', 's3', 's4'];
 function loadProgress() {
 try {
 const raw = localStorage.getItem(STORAGE_KEY);
-return raw ? JSON.parse(raw) : {};
+const obj=raw?JSON.parse(raw):null;return obj&&typeof obj==="object"&&!Array.isArray(obj)?obj:{};
 } catch (_) { return {}; }
 }
 const progressData = loadProgress();
+const fleet30=[['Valkiria π',0],['Aurora φ',1],['Umbra λ',4],['Helios Ω',8]];
+const $30=id=>document.getElementById(id);
+const career30={ship:0,skills:{}};
+const known30=progressData.pilot30;
+for(const id of Object.keys(COMPETENCY_META)){
+ const v=known30?.skills?.[id];
+ career30.skills[id]={recent:typeof v?.recent==='string'&&/^[01]{0,5}$/.test(v.recent)?v.recent:'',earned:v?.earned===true};
+}
+const medals30=()=>Object.values(career30.skills).filter(v=>v.earned).length;
+if(Number.isInteger(known30?.ship)&&fleet30[known30.ship]?.[1]<=medals30())career30.ship=known30.ship;
+progressData.pilot30=career30;
+let view30=career30.ship,saved30=true,won30=[],round30={ok:0,n:0};
+function persist30(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progressData));saved30=true}
+ catch{saved30=false}
+}
+function record30(id,correct){
+ const v=career30.skills[id];if(!v)return;
+ round30.n++;if(correct)round30.ok++;
+ v.recent=(v.recent+(correct?'1':'0')).slice(-5);
+ if(!v.earned&&v.recent.length===5&&v.recent.split('1').length>=5){
+  v.earned=true;won30.push(id)
+ }
+ persist30();
+}
+function next30(){
+ const n=medals30(),f=fleet30.find(a=>a[1]>n);
+ return f?f[0]+(f[1]-n===1?' · Falta ':' · Faltan ')+(f[1]-n)+(f[1]-n===1?' insignia':' insignias'):'Flota completa';
+}
+function report30(){
+ const total=medals30(),newShips=fleet30.filter(a=>a[1]>total-won30.length&&a[1]<=total);
+ const headline=newShips.length?'Nave disponible · '+newShips.map(a=>a[0]).join(' / '):'Insignias · '+total+' de 12';
+ const desc=won30.length?'★ '+won30.map(id=>COMPETENCY_META[id].name).join(' · '):next30();
+ $30('reward30').firstElementChild.innerHTML='<b>'+headline+'</b>'+desc+(round30.n?'<br>Retos sin errores · '+round30.ok+' de '+round30.n:'')+(!saved30?'<br>Guardado local bloqueado. Progreso temporal.':'');
+}
+function journal30(){
+ const log=$30('log30');
+ $30('career30').innerHTML='<div class="score30"><b>★ '+medals30()+' / 12</b> '+next30()+'</div>'+
+ '<p>Gana una insignia permanente al resolver sin errores al menos 4 de los últimos 5 retos de una competencia. Un reto con varios objetivos cuenta una sola vez. El daño de combate no cuenta como error matemático.</p>'+
+ SECTOR_ORDER.map(s=>'<h3 style="color:'+SECTOR_META[s].accentBright+'">'+SECTOR_META[s].code+' · '+SECTOR_META[s].name+'</h3>'+
+ Object.entries(COMPETENCY_META).filter(([,c])=>c.sector===s).map(([id,c])=>{
+ const v=career30.skills[id],a=v.recent;
+ return '<div class="skill30"><span>'+(v.earned?'<b aria-label="Insignia ganada">★</b> ':'')+c.name+'</span><div aria-label="Últimos retos">'+a.padEnd(5,'-').split('').map(k=>'<i data-k="'+k+'">'+({'1':'✓','0':'×','-':'·'})[k]+'</i>').join('')+'</div></div>'
+ }).join('')).join('')+'<p>'+(saved30?'Progreso local de este navegador.':'El navegador bloqueó el guardado. El progreso durará solo esta sesión.')+' Las naves cambian de aspecto y conservan los mismos controles y potencia.</p>';
+ log.showModal();log.scrollTop=0
+}
+document.querySelectorAll('.open30').forEach(b=>b.onclick=journal30);
+
 function computeRank(acc, victory) {
 if (!victory) return { letter: 'C', label: 'EN ENTRENAMIENTO' };
 if (acc >= 95) return { letter: 'S', label: 'DOMINIO ESTELAR' };
@@ -4720,7 +4930,7 @@ return { letter: 'C', label: 'MISIÓN COMPLETADA' };
 }
 function saveSectorRecord(id, score, acc, victory, waveReached = 0) {
 const prev = progressData[id] || { cleared: false, bestScore: 0, bestAcc: 0, bestWave: 0, rank: 'C' };
-const rankObj = computeRank(acc, victory);
+const rankObj = computeRank(acc, id==='inf'?waveReached>=4:victory);
 const rankOrder = { C: 1, B: 2, A: 3, S: 4 };
 progressData[id] = {
 cleared: prev.cleared || victory || (id === 'inf' && waveReached >= 6),
@@ -4729,7 +4939,7 @@ bestAcc: Math.max(prev.bestAcc || 0, acc),
 bestWave: Math.max(prev.bestWave || 0, waveReached),
 rank: (rankOrder[rankObj.letter] >= (rankOrder[prev.rank] || 0)) ? rankObj.letter : prev.rank
 };
-try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData)); } catch (_) {}
+persist30();
 refreshSectorCards();
 }
 const state = {
@@ -4802,6 +5012,7 @@ dashTimer: 0, dashDir: 0, dashCooldown: 0, dashRoll: 0,
 lastTapDir: 0, lastTapTime: 0
 };
 const impactFlashes = [];
+let salvo29=0, defeat29=0;
 const lasers = [];
 const enemyOrbs = [];
 const bossBeams = [];
@@ -4846,7 +5057,19 @@ const abChronoRing = document.getElementById('ab-chrono-ring');
 const abScanRing = document.getElementById('ab-scan-ring');
 const RING_CIRC = 2 * Math.PI * 14;
 let dashWasCooling = false;
+const aim29=document.getElementById('aim29');
+let aimTarget29=null,hudKey29='';
+function refreshAim29(){
+ const e=state.phase==='playing'&&state.shields>0&&state.lockedEnemy?.alive?state.lockedEnemy:null;
+ if(e===aimTarget29)return;
+ aimTarget29=e;aim29.hidden=!e;
+ if(e)aim29.lastElementChild.innerHTML=tokensToHTML(e.opt.tokens);
+}
 function updateAbilitiesHUD() {
+const key=[Math.round(player.dashCooldown*100),player.dashTimer>0,player.dashCooldown>0,Math.round(state.chronoEnergy),state.chronoEnergy<22,state.chronoActive,state.scanCharges].join('/');
+if(key===hudKey29)return;
+hudKey29=key;
+abChronoBtn.setAttribute('aria-pressed',String(state.chronoActive));
 // Dash (barra + anillo radial SVG + pulso al quedar listo)
 const dashPct = player.dashCooldown <= 0 ? 100 : Math.round((1 - player.dashCooldown / 2.2) * 100);
 const dashClamp = clamp(dashPct, 0, 100);
@@ -4906,7 +5129,7 @@ state.chronoActive = true;
 sound.playChrono(true);
 spawnFloatingPopup(player.x, player.y + 1.5, player.z, 'FOCO TEMPORAL', 'info');
 } else {
-showToast('Energía temporal insuficiente (requiere 22%). Acerta para recargar.', 'info');
+showToast('Energía temporal insuficiente (requiere 22%). Acierta para recargar.', 'info');
 }
 updateAbilitiesHUD();
 }
@@ -4947,11 +5170,7 @@ document.documentElement.style.setProperty('--accent', acc);
 document.documentElement.style.setProperty('--accent-bright', accB);
 document.documentElement.style.setProperty('--accent-border', acc + '72');
 document.documentElement.style.setProperty('--accent-glow', acc + '4a');
-if (isInfMenu) {
-btnStart.textContent = '▶ INICIAR DESPEGUE · ∞ SUPERVIVENCIA GALÁCTICA';
-} else {
-btnStart.textContent = `▶ INICIAR DESPEGUE · ${m.code}: ${m.name}`;
-}
+btnStart.textContent=isInfMenu?'Iniciar modo infinito':'Iniciar misión';
 }
 const fxLayer = document.getElementById('fx-layer');
 function spawnFloatingPopup(wx, wy, wz, text, cls = 'ok') {
@@ -4980,17 +5199,23 @@ if (sid !== 'inf' && isCleared) clearedCount++;
 card.classList.toggle('selected', sid === state.selectedKey);
 card.classList.toggle('cleared', isCleared);
 card.classList.toggle('has-record', Boolean(rec && rec.bestScore > 0));
-const recEl = document.getElementById(`rec-${sid}`);
-if (recEl && rec && rec.bestScore > 0) {
-if (sid === 'inf') {
-recEl.textContent = `★ RÉCORD: ${rec.bestScore} PTS · OLEADA ${rec.bestWave || 1} (${rec.bestAcc}%)`;
-} else {
-recEl.textContent = `★ RANGO ${rec.rank} · RÉCORD: ${rec.bestScore} PTS (${rec.bestAcc}%)`;
-}
-}
+card.setAttribute('aria-pressed',String(sid===state.selectedKey));
 });
-const hc = document.getElementById('hangar-cleared');
-if (hc) hc.textContent = `SECTORES: ${clearedCount}/4`;
+document.getElementById('hangar-cleared').textContent=clearedCount+' / 4 LIBERADOS';
+const key=state.selectedKey,inf=key==='inf',m=SECTOR_META[key],rec=progressData[key];
+const set=(id,value)=>document.getElementById(id).textContent=value;
+set('zone28',inf?'MODO INFINITO':m.code);
+set('waves28',inf?'JEFE CADA 6 OLEADAS':'6 OLEADAS + JEFE');
+set('dest28',inf?'Supervivencia galáctica':m.name);
+set('goal28',({
+s1:'Resuelve operaciones con enteros, potencias, raíces y fracciones en el orden correcto.',
+s2:'Distingue números racionales e irracionales e identifica primos y múltiplos.',
+s3:'Reconoce números imaginarios, calcula potencias de i y encuentra conjugados.',
+s4:'Encuentra expresiones equivalentes y analiza pendientes y dominios de funciones.',
+inf:'Alterna entre los cuatro sectores. En las oleadas relámpago ganarás un 50 % más de puntos.'
+})[key]);
+set('vessel28',inf?'PRIMER DESTINO · SECTOR I':m.bossName);
+set('best28',rec?.bestScore?'★  Récord de puntos · '+rec.bestScore+'   /   '+(inf?'Oleada '+rec.bestWave:'Mejor rango '+rec.rank):'Sin récord en este destino');
 }
 applySectorTheme(state.sectorId);
 refreshSectorCards();
@@ -5068,11 +5293,23 @@ bossBarWrap.classList.remove('visible');
 }
 updateMissionSub();
 }
-function clearEnemies() {
-for (const e of enemies) {
-if (e.cardTex) gl.deleteTexture(e.cardTex);
+const cards29=new Map();
+function card29(tokens,color,boss){
+ const key=JSON.stringify([color,!!boss,tokens]);
+ let tex=cards29.get(key);
+ if(tex)cards29.delete(key);
+ else tex=createCanvasTexture(renderMathCardCanvas(tokens,color,boss),true);
+ cards29.set(key,tex);
+ // Se crean solo cuatro tarjetas por formación, tras retirar la anterior.
+ if(cards29.size>16){
+  const old=cards29.keys().next().value;
+  gl.deleteTexture(cards29.get(old));cards29.delete(old);
+ }
+ return tex;
 }
-enemies.length = 0;
+function clearEnemies(){
+ lasers.length=0;state.lockedEnemy=null;
+ enemies.length=0;
 }
 function spawnExplosion(x, y, z, colorArr, count = 20, extent=0) {
 const blast=extent||(count>=20?3.61:1.95);
@@ -5107,6 +5344,10 @@ state.compStats[compId] = { ok: 0, err: 0, reinforcedOk: 0 };
 return state.compStats[compId];
 }
 function deployFormation(q, isBossNodes) {
+if(!quiet21.matches){
+ state.warpBoost=Math.max(state.warpBoost,1.32);
+ if(missionPanel.animate)missionPanel.animate([{transform:'translateY(-12px) scale(.96)',opacity:.55},{transform:'translateY(0) scale(1)',opacity:1}],{duration:360,easing:'ease-out'});
+}
 clearEnemies();
 state.currentQuestion = q;
 state.waveHadError = false;
@@ -5144,8 +5385,7 @@ const cardColor = isBossNodes ? '#fb7185' : meta.accentHex;
 // Para cruce táctico, parejas (0<->1) y (2<->3) se intercambian suavemente sin amontonar tarjetas
 const pairPartner = [1, 0, 3, 2];
 q.options.forEach((opt, idx) => {
-const cardCanvas = renderMathCardCanvas(opt.tokens, cardColor, isBossNodes);
-const cardTex = createCanvasTexture(cardCanvas, true);
+const cardTex=card29(opt.tokens,cardColor,isBossNodes);
 let initZ = -20.8 - (idx % 2) * 1.4;
 if (isBossNodes) {
 initZ = -8.2 + (idx === 1 || idx === 2 ? 1.15 : -0.65);
@@ -5290,6 +5530,7 @@ deployFormation(q, false);
 function completeCurrentWaveOrBossPhase() {
 const meta = SECTOR_META[state.sectorId];
 const q = state.currentQuestion;
+if(!state.waveHadError)record30(q?.compId,true);
 // Retirar drones restantes no-objetivo suavemente
 for (const other of enemies) {
 if (other.alive) {
@@ -5344,6 +5585,7 @@ state.wavePendingTimer = 0.85;
 }
 }
 function startNewRun() {
+resetControls29();defeat29=0;player.fireTimer=0;
 state.gameMode = state.selectedKey === 'inf' ? 'infinite' : 'campaign';
 state.sectorId = state.gameMode === 'infinite' ? 's1' : state.selectedKey;
 applySectorTheme(state.sectorId, 'playing');
@@ -5359,7 +5601,7 @@ state.bossHitFlash = 0;
 state.correctHits = 0;
 state.wrongHits = 0;
 state.errorHistory = [];
-state.compStats = {};
+state.compStats = {};won30=[];round30={ok:0,n:0};
 state.reinforceQueue = [];
 state.reinforceCountRun = 0;
 state.waveHadError = false;
@@ -5405,6 +5647,7 @@ updateAbilitiesHUD();
 spawnNextWave();
 }
 function openSectorMenu() {
+resetControls29();
 collapse27=null;
 // Al abandonar la partida, limpiar los efectos que se detienen durante la pausa.
 Object.assign(player,{x:0,z:CONFIG.playerDefaultZ,vx:0,vz:0,invulnTimer:0,hitFlash:0,muzzleFlash:0,recoil:0,dashTimer:0});
@@ -5426,9 +5669,10 @@ document.body.classList.add('in-menu');
 document.body.classList.remove('chrono-on', 'beam-alert', 'shield-crit');
 applySectorTheme(state.sectorId, state.selectedKey);
 refreshSectorCards();
-startOverlay.classList.add('visible');
+startOverlay.classList.add('visible');startOverlay.scrollTop=0;
 }
 function finishGame(victory) {
+resetControls29();
 state.phase = 'ended';
 state.chronoActive = false;
 state.lockedEnemy = null;
@@ -5445,7 +5689,9 @@ const acc = totalAttempts > 0 ? Math.round((state.correctHits / totalAttempts) *
 const infQualified = isInf && state.wave >= 4;
 const rankObj = computeRank(acc, isInf ? infQualified : victory);
 const recordId = isInf ? 'inf' : state.sectorId;
+const improved28=state.score>(progressData[recordId]?.bestScore||0)&&Boolean(progressData[recordId]?.bestScore);
 saveSectorRecord(recordId, state.score, acc, isInf ? state.wave >= 6 : victory, state.wave);
+report30();
 if (isInf) {
 document.getElementById('end-badge').textContent = `∞ SUPERVIVENCIA GALÁCTICA · OLEADA ${state.wave}`;
 document.getElementById('end-rank').textContent = `RANGO ${rankObj.letter} · ${state.bossesDefeated > 0 ? `${state.bossesDefeated} JEFE(S) DERROTADO(S)` : rankObj.label}`;
@@ -5459,13 +5705,15 @@ document.getElementById('end-subtitle').textContent = victory
 ? `Derrotaste a ${meta.bossName} y despejaste todas las oleadas del sector.`
 : 'Tus escudos llegaron a cero. Revisa tus competencias y los errores detectados.';
 }
+if(improved28)document.getElementById('end-badge').textContent+=' · NUEVO RÉCORD';
+if(!totalAttempts)document.getElementById('end-subtitle').textContent='La partida terminó antes de registrar un intento matemático.';
 const med = document.getElementById('end-medallion');
 if (med) med.className = `rank-medallion rank-${rankObj.letter}`;
 const rLet = document.getElementById('end-rank-letter');
 if (rLet) rLet.textContent = rankObj.letter;
 document.body.classList.remove('chrono-on', 'beam-alert', 'shield-crit');
 document.getElementById('sum-score').textContent = String(state.score);
-document.getElementById('sum-acc').textContent = `${acc}%`;
+document.getElementById('sum-acc').textContent = totalAttempts?acc+'%':'—';
 document.getElementById('sum-streak').textContent = String(state.maxStreak);
 const nextIdx = SECTOR_ORDER.indexOf(state.sectorId) + 1;
 const btnNext = document.getElementById('btn-next-sector');
@@ -5489,14 +5737,36 @@ const reinfTag = s.reinforcedOk > 0 ? '<span class="comp-badge">✓ REFORZADA</s
 return `
 <div class="comp-item">
 <div class="comp-head">
-<span class="comp-name"><span class="comp-dot" style="background:${cm.color};"></span>${cm.name} ${reinfTag}</span>
+<span class="comp-name">${won30.includes(cid)?"★ ":""}<span class="comp-dot" style="background:${cm.color};"></span>${cm.name} ${reinfTag}</span>
 <span class="comp-pct">${s.ok}/${tot} · ${pct}%</span>
 </div>
 <div class="comp-track"><div class="comp-fill" style="width:${pct}%;background:${barCol};"></div></div>
 </div>
 `;
 }).join('');
+const tips28={
+s1_arith:'Separa los términos y resuelve primero los paréntesis. Comprueba el signo de cada resultado.',
+s1_pow_root:'Compara el cuadrado de un número negativo entre paréntesis con el negativo de su cuadrado.',
+s1_frac:'Busca un denominador común antes de sumar. Comprueba el resultado simplificando la fracción.',
+s2_irrat:'Simplifica cada raíz y comprueba si el resultado se puede escribir como cociente de enteros.',
+s2_primes:'Comprueba si hay algún divisor entre 2 y la raíz cuadrada del número, inclusive.',
+s2_div:'Divide el número entre el posible divisor. Si el residuo es cero, tienes un múltiplo.',
+s3_imag:'Escribe cada número como a + bi. Para que sea imaginario puro, a debe ser cero y b distinto de cero.',
+s3_pow_i:'Para las potencias de i, divide el exponente entre cuatro y usa el residuo. Para el conjugado, cambia el signo de la parte imaginaria.',
+s3_ops_mod:'Separa las partes real e imaginaria. Para calcular el módulo, aplica Pitágoras a esas dos componentes.',
+s4_alg:'Expande los productos y reúne términos semejantes antes de comparar las opciones.',
+s4_dom:'Iguala a cero el denominador original y excluye esos valores del dominio.',
+s4_fn:'Elige dos puntos con distinta coordenada x y divide el cambio en y entre el cambio en x.'
+};
+const next28=compEntries.filter(([,s])=>s.err>0).sort(([,a],[,b])=>b.err/(b.ok+b.err)-a.err/(a.ok+a.err))[0];
+const learned28=document.getElementById('learn28'),heading28=document.createElement('strong');
+const reinforced28=compEntries.filter(([,s])=>s.reinforcedOk>0).length;
+heading28.textContent=totalAttempts?'Aciertos · '+state.correctHits+' de '+totalAttempts+(reinforced28?'   /   '+(reinforced28===1?'Una competencia reforzada':reinforced28+' competencias reforzadas'):''):'Sin respuestas registradas';
+const nextText28=next28?'Practica '+(COMPETENCY_META[next28[0]]?.name||'esta competencia')+'. '+(tips28[next28[0]]||'Vuelve a explicar con tus palabras el primer error de la lista.'):!totalAttempts?'En el siguiente intento, lee la consigna y alinea la nave con una respuesta antes de disparar.':state.wrongHits?'Revisa las opciones válidas de la bitácora y justifica una de ellas antes de repetir.':'Explica por qué descartaste una de las opciones. Luego intenta una misión de mayor dificultad.';
+learned28.replaceChildren(heading28,document.createTextNode(nextText28));
+
 const logBody = document.getElementById('error-log-body');
+logBody.parentElement.hidden=!state.errorHistory.length;
 if (state.errorHistory.length === 0) {
 logBody.innerHTML = '<div class="error-row" style="color:#6ee7b7;">Desempeño impecable: 0 errores conceptuales registrados.</div>';
 } else {
@@ -5511,7 +5781,7 @@ ${item.expected ? `&nbsp;|&nbsp;<span class="e-good">Válidas: ${item.expected}<
 `).join('');
 }
 if (victory || infQualified) sound.playVictory();
-endOverlay.classList.add('visible');
+endOverlay.classList.add('visible');endOverlay.querySelector('.modal-card').scrollTop=0;
 }
 function handleConceptualError(chosenLabel, reasonText, logExpected = true) {
 if (state.shields <= 0) return;
@@ -5525,6 +5795,7 @@ state.shakeMag = 0.42;
 player.hitFlash = 0.32;
 state.damageFlash = 1.0;
 spawnFloatingPopup(player.x, player.y + 1.4, player.z, '−1 ESCUDO', 'err');
+if(!state.waveHadError)record30(q?.compId,false);
 state.waveHadError = true;
 if (q) {
 if (q.compId) {
@@ -5547,9 +5818,7 @@ pulseMissionPanel('pulse-err');
 showToast(reasonText, 'err');
 updateHUD();
 if (state.shields <= 0) {
-setTimeout(() => {
-if (state.phase === 'playing') finishGame(false);
-}, 650);
+defeat29=0.65;resetControls29();
 }
 }
 function handleOrbHit() {
@@ -5566,9 +5835,7 @@ sound.playWrong();
 showToast('Impacto de plasma enemigo (−1 escudo). ¡Esquiva los orbes del Jefe!', 'err');
 updateHUD();
 if (state.shields <= 0) {
-setTimeout(() => {
-if (state.phase === 'playing') finishGame(false);
-}, 650);
+defeat29=0.65;resetControls29();
 }
 }
 // =========================================================================
@@ -5583,12 +5850,29 @@ const dock24=document.getElementById('dock24'),opener24=document.getElementById(
 let az24,el24,drag24=null;
 let pick25=0,phase26=1,transition26=0,mother26=false;
 const switch26=document.getElementById('switch26'),cycle26=document.getElementById('cycle26');
+const equip30=$30('equip30');
+function paint30(){
+ $30('ships30').hidden=!!pick25;
+ if(pick25)return;
+ const [name,need]=fleet30[view30],n=medals30();
+ $30('title24').textContent=name.toUpperCase();
+ dock24.querySelector('small').textContent='FLOTA PERSONAL  /  ★ '+n+' DE 12';
+ dock24.style.setProperty('--ship',['#80e9ff','#76ffd4','#e2b3ff','#ffcc70'][view30]);
+ Array.from($30('models30').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(view30===i)));
+ equip30.disabled=need>n||view30===career30.ship;
+ equip30.textContent=need>n?'Requiere '+need+(need===1?' insignia':' insignias'):view30===career30.ship?(saved30?'✓ Equipada':'✓ Solo esta sesión'):'Equipar nave';
+}
+fleet30.forEach(([name,need],i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{view30=i;paint30()};
+ $30('models30').append(b);
+});
+equip30.onclick=()=>{if(medals30()>=fleet30[view30][1]){career30.ship=view30;persist30();paint30()}};
 function sync26(){
  const m=SECTOR_META['s'+pick25];
  switch26.hidden=!pick25;cycle26.hidden=!mother26;
  switch26.textContent=mother26?'Ver dron':'Ver nodriza';
  cycle26.textContent='Fase '+phase26+' / 3  ›';
- dock24.querySelector('h2').textContent=mother26?m.bossName:names25[pick25];
+ dock24.querySelector('h2').textContent=mother26?m.bossName:names25[pick25];paint30();
 }
 switch26.onclick=()=>{mother26=!mother26;phase26=1;transition26=0;sync26();reset24()};
 cycle26.onclick=()=>{phase26=phase26%3+1;transition26=phase26===1?0:.55;sync26()};
@@ -5605,7 +5889,7 @@ function select25(i){
  tabs25.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
 }
 tabs25.forEach((b,i)=>b.onclick=()=>select25(i));
-opener24.onclick=()=>{select25(0);dock24.showModal();document.body.classList.add('show24')};
+opener24.onclick=()=>{view30=career30.ship;select25(0);dock24.showModal();document.body.classList.add('show24')};
 dock24.onclose=()=>{drag24=null;document.body.classList.remove('show24');opener24.focus()};
 dock24.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{if(i<2)az24+=(i?1:-1)*Math.PI/4;else if(i===2)reset24();else dock24.close()});
 dock24.onpointerdown=e=>{if(e.target!==dock24)return;drag24=[e.clientX,e.clientY,az24,el24,e.pointerId];dock24.setPointerCapture(e.pointerId)};
@@ -5673,7 +5957,7 @@ z: clamp(p0[2] + (p1[2] - p0[2]) * t + (isTouch ? -2.2 : 0), CONFIG.playerMinZ, 
 const keys = Object.create(null);
 const pointer = { active: false, id: null, tx: 0, tz: CONFIG.playerDefaultZ, touchFire: false };
 viewport.addEventListener('pointerdown', (e) => {
-if (state.phase !== 'playing') return;
+if (state.phase !== 'playing'||pointer.active||state.shields<=0) return;
 pointer.active = true; pointer.id = e.pointerId;
 viewport.setPointerCapture(e.pointerId);
 const pt = screenToFlightPlane(e.clientX, e.clientY, e.pointerType === 'touch');
@@ -5687,10 +5971,13 @@ if (pt) { pointer.tx = pt.x; pointer.tz = pt.z; }
 const releasePointer = (e) => { if (e.pointerId === pointer.id) { pointer.active = false; pointer.id = null; } };
 viewport.addEventListener('pointerup', releasePointer);
 viewport.addEventListener('pointercancel', releasePointer);
+viewport.addEventListener('lostpointercapture',releasePointer);
 window.addEventListener('keydown', (e) => {
-if(dock24.open)return;
+if(dock24.open||$30('log30').open||document.getElementById('options28').open)return;
 if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+if(e.code==='Space'&&e.target.closest?.('.ability-btn:focus-visible'))return;
 if (e.code === 'KeyP' || e.code === 'Escape') {
+if(e.repeat)return;
 if (state.phase === 'playing' || state.phase === 'paused') togglePause();
 return;
 }
@@ -5699,6 +5986,7 @@ e.preventDefault();
 toggleFullscreen();
 return;
 }
+if(state.phase!=='playing')return;
 if (!e.repeat && state.phase === 'playing') {
 if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
 triggerDash(0);
@@ -5722,13 +6010,28 @@ if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code
 keys[e.code] = true;
 });
 window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-btnTouchFire.addEventListener('pointerdown', (e) => {
-e.stopPropagation(); pointer.touchFire = true; btnTouchFire.classList.add('pressed');
+let fireId29=null;
+btnTouchFire.addEventListener('pointerdown',e=>{
+ e.stopPropagation();
+ if(state.phase!=='playing'||state.shields<=0||fireId29!==null)return;
+ btnTouchFire.setPointerCapture(e.pointerId);fireId29=e.pointerId;
+ pointer.touchFire=true;btnTouchFire.classList.add('pressed');
 });
-const endTouchFire = () => { pointer.touchFire = false; btnTouchFire.classList.remove('pressed'); };
-btnTouchFire.addEventListener('pointerup', endTouchFire);
-btnTouchFire.addEventListener('pointercancel', endTouchFire);
-btnTouchFire.addEventListener('pointerleave', endTouchFire);
+function endTouchFire(e){
+ if(e&&e.pointerId!==fireId29)return;
+ fireId29=null;pointer.touchFire=false;btnTouchFire.classList.remove('pressed');
+}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])btnTouchFire.addEventListener(name,endTouchFire);
+function resetControls29(){
+ for(const k of Object.keys(keys))keys[k]=false;
+ pointer.active=false;pointer.id=null;endTouchFire();player.lastTapDir=0;
+ aim29.hidden=true;aimTarget29=null;
+}
+function suspend29(){if(state.phase==='playing')togglePause()}
+window.addEventListener('blur',suspend29);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend29()});
+for(const [btn,action] of [[abDashBtn,()=>triggerDash(0)],[abScanBtn,triggerScanner],[abChronoBtn,toggleChrono]])
+ btn.addEventListener('click',e=>{if(e.detail===0)action()});
 // Botones de habilidades (funcionan con clic y toque táctil sin arrastrar la nave)
 abDashBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); triggerDash(0); });
 abChronoBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); toggleChrono(); });
@@ -5736,6 +6039,7 @@ abScanBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); triggerS
 // Eventos de Interfaz
 function togglePause() {
 if (state.phase === 'playing') {
+resetControls29();
 state.phase = 'paused';
 pauseOverlay.classList.add('visible');
 btnPause.classList.add('active');
@@ -5756,9 +6060,11 @@ const lbl = document.getElementById('btn-sound-lbl');
 if (lbl) lbl.textContent = on ? 'Audio ON' : 'Audio';
 btnSound.classList.toggle('active', on);
 });
+btnAutofire.setAttribute('aria-pressed',String(state.autoFire));
 btnAutofire.addEventListener('click', () => {
 state.autoFire = !state.autoFire;
 btnAutofire.classList.toggle('active', state.autoFire);
+btnAutofire.setAttribute('aria-pressed',String(state.autoFire));
 sound.playUiClick();
 });
 // Control de Pantalla Completa (HUD + Hangar + Tecla F)
@@ -5810,40 +6116,43 @@ document.addEventListener('webkitfullscreenchange', onFsChange);
 syncFullscreenUI();
 document.querySelectorAll('#sector-grid .sector-card').forEach((card) => {
 card.addEventListener('click', () => {
-state.selectedKey = card.dataset.sector;
+state.selectedKey = card.dataset.sector;mapTime28=0;
+if(state.selectedKey==='inf')state.sectorId='s1';
 if (state.selectedKey !== 'inf') state.sectorId = state.selectedKey;
 applySectorTheme(state.sectorId, state.selectedKey);
 refreshSectorCards();
 sound.playUiClick();
 });
-// Vista previa en vivo del planeta y paleta 3D al pasar el puntero en el Hangar
-card.addEventListener('pointerenter', (e) => {
-if (e.pointerType !== 'mouse' || state.phase !== 'start') return;
-const sid = card.dataset.sector;
-if (sid !== 'inf') {
-state.sectorId = sid;
-}
 });
+const options28=document.getElementById('options28');
+document.getElementById('prefs28').onclick=()=>options28.showModal();
+const preview28=document.getElementById('preview28');
+document.getElementById('sector-grid').addEventListener('keydown',e=>{
+ const direction=({ArrowRight:1,ArrowDown:1,ArrowUp:-1,ArrowLeft:-1})[e.key];
+ if(!direction)return;
+ e.preventDefault();
+ const nodes=Array.from(worlds28),node=nodes[(nodes.indexOf(e.target)+direction+nodes.length)%nodes.length];
+ node.focus();node.click();
 });
-document.getElementById('sector-grid').addEventListener('pointerleave', () => {
-if (state.phase === 'start' && state.selectedKey !== 'inf') {
-state.sectorId = state.selectedKey;
-}
-});
+preview28.onclick=()=>{
+ opener24.click();select25(state.selectedKey==='inf'?1:Number(state.selectedKey[1]));
+ if(!mother26)switch26.click()
+};
 document.querySelectorAll('#difficulty-selector .mode-btn').forEach((btn) => {
 btn.addEventListener('click', () => {
 document.querySelectorAll('#difficulty-selector .mode-btn').forEach((b) => b.classList.remove('selected'));
 btn.classList.add('selected');
 state.difficulty = btn.dataset.diff;
+document.querySelectorAll('#difficulty-selector button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
 sound.playUiClick();
 });
 });
 function syncSettingsUI() {
 const isHigh = state.quality === 'high';
-const qText = isHigh ? '💎 Gráficos: ALTO' : '💎 Gráficos: MEDIO';
-const bTextM = postFX.enabled ? '✨ Bloom 3D: ON' : '✨ Bloom 3D: OFF';
+const qText = isHigh ? 'Calidad gráfica · Alta' : 'Calidad gráfica · Media';
+const bTextM = postFX.enabled ? 'Resplandor · Activado' : 'Resplandor · Desactivado';
 const bTextP = postFX.enabled ? '✨ Bloom: ON' : '✨ Bloom: OFF';
-const mTextM = sound.musicOn ? '🎵 Música: ON' : '🎵 Música: OFF';
+const mTextM = sound.musicOn ? 'Música · Activada' : 'Música · Desactivada';
 const qm = document.getElementById('toggle-quality-menu');
 const qp = document.getElementById('toggle-quality-pause');
 const bm = document.getElementById('toggle-bloom-menu');
@@ -5931,7 +6240,8 @@ gl.blendFunc(gl.SRC_ALPHA, additive ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
 gl.bindVertexArray(unitQuadVAO.vao);
 gl.drawArrays(gl.TRIANGLES, 0, unitQuadVAO.count);
 }
-let lastTime = performance.now();
+const unit28=Mat4.create(),lens28=Mat4.create(),worlds28=document.querySelectorAll('#sector-grid button');
+let mapTime28=0;let lastTime = performance.now();
 let trailAccum = 0;
 function mount24(x,y,z){
  const c=Math.cos(player.roll),s=Math.sin(player.roll),p=Math.cos(player.pitch),q=Math.sin(player.pitch),h=x*s+y*c;
@@ -5942,9 +6252,11 @@ requestAnimationFrame(tick);
 const dt = Math.min((now - lastTime) * 0.001, 0.05);
 lastTime = now;
 transition26=Math.max(0,transition26-dt);
-const preview26=dock24.open&&mother26;
-const enemyView25=dock24.open&&state.phase==='start'&&pick25>0;
-const meta=SECTOR_META[enemyView25?'s'+pick25:state.sectorId];
+const map28=state.phase==='start'&&!dock24.open;
+mapTime28=map28?mapTime28+dt:0;
+const preview26=map28||(dock24.open&&mother26);
+const enemyView25=map28||(dock24.open&&state.phase==='start'&&pick25>0);
+const meta=SECTOR_META[map28?(state.selectedKey==='inf'?'s1':state.selectedKey):enemyView25?'s'+pick25:state.sectorId];
 const activePlay = state.phase === 'playing';
 // Hitstop breve para impactos monumentales de Jefe
 let simDt = dt;
@@ -5991,7 +6303,8 @@ if (wr.life >= wr.maxLife || wr.z > 24) warpRings.splice(i, 1);
 }
 sound.updateMusic(dt * lerp(1.0, 0.65, state.chronoBlend), state.sectorId, state.isBossWave, state.streak, activePlay);
 }
-if (activePlay && simDt > 0) {
+if(activePlay && state.shields<=0 && (defeat29-=dt)<=0)finishGame(false);
+if (activePlay && state.shields>0 && simDt > 0) {
 // 1. Vuelo de nave protagonista + Dash con Barrel Roll 360°
 if (player.dashCooldown > 0) player.dashCooldown = Math.max(0, player.dashCooldown - dt);
 if (player.muzzleFlash > 0) player.muzzleFlash = Math.max(0, player.muzzleFlash - dt);
@@ -6046,10 +6359,11 @@ const o=mount24(side,0,1.85);trails.push({ x:o[0],y:o[1],z:o[2], vz: 10.8 + Math
 }
 // 2. Disparo protagonista (con destello de boca de cañón)
 if (player.fireTimer > 0) player.fireTimer -= dt;
-if ((keys.Space || pointer.touchFire || state.autoFire) && player.fireTimer <= 0) {
+if ((keys.Space || pointer.touchFire || state.autoFire) && state.wavePendingTimer<=0 && player.fireTimer <= 0) {
+const volley=++salvo29;
 lasers.push(
-{ x: player.x - 1.06, y: player.y - 0.04, z: player.z - 1.25 },
-{ x: player.x + 1.06, y: player.y - 0.04, z: player.z - 1.25 }
+{ volley, x: player.x - 1.06, y: player.y - 0.04, z: player.z - 1.25 },
+{ volley, x: player.x + 1.06, y: player.y - 0.04, z: player.z - 1.25 }
 );
 player.recoil = 0.26;
 player.muzzleFlash = 0.075;
@@ -6235,16 +6549,18 @@ handleConceptualError(`Dejaste pasar: ${missedLabel}`, missedWhy, true);
 if (state.shields > 0) state.wavePendingTimer = 1.1;
 }
 // 7. Proyectiles del jugador y colisiones
-for (let i = lasers.length - 1; i >= 0; i--) {
+for (let i = lasers.length - 1; i >= 0 && state.shields>0; i--) {
 const b = lasers[i];
 b.z -= CONFIG.laserSpeed * dt;
 if (b.z < -30) { lasers.splice(i, 1); continue; }
 for (const e of enemies) {
 if (!e.alive) continue;
-const dx = b.x - e.x, dz = b.z - e.z;
+const dx=b.x-e.x, dz=clamp(e.z,b.z,b.z+CONFIG.laserSpeed*dt)-e.z;
 if (dx * dx + dz * dz < e.radius * e.radius) {
 lasers.splice(i, 1);
 if (e.opt.target) {
+if(e.lastVolley29===b.volley)break;
+e.lastVolley29=b.volley;
 // Si el dron lleva escudo blindado activo, el primer impacto lo quiebra
 if (e.hp > 1) {
 if (e.hitGrace <= 0) {
@@ -6293,7 +6609,7 @@ if (state.targetsRemaining <= 0) {
 showToast(`¡Oleada despejada! +${pts} pts${mult > 1 ? ` (×${mult})` : ''}`, 'ok');
 completeCurrentWaveOrBossPhase();
 } else {
-showToast(`¡Objetivo validado! +${pts} pts · Queda ${state.targetsRemaining} más`, 'ok');
+showToast(`¡Objetivo validado! +${pts} pts · Objetivos pendientes: ${state.targetsRemaining}`, 'ok');
 }
 } else {
 e.alive = false;
@@ -6375,9 +6691,11 @@ const camUp = [Math.sin(state.camRoll), Math.cos(state.camRoll), 0];
 const lookX = lerp(camTarget[0] + player.x * 0.08, player.x * 0.35, state.menuCamBlend);
 const lookY = lerp(camTarget[1] + state.bossCamBlend * 0.45, 0.8, state.menuCamBlend);
 const lookZ = lerp(camTarget[2] - state.bossCamBlend * 1.4, -4.5, state.menuCamBlend);
-const inspect24=dock24.open&&isMenuView,oldCam24=inspect24?camPos.slice():null;
-if(inspect24){
- const radius=(preview26?Math.max(20.3/Math.max(1,camAspect),16.45+10*Math.abs(Math.sin(el24)*Math.sin(az24))+3*Math.max(0,Math.sin(el24)-.42)):enemyView25?(camAspect<1?4.6:camAspect>1.93?6.9:5.62):(camAspect<1?6.95:camAspect>1.93?10.6:8.7))/Math.min(1,camAspect),d=radius*Math.cos(el24);
+const inspect24=isMenuView,oldCam24=inspect24?camPos.slice():null;
+if(map28){
+ Mat4.lookAt(viewMat,[0,5,19],[0,0,-4],[0,1,0]);
+}else if(inspect24){
+ const radius=(preview26?Math.max(20.3/Math.max(1,camAspect),16.45+10*Math.abs(Math.sin(el24)*Math.sin(az24))+3*Math.max(0,Math.sin(el24)-.42)):enemyView25?(camAspect<1?4.6:camAspect>1.93?6.9:5.62):(camAspect<1?6.95:camAspect>1.93?11.6:9.65))/Math.min(1,camAspect),d=radius*Math.cos(el24);
  camPos[0]=player.x+d*Math.sin(az24);camPos[1]=player.y+radius*Math.sin(el24);camPos[2]=player.z+d*Math.cos(az24);
  Mat4.lookAt(viewMat,camPos,[player.x,player.y+.09,player.z],[0,1,0]);
 }else Mat4.lookAt(viewMat, camPos, [lookX, lookY, lookZ], camUp);
@@ -6386,7 +6704,8 @@ if(inspect24){const lens=projMat.slice();lens[9]=0;Mat4.multiply(viewProjMat,len
 // =======================================================================
 // RENDER PASS 2.0 (HORIZONTE PLANETARIO + PBR + ESCUDOS HEX + BLOOM ACES)
 // =======================================================================
-const usePost = postFX.enabled && postFX.ready;
+refreshAim29();
+const usePost = !map28 && postFX.enabled && postFX.ready;
 if (usePost) {
 gl.bindFramebuffer(gl.FRAMEBUFFER, postFX.sceneFBO);
 gl.viewport(0, 0, postFX.w, postFX.h);
@@ -6444,7 +6763,33 @@ gl.uniform1i(uPlanet.sector,sector22);
 gl.uniform1f(uPlanet.clock,state.elapsed);
 gl.uniform3fv(uPlanet.air,meta.atmoCol);
 gl.bindVertexArray(emptyVAO);
-if(!inspect24)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+if(map28){
+ // Proyectar el centro de cada mundo en las coordenadas de su botón.
+ gl.uniformMatrix4fv(uPlanet.vp,false,unit28);
+ gl.uniform2f(uPlanet.inv,0,0);
+ gl.uniform1f(uPlanet.clock,clock21);
+ const W=innerWidth,H=innerHeight;
+ for(let j=0;j<4;j++){
+  const box=worlds28[j].getBoundingClientRect();
+  if(box.bottom<-60||box.top>H+60)continue;
+  const k=j+1,m=SECTOR_META['s'+k],D=box.width*(k===3?1.15:1);
+  gl.uniform3f(uPlanet.center,(box.left+box.width/2)*2/W-1,1-(box.top+box.height/2)*2/H,0);
+  gl.uniform2f(uPlanet.radius,D/W,D/H);
+  gl.uniform2f(uPlanet.extent,k===1||k===3?2.26:1.27,1.44);
+  gl.uniform1i(uPlanet.sector,k);
+  gl.uniform3fv(uPlanet.air,m.atmoCol);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
+ }
+ const rect=preview28.getBoundingClientRect();
+ const a=.29+.17*Math.sin(clock21*.43)+(quiet21.matches?0:.55*Math.exp(-4.4*mapTime28));
+ camPos[0]=player.x+18*Math.sin(a);camPos[1]=player.y+7;camPos[2]=player.z+18*Math.cos(a);
+ Mat4.lookAt(viewMat,camPos,[player.x,player.y,player.z],[0,1,0]);
+ const unit=Math.min(rect.width/20,rect.height/9.45);
+ Mat4.perspective(lens28,2*Math.atan(H/(2*unit*19.3)),W/H,.5,220);
+ lens28[8]=1-2*(rect.left+rect.width*.5)/W;
+ lens28[9]=2*(rect.top+rect.height*.45)/H-1;
+ Mat4.multiply(viewProjMat,lens28,viewMat)
+}else if(!inspect24)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
 gl.enable(gl.DEPTH_TEST);
 // C. Cuadrícula holográfica
 gl.depthMask(false);
@@ -6521,7 +6866,7 @@ const pEmis = player.hitFlash > 0
 ? [0.55, 0.08, 0.14]
 : [.005 + streakGlow*.012,.009 + streakGlow*.046,.019 + streakGlow*.068];
 Mat4.compose(modelMat, player.x, player.y, player.z, player.pitch, 0, player.roll, 1, 1, 1);
-drawMesh(MESHES.playerHull, modelMat, pTint, pEmis, 0.82, 1.0, -1.82);
+drawMesh(MESHES.playerHull[dock24.open?view30:career30.ship], modelMat, pTint, pEmis, 0.82, 1.0, -1.82);
 for (const cx of [-1.06, 1.06]) {
 Mat4.compose(modelMat,...mount24(cx,-.05,-.28+player.recoil),player.pitch,0,player.roll,1,1,1);
 drawMesh(MESHES.cannon, modelMat, pTint, [0.04, 0.12, 0.2], 0.86, 1.0, -1.35);
@@ -6540,7 +6885,7 @@ const fleet26=MESHES.flagships[sector22-1],show26=bossActive||preview26;
 const bx26=preview26?player.x:state.bossX,bz26=preview26?player.z:state.bossZ;
 const by26=preview26?player.y:2.43+.095*Math.sin(clock23*1.63);
 const damage26=preview26?0:state.bossHitFlash;
-const step26=preview26?phase26-1:2-Math.max(0,state.bossHp-1);
+const step26=map28?0:preview26?phase26-1:2-Math.max(0,state.bossHp-1);
 const stage26=step26-(step26>0&&!quiet21.matches?clamp((preview26?transition26:damage26)/.55,0,1):0);
 if(show26||(wreck27&&life27<1.04)){
  const split=quiet21.matches?0:Math.max(0,life27-.14);
