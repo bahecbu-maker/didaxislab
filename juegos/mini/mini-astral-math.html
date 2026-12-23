@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Astral Math 2.3 — vista en miniatura</title>
+<title>Astral Math 3.0 — vista en miniatura</title>
 <style>
   /* Ocupa por completo el contenedor donde se inserte (portal o iframe). */
   html,body{margin:0;height:100%;background:#020510;overflow:hidden}
@@ -25,7 +25,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 const W = 960, H = 600;                      // lienzo virtual 16:10
 const cv = document.getElementById('mini');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');
 const lento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ajustar(){
@@ -36,7 +36,86 @@ function ajustar(){
   const e = Math.max(r.width / W, r.height / H) * d;
   ctx.setTransform(e, 0, 0, e, (cv.width - W*e)/2, (cv.height - H*e)/2);
 }
-addEventListener('resize', ajustar);
+addEventListener('resize', ()=>{ajustar();dibujar()});
+// Capas de escenografía calculadas una vez, en coordenadas del lienzo original.
+const layers=new Map();
+function layer(key,paint,w=W,h=H,x=0,y=0){
+ let tile=layers.get(key);
+ if(!tile){
+  tile=document.createElement('canvas');tile.width=w;tile.height=h;
+  const main=ctx;ctx=tile.getContext('2d');
+  try{ctx.translate(-x,-y);paint()}finally{ctx=main}
+  layers.set(key,tile)
+ }
+ ctx.drawImage(tile,x,y)
+}
+function ramp(x,y,u,v,...colors){
+ const g=ctx.createLinearGradient(x,y,u,v);colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g
+}
+function light(x,y,r,col){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');rect(x-r,y-r,2*r,2*r,g)
+}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function oval(x,y,w,h,c,angle=0){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,angle,0,Math.PI*2);ctx.fill()}
+function shape(c,...a){ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1]);ctx.closePath();ctx.fill()}
+function wire(c,w,...a){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1]);ctx.stroke()}
+function noiseSeed(s){return ()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)}
+function glint(x,y,r,c){shape(c,x-r,y,x-r*.14,y-r*.14,x,y-r*1.4,x+r*.14,y-r*.14,x+r,y,x+r*.14,y+r*.14,x,y+r*1.4,x-r*.14,y+r*.14)}
+
+function nebula(){
+ const r=noiseSeed(1337);
+ ctx.globalCompositeOperation='screen';
+ for(let i=0;i<319;i++){
+  let x=r()*960,y=246-x*.23+Math.sin(x*.012)*41+(r()-.5)*130;
+  light(x,y,8+r()*78,i%3?'#54249a0f':'#327cff1a')
+ }
+ for(let i=0;i<1100;i++){
+  const x=r()*960,y=r()*410;
+  oval(x,y,r()*1.4,.9,i%4?'#ccedff96':'#ffcead99');
+  if(i%64===0){light(x,y,18,'#53acff69');glint(x,y,4+r()*5,'#e8faff')}
+ }
+}
+function saturno(){
+ const r=noiseSeed(829);
+ light(0,0,137,'#50ceff9a');
+ function ring(a){
+  for(let i=108;i<175;i+=2){
+   ctx.strokeStyle=i<119?'#97aaff56':i>145&&i<151?'#5a428d48':i%6?'#b0def590':'#fff6dbaa';ctx.lineWidth=1.7;
+   ctx.beginPath();ctx.ellipse(0,0,i,i*.225,-.29,a,a+Math.PI);ctx.stroke()
+  }
+ }
+ ring(Math.PI);ctx.save();ctx.beginPath();ctx.arc(0,0,82,0,7);ctx.clip();
+ rect(-83,-83,166,166,ramp(0,-82,0,82,'#88eeff','#267ac8','#324586','#2e7bb8','#8be9ff'));
+ ctx.rotate(-.29);
+ for(let i=0;i<140;i++){
+  const y=r()*166-83;
+  ctx.beginPath();ctx.moveTo(-86,y);ctx.quadraticCurveTo(0,y+16,86,y);
+  ctx.strokeStyle=i%4?'#dcfcff25':'#1401434a';ctx.lineWidth=r()*4;ctx.stroke()
+ }
+ const g=ctx.createRadialGradient(-55,-40,0,-43,-52,148);
+ ['#baffff7a','#619ff500','#05114188','#040721fa','#140b39'].forEach((c,i)=>g.addColorStop(i/4,c));
+ rect(-125,-125,250,250,g);ctx.restore();
+ ctx.strokeStyle='#86f2ffcc';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,81,2.77,5.41);ctx.stroke();
+ ring(0);glint(-82,4,9,'#fff6dc')
+}
+function paneles(){
+ for(let s of [-1,1]){
+  ctx.save();ctx.scale(s,1);
+  shape('#d8eeff',13,-27,84,16,83,31,24,12);
+  shape('#719dc9',13,-19,83,28,52,26,19,15);
+  shape('#133052',17,-11,52,15,33,11,22,27);
+  wire('#ff9838',4,25,-12,79,21);
+  shape('#122341',12,-20,23,-34,35,-9,33,35,13,32);
+  shape(ramp(12,0,33,0,'#54769b','#f1f8ff','#83a5ce'),13,-20,23,-34,32,-8,31,19,14,19);
+  for(let j=0;j<4;j++)rect(17,j*4.5,11,2.5,'#264261');
+  rect(14,23,17,5,'#6398bc');rect(14,30,17,4,'#9bfbff');
+  light(22,35,19,'#1deaffcc');rect(16,32,13,3,'white');
+  shape('#d8ecff',59,19,73,-9,77,34,67,30);shape('#49759d',73,-9,77,34,73,28);
+  rect(46,-15,5,36,'#082345');rect(47,-15,2,29,'#bce9ff');
+  ctx.restore()
+ }
+}
+
 
 /* ── Sprites de halo y destello anamórfico pre-renderizados ────────── */
 function crearHalo(c0, c1, c2){
@@ -392,6 +471,7 @@ function dibujarEspacio(){
   ctx.fillStyle = n2;
   ctx.fillRect(0, 0, W, 380);
 
+  layer('nebulosa',nebula);
   // Estrellas distantes
   for(const s of FAR_STARS){
     const tw = 0.45 + 0.55 * Math.sin(reloj * 2.1 + s.p);
@@ -404,44 +484,7 @@ function dibujarEspacio(){
   // Planeta gigante anillado del Sector I (horizonte derecho)
   const px = 782 - ship.x * 2.4, py = 176;
   ctx.save();
-  ctx.translate(px, py);
-
-  ctx.save();
-  ctx.rotate(-0.28);
-  ctx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
-  ctx.lineWidth = 14;
-  ctx.beginPath(); ctx.ellipse(0, 0, 152, 34, 0, Math.PI, Math.PI * 2); ctx.stroke();
-  ctx.restore();
-
-  pintarHalo(HALO_CYAN, 0, 0, 102, 0.36);
-
-  ctx.save();
-  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.clip();
-  const pg = ctx.createLinearGradient(-74, -50, 74, 60);
-  pg.addColorStop(0, '#5cd4ff');
-  pg.addColorStop(0.45, '#195c96');
-  pg.addColorStop(0.85, '#071b3b');
-  pg.addColorStop(1, '#020918');
-  ctx.fillStyle = pg;
-  ctx.fillRect(-76, -76, 152, 152);
-  ctx.fillStyle = 'rgba(186, 238, 255, 0.16)';
-  ctx.fillRect(-76, -34, 152, 14);
-  ctx.fillRect(-76, 4, 152, 10);
-  ctx.fillStyle = 'rgba(6, 20, 48, 0.26)';
-  ctx.fillRect(-76, -12, 152, 11);
-  ctx.restore();
-
-  ctx.save();
-  ctx.rotate(-0.28);
-  ctx.strokeStyle = 'rgba(155, 224, 255, 0.58)';
-  ctx.lineWidth = 14;
-  ctx.beginPath(); ctx.ellipse(0, 0, 152, 34, 0, 0, Math.PI); ctx.stroke();
-  ctx.strokeStyle = 'rgba(232, 248, 255, 0.45)';
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.ellipse(0, 0, 132, 29, 0, 0, Math.PI); ctx.stroke();
-  ctx.restore();
-  ctx.restore();
-
+  ctx.translate(px,py);layer('planeta',saturno,370,290,-185,-145);ctx.restore();
   // Corriente de estrellas 3D
   for(const st of STREAM_STARS){
     const p1 = proj(st.x, st.y, st.z);
@@ -509,6 +552,13 @@ function dibujarCorredor(){
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
   }
 
+  for(let side of [-1,1]){
+    for(let j=0;j<17;j++){
+      let z=-22+(j*2+offset*2)%34;
+      const a=proj(side*8.98,0,z),b=proj(side*8.98,0,z+.82);
+      wire('#50deffa6',2.8,a.x,a.y,b.x,b.y)
+    }
+  }
   // Línea de defensa en z = 6.2
   const bl = proj(-xEdge, 0, 6.2), br = proj(xEdge, 0, 6.2);
   ctx.strokeStyle = 'rgba(251, 113, 133, 0.58)';
@@ -608,6 +658,13 @@ function dibujarDronesYTarjetas(){
     ctx.fillStyle = isLocked ? '#6ee7b7' : '#7dd3fc';
     ctx.beginPath(); ctx.arc(0, dh * 0.26, 6.8 * sc, 0, Math.PI * 2); ctx.fill();
 
+    for(const side of [-1,1]){
+      ctx.save();ctx.scale(side*sc,sc);
+      shape('#b2cdf0',16,-3,57,-11,42,17,30,13);
+      shape('#274572',22,4,56,-9,37,12);
+      wire(isLocked?'#85ffc6':'#73ceff',3,32,7,50,-3);
+      light(0,4,19,'#82f6ffb3');ctx.restore()
+    }
     // Escudo hexagonal Fresnel sutil sobre el dron objetivo
     if(isLocked){
       ctx.save();
@@ -640,7 +697,7 @@ function dibujarDronesYTarjetas(){
     ctx.stroke();
 
     // Tipografía matemática real con raíz y superíndice
-    const fontSz = Math.round(37 * sc * boost);
+    const fontSz = Math.round(41 * sc * boost);
     dibujarTokens(WDATA.cards[i], 0, cy + 1, fontSz, isLocked ? '#ecfdf5' : '#ffffff');
     ctx.restore();
   }
@@ -726,6 +783,7 @@ function dibujarNave(){
     ctx.restore();
   }
 
+  paneles();
   // Fuselaje central blanco-plata con luz lateral
   ctx.fillStyle = '#e6eefb';
   ctx.beginPath();
