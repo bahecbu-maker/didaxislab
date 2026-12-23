@@ -556,6 +556,22 @@
     }
     .reto-card.locked { background: var(--surface-muted); border-style: dashed; }
     .reto-card.solved { border-color: var(--ok-green); }
+    .reto-card.solved { padding: 0; }
+    .reto-review > summary {
+      display: flex; align-items: center; gap: 8px; min-height: 44px;
+      list-style: none; cursor: pointer; padding: 8px 12px;
+      border-radius: var(--radius-sm); color: var(--ok-green); background: var(--ok-bg);
+    }
+    .reto-review > summary::-webkit-details-marker { display: none; }
+    .reto-review > summary .reto-title { flex: 1; min-width: 0; line-height: 1.3; }
+    .reto-review > summary .svg-icon { flex: none; width: 20px; height: 20px; }
+    .reto-review > summary::after {
+      content: ""; flex: none; width: 8px; height: 8px; margin: 0 3px 4px;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .reto-review[open] > summary::after { transform: rotate(225deg); margin: 4px 3px 0; }
+    .reto-review-body { padding: 10px 12px 12px; }
+
     .reto-head-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
@@ -815,7 +831,7 @@
 
       <div class="card">
 
-        <!-- SELECTOR DE ESTACIONES (OCULTO EN 3.º, CANDADO EN 4.º, ABIERTO EN 5.º) -->
+        <!-- SELECTOR DE ESTACIONES (OCULTO EN 3.º, ABIERTO EN 4.º Y 5.º) -->
         <div class="station-bar" role="group" aria-label="Estaciones de trabajo">
           <button type="button" class="btn active-toggle" id="btnSt1" data-action="set-station" data-station="1" aria-pressed="true">
             1 · Armar cuadrados
@@ -932,7 +948,7 @@
           </p>
         </div>
 
-        <!-- ===== ESTACIÓN 3: CUBOS APILADOS EN CAPAS (5.º) ===== -->
+        <!-- ===== ESTACIÓN 3: CUBOS APILADOS EN CAPAS (4.º Y 5.º) ===== -->
         <div class="st3-only" id="station3Block">
           <div class="quick-strip" role="group" aria-label="Elegir el lado de la base del cubo">
             <span style="font-size:var(--fs-small);font-weight:800;color:var(--text-sec);">Base cuadrada:</span>
@@ -1244,9 +1260,9 @@
 
         <!-- REINICIO VISIBLE Y PROTEGIDO EN DOS PULSACIONES -->
         <button type="button" class="reset-progress" data-action="reset-progress"
-                aria-label="Reiniciar mi progreso: borra tu predicción, misiones, retos y traza">
+                aria-label="Reiniciar solo el grado actual, incluidas la predicción, las misiones, los retos y la traza">
           <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-          <span class="reset-label">Empezar de nuevo (borrar progreso)</span>
+          <span class="reset-label">Reiniciar este grado</span>
         </button>
       </section>
     </aside>
@@ -1296,7 +1312,7 @@
             <li><strong>5.º · DBA 5</strong> — Explica la relación entre perímetro y área; incluye calcular las medidas de los lados a partir del área. <em>Dónde:</em> Estación 2 y Retos 2, 3 y 5.</li>
           </ul>
           <p class="teacher-note"><strong>Sobre la notación:</strong> el resumen final muestra 4² desde 4.º, como nombre de algo ya construido, y 3³ solo en 5.º. El signo radical (√) no aparece en ninguna pantalla del estudiante: la idea de hallar el lado a partir del total es de 5.º (DBA 5) y se trabaja con palabras y con el tablero, mientras que el símbolo se formaliza en 7.º.</p>
-          <p><strong>Excepción documentada de primaria (Marco v2.1, cap. 2):</strong> En 3.º la Estación 3 (Cubos) y la Misión 3 se <em>ocultan</em> porque corresponden a 5.º (dos grados por encima), evitando saturar de candados a los más pequeños; en 4.º aparecen bloqueadas con candado y en 5.º se abren completas. Las escrituras simbólicas (<em>n²</em>, √<em>N</em>, <em>n³</em>) solo aparecen en el desplegable final desde 4.º–5.º.</p>
+          <p><strong>Estación 3 y Misión 3.</strong> Permanecen ocultas en 3.º. En 4.º se pueden explorar las capas y construir 27 cubitos. En 5.º el reto 4 pide construir un cubo de 64 cubitos. Cada grado conserva su propio progreso.</p>
           <p><strong>Competencias:</strong> Interpretación y representación (tapete por capas en L y bandeja de sobrantes) · Formulación y ejecución (Retos 1, 2, 3 sin tablero y 4) · Argumentación (compuerta POE y Reto 5 de refutación sobre el 20).</p>
           <p class="teacher-note"><strong>Atajos:</strong> Alt+D abre o cierra este panel; Escape lo cierra. «Proyección» amplía la tipografía y «Enfocar» oculta el guion lateral.</p>
         </section>
@@ -1388,7 +1404,7 @@
           </tbody>
         </table>
       </li>
-      <li><strong>Cubos en capas (solo 5.º).</strong> Arma el cubo de lado 3. ¿Cuántos cubitos tiene 1 sola capa? ______. ¿Cuántos cubitos tiene el cubo completo de 3 capas? ______.</li>
+      <li><strong>Cubos en capas (4.º y 5.º).</strong> Arma el cubo de lado 3. ¿Cuántos cubitos tiene 1 sola capa? ______. ¿Cuántos cubitos tiene el cubo completo de 3 capas? ______.</li>
       <li><strong>Para compartir en clase.</strong> ¿Qué patrón descubriste en los números que se suman en cada borde en L (+3, +5, +7…)? <div class="ps-space tall"></div></li>
     </ol>
     <footer class="ps-foot">didaxislab.com · Recurso educativo abierto</footer>
@@ -1455,7 +1471,9 @@
   const RESOURCE_ID = 13;
   const RESOURCE_NAME = 'Fábrica de Cuadrados';
   const RESOURCE_VERSION = '1.1';
-  const PROGRESS_KEY = 'didaxis_fabrica_cuadrados_v1_progress';
+  const LEGACY_KEY = 'didaxis_fabrica_cuadrados_v1_progress';
+  const PROGRESS_KEY = 'didaxis_fabrica_cuadrados_v2_grados';
+  const perfiles = Object.create(null);
   const CODE_A36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const CODE_EPOCH = Date.UTC(2024, 0, 1);
 
@@ -1476,10 +1494,10 @@
 
   // Excepción documentada del capítulo 2 (Marco de Calidad v2.1):
   // En 3.º se oculta la Estación 3 (Cubos, contenido de 5.º) para no saturar de candados
-  // a los más pequeños; en 4.º aparece con candado y en 5.º se abre completa.
+  // a los más pequeños; en 4.º y 5.º se pueden explorar las capas.
   const GRADE_CONFIG = {
     '3': { label: '3.º', hint: 'Armar cuadrados y buscar el lado', cubesState: 'hidden', showSymbolsAtEnd: false },
-    '4': { label: '4.º', hint: 'Cuadrados exactos y baldosas sobrantes', cubesState: 'locked', showSymbolsAtEnd: true },
+    '4': { label: '4.º', hint: 'Cuadrados, sobrantes y exploración de cubos', cubesState: 'open', showSymbolsAtEnd: true },
     '5': { label: '5.º', hint: 'Cuadrados, el lado desde el total y cubos', cubesState: 'open', showSymbolsAtEnd: true }
   };
 
@@ -1562,7 +1580,7 @@
     pileTotal: 16,
     pileSide: 4,
     cubeSide: 3,
-    cubeLayers: 3,
+    cubeLayers: 1,
     highContrast: false,
     moment: 1,
     poeUnlocked: false,
@@ -1579,6 +1597,8 @@
     traceEvents: []
   };
 
+  const inicial = JSON.stringify(state);
+  const tarjetasIniciales = document.querySelector('.reto-stack').innerHTML;
   let progressReady = false;
   function getGradeCfg() { return GRADE_CONFIG[state.grade] || GRADE_CONFIG['3']; }
   function announce(msg) { const el = document.getElementById('srLiveRegion'); if (el) el.textContent = msg; }
@@ -1708,18 +1728,45 @@
 
   function saveSession() {
     if (!progressReady) return;
+    perfiles[state.grade] = Object.assign({}, state, {traceEvents: state.traceEvents.slice(-80)});
     try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify({
-        grade: state.grade, station: state.station, side: state.side, showLayers: state.showLayers,
-        pileTotal: state.pileTotal, pileSide: state.pileSide, cubeSide: state.cubeSide, cubeLayers: state.cubeLayers,
-        poeUnlocked: state.poeUnlocked, poeChoice: state.poeChoice, poeJustification: state.poeJustification,
-        closingArgument: state.closingArgument, studentAlias: state.studentAlias,
-        missionsDone: state.missionsDone, retosOk: state.retosOk,
-        intentos: state.intentos, hintsShown: state.hintsShown,
-        firstResponses: state.firstResponses, savedMcChoices: state.savedMcChoices,
-        traceEvents: state.traceEvents.slice(-80)
-      }));
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({grado: state.grade, perfiles: perfiles}));
     } catch (_) {}
+  }
+
+  // El formato anterior compartía los datos. Usar el grado registrado al resolver
+  // los retos en vez del último grado que se visitó.
+  function importarAnterior(d) {
+    const eventos = Array.isArray(d.traceEvents) ? d.traceEvents : [];
+    let grado = eventos.some(e => e.category === 'APERTURA' || e.category === 'GRADO') ? '3' : String(d.grade || '3');
+    let origen = null, cubo = false, baldosas = false;
+    for (const e of eventos) {
+      if (e.category === 'GRADO' && /^[345]/.test(e.description)) grado = e.description[0];
+      if (/^RETO_[1-5]$/.test(e.category) && /^Logrado/.test(e.description)) {
+        if (!origen) origen = grado;
+        if (e.category === 'RETO_4') {
+          cubo = /base=4, capas=4, total=64/.test(e.description);
+          baldosas = /montón=12/.test(e.description);
+        }
+      }
+    }
+    origen = origen || String(d.grade || '3');
+    const r4 = d.firstResponses && d.firstResponses[3];
+    if (!cubo && !baldosas && r4 && r4.ok) {
+      cubo = /^base=4, capas=4, total=64/.test(r4.choice);
+      baldosas = /^montón=12/.test(r4.choice);
+    }
+    if (baldosas && origen === '5') origen = '3';
+    if (origen === '5' && !cubo || origen !== '5' && cubo) {
+      for(const key of ['retosOk','firstResponses','intentos','hintsShown']){
+        if(Array.isArray(d[key])) d[key].splice(3,2,...JSON.parse(inicial)[key].slice(3));
+      }
+      if(d.savedMcChoices)d.savedMcChoices[5]=null;
+    }
+    if(origen !== '5' && Array.isArray(d.missionsDone))d.missionsDone[2]=false;
+    if(origen !== '5' && d.station===3)d.station=1;
+    if(origen !== '5' || (d.cubeSide===3 && !d.missionsDone?.[2]))d.cubeLayers=1;
+    perfiles[origen]=Object.assign({},d,{grade:origen});
   }
 
   function recordTrace(category, description) {
@@ -1772,6 +1819,21 @@
     if (badge && badge.textContent === 'Bloqueado') badge.textContent = '0 intentos';
   }
 
+  // Crear una sola vez para respetar las revisiones abiertas por el estudiante.
+  function foldSolvedReto(card) {
+    if (card.querySelector('.reto-review')) return;
+    const details = document.createElement('details');
+    details.className = 'reto-review';
+    const summary = document.createElement('summary');
+    summary.innerHTML = SVG_OK + '<span class="sr-only">Logrado. </span>';
+    summary.appendChild(card.querySelector('.reto-title'));
+    const body = document.createElement('div');
+    body.className = 'reto-review-body';
+    while (card.firstChild) body.appendChild(card.firstChild);
+    details.append(summary, body);
+    card.appendChild(details);
+  }
+
   function syncRetosUI() {
     const cfg = getGradeCfg();
     const doneCount = state.retosOk.filter(Boolean).length;
@@ -1796,6 +1858,7 @@
           });
         }
         if (i < 5) unlockReto(i + 1);
+        foldSolvedReto(card);
       } else if (i === 1 || state.retosOk[i - 2]) {
         unlockReto(i);
         if (state.intentos[i - 1] > 0) badge.textContent = state.intentos[i - 1] + (state.intentos[i - 1] === 1 ? ' intento' : ' intentos');
@@ -1804,7 +1867,7 @@
     }
 
     const t4 = document.getElementById('retoTitle4'), s4 = document.getElementById('retoStem4');
-    if (cfg.cubesState === 'open') {
+    if (state.grade === '5') {
       t4.textContent = 'Reto 4 · Cubo completo de 64 cubitos';
       s4.innerHTML = 'En <strong>3 · Cubos en capas</strong>, elige <strong>Lado 4 (4 × 4)</strong> y apila capas hasta completar el cubo de <strong>64 cubitos</strong>.';
     } else {
@@ -1812,7 +1875,7 @@
       s4.innerHTML = 'En <strong>2 · Del montón al lado</strong>, elige <strong>12 baldosas</strong> y arma el cuadrado más grande que puedas sin dejar huecos vacíos.';
     }
     document.getElementById('synthSquareSym').hidden = !cfg.showSymbolsAtEnd;
-    document.getElementById('synthCubeBox').hidden = cfg.cubesState !== 'open';
+    document.getElementById('synthCubeBox').hidden = state.grade !== '5';
     const pill = document.getElementById('mtabRetosPill');
     if (pill) pill.textContent = state.poeUnlocked ? (doneCount + ' / 5') : 'Predice';
   }
@@ -1976,7 +2039,7 @@
       dom.btnSt3.setAttribute('aria-pressed', (!locked && state.station === 3) ? 'true' : 'false');
       dom.lockIconSt3.style.display = locked ? '' : 'none';
       dom.btnSt3.title = locked
-        ? 'Cubos en capas es para grado 5.º'
+        ? 'Cubos en capas está disponible en 4.º y 5.º'
         : 'Apilar capas iguales para pasar del cuadrado al cubo';
     }
 
@@ -2116,16 +2179,17 @@
 
   function setGrade(g, silent) {
     if (!GRADE_CONFIG[g]) return;
-    state.grade = g;
-    if (getGradeCfg().cubesState !== 'open' && state.station === 3) state.station = 1;
-    showLockNotice('');
-    requestRender();
+    if (g === state.grade) return;
+    saveSession();
+    clearTimeout(resetTimer); resetTimer=null; setResetArmed(false);
+    mostrarGrado(g);
+    renderAll();
     if (!silent) { announce('Grado elegido: ' + getGradeCfg().label); recordTrace('GRADO', getGradeCfg().label); }
   }
 
   function setStation(stNum, silent) {
     if (stNum === 3 && getGradeCfg().cubesState !== 'open') {
-      showLockNotice('Cubos en capas es para grado 5.º. Toca «5.º» arriba si quieres explorarlo.');
+      showLockNotice('Cubos en capas está disponible en 4.º y 5.º. Toca «4.º» o «5.º» arriba si quieres explorarlo.');
       return;
     }
     state.station = (stNum === 2 || stNum === 3) ? stNum : 1;
@@ -2177,6 +2241,10 @@
       if (mcVal) state.savedMcChoices[id] = mcVal;
       setStatusBox('fbBox' + id, 'ok', diagLead, diagText);
       syncRetosUI(); recordTrace('RETO_' + id, 'Logrado (' + summary + ')');
+      const heading = document.querySelector('#retoCard' + id + ' summary');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      announce(diagLead + ' Puedes abrir el reto para revisar la explicación.');
       return;
     }
     state.intentos[id - 1]++;
@@ -2186,7 +2254,7 @@
   }
 
   function checkReto(id) {
-    if (state.retosOk[id - 1]) return;
+    if (state.retosOk[id - 1] || (id > 1 && !state.retosOk[id - 2])) return;
     if (!state.poeUnlocked && id === 1) {
       setStatusBox('fbBox1', 'info', 'Primero guarda tu idea', 'Ve al Paso 1 (Predice) para destapar el tapete antes de comprobar este reto.');
       return;
@@ -2211,7 +2279,7 @@
       const fb = RETOS_META[3].optionsFb[sel.value];
       recordAttempt(3, fb.ok, 'Opción ' + sel.value, fb.lead, fb.text, sel.value);
     } else if (id === 4) {
-      if (getGradeCfg().cubesState === 'open') {
+      if (state.grade === '5') {
         if (state.station !== 3) { setStatusBox('fbBox4', 'info', 'Ve a 3 · Cubos en capas', 'En 5.º este reto se construye en la estación de cubos.'); return; }
         const total = state.cubeSide * state.cubeSide * state.cubeLayers, summary = 'base=' + state.cubeSide + ', capas=' + state.cubeLayers + ', total=' + total;
         if (state.cubeSide !== 4) { recordAttempt(4, false, summary, 'Cambia a base 4 × 4', 'Ahora la base es de lado ' + state.cubeSide + '. Toca «Lado 4 (4 × 4)» arriba.'); return; }
@@ -2330,7 +2398,7 @@
     if (!box) return;
     let html = '<p class="teacher-note"><strong>' + state.retosOk.filter(Boolean).length +
       ' de 5</strong> retos logrados · <strong>' + state.missionsDone.filter(Boolean).length +
-      ' de 3</strong> misiones · grado activo: <strong>' + escapeHtml(getGradeCfg().label) + '</strong>.</p>';
+      ' de ' + (getGradeCfg().cubesState === 'open' ? 3 : 2) + '</strong> misiones · grado activo: <strong>' + escapeHtml(getGradeCfg().label) + '</strong>.</p>';
     for (let i = 1; i <= 5; i++) {
       const first = state.firstResponses[i - 1], rev = state.intentos[i - 1] || 0;
       let tag = '<span class="err-tag na">Sin responder</span>', extra = '';
@@ -2397,19 +2465,22 @@
   function setResetArmed(armed) {
     document.querySelectorAll('[data-action="reset-progress"]').forEach(function(b) {
       const lbl = b.querySelector('.reset-label');
-      if (lbl) lbl.textContent = armed ? 'Toca otra vez para borrar todo' : 'Empezar de nuevo (borrar progreso)';
+      if (lbl) lbl.textContent = armed ? 'Confirmar reinicio de este grado' : 'Reiniciar este grado';
       b.classList.toggle('armed', armed);
     });
   }
   function requestResetProgress() {
     if (resetTimer) {
       window.clearTimeout(resetTimer); resetTimer = null;
-      try { window.localStorage.removeItem(PROGRESS_KEY); } catch (_) {}
+      delete perfiles[state.grade];
+      try {
+        localStorage.setItem(PROGRESS_KEY,JSON.stringify({grado:state.grade,perfiles:perfiles}));
+      } catch (_) {}
       window.location.reload();
       return;
     }
     setResetArmed(true);
-    announce('Toca otra vez en los próximos 6 segundos para borrar todo tu progreso.');
+    announce('Toca otra vez en los próximos 6 segundos para borrar el progreso de este grado.');
     resetTimer = window.setTimeout(function() { resetTimer = null; setResetArmed(false); }, 6000);
   }
 
@@ -2606,14 +2677,37 @@
 
   // ===================== CARGA SEGURA CON GUARDA progressReady =====================
   function loadSession() {
-    let restored = false;
+    let g = '3';
     try {
-      const raw = window.localStorage.getItem(PROGRESS_KEY);
-      if (raw) {
-        const d = JSON.parse(raw);
-        if (d && typeof d === 'object') {
-          restored = true;
-          if (GRADE_CONFIG[d.grade]) state.grade = d.grade;
+      const actual = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+      if(actual && actual.perfiles){
+        for(const id of ['3','4','5']) if(actual.perfiles[id]) perfiles[id]=actual.perfiles[id];
+        g=actual.grado;
+      }else{
+        const anterior=JSON.parse(localStorage.getItem(LEGACY_KEY));
+        if(anterior){ g=anterior.grade; importarAnterior(anterior); }
+      }
+    } catch (_) {}
+    progressReady=true;
+    mostrarGrado(['3','4','5'].includes(g)?g:'3');
+    if (!perfiles[state.grade]) recordTrace('APERTURA', RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') iniciado.');
+    else saveSession();
+  }
+
+  function mostrarGrado(g) {
+    const d=perfiles[g];
+    const contraste=state.highContrast;
+    Object.assign(state,JSON.parse(inicial),{grade:g,highContrast:contraste});
+    document.querySelector('.reto-stack').innerHTML=tarjetasIniciales;
+    document.querySelectorAll('input[name="poeOpt"]').forEach(r=>r.checked=false);
+    for(const id of ['poeJustifInput','closingArgInput','studentAliasInput','codeInitials'])document.getElementById(id).value='';
+    for(const id of ['poeResultBox','argSavedBox']){
+      const el=document.getElementById(id);el.className='status-box';el.textContent='';
+    }
+    document.getElementById('codeOut').textContent='';
+    document.getElementById('poeGateNotice').style.display='';
+    showLimitNotice('');showLockNotice('');
+    if(d){
           if (d.station === 1 || d.station === 2 || d.station === 3) state.station = d.station;
           if (typeof d.side === 'number' && isFinite(d.side)) state.side = Math.max(MIN_SIDE, Math.min(MAX_SIDE, Math.round(d.side)));
           if (typeof d.showLayers === 'boolean') state.showLayers = d.showLayers;
@@ -2633,15 +2727,8 @@
           if (Array.isArray(d.firstResponses) && d.firstResponses.length === 5) state.firstResponses = d.firstResponses;
           if (d.savedMcChoices && typeof d.savedMcChoices === 'object') state.savedMcChoices = d.savedMcChoices;
           if (Array.isArray(d.traceEvents)) state.traceEvents = d.traceEvents;
-        }
-      }
-    } catch (_) {
-      restored = false;
-    } finally {
-      progressReady = true;
-      if (!restored) recordTrace('APERTURA', RESOURCE_NAME + ' (v' + RESOURCE_VERSION + ') iniciado.');
     }
-
+    switchMoment(state.poeUnlocked ? (d && d.moment===3 ? 3 : 2) : 1);
     if (getGradeCfg().cubesState !== 'open' && state.station === 3) state.station = 1;
     if (state.poeChoice) {
       const r = document.querySelector('input[name="poeOpt"][value="' + state.poeChoice + '"]');
@@ -2667,5 +2754,6 @@
   renderAll();
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9b965d229a61478b8e46ac2775756257","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
