@@ -10,12 +10,11 @@
        se equivoque al publicar. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
   <title>Fracciones Vivas — Didaxis Lab</title>
-  <meta name="description" content="Laboratorio interactivo de las fracciones para 3.° a 7.°: la misma fracción en pizza, barra, conjunto, recta numérica y escritura, sincronizadas. Cinco significados que se abren por grado, 40 retos, detective de errores y modo docente. Funciona sin conexión.">
   <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
        Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
-  <meta name="citation_title" content="Fracciones Vivas (v2.1)" />
+  <meta name="citation_title" content="Fracciones Vivas (v2.2)" />
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique" />
-  <meta name="citation_publication_date" content="2026/11" />
+  <meta name="citation_publication_date" content="2026/12" />
   <style>
     /* ============================================================
        VARIABLES & RESET
@@ -24,7 +23,7 @@
       --white:   #FFFFFF;
       --blue:    #1B2A5A;
       --cyan:    #0BC0D8;       /* SOLO decorativo / relleno SVG, nunca texto encima */
-      --cyan-dk: #0E7888;       /* Cian accesible para texto sobre blanco (AA) */
+      --cyan-dk: #0E7C8C;       /* Cian accesible para texto sobre blanco (AA) */
       --cyan-deep: #086A7A;     /* Cian aún más oscuro para hover de texto */
       --bg:      #F4F6FA;
       --border:  #E0E4EC;
@@ -87,6 +86,10 @@
     .sig-ctl-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0; }
     .sig-ctl-row label { font-size:11px; font-weight:600; color:var(--text2); min-width:auto; }
     .sig-ctl-row input[type=range] { flex:1; min-width:120px; }
+    /* v2.2 — los valores de los deslizadores pequeños eran texto blanco sobre blanco */
+    .sig-ctl-row .slider-val, .nl-ctl-row .slider-val { background:var(--blue); color:var(--white); font-size:13px; padding:2px 9px; }
+    .sig-ctl-row label { min-width:86px; }
+    .sig-result:empty { display:none; }
     .sig-result { background:var(--bg); border-left:3px solid var(--cyan-dk); padding:8px 12px; border-radius:6px; font-size:13px; color:var(--blue); font-weight:600; margin:6px 0; }
     .sig-result.bad { border-left-color:var(--err); color:var(--err); background:#FEF2F2; }
     .sig-result.good { border-left-color:var(--ok); color:var(--ok); background:#F0FDF4; }
@@ -110,23 +113,116 @@
     .mixed-view { background:var(--bg); padding:10px; border-radius:6px; min-height:48px; font-size:14px; color:var(--blue); font-weight:700; }
     #mixed-toggle-btn.on { background:var(--blue); color:var(--white); border-color:var(--blue); }
 
-    /* Banco ampliado de retos */
-    #challenge-bank-wrap { margin-top:16px; }
-    .bank-title { font-size:13px; font-weight:800; color:var(--blue); margin-bottom:8px; text-transform:uppercase; letter-spacing:.04em; }
+    /* ============================================================
+       v2.2 — PANEL DE RETOS REORGANIZADO
+       · Dos secciones con título: «Retos guiados» y «Retos por significado».
+       · Cada significado es un grupo plegable con su propia numeración,
+         su conteo y el lugar del simulador donde se resuelve.
+       · Las tarjetas resueltas se pliegan a una línea.
+    ============================================================ */
+    .section-title {
+      display:flex; align-items:center; gap:8px;
+      font-size:11.5px; font-weight:800; color:var(--blue);
+      text-transform:uppercase; letter-spacing:.06em; margin:6px 2px 0;
+    }
+    .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+    #challenge-bank-wrap { margin-top:6px; }
+    .bank-help { font-size:12px; color:var(--text2); line-height:1.45; margin:4px 2px 8px; }
     .bank-list { display:flex; flex-direction:column; gap:8px; }
-    .bank-card { border:1px solid var(--border); border-radius:var(--radius-card); background:var(--white); padding:10px 12px; }
-    .bank-card[data-locked="true"] { opacity:.55; background:var(--bg); position:relative; }
-    .bank-card[data-locked-progress="true"] { opacity:.7; }
-    .bank-card[data-locked-progress="true"] .bank-body { display:none; }
-    .bank-head { display:flex; align-items:center; gap:8px; }
+
+    .bank-group {
+      border:1px solid var(--border); border-radius:var(--radius-card);
+      background:var(--white); box-shadow:var(--shadow-card); overflow:hidden;
+    }
+    .bank-group-head {
+      list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px;
+      padding:10px 12px; min-height:52px;
+    }
+    .bank-group-head::-webkit-details-marker { display:none; }
+    .bank-group-head::before {
+      content:''; width:0; height:0; flex-shrink:0;
+      border-left:6px solid var(--blue); border-top:5px solid transparent; border-bottom:5px solid transparent;
+      transition: transform .15s;
+    }
+    .bank-group[open] > .bank-group-head::before { transform: rotate(90deg); }
+    .bank-group[open] > .bank-group-head { background:var(--bg); border-bottom:1px solid var(--border); }
+    .bank-group-text { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+    .bank-group-name { font-size:13.5px; font-weight:800; color:var(--blue); }
+    .bank-group-where { font-size:11px; color:var(--text2); line-height:1.35; }
+    .bank-group-count {
+      font-size:11.5px; font-weight:800; white-space:nowrap;
+      color:var(--cyan-deep); background:rgba(11,192,216,.12);
+      border-radius:999px; padding:2px 9px;
+    }
+    .bank-group.complete .bank-group-count { color:var(--ok); background:rgba(16,185,129,.14); }
+    .bank-group-body { padding:8px; display:flex; flex-direction:column; gap:6px; }
+
+    .bank-card { border:1px solid var(--border); border-radius:10px; background:var(--white); }
+    .bank-card > summary { list-style:none; cursor:pointer; }
+    .bank-card > summary::-webkit-details-marker { display:none; }
+    .bank-card.locked { background:var(--bg); }
+    .bank-card.locked .bank-head { cursor:default; opacity:.8; }
+    .bank-head { display:flex; align-items:center; gap:8px; padding:8px 10px; min-height:44px; }
     .bank-num { width:24px; height:24px; border-radius:50%; background:var(--cyan-dk); color:var(--white); font-weight:800; font-size:11px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .bank-card[data-done="true"] .bank-num { background:var(--ok-fill); }
+    .bank-card.locked .bank-num { background:#8A93A6; }
     .bank-title-row { flex:1; min-width:0; }
-    .bank-title-row > .t { font-size:13px; font-weight:700; color:var(--blue); }
-    .bank-meta { font-size:10px; color:var(--text2); opacity:.85; margin-top:1px; }
-    .bank-lock-badge { font-size:10px; font-weight:700; background:var(--blue); color:var(--white); padding:2px 7px; border-radius:10px; }
-    .bank-body { margin-top:8px; font-size:13px; color:var(--text2); line-height:1.4; }
-    .bank-prompt { margin-bottom:8px; }
+    .bank-title-row > .t { display:block; font-size:13px; font-weight:700; color:var(--blue); line-height:1.3; }
+    .bank-meta { display:block; font-size:10px; color:var(--text2); opacity:.85; margin-top:1px; }
+    .bank-state { font-size:10.5px; font-weight:800; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+    .bank-state.done { color:var(--ok); background:rgba(16,185,129,.12); }
+    .bank-state.lock { color:#374151; background:#E5E7EB; }
+    .bank-state.todo { color:var(--cyan-deep); background:rgba(11,192,216,.12); }
+    .bank-body { padding:0 10px 10px; font-size:13px; color:var(--text2); line-height:1.45; }
+    .bank-prompt { margin-bottom:6px; }
+    .bank-claim { font-weight:800; color:var(--blue); margin-bottom:4px; }
+    .bank-pista {
+      display:none; margin-top:6px; padding:6px 10px; border-radius:6px;
+      background:rgba(11,192,216,.08); border:1px solid var(--cyan-dk);
+      color:var(--blue); font-size:12.5px; line-height:1.45;
+    }
+    .bank-pista.shown { display:block; }
+
+    /* «Dónde se resuelve» + botón que lleva a la herramienta */
+    .where-row {
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      background:#EEF8FA; border:1px dashed var(--cyan-dk); border-radius:8px;
+      padding:6px 8px; margin:6px 0 8px; font-size:12px; color:var(--blue); line-height:1.35;
+    }
+    .where-row strong { font-weight:800; }
+    .go-btn {
+      font:inherit; font-size:12px; font-weight:800; color:var(--white);
+      background:var(--cyan-deep); border:0; border-radius:6px;
+      padding:6px 11px; min-height:36px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:4px; flex-shrink:0;
+    }
+    .go-btn:hover { background:var(--blue); }
+
+    /* Destino resaltado tras pulsar «Ir…» (sin animación: también con movimiento reducido) */
+    .flash-target { outline:3px solid var(--cyan-dk) !important; outline-offset:3px; }
+
+    /* Botón flotante para volver al reto (solo cuando el panel no está a la vista) */
+    .back-chip {
+      position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:60;
+      display:inline-flex; align-items:center; gap:6px;
+      background:var(--blue); color:var(--white); border:0; border-radius:999px;
+      padding:10px 18px; min-height:44px; font:inherit; font-size:13px; font-weight:800;
+      box-shadow:0 6px 18px rgba(15,22,45,.3); cursor:pointer;
+      max-width:calc(100vw - 32px); white-space:nowrap;
+    }
+    .back-chip > span { overflow:hidden; text-overflow:ellipsis; }
+    .back-chip[hidden] { display:none; }
+    @media (min-width: 961px) { .back-chip { display:none !important; } }
+
+    /* Ayuda de la recta en grados con punto arrastrable */
+    .nl-help { display:none; font-size:11.5px; color:var(--text2); margin-top:4px; line-height:1.4; }
+    body.nl-interactive .nl-help { display:block; }
+
+    /* Al saltar a una herramienta, que no quede tapada por las barras fijas */
+    .card, .sig-block { scroll-margin-top: 100px; }
+    .challenge-card, .bank-card, .bank-group { scroll-margin-top: 60px; }
+    @media (max-width: 960px) { .challenge-card, .bank-card, .bank-group { scroll-margin-top: 100px; } }
+    @media (max-width: 600px) { .card, .sig-block, .challenge-card, .bank-card, .bank-group { scroll-margin-top: 150px; } }
     .bank-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
     .bank-input { padding:6px 8px; border:1.5px solid var(--border); border-radius:6px; font:inherit; font-size:13px; min-height:40px; min-width:80px; }
     .bank-fb { margin-top:6px; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:600; display:none; }
@@ -1138,6 +1234,30 @@
        CHALLENGE PANEL
     ============================================================ */
     #challenge-panel { display: flex; flex-direction: column; gap: 10px; }
+    #challenge-panel > * { flex-shrink: 0; }
+    /* v2.2 — En escritorio el panel de retos tiene su propia barra de
+       desplazamiento: se queda fijo a la derecha mientras el resto de la
+       página se mueve, y su cabecera (título + conteo) no se pierde. */
+    @media (min-width: 961px) {
+      #challenge-panel {
+        position: sticky;
+        top: 102px;                         /* header 52 + barra de contexto 36 + margen 14 */
+        max-height: calc(100vh - 160px);    /* deja sitio al pie: al final de la página no se esconde bajo la barra */
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 6px 10px 0;
+        scrollbar-width: thin;
+        scrollbar-color: #9AA3B5 transparent;
+      }
+      #challenge-panel > .challenge-header {
+        position: sticky; top: 0; z-index: 4;
+        box-shadow: 0 2px 8px rgba(27,42,90,.14);
+      }
+      #challenge-panel::-webkit-scrollbar { width: 9px; }
+      #challenge-panel::-webkit-scrollbar-track { background: transparent; }
+      #challenge-panel::-webkit-scrollbar-thumb { background: #9AA3B5; border-radius: 5px; }
+      #challenge-panel::-webkit-scrollbar-thumb:hover { background: var(--cyan-dk); }
+    }
     .challenge-header {
       background: var(--blue);
       color: var(--white);
@@ -1986,7 +2106,7 @@
        como override docente en la barra de contexto, oculto por defecto.
        El modo docente se activa desde la barra de contexto, no aquí. -->
   <div class="header-controls">
-    <button id="btn-trace" type="button" data-on-click="h1"
+    <button id="btn-trace" type="button" onclick="traceOpen()"
             aria-haspopup="dialog" title="Tu traza de trabajo"
             style="display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:var(--blue);background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius-btn);padding:6px 11px;min-height:44px;cursor:pointer;">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:15px;height:15px">
@@ -1994,7 +2114,7 @@
         <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
       </svg><span>Traza</span>
     </button>
-    <button id="btn-help" type="button" data-on-click="h2"
+    <button id="btn-help" type="button" onclick="openOnboarding(true)"
             aria-label="Mostrar guía rápida del simulador" title="Guía rápida">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="9"/>
@@ -2009,7 +2129,7 @@
        lateral, badge #ch-count) para evitar duplicidad. -->
 
   <!-- Fullscreen button -->
-  <button id="btn-fullscreen" type="button" data-on-click="h3" aria-label="Activar pantalla completa" title="Pantalla completa">
+  <button id="btn-fullscreen" type="button" onclick="toggleFullscreen()" aria-label="Activar pantalla completa" title="Pantalla completa">
     <svg id="fs-icon-expand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
       <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
@@ -2033,7 +2153,7 @@
   <button type="button" class="grade-chip" id="grade-chip"
           aria-haspopup="dialog" aria-expanded="false"
           aria-controls="grade-sheet-overlay"
-          data-on-click="h4"
+          onclick="openGradeSheet()"
           aria-label="Grado del curso"
           title="Elegir el grado del curso">
     <span class="chip-grade-num" id="grade-chip-num">4°</span>
@@ -2041,14 +2161,14 @@
       <polyline points="6 9 12 15 18 9"/>
     </svg>
   </button>
-  <span class="ctx-hint" id="grade-hint" aria-live="polite">Parte–todo, medida, reparto y razón.</span>
+  <span class="ctx-hint" id="grade-hint" aria-live="polite">Equivalentes, comparación, medida, reparto, razón y operador.</span>
 
   <!-- v2.0e — El override de nivel vivía aquí y también dentro del panel
        docente: dos elementos con el mismo id, y este nunca llegaba a verse
        porque la regla que lo muestra exige estar dentro de #teacher-panel.
        Queda solo el del panel. -->
 
-  <button id="ctx-teacher-toggle" type="button" data-on-click="h5"
+  <button id="ctx-teacher-toggle" type="button" onclick="teacherOpen()"
           aria-haspopup="dialog" aria-label="Abrir el panel docente (Alt+D)"
           title="Panel para docentes (Alt+D)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -2067,18 +2187,18 @@
     <h2 id="teacher-panel-title">Modo docente · Fracciones Vivas</h2>
     <div class="teacher-head-actions">
       <button type="button" class="btn-secondary" id="btn-projection"
-              data-on-click="h6" aria-pressed="false"
+              onclick="toggleTeacherMode()" aria-pressed="false"
               title="Tipografía y controles ampliados para proyectar">Modo proyección</button>
-      <button type="button" class="btn-secondary" data-on-click="h7" aria-label="Cerrar el modo docente">Cerrar</button>
+      <button type="button" class="btn-secondary" onclick="teacherClose()" aria-label="Cerrar el modo docente">Cerrar</button>
     </div>
   </div>
 
   <div class="teacher-tabs" role="tablist" aria-label="Secciones del modo docente">
-    <button role="tab" id="ttab-res" aria-selected="true"  aria-controls="tpanel-res" data-on-click="h8">Resumen</button>
-    <button role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" data-on-click="h9" tabindex="-1">Errores frecuentes</button>
-    <button role="tab" id="ttab-cla" aria-selected="false" aria-controls="tpanel-cla" data-on-click="h10" tabindex="-1">Clase guiada</button>
-    <button role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" data-on-click="h11" tabindex="-1">Fichas imprimibles</button>
-    <button role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" data-on-click="h12" tabindex="-1">Verificador</button>
+    <button role="tab" id="ttab-res" aria-selected="true"  aria-controls="tpanel-res" onclick="teacherTab('res')">Resumen</button>
+    <button role="tab" id="ttab-err" aria-selected="false" aria-controls="tpanel-err" onclick="teacherTab('err')" tabindex="-1">Errores frecuentes</button>
+    <button role="tab" id="ttab-cla" aria-selected="false" aria-controls="tpanel-cla" onclick="teacherTab('cla')" tabindex="-1">Clase guiada</button>
+    <button role="tab" id="ttab-fic" aria-selected="false" aria-controls="tpanel-fic" onclick="teacherTab('fic')" tabindex="-1">Fichas imprimibles</button>
+    <button role="tab" id="ttab-ver" aria-selected="false" aria-controls="tpanel-ver" onclick="teacherTab('ver')" tabindex="-1">Verificador</button>
   </div>
 
   <div class="teacher-body-wrap">
@@ -2086,8 +2206,9 @@
       <h3>Ficha del recurso</h3>
       <p><strong>Fracciones Vivas</strong> · Simulador de un solo archivo, sin conexión. Grados 3.º a 7.º. Duración sugerida: 45–90 min según el grado.</p>
       <p><strong>El eje es el grado, no el nivel.</strong> El chip «Grado» de la barra superior decide qué representaciones, operaciones, significados y retos están disponibles. 3.º trabaja solo parte–todo con la pizza; 7.º tiene los cinco significados, la recta arrastrable, la conversión entre registros, las impropias y la argumentación escrita.</p>
-      <p><strong>Alineación DBA (v2):</strong> 3.º — DBA 3 · 4.º — DBA 1 · 5.º — DBA 2 · 6.º — DBA 4 · 7.º — DBA 1 y 2. Cada reto del banco declara el suyo y se muestra en su tarjeta.</p>
-      <p><strong>Significados (Kieren):</strong> parte–todo desde 3.º · medida, reparto y razón desde 4.º · operador desde 6.º. Cada uno entra bloqueado al acordeón y se abre al resolver un reto del anterior: nunca están todos visibles a la vez.</p>
+      <p><strong>Alineación DBA (v2, MEN 2016):</strong> 3.º — DBA 3 (fracciones para expresar la relación parte–todo y comparar cantidades) · 4.º — DBA 1 (significados), DBA 2 (fracciones equivalentes) y DBA 3 (comparar) · 5.º — DBA 1 (problemas aditivos con fracciones) y DBA 3 (ordenar y ubicar en la recta) · 6.º — DBA 1, 2 y 3 · 7.º — DBA 1 y 2. Cada reto declara el suyo en su tarjeta.</p>
+      <p><strong>Equivalencia en 3.º:</strong> el DBA de 3.º no incluye fracciones equivalentes; «identifica y construye fracciones equivalentes» aparece en el DBA 2 de 4.º. Por eso en 3.º no hay retos de equivalencia: se construyen fracciones, se nombra la parte que falta y se comparan trozos (1/3 frente a 1/6).</p>
+      <p><strong>Significados (Kieren):</strong> parte–todo desde 3.º · medida, reparto, razón y operador desde 4.º (el DBA 1 de 4.º nombra los cuatro) · conversión entre registros, paso a paso, impropias y Detective desde 5.º. Los bloques se muestran plegados y solo uno queda abierto a la vez; cada reto indica en qué bloque se resuelve y tiene un botón que lleva hasta él.</p>
       <p><strong>Ruta sugerida (60 min):</strong> elegir el grado (2) → construir fracciones con los tres registros (12) → recorrer los significados disponibles (15) → recta numérica y conversión entre registros (12) → Detective de errores y argumentación escrita (14) → retos y cierre (5).</p>
       <p class="nota-menor"><strong>Atajos:</strong> Alt+D abre y cierra este panel. <em>Modo proyección</em> amplía tipografía y controles para el tablero.</p>
       <h3 style="margin-top:14px;">Anulación de nivel</h3>
@@ -2096,21 +2217,21 @@
         <span class="to-label">Nivel:</span>
         <div class="seg" role="radiogroup" aria-label="Nivel de complejidad (override docente)">
           <button type="button" class="seg-btn" role="radio" aria-checked="false"
-                  data-level="beginner" data-on-click="h13" title="Principiante: solo lo esencial">
+                  data-level="beginner" onclick="setLevel('beginner',this,{teacher:true})" title="Principiante: solo lo esencial">
             <span class="seg-lbl">Principiante</span>
           </button>
           <button type="button" class="seg-btn" role="radio" aria-checked="true"
-                  data-level="intermediate" data-on-click="h14" title="Intermedio">
+                  data-level="intermediate" onclick="setLevel('intermediate',this,{teacher:true})" title="Intermedio">
             <span class="seg-lbl">Intermedio</span>
           </button>
           <button type="button" class="seg-btn" role="radio" aria-checked="false"
-                  data-level="advanced" data-on-click="h15" title="Avanzado">
+                  data-level="advanced" onclick="setLevel('advanced',this,{teacher:true})" title="Avanzado">
             <span class="seg-lbl">Avanzado</span>
           </button>
         </div>
       </div>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" data-on-click="h16">Restablecer nivel</button>
+        <button type="button" class="btn-secondary" onclick="resetTeacherOverrideLevel()">Restablecer nivel</button>
       </div>
       <div id="teacher-override-status" class="teacher-status" aria-live="polite"></div>
     </section>
@@ -2129,11 +2250,11 @@
         </table>
       </div>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" data-on-click="h17">Exportar CSV</button>
-        <button type="button" class="btn-secondary" data-on-click="h18">Imprimir resumen</button>
+        <button type="button" class="btn-secondary" onclick="exportProgressCSV()">Exportar CSV</button>
+        <button type="button" class="btn-secondary" onclick="exportProgressPDF()">Imprimir resumen</button>
         <button type="button" class="btn-secondary" data-reset-progress
                 data-rest-label="Reiniciar progreso del grado mostrado"
-                data-on-click="h19"><span class="reset-label">Reiniciar progreso del grado mostrado</span></button>
+                onclick="resetProgressForCurrentGrade()"><span class="reset-label">Reiniciar progreso del grado mostrado</span></button>
       </div>
     </section>
 
@@ -2151,25 +2272,25 @@
         <div class="guided-stage-student" id="guided-stage-student">Presenta el propósito de la clase.</div>
         <div class="guided-stage-script" id="guided-stage-script">Guion docente.</div>
         <div class="teacher-actions">
-          <button type="button" class="btn-secondary" data-on-click="h20">◀ Anterior</button>
-          <button type="button" class="btn-primary" data-on-click="h21">Siguiente ▶</button>
-          <button type="button" class="btn-secondary" data-on-click="h22">Reiniciar</button>
+          <button type="button" class="btn-secondary" onclick="guidedPrev()">◀ Anterior</button>
+          <button type="button" class="btn-primary" onclick="guidedNext()">Siguiente ▶</button>
+          <button type="button" class="btn-secondary" onclick="guidedReset()">Reiniciar</button>
         </div>
       </div>
     </section>
 
     <section role="tabpanel" id="tpanel-fic" aria-labelledby="ttab-fic" hidden>
       <h3>Fichas imprimibles</h3>
-      <p class="nota-menor">Cada botón imprime <strong>solo</strong> esa ficha, lista para fotocopiar, con encabezado para nombre, curso y fecha. El taller y el ticket se adaptan al grado mostrado.</p>
+      <p class="nota-menor">Cada botón imprime <strong>solo</strong> esa ficha, lista para fotocopiar, con encabezado para nombre, curso y fecha. El taller lleva impreso el grado mostrado; sus puntos 3 y 5 a 7 son de 4.º en adelante.</p>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" data-on-click="h23">Imprimir taller del estudiante</button>
-        <button type="button" class="btn-secondary" data-on-click="h24">Imprimir ticket de salida</button>
-        <button type="button" class="btn-secondary" data-on-click="h25">Imprimir rúbrica</button>
+        <button type="button" class="btn-secondary" onclick="printSheetFija('taller')">Imprimir taller del estudiante</button>
+        <button type="button" class="btn-secondary" onclick="printSheetFija('ticket')">Imprimir ticket de salida</button>
+        <button type="button" class="btn-secondary" onclick="printSheetFija('rubrica')">Imprimir rúbrica</button>
       </div>
       <h3 style="margin-top:16px;">Hoja del estado actual</h3>
       <p class="nota-menor">Distinta de las anteriores: toma la fracción que hay ahora en pantalla y el primer reto sin resolver, para repartir lo que se acaba de trabajar.</p>
       <div class="teacher-actions">
-        <button type="button" class="btn-secondary" data-on-click="h26">Imprimir hoja del estado actual</button>
+        <button type="button" class="btn-secondary" onclick="printSheet()">Imprimir hoja del estado actual</button>
       </div>
     </section>
 
@@ -2180,7 +2301,7 @@
         <label for="verify-code-input">Código:</label>
         <input type="text" id="verify-code-input" class="code-input" style="flex:1;min-width:170px;"
                placeholder="ABC-4A1C7-K9" autocomplete="off" aria-label="Código de compleción a verificar">
-        <button type="button" class="btn-primary" data-on-click="h27">Verificar</button>
+        <button type="button" class="btn-primary" onclick="onVerifyCode()">Verificar</button>
       </div>
       <output class="verify-out" id="verify-out" role="status" aria-live="polite"></output>
     </section>
@@ -2196,7 +2317,7 @@
   <div class="grade-sheet" role="document">
     <div class="grade-sheet-head">
       <h2 id="gs-title">¿De qué grado es tu curso?</h2>
-      <button type="button" class="grade-sheet-close" data-on-click="h28" aria-label="Cerrar selector de grado">
+      <button type="button" class="grade-sheet-close" onclick="closeGradeSheet()" aria-label="Cerrar selector de grado">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
         </svg>
@@ -2205,20 +2326,22 @@
     <p style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.5">
       El simulador adapta su densidad y los retos al grado elegido. Puedes cambiarlo en cualquier momento.
     </p>
+    <!-- En móvil, alternativa nativa con <select> (aria-only para teclado). -->
+    <label for="grade-select-native" class="sr-only">Grado del curso</label>
     <div class="grade-list" role="radiogroup" aria-label="Lista de grados disponibles">
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="3" data-on-click="h29">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="3" onclick="selectGrade(3)">
         <span class="gb-num">3º</span><span class="gb-sub">Grado 3</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="true" data-grade="4" data-on-click="h30">
+      <button type="button" class="grade-btn" role="radio" aria-checked="true" data-grade="4" onclick="selectGrade(4)">
         <span class="gb-num">4º</span><span class="gb-sub">Grado 4</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="5" data-on-click="h31">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="5" onclick="selectGrade(5)">
         <span class="gb-num">5º</span><span class="gb-sub">Grado 5</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="6" data-on-click="h32">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="6" onclick="selectGrade(6)">
         <span class="gb-num">6º</span><span class="gb-sub">Grado 6</span>
       </button>
-      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="7" data-on-click="h33">
+      <button type="button" class="grade-btn" role="radio" aria-checked="false" data-grade="7" onclick="selectGrade(7)">
         <span class="gb-num">7º</span><span class="gb-sub">Grado 7</span>
       </button>
     </div>
@@ -2238,12 +2361,12 @@
 ============================================================ -->
 <!-- Pestañas de teléfono: solo cuando las tres columnas se apilan -->
 <nav class="mobile-tabs" aria-label="Vistas del laboratorio">
-  <button type="button" data-mobile-tab="sim" class="active" aria-pressed="true" data-on-click="h34">
+  <button type="button" data-mobile-tab="sim" class="active" aria-pressed="true" onclick="setMobileTab('sim')">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:16px;height:16px">
       <circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
     </svg>Simulador
   </button>
-  <button type="button" data-mobile-tab="retos" aria-pressed="false" data-on-click="h35">
+  <button type="button" data-mobile-tab="retos" aria-pressed="false" onclick="setMobileTab('retos')">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:16px;height:16px">
       <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>
       <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
@@ -2262,19 +2385,19 @@
     <div class="card" role="group" aria-labelledby="view-title">
       <h3 class="card-title" id="view-title">Representación</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;" role="radiogroup" aria-labelledby="view-title">
-        <button class="type-btn active" role="radio" aria-checked="true"  data-view="pizza" data-on-click="h36">
+        <button class="type-btn active" role="radio" aria-checked="true"  data-view="pizza" onclick="setView('pizza',this)">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="margin-right:4px">
             <circle cx="12" cy="12" r="9"/>
             <line x1="12" y1="3" x2="12" y2="21"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
           </svg>Pizza</button>
-        <button class="type-btn"        role="radio" aria-checked="false" data-view="bar"   data-on-click="h37">
+        <button class="type-btn"        role="radio" aria-checked="false" data-view="bar"   onclick="setView('bar',this)">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="margin-right:4px">
             <rect x="3" y="8" width="18" height="8" rx="2"/>
             <line x1="9" y1="8" x2="9" y2="16"/>
             <line x1="15" y1="8" x2="15" y2="16"/>
           </svg>Barra</button>
-        <button class="type-btn"        role="radio" aria-checked="false" data-view="set"   data-on-click="h38">
+        <button class="type-btn"        role="radio" aria-checked="false" data-view="set"   onclick="setView('set',this)">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="margin-right:4px">
             <circle cx="7" cy="7" r="2.5" fill="currentColor" stroke="none"/>
             <circle cx="17" cy="7" r="2.5" fill="currentColor" stroke="none"/>
@@ -2295,7 +2418,7 @@
       </div>
       <!-- v2.0b — max dinámico: se eleva por encima del denominador en grados que admiten impropias. -->
       <input type="range" id="num1-slider" min="0" max="4" value="3"
-             data-on-input="h39"
+             oninput="onNum1(+this.value)"
              aria-label="Numerador de la primera fracción"
              aria-valuemin="0" aria-valuemax="4" aria-valuenow="3">
       <div class="slider-minmax" id="num1-minmax" aria-hidden="true"><span>0</span><span id="num1-max-lbl">4</span></div>
@@ -2306,12 +2429,12 @@
         <span class="slider-val" style="background:var(--blue)" id="den1-val" aria-hidden="true">4</span>
       </div>
       <input type="range" id="den1-slider" min="2" max="12" value="4"
-             data-on-input="h40"
+             oninput="onDen1(+this.value)"
              aria-label="Denominador de la primera fracción"
              aria-valuemin="2" aria-valuemax="12" aria-valuenow="4">
       <div class="slider-minmax" aria-hidden="true"><span>2</span><span>12</span></div>
 
-      <button type="button" class="toggle-row" data-on-click="h41"
+      <button type="button" class="toggle-row" onclick="toggleSimplified()"
               id="simp-toggle-btn"
               role="switch" aria-checked="false" aria-label="Mostrar fracción simplificada">
         <span class="toggle-track" id="simp-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
@@ -2322,12 +2445,12 @@
     <!-- Second fraction -->
     <div class="card" id="add-frac2-card">
       <button type="button" class="btn-primary" id="add-frac2-btn" style="width:100%"
-              data-on-click="h42">+ Agregar segunda fracción</button>
+              onclick="showFrac2()">+ Agregar segunda fracción</button>
 
       <div id="frac2-section" role="group" aria-labelledby="frac2-title">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
           <h3 class="card-title" id="frac2-title" style="margin-bottom:0">Fracción 2</h3>
-          <button type="button" data-on-click="h43" aria-label="Quitar segunda fracción"
+          <button type="button" onclick="hideFrac2()" aria-label="Quitar segunda fracción"
                   style="background:none;border:none;color:var(--err);cursor:pointer;font-weight:700;font-size:13px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
               <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
@@ -2340,7 +2463,7 @@
           <span class="slider-val" style="background:var(--amber)" id="num2-val" aria-hidden="true">1</span>
         </div>
         <input type="range" id="num2-slider" min="0" max="2" value="1"
-               data-on-input="h44"
+               oninput="onNum2(+this.value)"
                aria-label="Numerador de la segunda fracción"
                aria-valuemin="0" aria-valuemax="2" aria-valuenow="1">
         <div class="slider-minmax" aria-hidden="true"><span>0</span><span id="num2-max-lbl">2</span></div>
@@ -2351,7 +2474,7 @@
           <span class="slider-val" style="background:var(--amber)" id="den2-val" aria-hidden="true">2</span>
         </div>
         <input type="range" id="den2-slider" min="2" max="12" value="2"
-               data-on-input="h45"
+               oninput="onDen2(+this.value)"
                aria-label="Denominador de la segunda fracción"
                aria-valuemin="2" aria-valuemax="12" aria-valuenow="2">
         <div class="slider-minmax" aria-hidden="true"><span>2</span><span>12</span></div>
@@ -2359,11 +2482,11 @@
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)" role="group" aria-labelledby="op-title">
           <h4 class="card-title" id="op-title" style="margin-bottom:8px">Operación</h4>
           <div style="display:flex;flex-wrap:wrap;gap:4px;" role="radiogroup" aria-labelledby="op-title">
-            <button class="op-btn active" role="radio" aria-checked="true"  data-op="compare"     data-on-click="h46">Comparar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="add"         data-on-click="h47">Sumar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="subtract"    data-on-click="h48">Restar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="multiply"    data-on-click="h49">Multiplicar</button>
-            <button class="op-btn"        role="radio" aria-checked="false" data-op="equivalents" data-on-click="h50">Equivalentes</button>
+            <button class="op-btn active" role="radio" aria-checked="true"  data-op="compare"     onclick="setOp('compare',this)">Comparar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="add"         onclick="setOp('add',this)">Sumar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="subtract"    onclick="setOp('subtract',this)">Restar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="multiply"    onclick="setOp('multiply',this)">Multiplicar</button>
+            <button class="op-btn"        role="radio" aria-checked="false" data-op="equivalents" onclick="setOp('equivalents',this)">Equivalentes</button>
           </div>
         </div>
       </div>
@@ -2373,14 +2496,14 @@
     <div class="card" role="group" aria-labelledby="share-title">
       <h3 class="card-title" id="share-title">Compartir e imprimir</h3>
       <div class="share-row">
-        <button type="button" class="btn-secondary" id="btn-share" data-on-click="h51"
+        <button type="button" class="btn-secondary" id="btn-share" onclick="copyShareLink()"
                 aria-label="Copiar enlace del estado actual del simulador" style="display:inline-flex;align-items:center;gap:5px;">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
             <circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>
             <line x1="8.5" y1="10.5" x2="15.5" y2="7"/><line x1="8.5" y1="13.5" x2="15.5" y2="17"/>
           </svg>Copiar enlace
         </button>
-        <button type="button" class="btn-secondary" id="btn-print" data-on-click="h52"
+        <button type="button" class="btn-secondary" id="btn-print" onclick="printSheet()"
                 aria-label="Imprimir hoja con la fracción actual y un reto" style="display:inline-flex;align-items:center;gap:5px;">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
             <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
@@ -2456,20 +2579,21 @@
              tabindex="0"
              aria-label="Recta numérica. Arrastra el punto azul cuando esté desbloqueada."></svg>
       </div>
+      <p class="nl-help">En este grado los puntos se mueven a mano: arrástralos, o selecciónalos con Tab y usa las flechas. Cambia las subdivisiones para marcar tercios, cuartos, octavos…</p>
       <!-- v2.0b — Controles de la recta interactiva (visibles solo en grados con interactiveNumberLine) -->
       <div id="nl-controls" class="nl-controls" aria-label="Controles de la recta numérica">
         <div class="nl-ctl-row">
           <label for="nl-subs">Subdivisiones</label>
           <input type="range" id="nl-subs" min="2" max="24" value="12"
-                 data-on-input="h53">
+                 oninput="nlSetSubs(+this.value); document.getElementById('nl-subs-val').textContent=this.value;">
           <span class="slider-val" id="nl-subs-val" aria-hidden="true">12</span>
         </div>
         <div class="nl-ctl-row">
           <span>Rango</span>
-          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h54">0 a 1</button>
-          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h55">0 a 2</button>
-          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h56">1/3 a 1/2</button>
-          <button type="button" class="btn-secondary nl-zoom-btn" data-on-click="h57">0 a 1/2</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(0,1)">0 a 1</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(0,2)">0 a 2</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(1/3,1/2)">1/3 a 1/2</button>
+          <button type="button" class="btn-secondary nl-zoom-btn" onclick="nlSetZoom(0, 1/2)">0 a 1/2</button>
         </div>
       </div>
     </div>
@@ -2485,7 +2609,7 @@
     ============================================================ -->
     <div class="card" role="group" aria-labelledby="sig-title">
       <h3 class="card-title" id="sig-title">Significados de la fracción</h3>
-      <p class="sig-help">Cada bloque se desbloquea según tu grado.</p>
+      <p class="sig-help">Cada bloque es una herramienta. Ábrelo cuando un reto te lo pida: el botón «Ir…» de cada reto te trae hasta aquí.</p>
 
       <div id="sig-accordion" class="sig-accordion">
         <!-- parte-todo (siempre disponible, ya implementado por la vista superior) -->
@@ -2495,7 +2619,7 @@
             <span class="sig-badge">desde 3º</span>
           </summary>
           <div class="sig-body">
-            <p>Una fracción n/d describe n partes iguales de un todo dividido en d partes. Usa los controles superiores (pizza, barra) para construirlas.</p>
+            <p>Una fracción n/d describe n partes iguales de un todo dividido en d partes. Constrúyela con los deslizadores de <em>Fracción 1</em> (panel izquierdo) y mírala en la Vista Gráfica.</p>
           </div>
         </details>
 
@@ -2506,7 +2630,7 @@
             <span class="sig-badge">desde 4º</span>
           </summary>
           <div class="sig-body">
-            <p>La fracción como una <em>distancia</em> entre 0 y 1 en la recta numérica. Usa la recta de arriba para ubicarla.</p>
+            <p>La fracción como una <em>distancia</em> medida desde 0 en la recta numérica. Construye la fracción en <em>Fracción 1</em> y obsérvala en la recta de arriba: así se ve cuál es mayor y cuál queda en medio.</p>
           </div>
         </details>
 
@@ -2517,17 +2641,17 @@
             <span class="sig-badge">desde 4º</span>
           </summary>
           <div class="sig-body">
-            <p>Repartir <em>n</em> objetos entre <em>m</em> personas: cada persona recibe <strong>n/m</strong> del total.</p>
+            <p>Repartir <em>n</em> objetos iguales entre <em>m</em> personas en partes iguales: cada persona recibe <strong>n/m de un objeto</strong> (n ÷ m). En el dibujo, la parte resaltada es lo que recibe la persona 1: un trozo de cada objeto.</p>
             <div class="sig-ctl-row">
               <label for="rep-obj">Objetos (n)</label>
               <input type="range" id="rep-obj" min="1" max="12" value="3"
-                     data-on-input="h58">
+                     oninput="state.reparto.objetos=+this.value; drawReparto(); document.getElementById('rep-obj-val').textContent=this.value;">
               <span class="slider-val" id="rep-obj-val">3</span>
             </div>
             <div class="sig-ctl-row">
               <label for="rep-per">Personas (m)</label>
               <input type="range" id="rep-per" min="1" max="12" value="4"
-                     data-on-input="h59">
+                     oninput="state.reparto.personas=+this.value; drawReparto(); document.getElementById('rep-per-val').textContent=this.value;">
               <span class="slider-val" id="rep-per-val">4</span>
             </div>
             <div id="rep-result" class="sig-result" aria-live="polite">Cada persona recibe 3/4.</div>
@@ -2546,17 +2670,19 @@
             <div class="sig-ctl-row">
               <label for="rz-a">Niños</label>
               <input type="range" id="rz-a" min="1" max="6" value="2"
-                     data-on-input="h60">
+                     oninput="state.razon.a=+this.value; drawRazon();">
               <span class="slider-val" id="rz-a-val">2</span>
+            </div>
+            <div class="sig-ctl-row">
               <label for="rz-b">Niñas</label>
               <input type="range" id="rz-b" min="1" max="6" value="3"
-                     data-on-input="h61">
+                     oninput="state.razon.b=+this.value; drawRazon();">
               <span class="slider-val" id="rz-b-val">3</span>
             </div>
             <div class="sig-ctl-row">
               <label for="rz-scale">Escala (×)</label>
               <input type="range" id="rz-scale" min="1" max="4" value="1"
-                     data-on-input="h62">
+                     oninput="state.razon.scale=+this.value; drawRazon();">
               <span class="slider-val" id="rz-scale-val">1</span>
             </div>
             <svg id="rz-svg" viewBox="0 0 400 90" height="90" role="img" aria-label="Colecciones comparadas por la razón"></svg>
@@ -2567,19 +2693,23 @@
         <details class="sig-block" data-sig="operador">
           <summary class="sig-summary">
             <span class="sig-name">Operador</span>
-            <span class="sig-badge">desde 6º</span>
+            <span class="sig-badge">desde 4º</span>
           </summary>
           <div class="sig-body">
-            <p>Tomar <strong id="op-n-txt">2</strong>/<strong id="op-d-txt">3</strong> de <strong id="op-N-txt">12</strong> = <strong id="op-res" style="color:var(--cyan-dk)">8</strong>.</p>
+            <p>Tomar <strong id="op-n-txt">2</strong>/<strong id="op-d-txt">3</strong> de <strong id="op-N-txt">12</strong> = <strong id="op-res" style="color:var(--cyan-dk)">8</strong>. Se reparte la cantidad en <em>d</em> grupos iguales y se toman <em>n</em> grupos.</p>
             <div class="sig-ctl-row">
               <label for="op-n">Numerador</label>
-              <input type="range" id="op-n" min="0" max="12" value="2" data-on-input="h63">
+              <input type="range" id="op-n" min="0" max="12" value="2" oninput="state.operador.n=+this.value; drawOperador();">
+              <span class="slider-val" id="op-n-val">2</span>
+            </div>
+            <div class="sig-ctl-row">
               <label for="op-d">Denominador</label>
-              <input type="range" id="op-d" min="1" max="12" value="3" data-on-input="h64">
+              <input type="range" id="op-d" min="1" max="12" value="3" oninput="state.operador.d=+this.value; drawOperador();">
+              <span class="slider-val" id="op-d-val">3</span>
             </div>
             <div class="sig-ctl-row">
               <label for="op-N">Cantidad N</label>
-              <input type="range" id="op-N" min="1" max="36" value="12" data-on-input="h65">
+              <input type="range" id="op-N" min="1" max="36" value="12" oninput="state.operador.N=+this.value; drawOperador();">
               <span class="slider-val" id="op-N-val">12</span>
             </div>
             <svg id="op-svg" viewBox="0 0 400 80" height="80" role="img" aria-label="Cantidad N con la fracción n/d resaltada"></svg>
@@ -2600,14 +2730,16 @@
             </div>
             <div class="sig-ctl-row">
               <label for="duval-n">Tu numerador</label>
-              <input type="range" id="duval-n" min="0" max="12" value="1" data-on-input="h66">
+              <input type="range" id="duval-n" min="0" max="12" value="1" oninput="state.duval.userN=+this.value; drawDuval();">
+            </div>
+            <div class="sig-ctl-row">
               <label for="duval-d">Tu denominador</label>
-              <input type="range" id="duval-d" min="1" max="12" value="3" data-on-input="h67">
+              <input type="range" id="duval-d" min="1" max="12" value="3" oninput="state.duval.userD=+this.value; drawDuval();">
             </div>
             <div id="duval-target-canvas" aria-live="polite"></div>
             <div class="sig-ctl-row">
-              <button type="button" class="btn-primary" data-on-click="h68">Revelar</button>
-              <button type="button" class="btn-secondary" data-on-click="h69">Nuevo</button>
+              <button type="button" class="btn-primary" onclick="duvalReveal()">Revelar</button>
+              <button type="button" class="btn-secondary" onclick="duvalNewItem()">Nuevo</button>
             </div>
             <div id="duval-feedback" class="sig-result" aria-live="polite"></div>
           </div>
@@ -2620,7 +2752,11 @@
             <span class="sig-badge">desde 5º</span>
           </summary>
           <div class="sig-body">
-            <p>En vez de “resultado”, ves el proceso: (1) mcm, (2) equivalentes, (3) sumar/restar, (4) simplificar. Ajusta las fracciones arriba y elige + o −.</p>
+            <p>En vez de “resultado”, ves el proceso: (1) mcm, (2) equivalentes, (3) sumar/restar, (4) simplificar. Ajusta <em>Fracción 1</em> y <em>Fracción 2</em> en el panel izquierdo y elige la operación aquí:</p>
+            <div class="sig-ctl-row">
+              <button type="button" class="btn-secondary" onclick="pasosUsar('add')">Usar suma (+)</button>
+              <button type="button" class="btn-secondary" onclick="pasosUsar('subtract')">Usar resta (−)</button>
+            </div>
             <div class="step-row" id="step-row">
               <div class="step" data-step="0"><span class="step-k">1</span><span class="step-t">mcm</span></div>
               <div class="step" data-step="1"><span class="step-k">2</span><span class="step-t">equivalentes</span></div>
@@ -2629,9 +2765,9 @@
             </div>
             <div id="step-body" class="step-body" aria-live="polite"></div>
             <div class="sig-ctl-row">
-              <button type="button" class="btn-secondary" data-on-click="h70">◀ Anterior</button>
-              <button type="button" class="btn-primary"   data-on-click="h71">Siguiente ▶</button>
-              <button type="button" class="btn-secondary" data-on-click="h72">Reiniciar</button>
+              <button type="button" class="btn-secondary" onclick="stepPrev()">◀ Anterior</button>
+              <button type="button" class="btn-primary"   onclick="stepNext()">Siguiente ▶</button>
+              <button type="button" class="btn-secondary" onclick="stepReset()">Reiniciar</button>
             </div>
           </div>
         </details>
@@ -2646,7 +2782,7 @@
             <p>Cuando el numerador supera al denominador, la fracción es <em>impropia</em>. Puede escribirse también como <em>número mixto</em>: parte entera + fracción propia.</p>
             <div class="sig-ctl-row">
               <button type="button" id="mixed-toggle-btn" class="btn-secondary"
-                      aria-pressed="false" data-on-click="h73">Ver como número mixto</button>
+                      aria-pressed="false" onclick="toggleMixed()">Ver como número mixto</button>
             </div>
             <div id="mixed-view" class="mixed-view" aria-live="polite"></div>
           </div>
@@ -2665,8 +2801,8 @@
               <div class="detective-task" id="detective-task">Consigna</div>
               <div class="detective-snapshot" id="detective-snapshot" aria-live="polite">Aún no registraste ningún contraejemplo.</div>
               <div class="detective-actions">
-                <button type="button" class="btn-secondary" data-on-click="h74">Registrar contraejemplo actual</button>
-                <button type="button" class="btn-primary" data-on-click="h75">Comprobar refutación</button>
+                <button type="button" class="btn-secondary" onclick="recordDetectiveCounterexample()">Registrar contraejemplo actual</button>
+                <button type="button" class="btn-primary" onclick="checkDetectiveCounterexample()">Comprobar refutación</button>
               </div>
               <div id="detective-feedback" class="sig-result" aria-live="polite"></div>
             </div>
@@ -2682,7 +2818,7 @@
             <div class="argument-card-wrap">
               <label class="argument-label" for="argumentation-text">Explica tu razonamiento</label>
               <p id="argumentation-prompts" class="argument-prompts">Comparé… / Observé que… / Por lo tanto…</p>
-              <textarea id="argumentation-text" class="argument-textarea" aria-describedby="argumentation-prompts argumentation-status" data-on-input="h76"></textarea>
+              <textarea id="argumentation-text" class="argument-textarea" aria-describedby="argumentation-prompts argumentation-status" oninput="saveArgumentation()"></textarea>
               <div id="argumentation-status" class="argument-status" aria-live="polite">Tu explicación se guarda automáticamente en este grado.</div>
             </div>
           </div>
@@ -2705,6 +2841,8 @@
       <span class="challenge-count-badge" id="ch-count" aria-label="Retos completados">0/4</span>
     </div>
 
+    <h3 class="section-title" id="guided-title">Retos guiados</h3>
+
     <!-- Reto 1 -->
     <article class="challenge-card" id="ch-card-0" aria-labelledby="ch-title-0">
       <div class="challenge-card-header" id="ch-head-0">
@@ -2712,12 +2850,13 @@
         <h3 class="challenge-card-title" id="ch-title-0">Reto 1: Construcción</h3>
       </div>
       <div class="challenge-body">
-        <p class="challenge-desc" id="ch-desc-0">Usando la pizza, representa la fracción 3/8. ¡Mueve los sliders hasta lograrlo!</p>
+        <p class="challenge-desc" id="ch-desc-0">Usando la pizza, representa la fracción 3/8. Mueve los deslizadores hasta lograrlo.</p>
+        <div class="where-row"><span>Se resuelve en: <strong>Fracción 1 (panel izquierdo)</strong></span><button type="button" class="go-btn" onclick="goToTool('frac1', {from:'ch-card-0'})">Ir ›</button></div>
         <div class="feedback-box" id="ch-fb-0" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-0" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" data-on-click="h77" aria-describedby="ch-desc-0">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-0" data-on-click="h78" aria-controls="ch-hint-0" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(0)" aria-describedby="ch-desc-0">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-0" onclick="showHint(0)" aria-controls="ch-hint-0" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2734,11 +2873,12 @@
       </div>
       <div class="challenge-body">
         <p class="challenge-desc" id="ch-desc-1">Encuentra una fracción equivalente a 1/2 cuyo denominador sea mayor que 6.</p>
+        <div class="where-row"><span>Se resuelve en: <strong>Fracción 1 (panel izquierdo)</strong></span><button type="button" class="go-btn" onclick="goToTool('frac1', {from:'ch-card-1'})">Ir ›</button></div>
         <div class="feedback-box" id="ch-fb-1" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-1" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" data-on-click="h79" aria-describedby="ch-desc-1">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-1" data-on-click="h80" aria-controls="ch-hint-1" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(1)" aria-describedby="ch-desc-1">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-1" onclick="showHint(1)" aria-controls="ch-hint-1" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2754,12 +2894,13 @@
         <h3 class="challenge-card-title" id="ch-title-2">Reto 3: Comparación</h3>
       </div>
       <div class="challenge-body">
-        <p class="challenge-desc" id="ch-desc-2">Activa la segunda fracción. Logra que 5/6 sea mayor que la fracción que elijas con denominador 4 (la fracción elegida debe ser mayor que cero).</p>
+        <p class="challenge-desc" id="ch-desc-2">Deja 5/6 en la Fracción 1 y activa la segunda fracción. Con denominador 4, encuentra la fracción <strong>más grande</strong> que siga siendo <strong>menor</strong> que 5/6.</p>
+        <div class="where-row"><span>Se resuelve en: <strong>Fracción 1 y Fracción 2, modo Comparar</strong></span><button type="button" class="go-btn" onclick="goToTool('frac2', {from:'ch-card-2'})">Ir ›</button></div>
         <div class="feedback-box" id="ch-fb-2" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-2" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" data-on-click="h81" aria-describedby="ch-desc-2">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-2" data-on-click="h82" aria-controls="ch-hint-2" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(2)" aria-describedby="ch-desc-2">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-2" onclick="showHint(2)" aria-controls="ch-hint-2" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2775,17 +2916,18 @@
         <h3 class="challenge-card-title" id="ch-title-3">Reto 4: Operación</h3>
       </div>
       <div class="challenge-body">
-        <p class="challenge-desc" id="ch-desc-3">Suma 1/3 + 1/6 usando el modo SUMAR. Observa la recta numérica: ¿la suma es mayor o menor que 1/2? Escribe el resultado <strong>completamente simplificado</strong> (forma a/b):</p>
+        <p class="challenge-desc" id="ch-desc-3">Calcula 1/3 + 1/6 y escribe el resultado <strong>completamente simplificado</strong> (forma a/b). Después puedes comprobarlo con el modo Sumar o con el bloque «Suma y resta paso a paso».</p>
+        <div class="where-row"><span>Se resuelve en: <strong>Fracción 2 + bloque «Paso a paso»</strong></span><button type="button" class="go-btn" onclick="goToTool('sig:pasos', {from:'ch-card-3'})">Ir ›</button></div>
         <label for="ch-input-3" class="sr-only">Resultado de 1/3 más 1/6, simplificado, en formato numerador barra denominador</label>
         <input type="text" class="challenge-input" id="ch-input-3"
-               placeholder="Ej: 1/2"
+               placeholder="numerador/denominador"
                inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false"
-               data-on-keydown="h83">
+               onkeydown="if(event.key==='Enter')checkChallenge(3)">
         <div class="feedback-box" id="ch-fb-3" aria-live="polite" aria-atomic="true"></div>
         <div class="hint-box"     id="ch-hint-3" role="note" aria-live="polite"></div>
         <div class="challenge-btns">
-          <button type="button" class="btn-primary" style="flex:1" data-on-click="h84" aria-describedby="ch-desc-3">Comprobar</button>
-          <button type="button" class="btn-secondary" id="ch-hint-btn-3" data-on-click="h85" aria-controls="ch-hint-3" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
+          <button type="button" class="btn-primary" style="flex:1" onclick="checkChallenge(3)" aria-describedby="ch-desc-3">Comprobar</button>
+          <button type="button" class="btn-secondary" id="ch-hint-btn-3" onclick="showHint(3)" aria-controls="ch-hint-3" aria-expanded="false" style="display:inline-flex;align-items:center;gap:5px;">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px;color:var(--amber)">
               <path d="M9 18h6"/><path d="M10 21h4"/>
               <path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1.5 1.5 1.5 3v1.5h5V16.5c0-1.5.7-2.2 1.5-3A6 6 0 0 0 12 3z"/>
@@ -2798,8 +2940,9 @@
          El motor lo construye dinámicamente desde CHALLENGE_BANK.
          Sigue "bloquear, no ocultar": los retos no disponibles se
          muestran con candado y mensaje de grado mínimo. -->
-    <div id="challenge-bank-wrap" aria-label="Banco de retos por significado">
-      <h3 class="bank-title">Retos por significado</h3>
+    <div id="challenge-bank-wrap" aria-labelledby="bank-title">
+      <h3 class="section-title" id="bank-title">Retos por significado</h3>
+      <p class="bank-help">Cada grupo es un significado de la fracción y dice dónde se resuelve. Ábrelo, resuelve sus retos en orden y usa «Ir ›» para llegar a la herramienta.</p>
       <div id="bank-list" class="bank-list"></div>
     </div>
 
@@ -2824,7 +2967,7 @@
         <input type="text" id="code-initials" class="code-input" maxlength="3" style="width:86px;"
                autocomplete="off" placeholder="ABC"
                aria-label="Tus iniciales, máximo tres letras, sin datos personales">
-        <button type="button" class="btn-primary" data-on-click="h86">Generar mi código</button>
+        <button type="button" class="btn-primary" onclick="onGenCode()">Generar mi código</button>
       </div>
       <output class="code-out" id="code-out" aria-live="polite"></output>
     </div>
@@ -2832,7 +2975,7 @@
     <!-- La otra mitad de guardar el progreso: poder borrarlo. Dos pulsaciones. -->
     <button type="button" class="reset-progress" data-reset-progress
             data-rest-label="Reiniciar mi progreso"
-            data-on-click="h87"
+            onclick="resetProgressForCurrentGrade()"
             aria-label="Reiniciar mi progreso de este grado: borra retos, pistas, intentos y lo que escribiste">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:14px;height:14px">
         <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
@@ -2843,6 +2986,13 @@
 
 </main>
 
+<!-- v2.2 — Vuelta al reto después de «Ir ›» cuando el panel no está a la vista
+     (tableta y teléfono). En escritorio el panel siempre se ve y no aparece. -->
+<button type="button" id="back-chip" class="back-chip" hidden onclick="backToChallenge()">
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:16px;height:16px"><polyline points="15 18 9 12 15 6"/></svg>
+  <span id="back-chip-label">Volver al reto</span>
+</button>
+
 <!-- ============================================================
      v1.1A — ONBOARDING MODAL
      Máximo 4 pasos. Completamente opcional. Se omite con Esc, botón
@@ -2851,7 +3001,7 @@
 ============================================================ -->
 <div id="ob-overlay" role="dialog" aria-modal="true" aria-labelledby="ob-title" aria-describedby="ob-body" hidden>
   <div class="ob-dialog">
-    <button type="button" class="ob-skip" id="ob-skip" data-on-click="h88" aria-label="Omitir guía">Omitir</button>
+    <button type="button" class="ob-skip" id="ob-skip" onclick="closeOnboarding(true)" aria-label="Omitir guía">Omitir</button>
     <div class="ob-icon" aria-hidden="true" id="ob-icon-wrap">
       <!-- Icono se inyecta dinámicamente según el paso -->
     </div>
@@ -2861,8 +3011,8 @@
       <!-- v2.0a — dots se generan dinámicamente según OB_STEPS.length -->
       <div class="ob-dots" id="ob-dots" aria-hidden="true"></div>
       <div class="ob-nav">
-        <button type="button" class="ob-btn" id="ob-prev" data-on-click="h89">Anterior</button>
-        <button type="button" class="ob-btn primary" id="ob-next" data-on-click="h90">Siguiente</button>
+        <button type="button" class="ob-btn" id="ob-prev" onclick="obStep(-1)">Anterior</button>
+        <button type="button" class="ob-btn primary" id="ob-next" onclick="obStep(1)">Siguiente</button>
       </div>
     </div>
   </div>
@@ -2875,7 +3025,7 @@
   <div class="trace-panel" role="dialog" aria-modal="true" aria-labelledby="trace-title">
     <div class="trace-head">
       <h2 id="trace-title">Tu traza de trabajo</h2>
-      <button type="button" class="btn-secondary" data-on-click="h91" aria-label="Cerrar la traza">Cerrar</button>
+      <button type="button" class="btn-secondary" onclick="traceClose()" aria-label="Cerrar la traza">Cerrar</button>
     </div>
     <div class="trace-body">
       <p class="nota-menor">Se genera en tu dispositivo y no se envía a ningún servidor. Recoge tu grado, los retos que resolviste, las pistas que pediste, los contraejemplos que registraste y lo que escribiste.</p>
@@ -2883,12 +3033,12 @@
         <label for="trace-alias">Tu nombre o alias (opcional):</label>
         <input type="text" id="trace-alias" class="code-input" maxlength="40" style="flex:1;min-width:160px;"
                autocomplete="off" placeholder="Nada sale de tu dispositivo"
-               aria-label="Tu nombre o alias para la traza" data-on-input="h92">
+               aria-label="Tu nombre o alias para la traza" oninput="traceRefresh()">
       </div>
       <pre class="trace-output" id="trace-preview"></pre>
       <div class="trace-actions">
-        <button type="button" class="btn-secondary" data-on-click="h93">Copiar como texto</button>
-        <button type="button" class="btn-primary" data-on-click="h94">Descargar archivo (.txt)</button>
+        <button type="button" class="btn-secondary" onclick="traceCopy()">Copiar como texto</button>
+        <button type="button" class="btn-primary" onclick="traceDownload()">Descargar archivo (.txt)</button>
       </div>
     </div>
   </div>
@@ -2907,7 +3057,7 @@
 <footer class="identity-footer" role="contentinfo">
   <span>
     <a href="https://didaxislab.com/recursos/fracciones-vivas/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a>
-    · Fracciones Vivas v2.1 · Héctor Banquez Buendía ·
+    · Fracciones Vivas v2.2 · Héctor Banquez Buendía ·
     <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </span>
 </footer>
@@ -2916,125 +3066,6 @@
      JAVASCRIPT
 ============================================================ -->
 <script>
-
-/* ───────────────────────────────────────────────────────────────
-   Sin manejadores en línea (Marco de calidad v2.1, pilar 6).
-   El código de cada antiguo atributo on* vive aquí, sin cambios, y se
-   enlaza a su elemento antes que cualquier otro listener: conserva
-   `this`, `event` y el orden en que se atendía.
-──────────────────────────────────────────────────────────────── */
-const INLINE_HANDLERS = {
-  h1: function (event) { traceOpen() },
-  h2: function (event) { openOnboarding(true) },
-  h3: function (event) { toggleFullscreen() },
-  h4: function (event) { openGradeSheet() },
-  h5: function (event) { teacherOpen() },
-  h6: function (event) { toggleTeacherMode() },
-  h7: function (event) { teacherClose() },
-  h8: function (event) { teacherTab('res') },
-  h9: function (event) { teacherTab('err') },
-  h10: function (event) { teacherTab('cla') },
-  h11: function (event) { teacherTab('fic') },
-  h12: function (event) { teacherTab('ver') },
-  h13: function (event) { setLevel('beginner',this,{teacher:true}) },
-  h14: function (event) { setLevel('intermediate',this,{teacher:true}) },
-  h15: function (event) { setLevel('advanced',this,{teacher:true}) },
-  h16: function (event) { resetTeacherOverrideLevel() },
-  h17: function (event) { exportProgressCSV() },
-  h18: function (event) { exportProgressPDF() },
-  h19: function (event) { resetProgressForCurrentGrade() },
-  h20: function (event) { guidedPrev() },
-  h21: function (event) { guidedNext() },
-  h22: function (event) { guidedReset() },
-  h23: function (event) { printSheetFija('taller') },
-  h24: function (event) { printSheetFija('ticket') },
-  h25: function (event) { printSheetFija('rubrica') },
-  h26: function (event) { printSheet() },
-  h27: function (event) { onVerifyCode() },
-  h28: function (event) { closeGradeSheet() },
-  h29: function (event) { selectGrade(3) },
-  h30: function (event) { selectGrade(4) },
-  h31: function (event) { selectGrade(5) },
-  h32: function (event) { selectGrade(6) },
-  h33: function (event) { selectGrade(7) },
-  h34: function (event) { setMobileTab('sim') },
-  h35: function (event) { setMobileTab('retos') },
-  h36: function (event) { setView('pizza',this) },
-  h37: function (event) { setView('bar',this) },
-  h38: function (event) { setView('set',this) },
-  h39: function (event) { onNum1(+this.value) },
-  h40: function (event) { onDen1(+this.value) },
-  h41: function (event) { toggleSimplified() },
-  h42: function (event) { showFrac2() },
-  h43: function (event) { hideFrac2() },
-  h44: function (event) { onNum2(+this.value) },
-  h45: function (event) { onDen2(+this.value) },
-  h46: function (event) { setOp('compare',this) },
-  h47: function (event) { setOp('add',this) },
-  h48: function (event) { setOp('subtract',this) },
-  h49: function (event) { setOp('multiply',this) },
-  h50: function (event) { setOp('equivalents',this) },
-  h51: function (event) { copyShareLink() },
-  h52: function (event) { printSheet() },
-  h53: function (event) { nlSetSubs(+this.value); document.getElementById('nl-subs-val').textContent=this.value; },
-  h54: function (event) { nlSetZoom(0,1) },
-  h55: function (event) { nlSetZoom(0,2) },
-  h56: function (event) { nlSetZoom(1/3,1/2) },
-  h57: function (event) { nlSetZoom(0, 1/2) },
-  h58: function (event) { state.reparto.objetos=+this.value; drawReparto(); document.getElementById('rep-obj-val').textContent=this.value; },
-  h59: function (event) { state.reparto.personas=+this.value; drawReparto(); document.getElementById('rep-per-val').textContent=this.value; },
-  h60: function (event) { state.razon.a=+this.value; drawRazon(); },
-  h61: function (event) { state.razon.b=+this.value; drawRazon(); },
-  h62: function (event) { state.razon.scale=+this.value; drawRazon(); },
-  h63: function (event) { state.operador.n=+this.value; drawOperador(); },
-  h64: function (event) { state.operador.d=+this.value; drawOperador(); },
-  h65: function (event) { state.operador.N=+this.value; drawOperador(); },
-  h66: function (event) { state.duval.userN=+this.value; drawDuval(); },
-  h67: function (event) { state.duval.userD=+this.value; drawDuval(); },
-  h68: function (event) { duvalReveal() },
-  h69: function (event) { duvalNewItem() },
-  h70: function (event) { stepPrev() },
-  h71: function (event) { stepNext() },
-  h72: function (event) { stepReset() },
-  h73: function (event) { toggleMixed() },
-  h74: function (event) { recordDetectiveCounterexample() },
-  h75: function (event) { checkDetectiveCounterexample() },
-  h76: function (event) { saveArgumentation() },
-  h77: function (event) { checkChallenge(0) },
-  h78: function (event) { showHint(0) },
-  h79: function (event) { checkChallenge(1) },
-  h80: function (event) { showHint(1) },
-  h81: function (event) { checkChallenge(2) },
-  h82: function (event) { showHint(2) },
-  h83: function (event) { if(event.key==='Enter')checkChallenge(3) },
-  h84: function (event) { checkChallenge(3) },
-  h85: function (event) { showHint(3) },
-  h86: function (event) { onGenCode() },
-  h87: function (event) { resetProgressForCurrentGrade() },
-  h88: function (event) { closeOnboarding(true) },
-  h89: function (event) { obStep(-1) },
-  h90: function (event) { obStep(1) },
-  h91: function (event) { traceClose() },
-  h92: function (event) { traceRefresh() },
-  h93: function (event) { traceCopy() },
-  h94: function (event) { traceDownload() }
-};
-document.querySelectorAll('[data-on-click]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-click')]; if (fn) el.addEventListener('click', fn); });
-document.querySelectorAll('[data-on-input]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-input')]; if (fn) el.addEventListener('input', fn); });
-document.querySelectorAll('[data-on-keydown]').forEach(function (el) { const fn = INLINE_HANDLERS[el.getAttribute('data-on-keydown')]; if (fn) el.addEventListener('keydown', fn); });
-/* Controles que el script crea después (banco de retos, retroalimentación,
-   bienvenida por grado): un solo listener delegado. */
-document.addEventListener('click', function (ev) {
-  const el = ev.target.closest ? ev.target.closest('[data-act]') : null;
-  if (!el || el.disabled) return;
-  const arg = el.getAttribute('data-arg');
-  switch (el.getAttribute('data-act')) {
-    case 'expandFeedback': expandFeedback(+arg); break;
-    case 'selectGradeOb':  selectGrade(+arg); obRender(); break;
-    case 'bankCheck':      bankCheck(arg); break;
-    case 'bankAnnotate':   bankAnnotate(arg); break;
-  }
-});
 /* ──────────────────────────────────────────────────────────────
    FULLSCREEN
 ────────────────────────────────────────────────────────────── */
@@ -3076,7 +3107,7 @@ const state = {
   /* v2.0b — recta numérica interactiva (modo ubicación) */
   nl: { interactive:false, subdivisions:12, zoomMin:0, zoomMax:1, userVal:0.5, userVal2:0.5, hasDragged:false, hasDragged2:false },
   /* v2.0b — conversión Duval: el alumno construye en otro registro antes de revelar */
-  duval: { sourceReg:'bar', targetReg:'pizza', revealed:false, n:1, d:3, userN:1, userD:3 },
+  duval: { sourceReg:'bar', targetReg:'pizza', revealed:false, n:1, d:3, userN:1, userD:3, forcedSource:null },
   /* v2.0b — significado: reparto/cociente */
   reparto: { objetos:3, personas:4 },
   /* v2.0b — significado: razón */
@@ -3084,7 +3115,7 @@ const state = {
   /* v2.0b — significado: operador (slider "tomar n/d de N") */
   operador: { n:2, d:3, N:12 },
   /* v2.0b — suma paso a paso */
-  stepOp: { current:0 }
+  stepOp: { current:0, sig:null }
 };
 
 /* ──────────────────────────────────────────────────────────────
@@ -3134,20 +3165,21 @@ const GRADE_CONFIG = {
     showSimplifyToggle: false,
     numberLineMode: 'readonly',
     dbas: ['DBA 3 · Grado 3º'],
-    hint: 'Parte–todo con pizza.',
+    hint: 'Parte–todo con pizza: construir, nombrar lo que falta y comparar trozos.',
     detectiveErrors: false,
     writtenArgumentation: false
   },
   4: {
-    /* v2.0b — mapeo HÍBRIDO (DBA Colombia): 4º admite reparto/cociente y
-       razón simple además de parte-todo y medida. Operador queda en 6º+
-       porque exige operar SOBRE cantidades. */
+    /* v2.2 — El DBA 1 de 4.º nombra cuatro interpretaciones: razón,
+       parte–todo, cociente y operador. El operador entra aquí con su caso
+       más simple (2/3 de 12); los retos que exigen operar con él quedan
+       en 6.º y 7.º. El DBA 2 de 4.º trae las fracciones equivalentes. */
     representations: ['pizza','bar'],
     defaultView: 'pizza',
     maxSimultaneousReps: 2,
     operations: ['compare','equivalents'],
-    significados: ['parte-todo','medida','cociente','razon'],
-    modules: ['parte-todo','medida','cociente','razon'],
+    significados: ['parte-todo','medida','cociente','razon','operador'],
+    modules: ['parte-todo','medida','cociente','razon','operador'],
     interactiveNumberLine: false,    /* lectura solo; arrastrable desde 5º */
     duvalActive: false,
     stepByStepOps: false,
@@ -3156,8 +3188,8 @@ const GRADE_CONFIG = {
     showPercent: false,
     showSimplifyToggle: true,
     numberLineMode: 'interactive',
-    dbas: ['DBA 1 · Grado 4º'],
-    hint: 'Parte–todo, medida, reparto y razón.',
+    dbas: ['DBA 1, 2 y 3 · Grado 4º'],
+    hint: 'Equivalentes, comparación, medida, reparto, razón y operador.',
     detectiveErrors: false,
     writtenArgumentation: false
   },
@@ -3166,8 +3198,8 @@ const GRADE_CONFIG = {
     defaultView: 'pizza',
     maxSimultaneousReps: 2,
     operations: ['compare','equivalents','add','subtract'],
-    significados: ['parte-todo','medida','cociente','razon'],
-    modules: ['parte-todo','medida','cociente','razon'],
+    significados: ['parte-todo','medida','cociente','razon','operador'],
+    modules: ['parte-todo','medida','cociente','razon','operador'],
     interactiveNumberLine: true,     /* arrastrable + zoom + subdivisión */
     duvalActive: true,               /* exige construir antes de revelar */
     stepByStepOps: true,             /* suma/resta paso a paso */
@@ -3176,7 +3208,7 @@ const GRADE_CONFIG = {
     showPercent: true,
     showSimplifyToggle: true,
     numberLineMode: 'interactive',
-    dbas: ['DBA 2 · Grado 5º'],
+    dbas: ['DBA 1 y 3 · Grado 5º'],
     hint: 'Suma/resta paso a paso, recta arrastrable, impropias y mixtos.',
     detectiveErrors: true,
     writtenArgumentation: false
@@ -3196,7 +3228,7 @@ const GRADE_CONFIG = {
     showPercent: true,
     showSimplifyToggle: true,
     numberLineMode: 'interactive',
-    dbas: ['DBA 4 · Grado 6º'],
+    dbas: ['DBA 1, 2 y 3 · Grado 6º'],
     hint: 'Multiplicación, operador sobre cantidades y todos los registros.',
     detectiveErrors: true,
     writtenArgumentation: true
@@ -3216,7 +3248,7 @@ const GRADE_CONFIG = {
     showPercent: true,
     showSimplifyToggle: true,
     numberLineMode: 'interactive',
-    dbas: ['DBA 1–2 · Grado 7º'],
+    dbas: ['DBA 1 y 2 · Grado 7º'],
     hint: 'Razón y proporción consolidadas con todos los módulos.',
     detectiveErrors: true,
     writtenArgumentation: true
@@ -3494,11 +3526,11 @@ function drawNumberLine() {
   const val1 = interactive ? state.nl.userVal : num1/den1;
   const val2 = showSecond ? (interactive ? state.nl.userVal2 : num2/den2) : 0;
   const zoomMin = state.nl.zoomMin, zoomMax = state.nl.zoomMax;
-  /* Rango visible: en interactivo respeta el zoom; en solo lectura va de 0 al
-     primer entero que contiene la fracción (1, 2 o 3), porque las impropias llegan a 3. */
+  /* Rango visible: en interactivo respeta el zoom; en readonly mantiene
+     el viejo comportamiento (0..1 o 0..2 según impropias). */
   let lo, hi;
   if (interactive) { lo = zoomMin; hi = zoomMax; }
-  else { lo = 0; hi = Math.max(1, Math.ceil(Math.max(val1, val2) - 1e-9)); }
+  else { lo = 0; hi = Math.max(val1, val2) > 1 ? 2 : 1; }
 
   const W=500, H=80, pL=28, pR=28, lineY=50;
   const lineW=W-pL-pR;
@@ -3852,9 +3884,8 @@ function _renderImmediate() {
 
   /* Sliders — usando cache $() */
   const cfgRender = getGradeCfg(state.grade);
-  /* v2.1: numerador máximo = den (propias) o 3*den (impropias). Con 2*den eran imposibles
-     los retos «Mixto equivalente» (7/3) e «Impropia mayor que 2». */
-  const numMax1 = cfgRender.allowImproper ? (den1*3) : den1;
+  /* v2.0b: numerador máximo = den (propias) o 2*den (impropias permitidas) */
+  const numMax1 = cfgRender.allowImproper ? (den1*2) : den1;
   $('den1-val').textContent = den1;
   $('num1-val').textContent = num1;
   $('num1-max-lbl').textContent = numMax1;
@@ -3868,7 +3899,7 @@ function _renderImmediate() {
   num1Slider.setAttribute('aria-valuenow', num1);
 
   if(showSecond){
-    const numMax2 = cfgRender.allowImproper ? (den2*3) : den2;
+    const numMax2 = cfgRender.allowImproper ? (den2*2) : den2;
     $('den2-val').textContent = den2;
     $('num2-val').textContent = num2;
     $('num2-max-lbl').textContent = numMax2;
@@ -3952,18 +3983,15 @@ function _renderImmediate() {
 function onDen1(v){
   state.den1=v;
   const cfg = getGradeCfg(state.grade);
-  /* En grados que admiten impropias el numerador no se trunca al denominador, pero sí al
-     máximo del deslizador (3·den): así el estado nunca queda fuera de lo que se ve. */
-  const max1 = cfg.allowImproper ? v*3 : v;
-  if (state.num1>max1) state.num1=max1;
+  /* v2.0b: en grados que admiten impropias el numerador NO se trunca al denominador. */
+  if (!cfg.allowImproper && state.num1>v) state.num1=v;
   render();
 }
 function onNum1(v){ state.num1=v; render(); }
 function onDen2(v){
   state.den2=v;
   const cfg = getGradeCfg(state.grade);
-  const max2 = cfg.allowImproper ? v*3 : v;
-  if (state.num2>max2) state.num2=max2;
+  if (!cfg.allowImproper && state.num2>v) state.num2=v;
   render();
 }
 function onNum2(v){ state.num2=v; render(); }
@@ -4078,207 +4106,417 @@ function playBeep() {
    pedagógica. Segmentados por {grado, DBA, significado, dificultad}
    según el esquema 2.0a y el mapeo HÍBRIDO de GRADE_CONFIG. */
 const CHALLENGE_BANK = [
-  /* === Retos heredados 2.0a (Panel principal de la derecha) === */
-  { id: 0, titulo: 'Construcción', grado: 3, DBA: 'DBA 3 · Grado 3°',
+  /* === Retos guiados (Panel principal de la derecha) === */
+  { id: 0, titulo: 'Construcción', grado: 3, DBA: 'DBA 3 · 3°',
     significado: 'parte-todo', dificultad: 1, modulo: 'representacion' },
-  { id: 1, titulo: 'Equivalencia', grado: 4, DBA: 'DBA 1 · Grado 4°',
+  { id: 1, titulo: 'Equivalencia', grado: 4, DBA: 'DBA 2 · 4°',
     significado: 'medida',     dificultad: 2, modulo: 'equivalencia' },
-  { id: 2, titulo: 'Comparación', grado: 4, DBA: 'DBA 1 · Grado 4°',
+  { id: 2, titulo: 'Comparación', grado: 4, DBA: 'DBA 3 · 4°',
     significado: 'medida',     dificultad: 3, modulo: 'comparacion' },
-  { id: 3, titulo: 'Operación',   grado: 5, DBA: 'DBA 2 · Grado 5°',
+  { id: 3, titulo: 'Operación',   grado: 5, DBA: 'DBA 1 · 5°',
     significado: 'medida',     dificultad: 4, modulo: 'operacion' },
 
-  /* === v2.0b · PARTE–TODO (3º+) === */
-  { id: 'r-pt-01', titulo: 'Tres cuartos en pizza', grado: 3, DBA: 'DBA 3 · 3°',
+  /* === PARTE–TODO (3.º+) ===
+     v2.2 — El DBA 3 de 3.º usa la fracción para expresar la relación entre
+     el todo y sus partes y para comparar cantidades. No incluye fracciones
+     equivalentes: esas llegan con el DBA 2 de 4.º. Por eso aquí ya no hay
+     «construye una equivalente a 3/4» (que además aceptaba la misma 3/4). */
+  { id: 'r-pt-01', titulo: 'Tres cuartos', grado: 3, DBA: 'DBA 3 · 3°',
     significado: 'parte-todo', dificultad: 1, modulo: 'sig-parte-todo',
-    prompt: 'Construye una fracción equivalente a 3/4 usando la pizza.',
-    validate: () => Math.abs(state.num1/state.den1 - 0.75) < 1e-6 && state.den1 >= 4 },
-  { id: 'r-pt-02', titulo: 'Mitad de algo', grado: 3, DBA: 'DBA 3 · 3°',
-    significado: 'parte-todo', dificultad: 2, modulo: 'sig-parte-todo',
-    prompt: 'Logra que la pizza muestre exactamente la mitad coloreada (cualquier denominador).',
-    validate: () => Math.abs(state.num1/state.den1 - 0.5) < 1e-6 && state.num1 > 0 },
+    prompt: 'Construye 3/4 en la pizza: pártela en 4 partes iguales y colorea 3.',
+    pista: 'El número de abajo (denominador) dice en cuántas partes iguales se corta la pizza; el de arriba (numerador), cuántas se colorean.',
+    validate: () => state.num1 === 3 && state.den1 === 4,
+    diagnose: () => state.den1 !== 4
+      ? `Tu pizza está partida en ${state.den1} partes; el reto pide 4.`
+      : `Coloreaste ${state.num1} de las 4 partes; el reto pide 3.` },
   { id: 'r-pt-03', titulo: 'Una pizza entera', grado: 3, DBA: 'DBA 3 · 3°',
+    significado: 'parte-todo', dificultad: 2, modulo: 'sig-parte-todo',
+    prompt: 'Colorea la pizza entera, con todas sus partes. Elige tú en cuántas partes la cortas (al menos 2).',
+    pista: 'Si la pizza tiene 6 partes y las coloreas todas, tienes 6 de 6. ¿Cómo quedan el numerador y el denominador?',
+    validate: () => state.num1 === state.den1 && state.den1 >= 2,
+    diagnose: () => state.num1 > state.den1
+      ? 'Coloreaste más partes de las que tiene una pizza: eso ya pasa del entero.'
+      : `Coloreaste ${state.num1} de ${state.den1} partes: falta${state.den1 - state.num1 === 1 ? '' : 'n'} ${state.den1 - state.num1}.` },
+  { id: 'r-pt-05', titulo: 'Lo que queda sin colorear', grado: 3, DBA: 'DBA 3 · 3°',
     significado: 'parte-todo', dificultad: 3, modulo: 'sig-parte-todo',
-    prompt: 'Construye 1 entero, con denominador distinto de 1.',
-    validate: () => state.num1 === state.den1 && state.den1 >= 2 },
+    prompt: 'Construye 5/8 en la pizza. ¿Qué fracción de la pizza queda SIN colorear? Escríbela.',
+    input: true,
+    pista: 'Cuenta los trozos blancos. El denominador sigue siendo el total de trozos de la pizza.',
+    check: (ctx) => { const p = parseFrac(ctx.input); return !!p && p.n * 8 === p.d * 3; },
+    diagnose: (ctx) => {
+      const p = parseFrac(ctx.input);
+      if (!p) return 'Escribe la fracción con una barra: numerador/denominador.';
+      if (p.n * 8 === p.d * 5) return '5/8 es la parte coloreada. La pregunta es por la parte que queda en blanco.';
+      if (p.n * 3 === p.d * 8) return 'Está al revés: abajo va el total de trozos de la pizza y arriba los que cuentas.';
+      return `${p.n}/${p.d} no es la parte en blanco. Construye 5/8 y cuenta los trozos sin color.`;
+    } },
+  { id: 'r-pt-06', titulo: '¿Qué trozo es más grande?', grado: 3, DBA: 'DBA 3 · 3°',
+    significado: 'parte-todo', dificultad: 4, modulo: 'sig-parte-todo',
+    prompt: 'Construye 1/3 y después 1/6 en la pizza. ¿Cuál de los dos trozos es más grande? Escribe esa fracción.',
+    input: true,
+    pista: 'Fíjate en el tamaño de UN trozo. ¿Qué le pasa a cada trozo cuando partes la misma pizza en más partes?',
+    check: (ctx) => { const p = parseFrac(ctx.input); return !!p && p.n * 3 === p.d; },
+    diagnose: (ctx) => {
+      const p = parseFrac(ctx.input);
+      if (!p) return 'Escribe la fracción con una barra: numerador/denominador.';
+      if (p.n * 6 === p.d) return 'Mira las dos pizzas: con 6 partes cada trozo queda más pequeño que con 3. Más partes, trozos más pequeños.';
+      return 'Compara solo las dos fracciones del reto: 1/3 y 1/6.';
+    } },
 
-  /* === v2.0b · MEDIDA (4º+) === */
-  { id: 'r-md-01', titulo: 'Equivalentes a 1/2', grado: 4, DBA: 'DBA 1 · 4°',
+  /* === MEDIDA (4.º+): equivalencia (DBA 2) y comparación (DBA 3) === */
+  { id: 'r-md-01', titulo: 'Tres equivalentes a 1/2', grado: 4, DBA: 'DBA 2 · 4°',
     significado: 'medida', dificultad: 1, modulo: 'sig-medida',
-    prompt: 'Encuentra TRES fracciones equivalentes a 1/2 con denominadores DISTINTOS. Usa el botón "Anotar".',
+    prompt: 'Encuentra TRES fracciones equivalentes a 1/2, distintas de 1/2 y con denominadores distintos entre sí. Construye cada una en Fracción 1 y pulsa «+ Anotar».',
     multi: 3,
-    validateOne: (frac) => Math.abs(frac.n/frac.d - 0.5) < 1e-6 && frac.d > 2,
+    pista: 'Multiplica el numerador y el denominador de 1/2 por el mismo número: por 2, por 3, por 4…',
+    validateOne: (frac) => frac.n * 2 === frac.d && frac.d > 2,
     validateSet: (set) => set.length >= 3 &&
-      set.every(f => Math.abs(f.n/f.d - 0.5) < 1e-6) &&
-      new Set(set.map(f => f.d)).size >= 3 },
-  { id: 'r-md-02', titulo: 'Mayor que 2/3', grado: 4, DBA: 'DBA 1 · 4°',
+      set.every(f => f.n * 2 === f.d && f.d > 2) &&
+      new Set(set.map(f => f.d)).size >= 3,
+    diagnose: (ctx) => {
+      const k = (ctx.set || []).length;
+      return k < 3
+        ? `Llevas ${k} de 3 anotadas. Construye otra en Fracción 1 y pulsa «+ Anotar».`
+        : 'Revisa que los tres denominadores sean distintos.';
+    } },
+  { id: 'r-md-02', titulo: 'Mayor que 2/3', grado: 4, DBA: 'DBA 3 · 4°',
     significado: 'medida', dificultad: 2, modulo: 'sig-medida',
-    prompt: 'Construye cualquier fracción estrictamente mayor que 2/3.',
-    validate: () => state.num1 > 0 && state.num1/state.den1 > 2/3 + 1e-9 },
-  { id: 'r-md-03', titulo: 'Entre 1/4 y 1/2', grado: 4, DBA: 'DBA 1 · 4°',
+    prompt: 'Construye en Fracción 1 cualquier fracción mayor que 2/3.',
+    pista: 'Lleva 2/3 a sextos o a doceavos: 2/3 = 4/6 = 8/12. ¿Qué fracción con ese denominador es un poco mayor?',
+    validate: () => state.num1 > 0 && state.num1 * 3 > state.den1 * 2,
+    diagnose: () => state.num1 * 3 === state.den1 * 2
+      ? `${state.num1}/${state.den1} es igual a 2/3, no mayor. Necesitas un poco más.`
+      : `${state.num1}/${state.den1} es menor que 2/3. Mira la recta: tu punto debe quedar a la derecha de 2/3.` },
+  { id: 'r-md-03', titulo: 'Entre 1/4 y 1/2', grado: 4, DBA: 'DBA 3 · 4°',
     significado: 'medida', dificultad: 3, modulo: 'sig-medida',
-    prompt: 'Construye una fracción estrictamente entre 1/4 y 1/2.',
-    validate: () => { const v = state.num1/state.den1; return v > 0.25 + 1e-9 && v < 0.5 - 1e-9; } },
+    prompt: 'Construye en Fracción 1 una fracción que esté entre 1/4 y 1/2 (sin ser ninguna de las dos).',
+    pista: 'Escribe 1/4 y 1/2 con el mismo denominador, por ejemplo octavos. ¿Qué queda en medio?',
+    validate: () => state.num1 * 4 > state.den1 && state.num1 * 2 < state.den1,
+    diagnose: () => {
+      const n = state.num1, d = state.den1;
+      if (n * 4 === d) return `${n}/${d} es igual a 1/4: tiene que quedar a su derecha.`;
+      if (n * 2 === d) return `${n}/${d} es igual a 1/2: tiene que quedar a su izquierda.`;
+      return n * 4 < d ? `${n}/${d} es menor que 1/4.` : `${n}/${d} es mayor que 1/2.`;
+    } },
+  { id: 'r-md-04', titulo: 'Menor que 1/3', grado: 4, DBA: 'DBA 3 · 4°',
+    significado: 'medida', dificultad: 4, modulo: 'sig-medida',
+    prompt: 'Construye en Fracción 1 una fracción mayor que cero y menor que 1/3.',
+    pista: 'Piensa en trozos más pequeños que un tercio: ¿qué pasa si partes en más de 3 partes y tomas pocas?',
+    validate: () => state.num1 > 0 && state.num1 * 3 < state.den1,
+    diagnose: () => state.num1 === 0
+      ? 'Con numerador 0 no tomas ninguna parte: la fracción debe ser mayor que cero.'
+      : `${state.num1}/${state.den1} no es menor que 1/3.` },
 
-  /* === v2.0b · REPARTO / COCIENTE (4º+) === */
+  /* === REPARTO / COCIENTE (4.º+) === */
   { id: 'r-co-01', titulo: 'Pizzas entre niños', grado: 4, DBA: 'DBA 1 · 4°',
     significado: 'cociente', dificultad: 1, modulo: 'sig-cociente',
-    prompt: '¿Cuánta pizza recibe cada niño si reparten 3 pizzas entre 4 niños? Escribe la fracción.',
-    validateInput: (txt) => { const p = parseFrac(txt); return !!p && Math.abs(p.n/p.d - 3/4) < 1e-6; } },
+    prompt: 'Se reparten 3 pizzas iguales entre 4 niños, en partes iguales. ¿Qué parte de UNA pizza recibe cada niño? Escribe la fracción.',
+    input: true,
+    pista: 'En el bloque «Reparto» pon 3 objetos y 4 personas: cada pizza se corta en 4 y cada niño recibe un trozo de cada pizza.',
+    check: (ctx) => { const p = parseFrac(ctx.input); return !!p && p.n * 4 === p.d * 3; },
+    diagnose: (ctx) => {
+      const p = parseFrac(ctx.input);
+      if (!p) return 'Escribe la fracción con una barra: numerador/denominador.';
+      if (p.n * 3 === p.d * 4) return 'Está al revés: lo que se reparte (pizzas) va arriba y entre cuántos (niños) va abajo.';
+      if (p.n * 4 === p.d) return '1/4 es lo que recibe de UNA sola pizza. Como son 3 pizzas, recibe 1/4 de cada una.';
+      return `${p.n}/${p.d} no es lo que recibe cada niño. Míralo en el bloque «Reparto».`;
+    } },
   { id: 'r-co-02', titulo: 'Reparto justo', grado: 4, DBA: 'DBA 1 · 4°',
     significado: 'cociente', dificultad: 2, modulo: 'sig-cociente',
-    prompt: 'Ajusta el simulador a 5 objetos entre 8 personas. ¿Qué fracción del total recibe cada uno?',
-    validate: () => state.reparto.objetos === 5 && state.reparto.personas === 8 },
-  { id: 'r-co-03', titulo: 'Más objetos que personas', grado: 5, DBA: 'DBA 2 · 5°',
+    prompt: 'En el bloque «Reparto» ajusta 5 objetos entre 8 personas. ¿Qué parte de UN objeto recibe cada persona? Escribe la fracción.',
+    input: true,
+    pista: 'Cada objeto se corta en 8 trozos iguales y cada persona recibe un trozo de cada uno de los 5 objetos.',
+    check: (ctx) => {
+      const p = parseFrac(ctx.input);
+      return state.reparto.objetos === 5 && state.reparto.personas === 8 && !!p && p.n * 8 === p.d * 5;
+    },
+    diagnose: (ctx) => {
+      const r = state.reparto;
+      if (r.objetos !== 5 || r.personas !== 8)
+        return `Primero ajusta los deslizadores del bloque «Reparto»: Objetos = 5 y Personas = 8 (ahora hay ${r.objetos} y ${r.personas}).`;
+      const p = parseFrac(ctx.input);
+      if (!p) return 'Ya está el reparto. Ahora escribe la fracción con una barra: numerador/denominador.';
+      if (p.n * 5 === p.d * 8) return 'Está al revés: los objetos que se reparten van arriba y las personas abajo.';
+      if (p.n * 8 === p.d) return '1/8 es lo que recibe de UN solo objeto. Como son 5 objetos, recibe un octavo de cada uno: ¿cuántos octavos en total?';
+      return `${p.n}/${p.d} no es lo que recibe cada persona. Cuenta en el dibujo los trozos resaltados de la persona 1.`;
+    } },
+  { id: 'r-co-03', titulo: 'Más objetos que personas', grado: 5, DBA: 'DBA 1 · 5°',
     significado: 'cociente', dificultad: 3, modulo: 'sig-cociente',
-    prompt: 'Construye un reparto donde cada persona reciba MÁS de un objeto entero (fracción impropia).',
-    validate: () => state.reparto.personas > 0 && state.reparto.objetos > state.reparto.personas },
+    prompt: 'En el bloque «Reparto» arma un reparto en el que cada persona reciba MÁS de un objeto entero.',
+    pista: 'Si hay más objetos que personas, a cada una le toca más de uno. La fracción queda impropia.',
+    validate: () => state.reparto.personas > 0 && state.reparto.objetos > state.reparto.personas,
+    diagnose: () => `Con ${state.reparto.objetos} objetos y ${state.reparto.personas} personas, cada una recibe ${state.reparto.objetos}/${state.reparto.personas}: no pasa de un objeto entero.` },
+  { id: 'r-co-04', titulo: 'Reparto igual a un entero', grado: 5, DBA: 'DBA 1 · 5°',
+    significado: 'cociente', dificultad: 4, modulo: 'sig-cociente',
+    prompt: 'En el bloque «Reparto» arma un reparto en el que cada persona reciba exactamente UN objeto entero.',
+    pista: '¿Cuántos objetos hacen falta para que a cada persona le toque justo uno?',
+    validate: () => state.reparto.personas > 0 && state.reparto.objetos === state.reparto.personas,
+    diagnose: () => `Con ${state.reparto.objetos} objetos y ${state.reparto.personas} personas cada una recibe ${state.reparto.objetos}/${state.reparto.personas}, que no es 1.` },
 
-  /* === v2.0b · RAZÓN (4º+ simple, 7º consolida) === */
+  /* === RAZÓN (4.º+) === */
   { id: 'r-rz-01', titulo: 'Por cada 2, hay 3', grado: 4, DBA: 'DBA 1 · 4°',
     significado: 'razon', dificultad: 1, modulo: 'sig-razon',
-    prompt: 'Construye una razón equivalente a 2:3 con colecciones DISTINTAS de 2 y 3.',
-    validate: () => { const r = state.razon; return r.a*r.scale > 0 && (r.a*3 === r.b*2) && r.scale >= 2; } },
-  { id: 'r-rz-02', titulo: 'Misma razón, otra escala', grado: 5, DBA: 'DBA 2 · 5°',
+    prompt: 'En el bloque «Razón» construye grupos con la MISMA razón que 2 niños por cada 3 niñas, pero con más niños y niñas (no 2 y 3).',
+    pista: 'Usa la escala: ×2 duplica las dos colecciones a la vez y la razón no cambia.',
+    validate: () => { const r = state.razon; const A = r.a * r.scale, B = r.b * r.scale; return A * 3 === B * 2 && A > 2; },
+    diagnose: () => {
+      const r = state.razon, A = r.a * r.scale, B = r.b * r.scale;
+      if (A === 2 && B === 3) return 'Ahora hay 2 niños y 3 niñas: es la misma razón, pero el reto pide grupos más grandes.';
+      return `Hay ${A} niños y ${B} niñas. Por cada 2 niños debería haber 3 niñas; aquí no se cumple.`;
+    } },
+  { id: 'r-rz-04', titulo: 'Razón 1 a 1', grado: 4, DBA: 'DBA 1 · 4°',
     significado: 'razon', dificultad: 2, modulo: 'sig-razon',
-    prompt: 'Si por cada 3 niños hay 5 niñas, ¿cuántas niñas hay si hay 12 niños? Escribe el número.',
-    validateInput: (txt) => { const n = parseInt(String(txt).trim(),10); return !isNaN(n) && n === 20; } },
-  { id: 'r-rz-03', titulo: 'Razón inversa', grado: 6, DBA: 'DBA 4 · 6°',
+    prompt: 'En el bloque «Razón» construye una razón de 1 niño por cada niña, con escala mayor que 1.',
+    pista: 'Pon la misma cantidad de niños que de niñas y sube la escala.',
+    validate: () => state.razon.a === state.razon.b && state.razon.scale > 1,
+    diagnose: () => state.razon.a !== state.razon.b
+      ? 'Niños y niñas deben ser la misma cantidad.'
+      : 'Ya es 1 a 1. Ahora sube la escala por encima de 1.' },
+  { id: 'r-rz-02', titulo: 'Misma razón, otra escala', grado: 5, DBA: 'DBA 1 · 5°',
     significado: 'razon', dificultad: 3, modulo: 'sig-razon',
-    prompt: 'Construye una razón donde haya estrictamente MENOS niños que niñas, con escala mayor que 1.',
-    validate: () => state.razon.a < state.razon.b && state.razon.scale > 1 },
-
-  /* === v2.0b · OPERADOR (6º+) === */
-  { id: 'r-op-01', titulo: 'Dos tercios de 12', grado: 6, DBA: 'DBA 4 · 6°',
-    significado: 'operador', dificultad: 1, modulo: 'sig-operador',
-    prompt: '¿Cuánto es 2/3 de 12? Ajusta el operador y verifica el resultado.',
-    validate: () => state.operador.n === 2 && state.operador.d === 3 && state.operador.N === 12 },
-  { id: 'r-op-02', titulo: 'Operador que da 6', grado: 6, DBA: 'DBA 4 · 6°',
-    significado: 'operador', dificultad: 2, modulo: 'sig-operador',
-    prompt: 'Encuentra cualquier operador n/d que aplicado a 18 dé 6 como resultado entero.',
-    validate: () => { const o = state.operador; return o.N === 18 && o.d > 0 && Math.abs(o.n*o.N/o.d - 6) < 1e-9; } },
-  { id: 'r-op-03', titulo: 'Operador identidad', grado: 7, DBA: 'DBA 1 · 7°',
-    significado: 'operador', dificultad: 3, modulo: 'sig-operador',
-    prompt: 'Construye un operador n/d ≠ 1/1 tal que aplicado a N devuelva exactamente N.',
-    validate: () => { const o = state.operador; return o.n === o.d && o.n > 1; } },
-
-  /* === v2.0b · RECTA NUMÉRICA INTERACTIVA (5º+) === */
-  { id: 'r-nl-01', titulo: 'Ubica 3/8', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'medida', dificultad: 1, modulo: 'sig-recta',
-    prompt: 'Arrastra el punto azul para ubicar exactamente 3/8 en la recta (precisión: 1 subdivisión).',
-    validate: () => state.nl.hasDragged && Math.abs(state.nl.userVal - 3/8) < 1/24 },
-  { id: 'r-nl-02', titulo: 'Entre 1/3 y 1/2', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'medida', dificultad: 2, modulo: 'sig-recta',
-    prompt: 'Ubica una fracción cualquiera estrictamente entre 1/3 y 1/2.',
-    validate: () => state.nl.hasDragged && state.nl.userVal > 1/3 + 1e-3 && state.nl.userVal < 1/2 - 1e-3 },
-  { id: 'r-nl-03', titulo: 'Cuántas hay entre 0 y 1', grado: 6, DBA: 'DBA 4 · 6°',
-    significado: 'medida', dificultad: 3, modulo: 'sig-recta',
-    prompt: '¿Cuántas fracciones diferentes hay estrictamente entre 0 y 1? Escribe "infinitas" o el número.',
-    validateInput: (txt) => /infinitas|infinito|∞|infinity/i.test(String(txt).trim()) },
-
-  /* === v2.0b · CONVERSIÓN DUVAL (5º+) — construir antes de revelar === */
-  { id: 'r-dv-01', titulo: 'De recta a pizza', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'parte-todo', dificultad: 1, modulo: 'sig-duval',
-    prompt: 'Mira el punto en la recta. Construye la pizza correspondiente ANTES de pulsar "Revelar".',
-    validate: () => state.duval.revealed === false &&
-                    state.duval.userN/state.duval.userD === state.duval.n/state.duval.d &&
-                    state.duval.userN > 0 },
-  { id: 'r-dv-02', titulo: 'De barra a número', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'medida', dificultad: 2, modulo: 'sig-duval',
-    prompt: 'Observa la barra; escribe la fracción que representa antes de revelar.',
-    validateInput: (txt) => { const p = parseFrac(txt); return !!p && p.n/p.d === state.duval.n/state.duval.d; } },
-  { id: 'r-dv-03', titulo: 'De número a pizza', grado: 6, DBA: 'DBA 4 · 6°',
-    significado: 'parte-todo', dificultad: 3, modulo: 'sig-duval',
-    prompt: 'Dada la fracción escrita en pantalla, ajusta la pizza ANTES de revelar.',
-    validate: () => state.duval.userN/state.duval.userD === state.duval.n/state.duval.d &&
-                    !state.duval.revealed },
-
-  /* === v2.0b · OPERACIONES PASO A PASO (5º+) === */
-  { id: 'r-st-01', titulo: 'Suma con mcm', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'medida', dificultad: 1, modulo: 'sig-pasos',
-    prompt: 'Suma 1/4 + 1/6 paso a paso. Avanza por los 4 pasos y presenta el resultado.',
-    validate: () => state.stepOp.current >= 4 &&
-                    state.num1 === 1 && state.den1 === 4 &&
-                    state.num2 === 1 && state.den2 === 6 &&
-                    state.op === 'add' },
-  { id: 'r-st-02', titulo: 'Resta con denominadores distintos', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'medida', dificultad: 2, modulo: 'sig-pasos',
-    prompt: 'Resta 3/4 − 1/3 paso a paso. Llega hasta el resultado simplificado.',
-    validate: () => state.stepOp.current >= 4 &&
-                    state.num1 === 3 && state.den1 === 4 &&
-                    state.num2 === 1 && state.den2 === 3 &&
-                    state.op === 'subtract' },
-
-  /* === v2.0b · IMPROPIAS y NÚMEROS MIXTOS (5º+) === */
-  { id: 'r-im-01', titulo: 'Una impropia', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'parte-todo', dificultad: 1, modulo: 'sig-impropias',
-    prompt: 'Construye una fracción impropia (numerador > denominador).',
-    validate: () => state.num1 > state.den1 && state.den1 >= 2 },
-  { id: 'r-im-02', titulo: 'Mixto equivalente', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'parte-todo', dificultad: 2, modulo: 'sig-impropias',
-    prompt: 'Activa la vista "como número mixto". Construye 7/3 y observa el mixto.',
-    validate: () => state.num1 === 7 && state.den1 === 3 && state.showMixed === true },
-  { id: 'r-im-03', titulo: 'Impropia mayor que 2', grado: 6, DBA: 'DBA 4 · 6°',
-    significado: 'medida', dificultad: 3, modulo: 'sig-impropias',
-    prompt: 'Construye una fracción estrictamente mayor que 2.',
-    validate: () => state.num1/state.den1 > 2 + 1e-9 },
-
-  /* === v2.0b · RETOS ADICIONALES (extensiones por significado) === */
-  { id: 'r-pt-04', titulo: 'Tres quintos', grado: 3, DBA: 'DBA 3 · 3°',
-    significado: 'parte-todo', dificultad: 4, modulo: 'sig-parte-todo',
-    prompt: 'Construye 3/5 en la pizza (cualquier representación equivalente vale).',
-    validate: () => Math.abs(state.num1/state.den1 - 0.6) < 1e-6 && state.den1 >= 5 },
-  { id: 'r-md-04', titulo: 'Menor que 1/3', grado: 4, DBA: 'DBA 1 · 4°',
-    significado: 'medida', dificultad: 4, modulo: 'sig-medida',
-    prompt: 'Construye cualquier fracción positiva menor estricto que 1/3.',
-    validate: () => state.num1 > 0 && state.num1/state.den1 < 1/3 - 1e-9 },
-  { id: 'r-co-04', titulo: 'Reparto igual a un entero', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'cociente', dificultad: 4, modulo: 'sig-cociente',
-    prompt: 'Construye un reparto en el que cada persona reciba exactamente UN objeto entero.',
-    validate: () => state.reparto.personas > 0 && state.reparto.objetos === state.reparto.personas },
-  { id: 'r-rz-04', titulo: 'Razón 1:1', grado: 4, DBA: 'DBA 1 · 4°',
+    prompt: 'Si por cada 3 niños hay 5 niñas, ¿cuántas niñas hay cuando hay 12 niños? Escribe el número. Puedes comprobarlo en el bloque «Razón».',
+    input: true,
+    pista: '¿Cuántas veces cabe 3 en 12? Las niñas crecen las mismas veces.',
+    validateInput: (txt) => { const n = parseInt(String(txt).trim(), 10); return !isNaN(n) && n === 20; },
+    diagnose: (ctx) => {
+      const n = parseInt(String(ctx.input).trim(), 10);
+      if (isNaN(n)) return 'Escribe solo un número.';
+      if (n === 14) return 'Sumaste 9 (de 3 a 12) también a las niñas. En una razón se multiplica, no se suma.';
+      return `${n} no mantiene la razón 3 a 5.`;
+    } },
+  { id: 'r-rz-05', titulo: 'Escala la razón 3 a 5', grado: 6, DBA: 'DBA 1 · 6°',
     significado: 'razon', dificultad: 4, modulo: 'sig-razon',
-    prompt: 'Construye una razón 1:1 con escala mayor que 1.',
-    validate: () => state.razon.a === state.razon.b && state.razon.scale > 1 },
-  { id: 'r-op-04', titulo: 'Tres medios', grado: 6, DBA: 'DBA 4 · 6°',
-    significado: 'operador', dificultad: 4, modulo: 'sig-operador',
-    prompt: 'Construye un operador 3/2 sobre cualquier N par. ¿Qué sucede con el resultado?',
-    validate: () => state.operador.n === 3 && state.operador.d === 2 && state.operador.N % 2 === 0 && state.operador.N >= 2 },
-  { id: 'r-st-03', titulo: 'Suma con mismo denominador', grado: 5, DBA: 'DBA 2 · 5°',
-    significado: 'medida', dificultad: 3, modulo: 'sig-pasos',
-    prompt: 'Suma 2/5 + 1/5 paso a paso. Observa que cuando los denominadores ya son iguales, el mcm no cambia nada.',
-    validate: () => state.stepOp.current >= 4 &&
-                    state.num1 === 2 && state.den1 === 5 &&
-                    state.num2 === 1 && state.den2 === 5 &&
-                    state.op === 'add' },
+    prompt: 'En una fiesta hay 3 niños por cada 5 niñas. Llegan 15 niñas: ¿cuántos niños hay? Constrúyelo en el bloque «Razón» y escribe el número de niños.',
+    input: true,
+    pista: '15 niñas son 5 niñas repetidas ¿cuántas veces? Usa esa escala.',
+    check: (ctx) => {
+      const r = state.razon, n = parseInt(String(ctx.input).trim(), 10);
+      return r.a * r.scale === 9 && r.b * r.scale === 15 && n === 9;
+    },
+    diagnose: (ctx) => {
+      const r = state.razon, A = r.a * r.scale, B = r.b * r.scale;
+      const n = parseInt(String(ctx.input).trim(), 10);
+      if (!(A === 9 && B === 15)) return `En el bloque hay ${A} niños y ${B} niñas. Construye la razón 3 a 5 con 15 niñas.`;
+      if (isNaN(n)) return 'Ya está construido. Escribe el número de niños.';
+      return `Mira el bloque: con 15 niñas hay ${A} niños, no ${n}.`;
+    } },
 
-  /* === v2.0c · DETECTIVE DE ERRORES (5º+) === */
-  { id: 'd-er-01', titulo: 'Detective 1 · Denominadores', grado: 5, DBA: 'DBA 2 · 5°',
+  /* === OPERADOR (4.º simple; 6.º y 7.º operan con él) === */
+  { id: 'r-op-01', titulo: 'Dos tercios de 12', grado: 4, DBA: 'DBA 1 · 4°',
+    significado: 'operador', dificultad: 1, modulo: 'sig-operador',
+    prompt: 'En el bloque «Operador» toma 2/3 de 12 (numerador 2, denominador 3, cantidad 12). ¿Cuánto da? Escribe el resultado.',
+    input: true,
+    pista: 'Reparte 12 en 3 grupos iguales. ¿Cuántos hay en cada grupo? Toma 2 grupos.',
+    check: (ctx) => {
+      const o = state.operador, n = parseInt(String(ctx.input).trim(), 10);
+      return o.n === 2 && o.d === 3 && o.N === 12 && n === 8;
+    },
+    diagnose: (ctx) => {
+      const o = state.operador, n = parseInt(String(ctx.input).trim(), 10);
+      if (!(o.n === 2 && o.d === 3 && o.N === 12)) return `En el bloque está ${o.n}/${o.d} de ${o.N}. Ajústalo a 2/3 de 12.`;
+      if (isNaN(n)) return 'Ya está ajustado. Escribe el resultado.';
+      if (n === 4) return '4 es un tercio de 12 (un grupo). Necesitas dos tercios: dos grupos.';
+      return `${n} no es 2/3 de 12. Cuenta las casillas coloreadas.`;
+    } },
+  { id: 'r-op-02', titulo: 'Operador que da 6', grado: 6, DBA: 'DBA 2 · 6°',
+    significado: 'operador', dificultad: 2, modulo: 'sig-operador',
+    prompt: 'Con cantidad N = 18, encuentra un operador n/d que dé exactamente 6.',
+    pista: '¿Qué parte de 18 es 6? Escríbela como fracción; también sirven sus equivalentes.',
+    validate: () => { const o = state.operador; return o.N === 18 && o.d > 0 && o.n * o.N === 6 * o.d; },
+    diagnose: () => state.operador.N !== 18
+      ? `La cantidad está en ${state.operador.N}; el reto pide N = 18.`
+      : `${state.operador.n}/${state.operador.d} de 18 no da 6.` },
+  { id: 'r-op-04', titulo: 'Tres medios', grado: 6, DBA: 'DBA 2 · 6°',
+    significado: 'operador', dificultad: 3, modulo: 'sig-operador',
+    prompt: 'Aplica el operador 3/2 a una cantidad N par. ¿El resultado es mayor o menor que N? Escribe «mayor» o «menor».',
+    input: true,
+    pista: '3/2 es más que un entero: mira las casillas que quedan fuera del todo.',
+    check: (ctx) => {
+      const o = state.operador;
+      return o.n === 3 && o.d === 2 && o.N % 2 === 0 && o.N >= 2 && /^\s*mayor\s*$/i.test(String(ctx.input));
+    },
+    diagnose: (ctx) => {
+      const o = state.operador;
+      if (!(o.n === 3 && o.d === 2)) return `El operador está en ${o.n}/${o.d}; ponlo en 3/2.`;
+      if (o.N % 2 !== 0) return 'Elige una cantidad par para que la mitad sea un número entero.';
+      return 'Mira el dibujo: ¿el resultado ocupa más o menos casillas que la cantidad de partida?';
+    } },
+  { id: 'r-op-03', titulo: 'Operador que no cambia nada', grado: 7, DBA: 'DBA 1 · 7°',
+    significado: 'operador', dificultad: 4, modulo: 'sig-operador',
+    prompt: 'Construye un operador n/d distinto de 1/1 que, aplicado a cualquier N, devuelva exactamente N.',
+    pista: '¿Qué fracción vale lo mismo que un entero?',
+    validate: () => { const o = state.operador; return o.n === o.d && o.n > 1; },
+    diagnose: () => state.operador.n === 1 && state.operador.d === 1
+      ? '1/1 funciona, pero el reto pide otra escritura del mismo número.'
+      : `${state.operador.n}/${state.operador.d} cambia la cantidad.` },
+
+  /* === RECTA NUMÉRICA INTERACTIVA (5.º+) — DBA 3 de 5.º === */
+  { id: 'r-nl-01', titulo: 'Ubica 3/8', grado: 5, DBA: 'DBA 3 · 5°',
+    significado: 'medida', dificultad: 1, modulo: 'sig-recta',
+    prompt: 'Arrastra el punto azul de la recta hasta 3/8 exactamente.',
+    pista: 'Con 12 subdivisiones no hay marca en 3/8. Elige un número de subdivisiones que sirva para octavos.',
+    validate: () => state.nl.hasDragged && Math.abs(state.nl.userVal - 3/8) < 1e-6,
+    diagnose: () => {
+      if (!state.nl.hasDragged) return 'Arrastra el punto azul de la recta (o selecciónalo con Tab y usa las flechas).';
+      const lo = state.nl.zoomMin, hi = state.nl.zoomMax, subs = state.nl.subdivisions;
+      const k = (3/8 - lo) * subs / (hi - lo);
+      if (3/8 < lo || 3/8 > hi) return 'Con este rango 3/8 no se ve. Elige «0 a 1».';
+      if (Math.abs(k - Math.round(k)) > 1e-6) return `Con ${subs} subdivisiones no hay una marca justo en 3/8. Cambia las subdivisiones.`;
+      return 'Hay una marca en 3/8, pero el punto no está ahí todavía.';
+    } },
+  { id: 'r-nl-02', titulo: 'Entre 1/3 y 1/2', grado: 5, DBA: 'DBA 3 · 5°',
+    significado: 'medida', dificultad: 2, modulo: 'sig-recta',
+    prompt: 'Ubica el punto azul en cualquier lugar entre 1/3 y 1/2 (sin tocar ninguno de los dos).',
+    pista: 'Con 12 subdivisiones, 1/3 = 4/12 y 1/2 = 6/12. ¿Qué marca queda en medio?',
+    validate: () => state.nl.hasDragged && state.nl.userVal > 1/3 + 1e-3 && state.nl.userVal < 1/2 - 1e-3,
+    diagnose: () => !state.nl.hasDragged
+      ? 'Arrastra el punto azul de la recta.'
+      : 'El punto no está entre 1/3 y 1/2.' },
+  { id: 'r-nl-03', titulo: 'Cuántas hay entre 0 y 1', grado: 6, DBA: 'DBA 3 · 6°',
+    significado: 'medida', dificultad: 3, modulo: 'sig-recta',
+    prompt: '¿Cuántas fracciones diferentes hay entre 0 y 1? Escribe «infinitas» o un número.',
+    input: true,
+    pista: 'Sube las subdivisiones de la recta y haz zoom en «1/3 a 1/2»: ¿se acaban alguna vez las marcas?',
+    validateInput: (txt) => /infinit|∞/i.test(String(txt).trim()),
+    diagnose: () => 'Entre dos fracciones siempre puedes encontrar otra (por ejemplo, la que queda en medio). ¿Se acaban alguna vez?' },
+
+  /* === CONVERSIÓN DUVAL (5.º+) — cada reto fija su registro de partida === */
+  { id: 'r-dv-01', titulo: 'De la recta a la pizza', grado: 5, DBA: 'DBA 3 · 5°',
+    significado: 'parte-todo', dificultad: 1, modulo: 'sig-duval', duvalSource: 'recta',
+    prompt: 'En el bloque «Conversión entre registros» la fuente es un punto en la recta. Construye con tus deslizadores la fracción del mismo valor ANTES de pulsar «Revelar».',
+    pista: 'Cuenta en cuántas partes iguales está dividido el tramo de 0 a 1 (denominador) y cuántas recorre el punto (numerador).',
+    validate: () => state.duval.sourceReg === 'recta' && !state.duval.revealed &&
+                    state.duval.userN > 0 && state.duval.userN * state.duval.d === state.duval.n * state.duval.userD,
+    diagnose: () => duvalDiagnose('recta') },
+  { id: 'r-dv-02', titulo: 'De la barra al número', grado: 5, DBA: 'DBA 3 · 5°',
+    significado: 'medida', dificultad: 2, modulo: 'sig-duval', duvalSource: 'bar',
+    prompt: 'En el bloque «Conversión entre registros» la fuente es una barra. Escribe aquí la fracción que representa, sin pulsar «Revelar».',
+    input: true,
+    pista: 'Denominador: en cuántas partes iguales está dividida la barra. Numerador: cuántas están coloreadas.',
+    check: (ctx) => {
+      const p = parseFrac(ctx.input);
+      return state.duval.sourceReg === 'bar' && !state.duval.revealed && !!p && p.n * state.duval.d === state.duval.n * p.d;
+    },
+    diagnose: (ctx) => {
+      const d = duvalDiagnose('bar', true); if (d) return d;
+      return parseFrac(ctx.input) ? 'Esa fracción no tiene el mismo valor que la barra.' : 'Escribe la fracción con una barra: numerador/denominador.';
+    } },
+  { id: 'r-dv-03', titulo: 'Del número a la pizza', grado: 6, DBA: 'DBA 3 · 6°',
+    significado: 'parte-todo', dificultad: 3, modulo: 'sig-duval', duvalSource: 'numeric',
+    prompt: 'En el bloque «Conversión entre registros» la fuente es una fracción escrita. Construye la pizza del mismo valor ANTES de pulsar «Revelar».',
+    pista: 'Puedes usar la misma fracción o una equivalente: lo que importa es que valgan lo mismo.',
+    validate: () => state.duval.sourceReg === 'numeric' && !state.duval.revealed &&
+                    state.duval.userN > 0 && state.duval.userN * state.duval.d === state.duval.n * state.duval.userD,
+    diagnose: () => duvalDiagnose('numeric') },
+
+  /* === OPERACIONES PASO A PASO (5.º+) — DBA 1 de 5.º === */
+  { id: 'r-st-03', titulo: 'Suma con el mismo denominador', grado: 5, DBA: 'DBA 1 · 5°',
+    significado: 'medida', dificultad: 1, modulo: 'sig-pasos',
+    prompt: 'Pon 2/5 en Fracción 1 y 1/5 en Fracción 2, elige «Usar suma» y avanza los 4 pasos hasta ver «Listo». Observa qué hace el mcm cuando los denominadores ya son iguales.',
+    pista: 'Primero ajusta las dos fracciones; si las cambias después, los pasos vuelven a empezar.',
+    validate: () => pasosListo(2,5,1,5,'add'),
+    diagnose: () => pasosDiag(2,5,1,5,'add') },
+  { id: 'r-st-01', titulo: 'Suma con mcm', grado: 5, DBA: 'DBA 1 · 5°',
+    significado: 'medida', dificultad: 2, modulo: 'sig-pasos',
+    prompt: 'Pon 1/4 en Fracción 1 y 1/6 en Fracción 2, elige «Usar suma» y avanza los 4 pasos hasta ver «Listo».',
+    pista: 'El mcm de 4 y 6 no es 24: busca el múltiplo común más pequeño.',
+    validate: () => pasosListo(1,4,1,6,'add'),
+    diagnose: () => pasosDiag(1,4,1,6,'add') },
+  { id: 'r-st-02', titulo: 'Resta con denominadores distintos', grado: 5, DBA: 'DBA 1 · 5°',
+    significado: 'medida', dificultad: 3, modulo: 'sig-pasos',
+    prompt: 'Pon 3/4 en Fracción 1 y 1/3 en Fracción 2, elige «Usar resta» y avanza los 4 pasos hasta el resultado simplificado.',
+    pista: 'Lleva las dos fracciones a doceavos antes de restar.',
+    validate: () => pasosListo(3,4,1,3,'subtract'),
+    diagnose: () => pasosDiag(3,4,1,3,'subtract') },
+
+  /* === IMPROPIAS y NÚMEROS MIXTOS (5.º+) ===
+     v2.2 — el numerador llega como mucho al doble del denominador, así que
+     7/3 y «mayor que 2» eran imposibles. Se cambiaron por 7/4 y por una
+     impropia entre 3/2 y 2. */
+  { id: 'r-im-01', titulo: 'Una impropia', grado: 5, DBA: 'DBA 1 · 5°',
+    significado: 'parte-todo', dificultad: 1, modulo: 'sig-impropias',
+    prompt: 'Construye en Fracción 1 una fracción impropia (numerador mayor que el denominador).',
+    pista: 'Sube el numerador por encima del denominador: aparecerá una segunda pizza.',
+    validate: () => state.num1 > state.den1 && state.den1 >= 2,
+    diagnose: () => state.num1 === state.den1
+      ? `${state.num1}/${state.den1} es un entero justo; sube un poco más el numerador.`
+      : `${state.num1}/${state.den1} es propia: el numerador no supera al denominador.` },
+  { id: 'r-im-02', titulo: 'De impropia a mixto', grado: 5, DBA: 'DBA 1 · 5°',
+    significado: 'parte-todo', dificultad: 2, modulo: 'sig-impropias',
+    prompt: 'Construye 7/4 en Fracción 1 y pulsa «Ver como número mixto» en el bloque «Impropias y números mixtos».',
+    pista: '¿Cuántos cuartos caben en un entero? Lo que sobra es la parte fraccionaria.',
+    validate: () => state.num1 === 7 && state.den1 === 4 && state.showMixed === true,
+    diagnose: () => (state.num1 !== 7 || state.den1 !== 4)
+      ? `Tienes ${state.num1}/${state.den1} en Fracción 1; el reto pide 7/4.`
+      : 'Ya tienes 7/4. Ahora pulsa «Ver como número mixto».' },
+  { id: 'r-im-03', titulo: 'Entre 1½ y 2', grado: 6, DBA: 'DBA 3 · 6°',
+    significado: 'medida', dificultad: 3, modulo: 'sig-impropias',
+    prompt: 'Construye en Fracción 1 una fracción impropia mayor que 3/2 y menor que 2.',
+    pista: 'Con cuartos: 3/2 = 6/4 y 2 = 8/4. ¿Cuál queda en medio? Prueba también con tercios o quintos.',
+    validate: () => state.num1 * 2 > state.den1 * 3 && state.num1 < state.den1 * 2,
+    diagnose: () => {
+      const n = state.num1, d = state.den1;
+      if (n * 2 === d * 3) return `${n}/${d} es igual a 3/2; tiene que ser mayor.`;
+      if (n === d * 2) return `${n}/${d} es igual a 2; tiene que ser menor.`;
+      return n * 2 < d * 3 ? `${n}/${d} es menor que 3/2.` : `${n}/${d} no es menor que 2.`;
+    } },
+
+  /* === DETECTIVE DE ERRORES (5.º+) === */
+  { id: 'd-er-01', titulo: 'Detective 1 · Denominadores', grado: 5, DBA: 'DBA 3 · 5°',
     significado: 'medida', dificultad: 1, modulo: 'sig-detective',
-    prompt: 'Refuta la idea "un denominador mayor implica una fracción mayor" construyendo dos fracciones unitarias.',
+    prompt: 'Refuta la idea «un denominador mayor implica una fracción mayor» construyendo dos fracciones unitarias.',
     claim: 'Marta dice que 1/8 > 1/3 porque 8 > 3.',
+    pista: 'Activa la segunda fracción y pon 1 en los dos numeradores. Compara las dos pizzas.',
     validateCounterexample: snap => !!snap && snap.showSecond && snap.num1 === 1 && snap.num2 === 1 && snap.den1 !== snap.den2 && ((snap.den1 > snap.den2 && snap.num1/snap.den1 < snap.num2/snap.den2) || (snap.den2 > snap.den1 && snap.num2/snap.den2 < snap.num1/snap.den1)) },
-  { id: 'd-er-02', titulo: 'Detective 2 · Impropias válidas', grado: 5, DBA: 'DBA 2 · 5°',
+  { id: 'd-er-02', titulo: 'Detective 2 · Impropias válidas', grado: 5, DBA: 'DBA 1 · 5°',
     significado: 'parte-todo', dificultad: 2, modulo: 'sig-detective',
-    prompt: 'Refuta la idea "las fracciones impropias están mal" construyendo una impropia válida.',
+    prompt: 'Refuta la idea «las fracciones impropias están mal» construyendo una impropia válida.',
     claim: 'Tomás dice que una fracción impropia está mal escrita.',
+    pista: 'Una impropia representa más de un entero: construye una en Fracción 1 y registra.',
     validateCounterexample: snap => !!snap && snap.num1 > snap.den1 && snap.den1 >= 2 },
-  { id: 'd-er-03', titulo: 'Detective 3 · Suma directa', grado: 5, DBA: 'DBA 2 · 5°',
+  { id: 'd-er-03', titulo: 'Detective 3 · Suma directa', grado: 5, DBA: 'DBA 1 · 5°',
     significado: 'medida', dificultad: 3, modulo: 'sig-detective',
     prompt: 'Refuta la suma directa de numeradores y denominadores con un caso en modo SUMAR.',
     claim: 'Leo dice que a/b + c/d = (a+c)/(b+d).',
+    pista: 'Prueba con 1/2 + 1/2: ¿qué daría la regla de Leo y qué da de verdad?',
     validateCounterexample: snap => {
       if (!snap || !snap.showSecond || snap.op !== 'add' || snap.den1 <= 0 || snap.den2 <= 0) return false;
       const real = addFrac(snap.num1, snap.den1, snap.num2, snap.den2);
       const naive = simplify(snap.num1 + snap.num2, snap.den1 + snap.den2);
       return !(real.n === naive.n && real.d === naive.d);
     } },
-  { id: 'd-er-04', titulo: 'Detective 4 · Relación entre numerador y denominador', grado: 6, DBA: 'DBA 4 · 6°',
+  { id: 'd-er-04', titulo: 'Detective 4 · Numerador y denominador', grado: 6, DBA: 'DBA 3 · 6°',
     significado: 'medida', dificultad: 4, modulo: 'sig-detective',
     prompt: 'Refuta la idea de que numerador y denominador son independientes construyendo dos fracciones relacionadas.',
     claim: 'Sara dice que numerador y denominador son números independientes.',
+    pista: 'Deja el mismo numerador en las dos fracciones y cambia solo el denominador: ¿cambia el valor?',
     validateCounterexample: snap => !!snap && snap.showSecond && (((snap.num1 === snap.num2) && (snap.den1 !== snap.den2) && (snap.num1/snap.den1 !== snap.num2/snap.den2)) || ((snap.den1 === snap.den2) && (snap.num1 !== snap.num2) && (snap.num1/snap.den1 !== snap.num2/snap.den2))) }
 ];
+/* El código de compleción reserva 40 retos por grado (ver CODE_MAX_RETOS).
+   7.º tiene exactamente 40: si se añaden retos, hay que cambiar el formato. */
+
+/* Ayudantes de diagnóstico para los grupos Duval y Paso a paso */
+function duvalDiagnose(source, soloFuente) {
+  if (state.duval.sourceReg !== source)
+    return 'La fuente del bloque no es la de este reto. Pulsa «Ir ›»: preparará un ejercicio con la fuente correcta.';
+  if (state.duval.revealed)
+    return 'Ya pulsaste «Revelar». Pulsa «Nuevo» en el bloque y resuélvelo antes de revelar.';
+  if (soloFuente) return null;
+  if (state.duval.userN === 0) return 'Tu fracción vale 0: sube tu numerador.';
+  return 'Tu construcción todavía no tiene el mismo valor que la fuente.';
+}
+function pasosListo(n1, d1, n2, d2, op) {
+  return state.showSecond && state.stepOp.current >= 4 &&
+         state.num1 === n1 && state.den1 === d1 &&
+         state.num2 === n2 && state.den2 === d2 && state.op === op;
+}
+function pasosDiag(n1, d1, n2, d2, op) {
+  if (!state.showSecond) return 'Activa la segunda fracción (botón «+ Agregar segunda fracción»).';
+  if (state.num1 !== n1 || state.den1 !== d1) return `Fracción 1 debe ser ${n1}/${d1}; ahora es ${state.num1}/${state.den1}.`;
+  if (state.num2 !== n2 || state.den2 !== d2) return `Fracción 2 debe ser ${n2}/${d2}; ahora es ${state.num2}/${state.den2}.`;
+  if (state.op !== op) return `Elige «Usar ${op === 'add' ? 'suma' : 'resta'}» en el bloque «Paso a paso».`;
+  return `Vas en el paso ${Math.min(4, state.stepOp.current + 1)} de 4: pulsa «Siguiente ▶» hasta ver «Listo».`;
+}
 
 /* Devuelve true si el reto i está disponible para el grado activo
    (i.e. su grado mínimo es <= grado y sus módulos están habilitados). */
@@ -4363,10 +4601,11 @@ function isChallengeUnlocked(i, grade) {
 const CHECKS = [
   () => state.num1===3 && state.den1===8,
   () => Math.abs(state.num1/state.den1-0.5)<.0001 && state.den1>6,
+  /* v2.2 — «la mayor con denominador 4 que siga siendo menor que 5/6»:
+     antes servía cualquier 1/4, 2/4 o 3/4 y la pista daba la respuesta. */
   () => state.showSecond &&
         state.num1===5 && state.den1===6 &&
-        state.den2===4 && state.num2>=1 &&
-        (5/6) > (state.num2/state.den2),
+        state.den2===4 && state.num2===3,
   () => {
     const inp=document.getElementById('ch-input-3').value;
     const p=parseFrac(inp);
@@ -4384,6 +4623,8 @@ function validateChallenge(meta, ctx) {
     return !!CHECKS[meta.id]();
   }
   try {
+    /* v2.2 — check(ctx) combina estado del simulador y respuesta escrita */
+    if (typeof meta.check === 'function')         return !!meta.check(ctx);
     if (typeof meta.validateSet === 'function')   return !!meta.validateSet(ctx.set || []);
     if (typeof meta.validateInput === 'function') return !!meta.validateInput(ctx.input || '');
     if (typeof meta.validate === 'function')      return !!meta.validate();
@@ -4407,20 +4648,20 @@ const HINTS = [
   /* Reto 2 — Equivalencia: 1/2 con denominador > 6 */
   [
     'Empieza desde 1/2 y multiplica numerador y denominador por el mismo número entero.',
-    'Si multiplicas 1/2 por 4/4 obtienes 4/8: mismo valor, denominador mayor que 6.',
+    'Prueba multiplicar arriba y abajo por 4. ¿Qué fracción obtienes? ¿Su denominador es mayor que 6?',
     'Multiplicar numerador y denominador por el mismo factor no cambia el valor, solo su escritura.'
   ],
-  /* Reto 3 — Comparación: 5/6 > num2/4 con num2 ≥ 1 */
+  /* Reto 3 — Comparación: la mayor n/4 que sigue siendo menor que 5/6 */
   [
-    'Activa la segunda fracción y deja la primera en 5/6.',
-    'Fija el denominador 2 en 4 y prueba con num2 = 1, 2 o 3 (no uses 0).',
-    'Para comparar fracciones con distinto denominador, convierte ambas a un denominador común o usa la recta numérica.'
+    'Deja la primera fracción en 5/6, activa la segunda y fija su denominador en 4.',
+    'Con denominador 4 solo hay cinco opciones: 0/4, 1/4, 2/4, 3/4 y 4/4. Revisa cada una con el modo Comparar.',
+    'Para comparar fracciones con distinto denominador, llévalas a un denominador común (12 sirve para 4 y para 6) o míralas en la recta numérica.'
   ],
-  /* Reto 4 — Operación: 1/3 + 1/6 simplificada */
+  /* Reto 4 — Operación: 1/3 + 1/6 simplificada (la última pista ya no da el resultado) */
   [
     'Necesitas un denominador común para sumar 1/3 y 1/6.',
-    'El mínimo común múltiplo de 3 y 6 es 6: 1/3 = 2/6, luego suma los numeradores.',
-    'La suma da 3/6, que simplificada (dividiendo numerador y denominador entre 3) es 1/2.'
+    'El mínimo común múltiplo de 3 y 6 es 6: escribe 1/3 con denominador 6 y luego suma los numeradores.',
+    'Cuando tengas la suma, simplifícala: divide numerador y denominador entre su máximo común divisor.'
   ]
 ];
 
@@ -4543,15 +4784,17 @@ const DIAGNOSE = [
       proc: 'Ajusta el denominador 2 hasta el valor 4.',
       conc: 'Fijar el denominador limita las posibilidades a 0/4, 1/4, 2/4, 3/4 y 4/4.'
     };
-    if (num2 < 1) return {
-      diag: 'La segunda fracción es 0/4, pero el reto pide que sea mayor que cero.',
-      proc: 'Sube el numerador 2 a 1, 2 o 3.',
-      conc: 'Cero entre cualquier denominador es 0; no representa ninguna parte del todo.'
+    /* v2.2 — el texto anterior decía «3 no funciona porque 3/4 < 5/6»,
+       que es justamente la razón por la que sí funciona. */
+    if (num2 * 6 >= 5 * den2) return {
+      diag: `${num2}/4 no es menor que 5/6${num2 === 4 ? ': 4/4 es un entero completo y 5/6 no llega al entero' : ''}.`,
+      proc: 'Baja el numerador de la Fracción 2 de uno en uno y compara cada vez con el modo Comparar.',
+      conc: 'Con el mismo denominador, a menor numerador, menor fracción.'
     };
-    if ((5/6) <= (num2/den2)) return {
-      diag: `${num2}/${den2} vale ${toDecimal(num2,den2)} y 5/6 vale ${toDecimal(5,6)}; 5/6 no es mayor.`,
-      proc: 'Baja el numerador 2: con denominador 4, prueba 1 o 2 (3 no funciona, porque 3/4 = 0.75 < 5/6).',
-      conc: 'Para que a/b sea mayor que c/d con denominador fijo basta con elegir un numerador pequeño, pero no cero.'
+    if (num2 < 3) return {
+      diag: `${num2}/4 sí es menor que 5/6, pero hay otra fracción con denominador 4 más grande que también lo es.`,
+      proc: 'Sube el numerador de la Fracción 2 de uno en uno y mira cuándo deja de ser menor que 5/6.',
+      conc: 'Buscar «la mayor que sigue siendo menor» obliga a comparar con cuidado, no basta con encontrar una cualquiera.'
     };
     return null;
   },
@@ -4611,7 +4854,7 @@ function renderTieredError(i) {
   }
   if (lvl < 3) {
     const labels = ['', 'Ver procedimiento', 'Ver explicación conceptual'];
-    html += `<button type="button" class="fb-more-btn" data-act="expandFeedback" data-arg="${i}" aria-label="Mostrar siguiente nivel de retroalimentación">`
+    html += `<button type="button" class="fb-more-btn" onclick="expandFeedback(${i})" aria-label="Mostrar siguiente nivel de retroalimentación">`
          + `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><polyline points="6 9 12 15 18 9"/></svg>`
          + `${labels[lvl]}</button>`;
   }
@@ -4787,6 +5030,11 @@ function selectGrade(g, opts) {
   }
   syncGradeUI(g);
   syncGradeProgress(g);
+  /* v2.2 — Las cajas de retroalimentación, las respuestas escritas y las
+     fracciones anotadas son del grado anterior. Sin limpiarlas, el
+     «¡Excelente!» de un reto resuelto en 3.º aparecía en 4.º sobre una
+     tarjeta sin resolver. */
+  resetChallengeUIForGrade();
   applyGradeConfig(g, prevGrade);
   buildChallengeAccordion();
   initHints();
@@ -4962,9 +5210,9 @@ function buildChallengeAccordion() {
       fbDone.style.display = 'flex';
       fbDone.textContent = 'Resuelto. Puedes volver a construirlo para revisarlo.';
     }
-    if (isDone && g >= 4) {
+    if (isDone) {
       /* Auto-colapsa al completar, salvo que el usuario ya lo hubiese
-         re-expandido manualmente en esta sesión. */
+         re-expandido manualmente en esta sesión. v2.2: en todos los grados. */
       if (!card.dataset.userExpanded) card.classList.add('collapsed');
     } else {
       card.classList.remove('collapsed');
@@ -4984,9 +5232,9 @@ function buildChallengeAccordion() {
     }
     if (header) {
       /* Solo es focusable con teclado cuando está completado (actúa como botón). */
-      header.setAttribute('tabindex', isDone && g >= 4 ? '0' : '-1');
+      header.setAttribute('tabindex', isDone ? '0' : '-1');
       header.setAttribute('aria-expanded',
-        isDone && g >= 4 ? String(!card.classList.contains('collapsed')) : 'true');
+        isDone ? String(!card.classList.contains('collapsed')) : 'true');
     }
 
     if (!available) {
@@ -5007,6 +5255,31 @@ function buildChallengeAccordion() {
   }
   /* Actualizar contador */
   updateProgress();
+}
+
+/* v2.2 — Limpia todo lo que se ve en el panel de retos y pertenece al
+   grado anterior (o a un progreso recién borrado). El estado guardado no
+   se toca: buildChallengeAccordion() y buildBankList() vuelven a pintar
+   lo resuelto a partir de él. */
+function resetChallengeUIForGrade() {
+  for (let i = 0; i < 4; i++) {
+    const fb = document.getElementById('ch-fb-' + i);
+    if (fb) { fb.className = 'feedback-box'; fb.innerHTML = ''; fb.style.display = 'none'; }
+    const card = document.getElementById('ch-card-' + i);
+    if (card) { delete card.dataset.userExpanded; card.classList.remove('collapsed', 'completed'); }
+  }
+  const inp = document.getElementById('ch-input-3');
+  if (inp) inp.value = '';
+  Object.keys(bankMultiState).forEach(k => delete bankMultiState[k]);
+  bankUI.groupOpen = {};
+  bankUI.cardOpen = {};
+  bankUI.typed = {};
+  /* Vacía la lista para que buildBankList() no rescate respuestas escritas del grado anterior */
+  const bl = document.getElementById('bank-list');
+  if (bl) bl.innerHTML = '';
+  const dfb = document.getElementById('duval-feedback');
+  if (dfb) { dfb.className = 'sig-result'; dfb.textContent = ''; }
+  hideBackChip();
 }
 
 /* v2.0c — Alterna el colapso del cuerpo de un reto completado.
@@ -5206,7 +5479,7 @@ function obRender() {
         '<button type="button" class="grade-btn" role="radio" '
       + 'aria-checked="' + (on ? 'true' : 'false') + '" '
       + 'data-grade="' + g + '" '
-      + 'data-act="selectGradeOb" data-arg="' + g + '">'
+      + 'onclick="selectGrade(' + g + ');obRender();">'
       + '<span class="gb-num">' + GRADE_LABELS[g] + '</span>'
       + '<span class="gb-sub">Grado ' + g + '</span>'
       + '</button>';
@@ -5284,12 +5557,12 @@ function applyUrlParams() {
   }
 
   const den1 = clampInt(params.get('d') || params.get('den1'), 2, 12, state.den1);
-  const num1 = clampInt(params.get('n') || params.get('num1'), 0, den1, state.num1);
+  const num1 = clampInt(params.get('n') || params.get('num1'), 0, den1 * 2, state.num1);
   state.den1 = den1; state.num1 = num1;
 
   if (params.has('d2') || params.has('den2') || params.has('n2') || params.has('num2') || params.get('frac2') === '1') {
     const den2 = clampInt(params.get('d2') || params.get('den2'), 2, 12, state.den2);
-    const num2 = clampInt(params.get('n2') || params.get('num2'), 0, den2, state.num2);
+    const num2 = clampInt(params.get('n2') || params.get('num2'), 0, den2 * 2, state.num2);
     state.den2 = den2; state.num2 = num2;
     if (currentLevel !== 'beginner') state.showSecond = true;
   }
@@ -5501,8 +5774,8 @@ function printSheet() {
     </div>
 
     <div class="ps-footer">
-      <span>Didaxis Lab — Simulador Fracciones Vivas v2.1</span>
-      <span>Alineado con DBA 3 Grado 3° y DBA 1 Grado 4° · NCTM 3–7</span>
+      <span>Didaxis Lab — Simulador Fracciones Vivas v2.2</span>
+      <span>Grado ${GRADE_LABELS[state.grade]} · ${(getGradeCfg(state.grade).dbas || []).join(' · ')} (DBA v2, MEN 2016)</span>
     </div>
   `;
   announce('Preparando hoja imprimible.');
@@ -5559,46 +5832,60 @@ initHints();
    BLOQUEADOS (no ocultos) y sus controles se inhabilitan.
 ═══════════════════════════════════════════════════════════════ */
 
-/* ---------- Reparto / cociente ---------- */
+/* ---------- Reparto / cociente ----------
+   v2.2 — Cada objeto se corta en m sectores y se resalta el trozo de la
+   persona 1 en cada objeto: así se ve que recibe n trozos de 1/m, es decir
+   n/m de UN objeto (y no «n/m del total», como decía el texto anterior). */
 function drawReparto() {
   const n = state.reparto.objetos, m = state.reparto.personas;
   const svg = document.getElementById('rep-svg');
   if (!svg) return;
   while (svg.firstChild) svg.removeChild(svg.firstChild);
-  const W=400, H=140;
-  /* Cada persona recibe n/m del total. Visualizamos n pizzas
-     repartidas a m personas, ilustrando un "corte" igualitario. */
-  const sizePerPerson = Math.min(60, (W-40) / Math.max(m,1));
-  /* Fila 1: las n pizzas (objetos) */
-  const objY = 35, objSize = Math.min(50, (W-40) / Math.max(n,1));
+  const W = 400, gap = 6;
+  const objSize = Math.min(50, (W - 20 - gap * (n - 1)) / Math.max(n, 1));
+  const r = objSize / 2 - 1.5;
+  const objY = 32;
+  const startX = (W - (n * objSize + (n - 1) * gap)) / 2;
   for (let i = 0; i < n; i++) {
-    const cx = 20 + i*(objSize+4) + objSize/2;
-    svg.appendChild(el('circle', {cx, cy: objY, r: objSize/2 - 2, fill: '#FFE9B5', stroke: BLUE, 'stroke-width': 1.5}));
-    /* Cortes equivalentes: cada pizza dividida en m partes */
-    if (m >= 2) {
+    const cx = startX + i * (objSize + gap) + objSize / 2;
+    if (m <= 1) {
+      svg.appendChild(el('circle', {cx, cy: objY, r, fill: CYAN, stroke: BLUE, 'stroke-width': 1.5}));
+    } else {
       for (let k = 0; k < m; k++) {
-        const a = (k * 360 / m - 90) * Math.PI/180;
-        const x2 = cx + (objSize/2 - 2) * Math.cos(a);
-        const y2 = objY + (objSize/2 - 2) * Math.sin(a);
-        svg.appendChild(el('line', {x1:cx, y1:objY, x2, y2, stroke: BLUE, 'stroke-width':1}));
+        svg.appendChild(el('path', {
+          d: sectorPath(cx, objY, r, k * 360 / m, (k + 1) * 360 / m),
+          fill: k === 0 ? CYAN : '#FFE9B5', stroke: BLUE, 'stroke-width': 1
+        }));
       }
+      svg.appendChild(el('circle', {cx, cy: objY, r, fill: 'none', stroke: BLUE, 'stroke-width': 1.5}));
     }
   }
-  /* Fila 2: las m personas */
-  const perY = 100;
+  /* Personas: la primera va resaltada, es la dueña de los trozos cian */
+  const perY = 96;
+  const perSize = Math.min(40, (W - 20 - gap * (m - 1)) / Math.max(m, 1));
+  const startP = (W - (m * perSize + (m - 1) * gap)) / 2;
   for (let j = 0; j < m; j++) {
-    const cx = 20 + j*(sizePerPerson+4) + sizePerPerson/2;
-    /* Icono persona = círculo + tronco */
-    svg.appendChild(el('circle', {cx, cy: perY-8, r: 6, fill:'none', stroke:BLUE, 'stroke-width':1.5}));
-    svg.appendChild(el('path', {d:`M ${cx-7} ${perY+8} Q ${cx} ${perY-2} ${cx+7} ${perY+8}`, fill:'none', stroke:BLUE, 'stroke-width':1.5}));
+    const cx = startP + j * (perSize + gap) + perSize / 2;
+    const hi = j === 0;
+    svg.appendChild(el('circle', {cx, cy: perY - 8, r: 6, fill: hi ? CYAN : 'none', stroke: BLUE, 'stroke-width': 1.5}));
+    svg.appendChild(el('path', {d: `M ${cx-7} ${perY+8} Q ${cx} ${perY-2} ${cx+7} ${perY+8}`, fill: hi ? CYAN : 'none', stroke: BLUE, 'stroke-width': 1.5}));
   }
-  /* Resultado numérico */
+  const cap = el('text', {x: W / 2, y: 130, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: BLUE});
+  cap.textContent = m <= 1
+    ? `Una sola persona: se lleva los ${n} objeto${n === 1 ? '' : 's'} enteros.`
+    : `Persona 1: ${n} trozo${n === 1 ? '' : 's'} de 1/${m} = ${n}/${m} de un objeto`;
+  svg.appendChild(cap);
+
   const res = document.getElementById('rep-result');
   const s = simplify(n, m);
-  const decimal = fmtDecCorto(n/m, 2);
-  if (res) res.textContent = `Cada persona recibe ${n}/${m}` +
-    (s.n !== n || s.d !== m ? ` (= ${s.n}/${s.d})` : '') +
-    ` ≈ ${decimal}.`;
+  if (res) {
+    let txt = `Cada persona recibe ${n}/${m} de un objeto`;
+    if (s.n !== n || s.d !== m) txt += ` (= ${s.n}/${s.d})`;
+    if (n > m) txt += ': más de un objeto entero';
+    else if (n === m) txt += ': justo un objeto entero';
+    txt += '.';
+    res.textContent = txt;
+  }
 }
 
 /* ---------- Razón ---------- */
@@ -5613,79 +5900,150 @@ function drawRazon() {
   if (!svg) return;
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   const totalA = r.a * r.scale, totalB = r.b * r.scale;
-  const W=400, midX = W/2;
-  /* Grupo A (izquierda, azul) */
+  const W = 400, midX = W / 2;
+  /* 8 por fila: con 6 × 4 = 24 caben en 3 filas sin pisar las etiquetas */
+  const per = 8, step = 22;
   for (let i = 0; i < totalA; i++) {
-    const col = i % 6, row = Math.floor(i/6);
-    svg.appendChild(el('circle', {cx: 20 + col*22, cy: 20 + row*22, r: 8, fill: CYAN, stroke: BLUE, 'stroke-width': 1.5}));
+    const col = i % per, row = Math.floor(i / per);
+    svg.appendChild(el('circle', {cx: 16 + col * step, cy: 14 + row * 20, r: 8, fill: CYAN, stroke: BLUE, 'stroke-width': 1.5}));
   }
-  /* Separador */
-  svg.appendChild(el('line', {x1:midX, y1:5, x2:midX, y2:85, stroke:BLUE, 'stroke-width':1.5, 'stroke-dasharray':'4 4'}));
-  /* Grupo B (derecha, ámbar) */
+  svg.appendChild(el('line', {x1: midX, y1: 5, x2: midX, y2: 85, stroke: BLUE, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}));
   for (let i = 0; i < totalB; i++) {
-    const col = i % 6, row = Math.floor(i/6);
-    svg.appendChild(el('circle', {cx: midX + 20 + col*22, cy: 20 + row*22, r: 8, fill: AMBER, stroke: BLUE, 'stroke-width': 1.5}));
+    const col = i % per, row = Math.floor(i / per);
+    svg.appendChild(el('circle', {cx: midX + 16 + col * step, cy: 14 + row * 20, r: 8, fill: AMBER, stroke: BLUE, 'stroke-width': 1.5}));
   }
-  /* Etiquetas */
-  const lblA = el('text', {x: midX/2, y:78, 'text-anchor':'middle', 'font-size':11, 'font-weight':700, fill:BLUE}); lblA.textContent = `${totalA} ${r.aLabel}`;
-  const lblB = el('text', {x: midX + midX/2, y:78, 'text-anchor':'middle', 'font-size':11, 'font-weight':700, fill:AMBER}); lblB.textContent = `${totalB} ${r.bLabel}`;
+  const lblA = el('text', {x: midX / 2, y: 84, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: BLUE}); lblA.textContent = `${totalA} ${r.aLabel}`;
+  const lblB = el('text', {x: midX + midX / 2, y: 84, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#B45309'}); lblB.textContent = `${totalB} ${r.bLabel}`;
   svg.appendChild(lblA); svg.appendChild(lblB);
 }
 
-/* ---------- Operador ---------- */
+/* ---------- Operador ----------
+   v2.2 — La cantidad N se dibuja en d grupos iguales y se colorean n
+   grupos. Si n > d (p. ej. 3/2) se añaden los grupos que pasan del todo,
+   con borde punteado: antes el dibujo coloreaba las N casillas y mostraba
+   3/2 de N como si fuera N. Si N no se reparte en d grupos enteros, se
+   dice en lugar de redondear. */
 function drawOperador() {
   const o = state.operador;
   document.getElementById('op-n-txt').textContent = o.n;
   document.getElementById('op-d-txt').textContent = o.d;
   document.getElementById('op-N-txt').textContent = o.N;
   document.getElementById('op-N-val').textContent = o.N;
-  const res = o.d === 0 ? '—' : (o.n * o.N / o.d);
+  const onv = document.getElementById('op-n-val'); if (onv) onv.textContent = o.n;
+  const odv = document.getElementById('op-d-val'); if (odv) odv.textContent = o.d;
+  const res = o.d === 0 ? NaN : (o.n * o.N / o.d);
   const resEl = document.getElementById('op-res');
   if (resEl) resEl.textContent = Number.isFinite(res) ? fmtDecCorto(res, 2) : '—';
   const svg = document.getElementById('op-svg');
   if (!svg) return;
   while (svg.firstChild) svg.removeChild(svg.firstChild);
-  const W=400, H=80, pad=10;
-  const cellW = (W - 2*pad) / Math.max(o.N,1);
-  /* Resaltar las primeras (n/d)*N celdas */
-  const colored = o.d > 0 ? Math.round(o.n * o.N / o.d) : 0;
-  for (let i = 0; i < o.N; i++) {
-    svg.appendChild(el('rect', {
-      x: pad + i*cellW, y: 22, width: Math.max(2, cellW-2), height: 36,
-      rx: 3, fill: i < colored ? CYAN : '#E8EEF7', stroke: BLUE, 'stroke-width':1.2
-    }));
+  const W = 400;
+  const note = (txt, y) => {
+    const t = el('text', {x: W / 2, y: y || 74, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: BLUE});
+    t.textContent = txt; svg.appendChild(t);
+  };
+  if (o.d <= 0) { note('El denominador no puede ser 0.', 40); return; }
+  if (o.N % o.d !== 0) {
+    const cw = (W - 20) / o.N;
+    for (let i = 0; i < o.N; i++) {
+      svg.appendChild(el('rect', {x: 10 + i * cw, y: 14, width: Math.max(2, cw - 2), height: 30, rx: 3, fill: '#E8EEF7', stroke: BLUE, 'stroke-width': 1.2}));
+    }
+    note(`${o.N} no se reparte en ${o.d} grupos iguales de objetos enteros.`);
+    return;
+  }
+  const g = o.N / o.d;
+  const groups = Math.max(o.n, o.d);
+  const total = groups * g;
+  if (total > 72) { note(`Resultado: ${fmtDecCorto(res, 2)} (demasiadas casillas para dibujarlas).`, 40); return; }
+  const groupGap = 6, extraGap = o.n > o.d ? 14 : 0;
+  const cw = Math.min(22, (W - 20 - groupGap * (groups - 1) - extraGap) / total);
+  const usedW = total * cw + groupGap * (groups - 1) + extraGap;
+  let x = (W - usedW) / 2;
+  let wholeEnd = x;
+  for (let gi = 0; gi < groups; gi++) {
+    if (gi === o.d && extraGap) x += extraGap;
+    for (let c = 0; c < g; c++) {
+      const extra = gi >= o.d;
+      svg.appendChild(el('rect', {
+        x, y: 14, width: Math.max(2, cw - 2), height: 30, rx: 3,
+        fill: gi < o.n ? CYAN : '#E8EEF7', stroke: BLUE, 'stroke-width': 1.2,
+        'stroke-dasharray': extra ? '3 2' : 'none'
+      }));
+      x += cw;
+    }
+    if (gi === o.d - 1) wholeEnd = x;
+    x += groupGap;
+  }
+  const x0 = (W - usedW) / 2;
+  svg.appendChild(el('line', {x1: x0, y1: 52, x2: wholeEnd - 2, y2: 52, stroke: BLUE, 'stroke-width': 1.5}));
+  const t1 = el('text', {x: (x0 + wholeEnd) / 2, y: 66, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: BLUE});
+  t1.textContent = `el todo: ${o.N} en ${o.d} grupo${o.d === 1 ? '' : 's'} de ${g}`;
+  svg.appendChild(t1);
+  if (o.n > o.d) {
+    const t2 = el('text', {x: Math.min(W - 40, wholeEnd + (x - wholeEnd) / 2), y: 66, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#B45309'});
+    t2.textContent = 'pasa del todo';
+    svg.appendChild(t2);
   }
 }
 
-/* ---------- Duval ---------- */
-const DUVAL_BANK = [
-  {n:1,d:3, source:'bar'},     {n:2,d:5, source:'bar'},
-  {n:3,d:4, source:'pizza'},   {n:5,d:8, source:'pizza'},
-  {n:1,d:2, source:'numeric'}, {n:2,d:3, source:'numeric'},
-  {n:5,d:6, source:'bar'},     {n:3,d:8, source:'pizza'}
+/* ---------- Duval ----------
+   v2.2 — Etiquetas en español, la recta como registro de partida y la
+   fuente fijada por el reto que se está resolviendo (antes salía al azar
+   y el reto «De recta a pizza» nunca mostraba una recta). */
+const DUVAL_FRACS = [
+  {n:1,d:3}, {n:2,d:5}, {n:3,d:4}, {n:5,d:8}, {n:1,d:2},
+  {n:2,d:3}, {n:5,d:6}, {n:3,d:8}, {n:4,d:5}, {n:1,d:4}
 ];
-function duvalNewItem() {
-  const r = DUVAL_BANK[Math.floor(Math.random()*DUVAL_BANK.length)];
-  state.duval.n = r.n; state.duval.d = r.d; state.duval.sourceReg = r.source;
+const DUVAL_SOURCES = ['bar','pizza','numeric','recta'];
+const DUVAL_LABELS = { bar:'barra', pizza:'pizza', numeric:'número escrito', recta:'punto en la recta numérica' };
+function duvalNewItem(source) {
+  const src = source || state.duval.forcedSource ||
+              DUVAL_SOURCES[Math.floor(Math.random() * DUVAL_SOURCES.length)];
+  let r, guard = 0;
+  do { r = DUVAL_FRACS[Math.floor(Math.random() * DUVAL_FRACS.length)]; }
+  while (r.n === state.duval.n && r.d === state.duval.d && guard++ < 6);
+  state.duval.n = r.n; state.duval.d = r.d; state.duval.sourceReg = src;
   state.duval.revealed = false;
-  state.duval.userN = 0; state.duval.userD = state.duval.d;
+  state.duval.userN = 0; state.duval.userD = 4;
   const inN = document.getElementById('duval-n'); if (inN) inN.value = 0;
-  const inD = document.getElementById('duval-d'); if (inD) inD.value = state.duval.d;
+  const inD = document.getElementById('duval-d'); if (inD) inD.value = 4;
   const fb = document.getElementById('duval-feedback'); if (fb) { fb.className = 'sig-result'; fb.textContent = ''; }
   drawDuval();
 }
+/* Lo llama «Ir ›» de un reto Duval: deja preparada la fuente que pide */
+function duvalPrepare(source) {
+  state.duval.forcedSource = source;
+  if (state.duval.sourceReg !== source || state.duval.revealed) duvalNewItem(source);
+}
+function makeMiniNumberLine(n, d, color, W) {
+  W = W || 240;
+  const H = 58, pL = 14, pR = 14, y = 30, lw = W - pL - pR;
+  const svg = el('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-label': `Recta numérica con un punto en ${n}/${d}`});
+  svg.appendChild(el('line', {x1: pL, y1: y, x2: W - pR, y2: y, stroke: BLUE, 'stroke-width': 2}));
+  for (let i = 0; i <= d; i++) {
+    const x = pL + (i / d) * lw, major = (i === 0 || i === d);
+    svg.appendChild(el('line', {x1: x, y1: y - (major ? 8 : 5), x2: x, y2: y + (major ? 8 : 5), stroke: BLUE, 'stroke-width': major ? 2 : 1.2}));
+  }
+  [['0', pL], ['1', W - pR]].forEach(([t, x]) => {
+    const tx = el('text', {x, y: y + 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: BLUE});
+    tx.textContent = t; svg.appendChild(tx);
+  });
+  svg.appendChild(el('circle', {cx: pL + (n / d) * lw, cy: y, r: 7, fill: color, stroke: BLUE, 'stroke-width': 2}));
+  return svg;
+}
 function drawDuval() {
   const sLbl = document.getElementById('duval-source-lbl');
-  if (sLbl) sLbl.textContent = state.duval.sourceReg;
+  if (sLbl) sLbl.textContent = DUVAL_LABELS[state.duval.sourceReg] || state.duval.sourceReg;
   const src = document.getElementById('duval-source-canvas');
   const tgt = document.getElementById('duval-target-canvas');
   if (!src || !tgt) return;
   while (src.firstChild) src.removeChild(src.firstChild);
   while (tgt.firstChild) tgt.removeChild(tgt.firstChild);
 
-  /* Fuente: dibuja en su registro */
-  if (state.duval.sourceReg === 'bar')        src.appendChild(makeBar(state.duval.n, state.duval.d, CYAN, 220));
-  else if (state.duval.sourceReg === 'pizza') src.appendChild(makePizza(state.duval.n, state.duval.d, CYAN, 130));
+  const reg = state.duval.sourceReg;
+  if (reg === 'bar')        src.appendChild(makeBar(state.duval.n, state.duval.d, CYAN, 220));
+  else if (reg === 'pizza') src.appendChild(makePizza(state.duval.n, state.duval.d, CYAN, 130));
+  else if (reg === 'recta') src.appendChild(makeMiniNumberLine(state.duval.n, state.duval.d, CYAN, 240));
   else {
     const div = document.createElement('div');
     div.style.fontSize = '28px'; div.style.fontWeight = '800'; div.style.textAlign = 'center';
@@ -5694,50 +6052,75 @@ function drawDuval() {
     src.appendChild(div);
   }
 
-  /* Construcción del alumno en el resto de registros */
   const userN = state.duval.userN, userD = state.duval.userD;
   const safeN = Math.min(userN, userD);
-  if (state.duval.sourceReg !== 'bar')     tgt.appendChild(makeBar(safeN, userD, AMBER, 220));
-  if (state.duval.sourceReg !== 'pizza')   tgt.appendChild(makePizza(safeN, userD, AMBER, 110));
-  if (state.duval.sourceReg !== 'numeric') {
+  const cap = document.createElement('div');
+  cap.style.cssText = 'font-size:12px;font-weight:700;color:var(--text2);margin-top:6px;';
+  cap.textContent = 'Tu construcción:';
+  tgt.appendChild(cap);
+  if (reg !== 'bar')     tgt.appendChild(makeBar(safeN, userD, AMBER, 220));
+  if (reg !== 'pizza')   tgt.appendChild(makePizza(safeN, userD, AMBER, 110));
+  if (reg !== 'numeric') {
     const div = document.createElement('div');
-    div.style.fontSize='22px'; div.style.fontWeight='800'; div.style.textAlign='center';
-    div.style.color='var(--amber)';
+    div.style.fontSize = '22px'; div.style.fontWeight = '800'; div.style.textAlign = 'center';
+    div.style.color = 'var(--amber)';
     div.textContent = `${safeN} / ${userD}`;
     tgt.appendChild(div);
   }
 }
 function duvalReveal() {
   state.duval.revealed = true;
-  const ok = state.duval.userN/state.duval.userD === state.duval.n/state.duval.d && state.duval.userN > 0;
+  const ok = state.duval.userN > 0 && state.duval.userN * state.duval.d === state.duval.n * state.duval.userD;
   const fb = document.getElementById('duval-feedback');
   if (fb) {
     fb.className = 'sig-result ' + (ok ? 'good' : 'bad');
-    fb.innerHTML = ok
-      ? `Excelente: ${state.duval.userN}/${state.duval.userD} es equivalente a ${state.duval.n}/${state.duval.d}.`
-      : `Aún no coincide: tu fracción vale ${fmtDecCorto(state.duval.userN/state.duval.userD, 3)}, pero la fuente vale ${fmtDecCorto(state.duval.n/state.duval.d, 3)}.`;
+    fb.textContent = ok
+      ? `Coincide: ${state.duval.userN}/${state.duval.userD} vale lo mismo que ${state.duval.n}/${state.duval.d}.`
+      : `Aún no coincide: tu fracción vale ${fmtDecCorto(state.duval.userN / state.duval.userD, 3)} y la fuente era ${state.duval.n}/${state.duval.d}. Pulsa «Nuevo» para otro ejercicio.`;
   }
-  announce(ok ? 'Conversión correcta entre registros.' : 'Aún no coincide; ajusta tu fracción.');
+  announce(ok ? 'Conversión correcta entre registros.' : 'Aún no coincide.');
 }
 
-/* ---------- Suma paso a paso ---------- */
+/* ---------- Suma paso a paso ----------
+   v2.2 — Los pasos vuelven a empezar si cambian las fracciones o la
+   operación (antes se podía avanzar con una suma y comprobar otra), y el
+   bloque dice qué falta cuando no hay una suma o resta preparada. */
 function lcm(a,b){ return Math.abs(a*b)/gcd(a,b); }
+function pasosPreparado() {
+  return state.showSecond && (state.op === 'add' || state.op === 'subtract');
+}
+function pasosUsar(op) {
+  const cfg = getGradeCfg(state.grade);
+  if (cfg.operations.indexOf(op) < 0) return;
+  if (!state.showSecond) showFrac2();
+  const b = document.querySelector('.op-btn[data-op="' + op + '"]');
+  if (b) setOp(op, b);
+  stepRender();
+}
 function stepRender() {
+  const {num1,den1,num2,den2,op,showSecond} = state;
+  const sig = `${num1}/${den1}|${num2}/${den2}|${op}|${showSecond ? 1 : 0}`;
+  if (state.stepOp.sig !== sig) { state.stepOp.sig = sig; state.stepOp.current = 0; }
+  const ready = pasosPreparado();
   const k = state.stepOp.current;
   document.querySelectorAll('.step').forEach((s, idx) => {
-    s.classList.toggle('active', idx === k);
-    s.classList.toggle('done', idx < k);
+    s.classList.toggle('active', ready && idx === k);
+    s.classList.toggle('done', ready && idx < k);
   });
   const body = document.getElementById('step-body');
   if (!body) return;
-  const {num1,den1,num2,den2,op} = state;
+  if (!ready) {
+    body.innerHTML = '<strong>Antes de empezar:</strong> activa la segunda fracción y pulsa «Usar suma» o «Usar resta».';
+    return;
+  }
   const sign = op === 'subtract' ? '−' : '+';
   const m = lcm(den1, den2);
   const a1 = num1 * (m/den1), a2 = num2 * (m/den2);
   const sumN = op === 'subtract' ? (a1 - a2) : (a1 + a2);
   const simp = simplify(sumN, m);
   if (k === 0) {
-    body.innerHTML = `<strong>Paso 1 · mcm.</strong> mcm(${den1}, ${den2}) = <code>${m}</code>.`;
+    body.innerHTML = `<strong>Paso 1 · mcm.</strong> mcm(${den1}, ${den2}) = <code>${m}</code>.` +
+      (den1 === den2 ? ' Los denominadores ya son iguales: no hay que cambiar nada.' : '');
   } else if (k === 1) {
     body.innerHTML = `<strong>Paso 2 · Equivalentes con denominador ${m}.</strong> <br>` +
       `${num1}/${den1} = <code>${a1}/${m}</code> &nbsp; y &nbsp; ${num2}/${den2} = <code>${a2}/${m}</code>.`;
@@ -5752,7 +6135,7 @@ function stepRender() {
     body.innerHTML = `<strong>Listo.</strong> Resultado: <code>${simp.n}/${simp.d}</code>.`;
   }
 }
-function stepNext() { state.stepOp.current = Math.min(4, state.stepOp.current + 1); stepRender(); }
+function stepNext() { if (!pasosPreparado()) { stepRender(); return; } state.stepOp.current = Math.min(4, state.stepOp.current + 1); stepRender(); }
 function stepPrev() { state.stepOp.current = Math.max(0, state.stepOp.current - 1); stepRender(); }
 function stepReset(){ state.stepOp.current = 0; stepRender(); }
 
@@ -5763,7 +6146,11 @@ function renderMixed() {
   const {num1, den1} = state;
   if (den1 === 0) { view.textContent = '—'; return; }
   if (num1 <= den1) {
-    view.innerHTML = `<span style="opacity:.7">${num1}/${den1} ya es propia (no hay mixto).</span>`;
+    view.innerHTML = `<span style="opacity:.7">${num1}/${den1} ${num1 === den1 ? 'es un entero' : 'es propia'}: sube el numerador por encima de ${den1} para ver un número mixto.</span>`;
+    return;
+  }
+  if (!state.showMixed) {
+    view.innerHTML = `<span style="opacity:.7">${num1}/${den1} es impropia. Pulsa «Ver como número mixto».</span>`;
     return;
   }
   const whole = Math.floor(num1 / den1);
@@ -5773,13 +6160,21 @@ function renderMixed() {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   v2.0b — ACORDEÓN DE SIGNIFICADOS: gating + apertura progresiva
-   Cada bloque tiene `data-sig`. Por grado, marcamos bloqueados los
-   que no estan en cfg.modules; el resto se desbloquea en cadena:
-   solo el primer significado nuevo se abre; los siguientes esperan
-   a que el alumno complete al menos un reto del anterior.
+   ACORDEÓN DE SIGNIFICADOS
+   v2.2 — Solo el grado decide qué bloques existen. Ya no hay candados de
+   progresión entre bloques: el banco de retos desbloqueaba el primer reto
+   de cada significado desde el principio, pero su herramienta seguía
+   cerrada hasta resolver un reto del significado anterior, y el estudiante
+   se quedaba sin forma de resolverlo («Reparto justo» en 4.º). Ahora los
+   bloques vienen plegados, se abre uno a la vez, y cada reto lleva hasta
+   el suyo con «Ir ›».
 ═══════════════════════════════════════════════════════════════ */
 const SIG_ORDER = ['parte-todo','medida','cociente','razon','operador','duval','pasos','impropias','detective','argumentacion'];
+const SIG_LABELS = {
+  'parte-todo':'Parte–todo', 'medida':'Medida', 'cociente':'Reparto', 'razon':'Razón',
+  'operador':'Operador', 'duval':'Conversión entre registros', 'pasos':'Suma y resta paso a paso',
+  'impropias':'Impropias y números mixtos', 'detective':'Detective de errores', 'argumentacion':'Argumentación escrita'
+};
 function sigAvailable(sig, cfg) {
   if (sig === 'parte-todo' || sig === 'medida') return cfg.modules.indexOf(sig) >= 0;
   if (sig === 'cociente')   return cfg.modules.indexOf('cociente') >= 0;
@@ -5793,124 +6188,195 @@ function sigAvailable(sig, cfg) {
   return false;
 }
 function sigGradeMin(sig) {
-  /* Para el mensaje "Disponible desde grado Nº" */
   for (const g of GRADES) if (sigAvailable(sig, GRADE_CONFIG[g])) return g;
   return 7;
 }
-function sigHasCompletedChallenge(sig) {
-  /* Mapeo módulo ↔ significado */
-  const map = {
-    'parte-todo':'sig-parte-todo', 'medida':'sig-medida',
-    'cociente':'sig-cociente', 'razon':'sig-razon', 'operador':'sig-operador',
-    'duval':'sig-duval', 'pasos':'sig-pasos', 'impropias':'sig-impropias', 'detective':'sig-detective'
-  };
-  const mod = map[sig]; if (!mod) return false;
-  return CHALLENGE_BANK.some(c => c.modulo === mod && completed[c.id] === true);
-}
+let _sigDefaultGrade = null;
 function buildSigAccordion() {
   const cfg = getGradeCfg(state.grade);
   const blocks = document.querySelectorAll('.sig-block[data-sig]');
-  let unlockedSoFar = 0;
-  blocks.forEach((b) => {
+  blocks.forEach(b => {
     const sig = b.getAttribute('data-sig');
     const avail = sigAvailable(sig, cfg);
-    const softHide = (sig === 'detective' && !cfg.detectiveErrors) || (sig === 'argumentacion' && !cfg.writtenArgumentation);
-    b.hidden = !!softHide;
-    if (softHide) return;
-    /* Limpia estado anterior */
     b.removeAttribute('data-locked');
     b.removeAttribute('data-locked-progress');
     b.removeAttribute('data-lock-msg');
-    if (!avail) {
-      /* v2.0c-fix: significado gateado por GRADO → ocultar, no mostrar bloqueado. */
-      b.hidden = true;
-      b.open = false;
-      return;
-    }
-    /* Progresión: parte-todo siempre abierto; los demás requieren
-       haber completado algo del significado anterior disponible. */
-    if (sig === 'parte-todo') { b.open = true; unlockedSoFar++; return; }
-    /* ¿Hay algún reto disponible que se haya completado en el bloque previo del orden? */
-    if (unlockedSoFar > 0) {
-      /* Para que SOLO uno nuevo se abra por progresión: si el alumno
-         no ha completado nada del anterior accesible, se bloquea por
-         progresión (visible cabecera, cuerpo oculto). */
-      const prev = SIG_ORDER.slice(0, SIG_ORDER.indexOf(sig)).filter(s => sigAvailable(s, cfg)).pop();
-      if (prev && !sigHasCompletedChallenge(prev)) {
-        b.setAttribute('data-locked-progress','true');
-        b.setAttribute('data-lock-msg','Completa un reto de "' + prev + '"');
-        b.open = false;
-        return;
-      }
-    }
-    unlockedSoFar++;
+    b.hidden = !avail;
+    if (!avail) b.open = false;
   });
+  /* Al entrar a un grado, solo parte–todo queda abierto */
+  if (_sigDefaultGrade !== state.grade) {
+    _sigDefaultGrade = state.grade;
+    blocks.forEach(b => { b.open = (b.getAttribute('data-sig') === 'parte-todo'); });
+  }
 }
+/* Un bloque abierto a la vez: menos desplazamiento y menos ruido */
+(function bindSigExclusive(){
+  document.querySelectorAll('.sig-block[data-sig]').forEach(b => {
+    b.addEventListener('toggle', () => {
+      if (!b.open) return;
+      document.querySelectorAll('.sig-block[data-sig][open]').forEach(o => { if (o !== b) o.open = false; });
+    });
+  });
+})();
 
 /* ══════════════════════════════════════════════════════════════
-   v2.0b — BANCO AMPLIADO DE RETOS (Panel derecho)
-   Construye un acordeón dinámico desde CHALLENGE_BANK para los
-   retos 'r-*'. Cada reto se renderiza con su validador propio.
+   BANCO DE RETOS POR SIGNIFICADO (Panel derecho)
+   v2.2 — Un grupo plegable por significado, con encabezado (nombre, dónde
+   se resuelve, conteo) y numeración propia. Dentro, las tarjetas se
+   desbloquean en orden; las resueltas se pliegan a una línea. Cada
+   tarjeta tiene «Ir ›», que abre la herramienta y la resalta.
 ═══════════════════════════════════════════════════════════════ */
 const bankMultiState = {}; /* id -> [{n,d}, ...] para retos multi */
+const bankUI = { groupOpen: {}, cardOpen: {}, typed: {} };
+const BANK_GROUPS = [
+  { key:'sig-parte-todo', label:'Parte–todo',               where:'Fracción 1 y la pizza', target:'frac1' },
+  { key:'sig-medida',     label:'Medida: equivalencia y orden', where:'Fracción 1 y la recta numérica',     target:'frac1' },
+  { key:'sig-cociente',   label:'Reparto (cociente)',       where:'Bloque «Reparto» (Significados)',        target:'sig:cociente' },
+  { key:'sig-razon',      label:'Razón',                    where:'Bloque «Razón» (Significados)',          target:'sig:razon' },
+  { key:'sig-operador',   label:'Operador',                 where:'Bloque «Operador» (Significados)',       target:'sig:operador' },
+  { key:'sig-recta',      label:'Recta numérica',           where:'Recta numérica: arrastra el punto azul', target:'nl' },
+  { key:'sig-duval',      label:'Conversión entre registros', where:'Bloque «Conversión entre registros»',  target:'sig:duval' },
+  { key:'sig-pasos',      label:'Suma y resta paso a paso', where:'Fracción 1 y 2 + bloque «Paso a paso»',  target:'sig:pasos' },
+  { key:'sig-impropias',  label:'Impropias y números mixtos', where:'Fracción 1 + bloque «Impropias»',      target:'sig:impropias' },
+  { key:'sig-detective',  label:'Detective de errores',     where:'Bloque «Detective de errores»',          target:'sig:detective' }
+];
+const TARGET_LABELS = {
+  'frac1':'Fracción 1', 'frac2':'Fracción 2', 'nl':'la recta numérica',
+  'sig:cociente':'el bloque Reparto', 'sig:razon':'el bloque Razón', 'sig:operador':'el bloque Operador',
+  'sig:duval':'el bloque Conversión', 'sig:pasos':'el bloque Paso a paso', 'sig:impropias':'el bloque Impropias',
+  'sig:detective':'el Detective'
+};
+function bankGroupOf(meta) { return BANK_GROUPS.find(g => g.key === meta.modulo) || null; }
+function bankTargetOf(meta) { const g = bankGroupOf(meta); return meta.target || (g ? g.target : 'frac1'); }
+function bankMetasFor(groupKey, grade) {
+  return CHALLENGE_BANK
+    .filter(c => typeof c.id === 'string' && c.modulo === groupKey && challengeAvailableForGrade(c, grade))
+    .sort((a, b) => a.dificultad - b.dificultad);
+}
+function bankAvailableGroups(grade) {
+  return BANK_GROUPS.filter(g => bankMetasFor(g.key, grade).length > 0);
+}
 
 function buildBankList() {
   const list = document.getElementById('bank-list');
   if (!list) return;
+  /* Conserva lo escrito y el foco entre reconstrucciones */
+  list.querySelectorAll('.bank-input').forEach(i => { bankUI.typed[i.id] = i.value; });
+  const active = document.activeElement;
+  const activeId = active && list.contains(active) ? active.id : null;
   list.innerHTML = '';
   const grade = state.grade;
-  /* Solo los retos 2.0b (ids con prefijo 'r-') */
-  const items = CHALLENGE_BANK.filter(c => typeof c.id === 'string');
-  /* Agrupamos por modulo y ordenamos por dificultad */
-  const grouped = {};
-  items.forEach(c => { (grouped[c.modulo] = grouped[c.modulo] || []).push(c); });
-  Object.keys(grouped).forEach(k => grouped[k].sort((a,b) => a.dificultad - b.dificultad));
-  /* Orden de aparición por significado, respetando SIG_ORDER */
-  const modOrder = ['sig-parte-todo','sig-medida','sig-cociente','sig-razon','sig-operador','sig-recta','sig-duval','sig-pasos','sig-impropias'];
-  modOrder.forEach(mod => {
-    const arr0 = grouped[mod]; if (!arr0) return;
-    /* v2.0c-fix: los retos gateados por GRADO no se renderizan (se ocultan)
-       en vez de mostrarse bloqueados. Se filtran antes para que la numeración
-       quede contigua. La progresión DENTRO del grado sí se muestra bloqueada. */
-    const arr = arr0.filter(meta => isChallengeAvailable(CHALLENGE_BANK.findIndex(c => c.id === meta.id), grade));
-    if (!arr.length) return;
-    arr.forEach((meta, idxInGroup) => {
-      /* idx global por id en CHALLENGE_BANK */
-      const idx = CHALLENGE_BANK.findIndex(c => c.id === meta.id);
-      const unlocked  = isChallengeUnlocked(idx, grade);
-      const done = completed[meta.id] === true;
-      const card = document.createElement('article');
-      card.className = 'bank-card';
-      card.id = 'bank-card-' + meta.id;
-      if (!unlocked) {
-        card.setAttribute('data-locked-progress','true');
-      }
-      if (done) card.setAttribute('data-done','true');
-      const lockMsg = !unlocked ? 'Completa el reto anterior' : '';
-      card.innerHTML = `
-        <div class="bank-head">
-          <div class="bank-num">${done ? '✓' : (idxInGroup + 1)}</div>
-          <div class="bank-title-row">
-            <div class="t">${escapeHtml(meta.titulo)}</div>
-            <div class="bank-meta">${escapeHtml(etiquetaSignificado(meta.significado))}</div>
-          </div>
-          ${lockMsg ? `<span class="bank-lock-badge">${escapeHtml(lockMsg)}</span>` : ''}
-        </div>
-        <div class="bank-body">
-          <div class="bank-prompt">${escapeHtml(meta.prompt || '')}</div>
-          ${meta.validateInput ? `<input type="text" class="bank-input" id="bank-in-${meta.id}" placeholder="Tu respuesta" aria-label="Tu respuesta al reto" autocomplete="off">` : ''}
-          ${meta.multi ? `<div class="bank-multi-list" id="bank-multi-${meta.id}"></div>` : ''}
-          <div class="bank-actions">
-            <button type="button" class="btn-primary" data-act="bankCheck" data-arg="${meta.id}">Comprobar</button>
-            ${meta.multi ? `<button type="button" class="btn-secondary" data-act="bankAnnotate" data-arg="${meta.id}">+ Anotar</button>` : ''}
-          </div>
-          <div class="bank-fb" id="bank-fb-${meta.id}"></div>
-        </div>
-      `;
-      list.appendChild(card);
+  let firstPendingSeen = false;
+  bankAvailableGroups(grade).forEach(group => {
+    const metas = bankMetasFor(group.key, grade);
+    const doneCount = metas.filter(m => completed[m.id] === true).length;
+    const complete = doneCount === metas.length;
+    let open;
+    if (group.key in bankUI.groupOpen) open = bankUI.groupOpen[group.key];
+    else open = !complete && !firstPendingSeen;
+    if (!complete) firstPendingSeen = true;
+
+    const det = document.createElement('details');
+    det.className = 'bank-group' + (complete ? ' complete' : '');
+    det.id = 'bank-group-' + group.key;
+    det.dataset.group = group.key;
+    if (open) det.open = true;
+    det.innerHTML =
+      '<summary class="bank-group-head">' +
+        '<span class="bank-group-text">' +
+          '<span class="bank-group-name">' + escapeHtml(group.label) + '</span>' +
+          '<span class="bank-group-where">Se resuelve en: ' + escapeHtml(group.where) + '</span>' +
+        '</span>' +
+        '<span class="bank-group-count" aria-label="' + doneCount + ' de ' + metas.length + ' resueltos">' +
+          (complete ? '✓ ' : '') + doneCount + '/' + metas.length + '</span>' +
+      '</summary>' +
+      '<div class="bank-group-body"></div>';
+    /* Solo los clics de la persona cuentan como preferencia (no las aperturas por código) */
+    det.querySelector('summary').addEventListener('click', () => {
+      setTimeout(() => { bankUI.groupOpen[group.key] = det.open; }, 0);
     });
+    const body = det.querySelector('.bank-group-body');
+    metas.forEach((meta, k) => {
+      const idx = CHALLENGE_BANK.indexOf(meta);
+      body.appendChild(buildBankCard(meta, k + 1, isChallengeUnlocked(idx, grade), completed[meta.id] === true));
+    });
+    list.appendChild(det);
   });
+  if (activeId) { const again = document.getElementById(activeId); if (again) again.focus({preventScroll:true}); }
 }
+
+function buildBankCard(meta, num, unlocked, done) {
+  const id = meta.id;
+  if (!unlocked) {
+    const art = document.createElement('article');
+    art.className = 'bank-card locked';
+    art.id = 'bank-card-' + id;
+    art.innerHTML =
+      '<div class="bank-head">' +
+        '<span class="bank-num" aria-hidden="true">' + num + '</span>' +
+        '<span class="bank-title-row"><span class="t">' + escapeHtml(meta.titulo) + '</span>' +
+          '<span class="bank-meta">' + escapeHtml(meta.DBA) + '</span></span>' +
+        '<span class="bank-state lock">Resuelve el ' + (num - 1) + '</span>' +
+      '</div>';
+    return art;
+  }
+  const det = document.createElement('details');
+  det.className = 'bank-card';
+  det.id = 'bank-card-' + id;
+  if (done) det.setAttribute('data-done', 'true');
+  const open = (id in bankUI.cardOpen) ? bankUI.cardOpen[id] : !done;
+  if (open) det.open = true;
+  const target = bankTargetOf(meta);
+  const isDetective = meta.modulo === 'sig-detective';
+  const needsInput = !!(meta.validateInput || meta.input);
+  const inputId = 'bank-in-' + id;
+  const goLabel = isDetective ? 'Ir al Detective ›' : 'Ir ›';
+  const whereTxt = (bankGroupOf(meta) || {}).where || '';
+  let html =
+    '<summary class="bank-head">' +
+      '<span class="bank-num" aria-hidden="true">' + (done ? '✓' : num) + '</span>' +
+      '<span class="bank-title-row"><span class="t">' + escapeHtml(meta.titulo) + '</span>' +
+        '<span class="bank-meta">' + escapeHtml(meta.DBA) + '</span></span>' +
+      '<span class="bank-state ' + (done ? 'done' : 'todo') + '">' + (done ? 'Resuelto' : 'Pendiente') + '</span>' +
+    '</summary>' +
+    '<div class="bank-body">';
+  if (meta.claim) html += '<div class="bank-claim">«' + escapeHtml(meta.claim) + '»</div>';
+  html += '<div class="bank-prompt">' + escapeHtml(meta.prompt || '') + '</div>';
+  html += '<div class="where-row"><span>Se resuelve en: <strong>' + escapeHtml(whereTxt) + '</strong></span>' +
+          '<button type="button" class="go-btn" onclick="bankGo(\'' + id + '\')">' + goLabel + '</button></div>';
+  if (needsInput && !done) {
+    html += '<label class="sr-only" for="' + inputId + '">Tu respuesta para ' + escapeHtml(meta.titulo) + '</label>' +
+            '<input type="text" class="bank-input" id="' + inputId + '" placeholder="Tu respuesta" autocomplete="off" spellcheck="false" ' +
+            'value="' + escapeHtml(bankUI.typed[inputId] || '') + '" onkeydown="if(event.key===\'Enter\')bankCheck(\'' + id + '\')">';
+  }
+  if (meta.multi) {
+    const chips = (bankMultiState[id] || []).map(f => '<span class="chip">' + f.n + '/' + f.d + '</span>').join('');
+    html += '<div class="bank-multi-list" id="bank-multi-' + id + '">' + chips + '</div>';
+  }
+  if (!done) {
+    html += '<div class="bank-actions">';
+    if (isDetective) {
+      html += '<span class="nota-menor" style="align-self:center">Regístralo y compruébalo en el bloque «Detective de errores».</span>';
+    } else {
+      html += '<button type="button" class="btn-primary" onclick="bankCheck(\'' + id + '\')">Comprobar</button>';
+      if (meta.multi) html += '<button type="button" class="btn-secondary" onclick="bankAnnotate(\'' + id + '\')">+ Anotar</button>';
+    }
+    if (meta.pista) html += '<button type="button" class="btn-secondary" onclick="bankHint(\'' + id + '\')" aria-controls="bank-pista-' + id + '">Pista</button>';
+    html += '</div>';
+    if (meta.pista) html += '<div class="bank-pista" id="bank-pista-' + id + '" role="note">' + escapeHtml(meta.pista) + '</div>';
+    html += '<div class="bank-fb" id="bank-fb-' + id + '" aria-live="polite"></div>';
+  } else {
+    html += '<div class="bank-fb ok" id="bank-fb-' + id + '">Resuelto. Puedes volver a construirlo para repasarlo.</div>';
+  }
+  html += '</div>';
+  det.innerHTML = html;
+  det.querySelector('summary').addEventListener('click', () => {
+    setTimeout(() => { bankUI.cardOpen[id] = det.open; }, 0);
+  });
+  return det;
+}
+
 /* v2.0e — El acordeón de significados los llama así; la tarjeta del reto
    debe nombrarlos igual para que el estudiante reconozca de cuál se trata. */
 const SIGNIFICADO_ETIQUETA = {
@@ -5926,24 +6392,41 @@ function etiquetaSignificado(s) {
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function bankHint(id) {
+  const box = document.getElementById('bank-pista-' + id);
+  if (!box || box.classList.contains('shown')) return;
+  box.classList.add('shown');
+  noteHint(id);
+  const meta = CHALLENGE_BANK.find(c => c.id === id);
+  if (meta) announce('Pista: ' + meta.pista);
+}
+function bankGo(id) {
+  const meta = CHALLENGE_BANK.find(c => c.id === id);
+  if (!meta) return;
+  goToTool(bankTargetOf(meta), { from: 'bank-card-' + id, label: meta.titulo, duvalSource: meta.duvalSource });
+}
 function bankAnnotate(id) {
   const meta = CHALLENGE_BANK.find(c => c.id === id);
   if (!meta || !meta.multi) return;
   bankMultiState[id] = bankMultiState[id] || [];
   const frac = { n: state.num1, d: state.den1 };
+  const fb = document.getElementById('bank-fb-' + id);
   if (typeof meta.validateOne === 'function' && !meta.validateOne(frac)) {
-    const fb = document.getElementById('bank-fb-' + id);
-    if (fb) { fb.className = 'bank-fb bad'; fb.textContent = `${frac.n}/${frac.d} no cumple la condición del reto.`; }
+    if (fb) {
+      fb.className = 'bank-fb bad';
+      fb.textContent = (frac.n === 1 && frac.d === 2)
+        ? '1/2 es la fracción de partida: busca otra escritura que valga lo mismo.'
+        : `${frac.n}/${frac.d} no vale lo mismo que 1/2. Construye en Fracción 1 otra que sí.`;
+    }
     return;
   }
-  if (!bankMultiState[id].some(f => f.n === frac.n && f.d === frac.d)) {
-    bankMultiState[id].push(frac);
+  if (bankMultiState[id].some(f => f.d === frac.d)) {
+    if (fb) { fb.className = 'bank-fb bad'; fb.textContent = `Ya anotaste una con denominador ${frac.d}. Busca otro denominador.`; }
+    return;
   }
+  bankMultiState[id].push(frac);
   const wrap = document.getElementById('bank-multi-' + id);
-  if (wrap) {
-    wrap.innerHTML = bankMultiState[id].map(f => `<span class="chip">${f.n}/${f.d}</span>`).join('');
-  }
-  const fb = document.getElementById('bank-fb-' + id);
+  if (wrap) wrap.innerHTML = bankMultiState[id].map(f => `<span class="chip">${f.n}/${f.d}</span>`).join('');
   if (fb) { fb.className = 'bank-fb ok'; fb.textContent = `Anotada ${frac.n}/${frac.d}. Llevas ${bankMultiState[id].length} de ${meta.multi}.`; }
 }
 function bankCheck(id) {
@@ -5954,31 +6437,140 @@ function bankCheck(id) {
     announceError('Este reto aún no está disponible.');
     return;
   }
+  if (completed[id] === true) return;
   noteAttempt(id);
   const ctx = { set: bankMultiState[id] || [], input: '' };
   const inp = document.getElementById('bank-in-' + id);
   if (inp) ctx.input = inp.value;
   const ok = validateChallenge(meta, ctx);
+  const fb = document.getElementById('bank-fb-' + id);
   if (ok) {
     markCompleted(id, true);
-    /* v2.0d — actualiza el conteo del Panel de Retos para que los retos
-       por significado también se reflejen en el badge "n/total". */
+    if (meta.duvalSource && state.duval.forcedSource === meta.duvalSource) state.duval.forcedSource = null;
     updateProgress();
     playBeep();
     announce('Reto ' + meta.titulo + ' resuelto.');
-    /* Recalcula gating después de un breve retraso para que el feedback
-       visual (data-done verde + mensaje OK) sea visible antes de que la
-       lista se reconstruya y desbloquee el siguiente reto. */
     const card = document.getElementById('bank-card-' + id);
-    if (card) card.setAttribute('data-done','true');
-    const fb = document.getElementById('bank-fb-' + id);
+    if (card) card.setAttribute('data-done', 'true');
     if (fb) { fb.className = 'bank-fb ok'; fb.textContent = '¡Correcto! Reto resuelto.'; }
-    setTimeout(() => { buildBankList(); buildSigAccordion(); }, 900);
+    delete bankUI.typed['bank-in-' + id];
+    /* Breve pausa para que se vea el acierto antes de plegar la tarjeta y
+       abrir la siguiente. */
+    setTimeout(() => afterBankSolved(meta), 900);
   } else {
-    const fb = document.getElementById('bank-fb-' + id);
-    if (fb) { fb.className = 'bank-fb bad'; fb.textContent = 'Aún no. Revisa la consigna e inténtalo de nuevo.'; }
-    announceError('Reto ' + meta.titulo + ' incorrecto.');
+    let msg = 'Aún no. Revisa la consigna e inténtalo de nuevo.';
+    try { if (typeof meta.diagnose === 'function') msg = meta.diagnose(ctx) || msg; } catch (e) {}
+    if (fb) { fb.className = 'bank-fb bad'; fb.textContent = msg; }
+    announceError('Reto ' + meta.titulo + ': ' + msg);
   }
+}
+/* Tras un acierto: la tarjeta resuelta se pliega, la siguiente se abre; si
+   el grupo quedó completo se pliega y se abre el siguiente grupo pendiente. */
+function afterBankSolved(meta) {
+  delete bankUI.cardOpen[meta.id];
+  const grade = state.grade;
+  const metas = bankMetasFor(meta.modulo, grade);
+  const groupDone = metas.every(m => completed[m.id] === true);
+  let focusId = null;
+  if (groupDone) {
+    bankUI.groupOpen[meta.modulo] = false;
+    const groups = bankAvailableGroups(grade);
+    const from = groups.findIndex(g => g.key === meta.modulo);
+    const next = groups.slice(from + 1).concat(groups.slice(0, from))
+      .find(g => bankMetasFor(g.key, grade).some(m => completed[m.id] !== true));
+    if (next) { bankUI.groupOpen[next.key] = true; focusId = 'bank-group-' + next.key; }
+  } else {
+    const nextMeta = metas.find(m => completed[m.id] !== true);
+    if (nextMeta) focusId = 'bank-card-' + nextMeta.id;
+  }
+  refreshChallengeUI();
+  const target = focusId && document.getElementById(focusId);
+  if (target) {
+    const sum = target.querySelector('summary');
+    if (sum) sum.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+}
+/* Repinta todo lo que depende de qué retos están resueltos */
+function refreshChallengeUI() {
+  buildChallengeAccordion();
+  buildBankList();
+  buildSigAccordion();
+  try { renderDetectiveModule(); } catch (e) {}
+  try { renderArgumentModule(); } catch (e) {}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   «IR ›» — lleva a la herramienta donde se resuelve un reto
+═══════════════════════════════════════════════════════════════ */
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+let _flashTimer = null;
+function flashTarget(node) {
+  document.querySelectorAll('.flash-target').forEach(n => n.classList.remove('flash-target'));
+  node.classList.add('flash-target');
+  clearTimeout(_flashTimer);
+  _flashTimer = setTimeout(() => node.classList.remove('flash-target'), 2200);
+}
+function goToTool(target, opts) {
+  opts = opts || {};
+  const cfg = getGradeCfg(state.grade);
+  const phone = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
+  if (phone) setMobileTab('sim');
+  let node = null;
+  if (target === 'frac1') {
+    node = document.getElementById('frac1-title').closest('.card');
+  } else if (target === 'frac2') {
+    if (!state.showSecond && cfg.maxSimultaneousReps >= 2) showFrac2();
+    node = document.getElementById('add-frac2-card');
+  } else if (target === 'nl') {
+    node = document.getElementById('nl-title').closest('.card');
+  } else if (target.indexOf('sig:') === 0) {
+    const sig = target.slice(4);
+    if (sig === 'pasos' && !state.showSecond && cfg.maxSimultaneousReps >= 2) showFrac2();
+    if (sig === 'duval' && opts.duvalSource) duvalPrepare(opts.duvalSource);
+    const b = document.querySelector('.sig-block[data-sig="' + sig + '"]');
+    if (b && !b.hidden) { b.open = true; node = b; }
+  }
+  if (!node) return;
+  requestAnimationFrame(() => {
+    node.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    flashTarget(node);
+    const focusable = node.querySelector('.sig-body input[type=range], input[type=range], .sig-body button, button');
+    if (focusable) focusable.focus({ preventScroll: true });
+  });
+  announce('Herramienta: ' + (TARGET_LABELS[target] || target) + '.');
+  if (opts.from) showBackChip(opts.from, opts.label);
+}
+let _backTarget = null;
+function showBackChip(cardId, label) {
+  _backTarget = cardId;
+  const chip = document.getElementById('back-chip');
+  if (!chip) return;
+  const lbl = document.getElementById('back-chip-label');
+  if (lbl) lbl.textContent = label ? 'Volver al reto «' + label + '»' : 'Volver al reto';
+  /* En escritorio el panel de retos está siempre a la vista */
+  chip.hidden = !(window.matchMedia && window.matchMedia('(max-width: 960px)').matches);
+}
+function hideBackChip() {
+  const chip = document.getElementById('back-chip');
+  if (chip) chip.hidden = true;
+}
+function backToChallenge() {
+  hideBackChip();
+  if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) setMobileTab('retos');
+  const node = _backTarget && document.getElementById(_backTarget);
+  if (!node) return;
+  if (node.tagName === 'DETAILS') node.open = true;
+  const grp = node.closest('details.bank-group');
+  if (grp) grp.open = true;
+  requestAnimationFrame(() => {
+    node.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    flashTarget(node);
+    const f = node.querySelector('.bank-input, .challenge-input, .btn-primary');
+    if (f) f.focus({ preventScroll: true });
+  });
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -6092,17 +6684,19 @@ function resetProgressForCurrentGrade() {
   resetProgressUI(false);
   resetCompletedForGrade(g);
   syncGradeProgress(g);
+  resetChallengeUIForGrade();
   initHints();
-  buildChallengeAccordion();
-  buildSigAccordion();
+  refreshChallengeUI();
   render();
   announce('Progreso reiniciado para grado ' + GRADE_LABELS[g] + '.');
 }
 function progressSummaryRows() {
   return GRADES.map(g => {
     const gp = ensureGradeProgress(g);
-    const total = CHALLENGE_BANK.filter(meta => challengeAvailableForGrade(meta, g)).length;
-    const done = Object.keys(gp.completed).filter(id => gp.completed[id] === true).length;
+    const metas = CHALLENGE_BANK.filter(meta => challengeAvailableForGrade(meta, g));
+    const total = metas.length;
+    /* Solo retos que existen en este grado: ids antiguos guardados no inflan el conteo */
+    const done = metas.filter(m => gp.completed[m.id] === true).length;
     const statVals = Object.values(gp.stats || {});
     const hints = statVals.reduce((acc, cur) => acc + (cur && cur.hints ? cur.hints : 0), 0);
     const attempts = statVals.reduce((acc, cur) => acc + (cur && cur.attempts ? cur.attempts : 0), 0);
@@ -6280,9 +6874,11 @@ function checkDetectiveCounterexample() {
     /* v2.0d — refresca el conteo del Panel de Retos para incluir
        los retos por significado del módulo Detective. */
     updateProgress();
-    if (fb) { fb.className = 'sig-result good'; fb.textContent = '¡Refutación válida! El contraejemplo contradice la afirmación.'; }
-    buildSigAccordion();
+    playBeep();
+    refreshChallengeUI();
     render();
+    const fbOk = document.getElementById('detective-feedback');
+    if (fbOk) { fbOk.className = 'sig-result good'; fbOk.textContent = '¡Refutación válida! El contraejemplo contradice la afirmación. Si hay otro caso, ya aparece arriba.'; }
     announce('Afirmación refutada correctamente.');
   } else {
     if (fb) { fb.className = 'sig-result bad'; fb.textContent = 'Ese registro todavía no refuta la afirmación. Ajusta el simulador y prueba otro contraejemplo.'; }
@@ -6360,9 +6956,9 @@ const CODE_RESOURCE_ID = 4;
 const CODE_RESOURCE_NAME = 'Fracciones Vivas';
 const CODE_MAX_RETOS = 40;
 
-/* El código guarda el día del calendario local del estudiante, contado como
-   fecha UTC a medianoche. Se lee con las partes UTC: toLocaleDateString lo
-   convertiría a la zona local y, al oeste de UTC, mostraría el día anterior. */
+/* La fecha del código se guarda en días UTC. Formatearla con
+   toLocaleDateString la convierte a la zona local y, al oeste de UTC
+   —Colombia siempre—, el docente veía el día anterior. Se lee en UTC. */
 function codeFechaUTC(d) {
   const p = n => String(n).padStart(2, '0');
   return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + '/' + d.getUTCFullYear();
@@ -6398,10 +6994,7 @@ function generateCompletionCode(initials) {
   const g = state.grade;
   const hechos = Math.min(CODE_MAX_RETOS, retosResueltosDelGrado(g));
   const valor = (g - 3) * (CODE_MAX_RETOS + 1) + hechos;
-  /* Día del calendario local del estudiante (Marco v2.1, anexo D.4): se cuenta con las partes
-     locales de la fecha y el verificador lo muestra con las partes UTC, sin convertir de zona. */
-  const hoyLocal = new Date();
-  const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
+  const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
   const pay = codeB36((CODE_RESOURCE_ID * 256 + valor) * 10000 + days, 5);
   return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay), grado: g, hechos: hechos };
 }
@@ -6463,7 +7056,7 @@ function buildTraceText() {
   const gp = ensureGradeProgress(g);
   const alias = (document.getElementById('trace-alias') || {}).value || '';
   const L = [];
-  L.push('DIDAXIS LAB — FRACCIONES VIVAS v2.1');
+  L.push('DIDAXIS LAB — FRACCIONES VIVAS v2.2');
   L.push('Traza local de trabajo · Generada en el dispositivo del estudiante');
   L.push('Fecha: ' + new Date().toLocaleString('es-CO'));
   L.push('Estudiante: ' + (alias.trim() || 'Sin identificar'));
@@ -6507,7 +7100,7 @@ function buildTraceText() {
   L.push('4. ARGUMENTACIÓN ESCRITA');
   L.push('   ' + ((gp.arguments && gp.arguments.general || '').trim() || 'Pendiente.'));
   L.push('');
-  L.push('Didaxis Lab · Fracciones Vivas v2.1 · Héctor Banquez Buendía · CC BY 4.0');
+  L.push('Didaxis Lab · Fracciones Vivas v2.2 · Héctor Banquez Buendía · CC BY 4.0');
   L.push('https://didaxislab.com/recursos/fracciones-vivas/');
   return L.join('\n');
 }
@@ -6768,7 +7361,7 @@ if (_hadUrlState) {
     <li><strong>Razón.</strong> Por cada 2 niños hay 3 niñas. Si hay 8 niños, ¿cuántas niñas hay? ¿Qué se mantiene igual al cambiar la escala? <div class="ps-space"></div></li>
     <li><strong>Detective.</strong> Alguien dice: «1/8 es mayor que 1/3 porque 8 es mayor que 3». Construye en el simulador un caso que lo desmienta y descríbelo. <div class="ps-space tall"></div></li>
   </ol>
-  <div class="ps-footer"><span>didaxislab.com · Recurso educativo abierto</span><span>Los puntos 5 a 7 requieren grado 4.º o superior.</span></div>
+  <div class="ps-footer"><span>didaxislab.com · Recurso educativo abierto</span><span>Los puntos 3 y 5 a 7 requieren grado 4.º o superior.</span></div>
 </section>
 
 <section class="print-sheet" id="sheetTicket" aria-hidden="true">
