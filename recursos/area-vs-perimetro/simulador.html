@@ -1,6 +1,28 @@
 <!DOCTYPE html>
-<!-- Didaxis Lab · Laboratorio Área vs Perímetro · v1.7 -->
-<!-- Release estable -->
+<!-- Didaxis Lab · Laboratorio Área vs Perímetro · v2.1 -->
+<!-- ============================================================
+     NOVEDADES v2.1 (auditoría de retos y de la media 9.°–11.°)
+       1. B2 y C3 aceptan las dos formas de trabajar: guardar los dos
+          casos, o guardar el primero y verificar con el segundo en
+          pantalla. Antes, guardar el segundo caso hacía fallar el reto.
+       2. B3 y C1 aceptan el rectángulo correcto aunque no se haya marcado
+          «Fijar perímetro», y explican por qué otro rectángulo de la
+          misma área (p. ej. 5 × 20 = 100 u², perímetro 50) no sirve.
+       3. Modo C rediseñado: C1 vértice de A(x) (precisión 0,1), C2
+          ecuación cuadrática x(12 − x) = 32, C3 semejanza (lados ×3,
+          perímetro ×3, área ×9). El rectángulo áureo pasa a casos
+          sugeridos. El desarrollo analítico muestra vértice, completación
+          del cuadrado, dominio y derivada (con criterio de la segunda).
+       4. La comparación predicción/resultado compara lo que se predijo:
+          antes, «3 y 4» se medía contra el área (3 u² frente a 12 u²) y
+          un acierto salía como error del 75 %.
+       5. El progreso se guarda por nivel: cambiar de nivel ya no borra
+          los retos superados en el otro.
+       6. DBA corregidos según el documento oficial (MEN, v2).
+       7. «Deslizadores» en lugar de «sliders»; coma decimal en tabla,
+          avisos y retos; la razón A/P lleva su unidad (u).
+     ============================================================ -->
+<!-- Base: v1.7 -->
 <!-- ============================================================
      NOVEDADES v1.7 (responsive para incrustación / embed)
        1. Se corrige el desbordamiento horizontal que recortaba los
@@ -28,7 +50,7 @@
           justo encima de los Controles. En móvil se coloca sobre la
           gráfica (con su etiqueta visible), no dentro del bottom sheet.
        3. Desbloqueo progresivo de retos: "Siguiente reto" permanece
-          bloqueado (con candado) hasta superar el reto actual. Se muestra el
+          bloqueado (🔒) hasta superar el reto actual. Se muestra el
           progreso "X de N" y un aviso de desbloqueo al acertar. Al
           completar los tres, el botón permite repasarlos.
        4. Predicciones: los placeholders dejan de revelar la respuesta
@@ -61,12 +83,12 @@
 <!-- Contrato offline: ninguna petición de red sale de este archivo. Es lo que
      impide que un CDN o una plataforma de publicación le reinyecte telemetría,
      como ya ocurrió con el beacon de Cloudflare que retiró la v1.5. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; manifest-src data:;" />
 <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
      Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
-<meta name="citation_title" content="Laboratorio Interactivo: Área vs Perímetro (v2.0)" />
+<meta name="citation_title" content="Laboratorio Interactivo: Área vs Perímetro (v2.1)" />
 <meta name="citation_author" content="Banquez Buendía, Héctor Enrique" />
-<meta name="citation_publication_date" content="2026/11" />
+<meta name="citation_publication_date" content="2026/12" />
 <title>Laboratorio Interactivo: Área vs Perímetro — Didaxis Lab</title>
 
 <!-- ====== Cambio 6.2 · Preparación PWA (v1.1) ======
@@ -114,9 +136,7 @@
     --muted:#51607a;
     --ok:#047857;
     --warn:#b91c1c;
-    --area:#F59E0B;
-    --area-text:#A84D08;          /* ámbar accesible para texto (Marco v2.1, anexo A) */
-    --perim-text:#047857;         /* verde accesible para texto */             /* ámbar de marca */
+    --area:#F59E0B;             /* ámbar de marca */
     --perim:#0e9c6b;
     --vertex:#b91c1c;
     --shadow:0 4px 20px rgba(27,42,90,0.10);
@@ -380,7 +400,7 @@
     font-weight:700;
   }
 
-  /* ===== Cambio 2.2 · Sliders con thumb 24px ===== */
+  /* ===== Cambio 2.2 · Deslizadores con thumb 24px ===== */
   input[type="range"]{
     -webkit-appearance:none;appearance:none;
     width:100%;height:8px;
@@ -648,6 +668,8 @@
     border-radius:4px;
     line-height:1.3;
   }
+  /* v2.1 · Una fórmula no se pasa a mayúsculas: A(X) no es A(x) */
+  .chart-title.math{text-transform:none;letter-spacing:0;}
   .chart-actions{
     display:flex;flex-direction:column;gap:var(--space-2);justify-content:center;
   }
@@ -672,8 +694,8 @@
     font-size:var(--fs-sm);color:var(--text);
     font-family:'Consolas',monospace;margin-top:2px;
   }
-  .result-card.area  .value{color:var(--area-text);}
-  .result-card.perim .value{color:var(--perim-text);}
+  .result-card.area  .value{color:var(--area);}
+  .result-card.perim .value{color:var(--perim);}
 
   /* ===== PISTAS GRADUADAS ===== */
   .hint-card{
@@ -740,7 +762,7 @@
   }
   .challenge .feedback{
     margin-top:var(--space-2);font-size:var(--fs-sm);font-weight:600;
-    padding:var(--space-2) var(--space-3);border-radius:6px;text-align:center;min-height:22px;
+    padding:var(--space-2) var(--space-3);border-radius:6px;text-align:left;min-height:22px;line-height:1.45;
   }
   .challenge .feedback.ok{background:#e8f6ee;color:var(--ok);}
   .challenge .feedback.fail{background:#fcecea;color:var(--warn);}
@@ -1083,8 +1105,6 @@
     margin-bottom:var(--space-3);
     letter-spacing:.4px;
   }
-  .ico{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block}
-  .fab-icon .ico{width:22px;height:22px;vertical-align:middle}
   .onb-arrow{
     font-size:var(--fs-xxl);
     display:inline-block;
@@ -1274,8 +1294,8 @@
       font-variant-numeric:tabular-nums;
       display:block;
     }
-    .m-result.area  .m-value{color:var(--area-text);}
-    .m-result.perim .m-value{color:var(--perim-text);}
+    .m-result.area  .m-value{color:var(--area);}
+    .m-result.perim .m-value{color:var(--perim);}
 
     .mobile-fab-bar{
       display:flex;
@@ -2005,7 +2025,6 @@
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="ico-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="7" cy="18" r="2.2" fill="currentColor"/></symbol><symbol id="ico-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol><symbol id="ico-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="ico-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10.5a6 6 0 0 1 12 0C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></symbol><symbol id="ico-eraser" viewBox="0 0 24 24"><path d="M4 15.5 13.5 6l5 5-7.5 7.5H8z"/><path d="M11 18.5h9"/><path d="M9 10.5l5 5"/></symbol><symbol id="ico-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h4"/></symbol><symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></symbol><symbol id="ico-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></symbol><symbol id="ico-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol><symbol id="ico-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></symbol><symbol id="ico-bulb" viewBox="0 0 24 24"><path d="M9 17h6"/><path d="M10 20.5h4"/><path d="M8.2 14.2A6 6 0 1 1 15.8 14.2c-.8.7-1.3 1.6-1.3 2.8h-5c0-1.2-.5-2.1-1.3-2.8z"/></symbol><symbol id="ico-triangle" viewBox="0 0 24 24"><path d="M5 19V5l14 14z"/><path d="M5 9h2M5 13h2M9 19v-2M13 19v-2"/></symbol><symbol id="ico-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6"/></symbol><symbol id="ico-teacher" viewBox="0 0 24 24"><rect x="9" y="4" width="12" height="9" rx="1"/><circle cx="6" cy="9" r="2.4"/><path d="M2.5 20c0-3.3 1.6-5.5 3.5-5.5s3.5 2.2 3.5 5.5"/><path d="m9 13 3-3"/></symbol><symbol id="ico-bars" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="7"/><rect x="10.5" y="6" width="3" height="12"/><rect x="15.5" y="13" width="3" height="5"/></symbol><symbol id="ico-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol><symbol id="ico-cap" viewBox="0 0 24 24"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2V11"/><path d="M21.5 9v5"/></symbol><symbol id="ico-books" viewBox="0 0 24 24"><rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="9.5" y="6" width="4.5" height="14" rx="1"/><path d="m15.2 7.2 4.3-1.2 3 13.8-4.3 1.2z"/></symbol><symbol id="ico-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></symbol><symbol id="ico-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m16 7 2.5 2.5M14 9l2 2"/></symbol></svg>
 
 <!-- ===== Cambio 2.1 · Skip Link ===== -->
 <a href="#canvas" class="skip-link">Saltar al simulador</a>
@@ -2013,7 +2032,7 @@
 <!-- ===== Cambio 2.1 · Región aria-live invisible ===== -->
 <div id="live-region" class="sr-live" aria-live="polite" aria-atomic="true"></div>
 
-<div class="app" role="application" aria-label="Laboratorio interactivo Área vs Perímetro">
+<div class="app">
 
   <!-- ================== HEADER ================== -->
   <header>
@@ -2070,7 +2089,7 @@
           <option value="C">C · Media (9°–11°)</option>
         </select>
       </div>
-      <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-sliders"/></svg> Controles <span class="modo-badge hidden" id="modo-badge" aria-hidden="true" style="display:none;"></span></h3>
+      <h3>🎛 Controles <span class="modo-badge hidden" id="modo-badge" aria-hidden="true" style="display:none;"></span></h3>
 
       <div class="control">
         <label for="slider-w">Ancho del rectángulo <span class="value" id="val-w">8</span></label>
@@ -2082,12 +2101,12 @@
         <input type="range" id="slider-h" min="1" max="20" step="0.5" value="5" aria-valuemin="1" aria-valuemax="20" aria-valuenow="5">
       </div>
 
-      <button class="btn" id="btn-random" data-tip="Genera dimensiones aleatorias"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-dice"/></svg> Generar aleatorio</button>
+      <button class="btn" id="btn-random" data-tip="Genera dimensiones aleatorias">🎲 Generar aleatorio</button>
       <button class="btn secondary" id="btn-reset" data-tip="Restablece configuración inicial">↺ Restablecer</button>
 
       <div class="checkbox-row" data-tip="Mantén el perímetro constante (explorando rectángulos)">
         <input type="checkbox" id="chk-fixp">
-        <label for="chk-fixp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-lock"/></svg> Fijar perímetro</label>
+        <label for="chk-fixp">🔒 Fijar perímetro</label>
       </div>
       <div class="fixed-p-input hidden" id="fixp-input">
         <label for="inp-fixp">Perímetro:</label>
@@ -2126,8 +2145,8 @@
           </div>
           <div class="result-card ratio">
             <div class="label">Razón Área / Perímetro</div>
-            <div class="value" style="color:var(--accent)"><span id="res-ratio">1.54</span></div>
-            <div class="formula" id="res-ratio-formula">40 / 26 = 1.54</div>
+            <div class="value" style="color:var(--accent)"><span id="res-ratio">1,54</span> u</div>
+            <div class="formula" id="res-ratio-formula">40 u² / 26 u = 1,54 u</div>
           </div>
         </div>
       </div>
@@ -2142,17 +2161,17 @@
           <canvas id="chart2" aria-label="Gráfica Razón Ancho/Alto versus Área"></canvas>
         </div>
         <div class="chart-actions">
-          <button class="btn secondary small" id="btn-save-point" data-tip="Guardar el caso actual como un punto en las gráficas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-pin"/></svg> Guardar caso</button>
-          <button class="btn secondary small" id="btn-clear-charts" data-tip="Borrar todos los casos guardados"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-eraser"/></svg> Limpiar</button>
+          <button class="btn secondary small" id="btn-save-point" data-tip="Guardar el caso actual como un punto en las gráficas">📍 Guardar caso</button>
+          <button class="btn secondary small" id="btn-clear-charts" data-tip="Borrar todos los casos guardados">🧹 Limpiar</button>
         </div>
       </div>
 
       <!-- ===== Cambio 4.3 · Panel de casos guardados ===== -->
       <div class="casos-panel" id="casos-panel" aria-label="Casos guardados">
-        <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-list"/></svg> Mis casos guardados <span class="casos-counter" id="casos-counter">0</span></h3>
+        <h3>📋 Mis casos guardados <span class="casos-counter" id="casos-counter">0</span></h3>
         <div class="casos-header-actions">
-          <button class="btn secondary small" id="btn-export-csv" data-tip="Descargar los casos guardados como archivo CSV"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-download"/></svg> Exportar CSV</button>
-          <button class="btn danger small" id="btn-clear-casos" data-tip="Eliminar todos los casos guardados"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-trash"/></svg> Limpiar todos</button>
+          <button class="btn secondary small" id="btn-export-csv" data-tip="Descargar los casos guardados como archivo CSV">⬇ Exportar CSV</button>
+          <button class="btn danger small" id="btn-clear-casos" data-tip="Eliminar todos los casos guardados">🗑 Limpiar todos</button>
         </div>
         <div class="casos-tabla-wrap" id="casos-tabla-wrap">
           <table class="casos-tabla" id="casos-tabla">
@@ -2173,7 +2192,7 @@
               <!-- Filas generadas dinámicamente por el módulo Persistence -->
             </tbody>
           </table>
-          <div class="casos-empty" id="casos-empty">Aún no hay casos guardados. Pulsa <b>Guardar caso</b> para añadir el rectángulo actual.</div>
+          <div class="casos-empty" id="casos-empty">Aún no hay casos guardados. Pulsa <b>📍 Guardar caso</b> para añadir el rectángulo actual.</div>
         </div>
       </div>
 
@@ -2189,26 +2208,26 @@
         </div>
         <div class="m-result">
           <span class="m-label">A/P</span>
-          <span class="m-value"><span id="m-res-ratio">1.54</span></span>
+          <span class="m-value"><span id="m-res-ratio">1,54</span> u</span>
         </div>
       </div>
 
       <!-- ===== Cambio 2.5 · Barra de acciones móviles ===== -->
-      <nav class="mobile-fab-bar" aria-label="Panels de la aplicación">
+      <nav class="mobile-fab-bar" aria-label="Paneles de la aplicación">
         <button class="fab-btn" id="fab-controls" aria-controls="sheet-controls" aria-expanded="false">
-          <span class="fab-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-sliders"/></svg></span>
+          <span class="fab-icon" aria-hidden="true">🎛</span>
           <span>Controles</span>
         </button>
         <button class="fab-btn" id="fab-challenges" aria-controls="sheet-challenges" aria-expanded="false">
-          <span class="fab-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-target"/></svg></span>
+          <span class="fab-icon" aria-hidden="true">🎯</span>
           <span>Retos</span>
         </button>
         <button class="fab-btn" id="fab-charts" aria-controls="sheet-charts" aria-expanded="false">
-          <span class="fab-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-chart"/></svg></span>
+          <span class="fab-icon" aria-hidden="true">📈</span>
           <span>Gráficas</span>
         </button>
         <button class="fab-btn" id="fab-casos" aria-controls="sheet-casos" aria-expanded="false">
-          <span class="fab-icon" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-list"/></svg></span>
+          <span class="fab-icon" aria-hidden="true">📋</span>
           <span>Casos</span>
         </button>
       </nav>
@@ -2216,12 +2235,12 @@
 
     <!-- ===== PANEL DERECHO ===== -->
     <aside class="panel" id="panel-right" aria-label="Retos y pistas">
-      <h3><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-target"/></svg> Retos</h3>
+      <h3>🎯 Retos</h3>
 
       <!-- Cambio v1.5 · El reto vive ahora en el panel derecho -->
       <div class="challenge" id="challenge-card">
         <div class="title" id="ch-title">Reto 1 · Tu primer rectángulo</div>
-        <div class="desc" id="ch-desc">Construye un rectángulo cuya área sea exactamente 12 u². Usa los sliders o arrastra los vértices.</div>
+        <div class="desc" id="ch-desc">Construye un rectángulo cuya área sea exactamente 12 u². Usa los deslizadores o arrastra los vértices.</div>
         <div class="stats">
           <span id="ch-attempts">Intentos: 0</span>
           <span id="ch-success">Éxitos: 0</span>
@@ -2243,43 +2262,51 @@
 
       <div class="hint-card" id="hint-card" role="region" aria-label="Pistas del reto activo">
         <div class="hint-header">
-          <span class="hint-label"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bulb"/></svg> Pista del reto</span>
+          <span class="hint-label">💡 Pista del reto</span>
           <span class="hint-counter" id="hint-counter">Pista 0/3</span>
         </div>
         <div class="hint-body" id="hint-body">
-          Pulsa <b>«Pedir ayuda»</b> para recibir una pista. Hay 3 niveles, del más conceptual al más acotado: ninguno te dará la respuesta.
+          Pulsa <b>"💡 Pedir ayuda"</b> para recibir una pista. Hay 3 niveles, del más conceptual al más acotado: ninguno te dará la respuesta.
         </div>
-        <button class="btn small" id="btn-hint"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bulb"/></svg> Pedir ayuda</button>
+        <button class="btn small" id="btn-hint">💡 Pedir ayuda</button>
       </div>
 
       <div class="cercania-card hidden" id="cercania-card" role="region" aria-label="Distancia al cuadrado">
         <span class="label">¿Qué tan cerca está del cuadrado?</span>
-        <div class="dif-text">Diferencia entre lados: |largo − ancho| = <b><span id="cercania-dif">0</span></b> unidades</div>
+        <div class="dif-text">Diferencia entre lados: |ancho − alto| = <b><span id="cercania-dif">0</span></b> u</div>
         <div class="cercania-bar-wrap" role="progressbar" aria-label="Distancia al cuadrado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="cercania-bar" id="cercania-bar"></div>
         </div>
         <div class="cercania-msg" id="cercania-msg">—</div>
       </div>
 
-      <!-- ===== Cambio 4.2 · Desarrollo analítico (Modo C) ===== -->
+      <!-- ===== Desarrollo analítico (Modo C) =====
+           v2.1 — El botón «Ver desarrollo» no desplegaba nada: el texto
+           estaba siempre visible. Ahora el detalle se abre y se cierra.
+           El contenido sigue la progresión de la media: forma general y
+           vértice (9.°), completación del cuadrado (9.°–10.°) y derivada
+           con criterio de la segunda (11.°). Se añade el dominio. -->
       <div class="desarrollo-card hidden" id="desarrollo-card" role="region" aria-label="Desarrollo matemático">
-        <h4><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-triangle"/></svg> Desarrollo analítico</h4>
-        <p>Con perímetro fijo <b>P</b>, si un lado mide <b>x</b>, el otro mide <b>P/2 − x</b>. El área es entonces una función cuadrática:</p>
+        <h4>📐 Desarrollo analítico</h4>
+        <p>Con perímetro fijo <b>P</b>, si el ancho mide <b>x</b>, el alto mide <b>P/2 − x</b>, con <b>0 &lt; x &lt; P/2</b>. El área es una función cuadrática de x:</p>
         <div class="formula-block" id="dev-formula">A(x) = x · (P/2 − x)</div>
-        <p>Esta función es una <b>parábola invertida</b> cuyo vértice indica el área máxima.</p>
-        <ol>
-          <li>Expandimos: <span class="formula-block" style="display:inline-block;margin:0;">A(x) = (P/2)·x − x²</span></li>
-          <li>Derivamos e igualamos a cero: <span class="formula-block" style="display:inline-block;margin:0;">A'(x) = P/2 − 2x = 0 → x = P/4</span></li>
-          <li>El otro lado también es P/2 − P/4 = <b>P/4</b>.</li>
-        </ol>
-        <p><b>Conclusión:</b> el máximo se alcanza cuando <b>x = P/4</b>, es decir, cuando el rectángulo es un <b>cuadrado</b> de lado P/4 y área <b>(P/4)²</b>.</p>
-        <button class="btn small secondary" id="btn-toggle-dev" aria-expanded="false">Ver desarrollo matemático</button>
+        <button class="btn small secondary" id="btn-toggle-dev" aria-expanded="false" aria-controls="dev-detalle">Ver desarrollo matemático</button>
+        <div id="dev-detalle" hidden>
+          <ol>
+            <li><b>Forma general (9.°).</b> A(x) = −x² + (P/2)·x. Como a = −1 &lt; 0, la parábola abre hacia abajo: tiene un máximo.</li>
+            <li><b>Vértice (9.°).</b> x = −b/(2a) = (P/2)/2 = <b>P/4</b>.</li>
+            <li><b>Completando el cuadrado (9.°–10.°).</b> A(x) = (P/4)² − (x − P/4)². Como (x − P/4)² ≥ 0, siempre A(x) ≤ (P/4)², y la igualdad solo ocurre en x = P/4.</li>
+            <li><b>Con derivadas (11.°).</b> A′(x) = P/2 − 2x = 0 ⇒ x = P/4. Como A″(x) = −2 &lt; 0, ese punto es un máximo.</li>
+          </ol>
+          <p><b>Conclusión:</b> el alto también mide P/2 − P/4 = P/4. El rectángulo de mayor área es el <b>cuadrado</b> de lado P/4, con área <b>(P/4)²</b>. Ojo: esto vale entre <b>rectángulos</b>; entre todas las figuras de igual perímetro, el círculo encierra más área.</p>
+          <div class="formula-block" id="dev-num"></div>
+        </div>
       </div>
 
       <div class="result-card" style="background:#fff;border:1px dashed var(--soft-2);">
         <div class="label">ℹ Cómo explorar</div>
         <div style="font-size:var(--fs-sm);line-height:1.45;margin-top:var(--space-1);color:var(--text)" id="hint-text">
-          Mueve los sliders o arrastra los vértices rojos del rectángulo. Activa <b>Fijar perímetro</b> para explorar áreas distintas con el mismo contorno.
+          Mueve los deslizadores o arrastra los vértices rojos del rectángulo. Activa <b>Fijar perímetro</b> para explorar áreas distintas con el mismo contorno.
         </div>
       </div>
 
@@ -2288,7 +2315,7 @@
         <h4>Tu evidencia</h4>
         <p>Dos formas de mostrar lo que hiciste: la traza, que se lee; y el código, que se comprueba.</p>
         <div class="evid-row">
-          <button class="btn secondary small" id="btn-traza" type="button" style="flex:1;min-width:130px;"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-doc"/></svg> Ver mi traza</button>
+          <button class="btn secondary small" id="btn-traza" type="button" style="flex:1;min-width:130px;">📄 Ver mi traza</button>
         </div>
         <div class="evid-row" style="margin-top:var(--space-2);">
           <label for="evid-iniciales">Tus iniciales:</label>
@@ -2304,7 +2331,7 @@
   <footer>
     <span>
       <a href="https://didaxislab.com/recursos/area-vs-perimetro/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a>
-      · Área vs Perímetro v2.0 · Héctor Banquez Buendía ·
+      · Área vs Perímetro v2.1 · Héctor Banquez Buendía ·
       <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
       <button class="btn-reset-progreso" id="btn-reset-progreso" aria-label="Reiniciar mi progreso" title="Reiniciar mi progreso">↺ Reiniciar mi progreso</button>
     </span>
@@ -2324,7 +2351,7 @@
     <pre class="traza-pre" id="traza-preview"></pre>
     <div class="peda-actions">
       <button class="btn secondary" id="traza-cerrar" type="button">Cerrar</button>
-      <button class="btn" id="traza-descargar" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-download"/></svg> Descargar .txt</button>
+      <button class="btn" id="traza-descargar" type="button">⬇ Descargar .txt</button>
     </div>
   </div>
 </div>
@@ -2338,7 +2365,7 @@
 <aside class="mobile-sheet" id="sheet-controls" role="dialog" aria-modal="true" aria-labelledby="sheet-controls-title" aria-hidden="true">
   <div class="sheet-handle" aria-hidden="true"></div>
   <div class="sheet-header">
-    <h3 class="sheet-title" id="sheet-controls-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-sliders"/></svg> Controles</h3>
+    <h3 class="sheet-title" id="sheet-controls-title">🎛 Controles</h3>
     <button class="sheet-close" data-close-sheet="sheet-controls" aria-label="Cerrar">✕</button>
   </div>
   <div class="sheet-body" id="sheet-controls-body"></div>
@@ -2347,7 +2374,7 @@
 <aside class="mobile-sheet" id="sheet-challenges" role="dialog" aria-modal="true" aria-labelledby="sheet-challenges-title" aria-hidden="true">
   <div class="sheet-handle" aria-hidden="true"></div>
   <div class="sheet-header">
-    <h3 class="sheet-title" id="sheet-challenges-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-target"/></svg> Retos y pistas</h3>
+    <h3 class="sheet-title" id="sheet-challenges-title">🎯 Retos y pistas</h3>
     <button class="sheet-close" data-close-sheet="sheet-challenges" aria-label="Cerrar">✕</button>
   </div>
   <div class="sheet-body" id="sheet-challenges-body"></div>
@@ -2356,7 +2383,7 @@
 <aside class="mobile-sheet" id="sheet-charts" role="dialog" aria-modal="true" aria-labelledby="sheet-charts-title" aria-hidden="true">
   <div class="sheet-handle" aria-hidden="true"></div>
   <div class="sheet-header">
-    <h3 class="sheet-title" id="sheet-charts-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-chart"/></svg> Gráficas</h3>
+    <h3 class="sheet-title" id="sheet-charts-title">📈 Gráficas</h3>
     <button class="sheet-close" data-close-sheet="sheet-charts" aria-label="Cerrar">✕</button>
   </div>
   <div class="sheet-body" id="sheet-charts-body"></div>
@@ -2365,7 +2392,7 @@
 <aside class="mobile-sheet" id="sheet-casos" role="dialog" aria-modal="true" aria-labelledby="sheet-casos-title" aria-hidden="true">
   <div class="sheet-handle" aria-hidden="true"></div>
   <div class="sheet-header">
-    <h3 class="sheet-title" id="sheet-casos-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-list"/></svg> Mis casos guardados</h3>
+    <h3 class="sheet-title" id="sheet-casos-title">📋 Mis casos guardados</h3>
     <button class="sheet-close" data-close-sheet="sheet-casos" aria-label="Cerrar">✕</button>
   </div>
   <div class="sheet-body" id="sheet-casos-body"></div>
@@ -2375,7 +2402,7 @@
 <div class="onb-overlay" id="onb-overlay" role="dialog" aria-modal="true" aria-labelledby="onb-title" aria-describedby="onb-desc" aria-hidden="true">
   <div class="onb-card">
     <span class="onb-step-tag" id="onb-step-tag">Paso 1 de 3</span>
-    <h2 class="onb-title" id="onb-title"><span class="onb-arrow" aria-hidden="true">→</span><span id="onb-title-text">Bienvenido</span></h2>
+    <h2 class="onb-title" id="onb-title"><span class="onb-arrow" aria-hidden="true">➜</span><span id="onb-title-text">Bienvenido</span></h2>
     <p class="onb-desc" id="onb-desc">Descripción del paso.</p>
     <div class="onb-actions">
       <div class="onb-dots" aria-hidden="true">
@@ -2449,17 +2476,17 @@
 <div class="docente-overlay" id="docente-overlay" role="dialog" aria-modal="true" aria-labelledby="docente-title" aria-hidden="true">
   <div class="docente-panel">
     <div class="docente-header">
-      <h2 id="docente-title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-teacher"/></svg> Modo docente <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:normal">· Ctrl+Shift+D</span></h2>
+      <h2 id="docente-title">👨‍🏫 Modo docente <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:normal">· Ctrl+Shift+D</span></h2>
       <button class="docente-close" id="docente-close" aria-label="Cerrar modo docente">✕</button>
     </div>
     <div class="docente-tabs" role="tablist" aria-label="Secciones del modo docente">
-      <button class="docente-tab" role="tab" data-tab="resumen" aria-selected="true" aria-controls="tab-resumen" id="tab-btn-resumen"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bars"/></svg> Resumen</button>
-      <button class="docente-tab" role="tab" data-tab="errores" aria-selected="false" aria-controls="tab-errores" id="tab-btn-errores"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-pulse"/></svg> Errores</button>
-      <button class="docente-tab" role="tab" data-tab="predicciones" aria-selected="false" aria-controls="tab-predicciones" id="tab-btn-predicciones"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-target"/></svg> Predicciones</button>
-      <button class="docente-tab" role="tab" data-tab="casos" aria-selected="false" aria-controls="tab-casos" id="tab-btn-casos"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-cap"/></svg> Casos sugeridos</button>
-      <button class="docente-tab" role="tab" data-tab="dba" aria-selected="false" aria-controls="tab-dba" id="tab-btn-dba"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-books"/></svg> DBA</button>
-      <button class="docente-tab" role="tab" data-tab="fichas" aria-selected="false" aria-controls="tab-fichas" id="tab-btn-fichas"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-printer"/></svg> Fichas</button>
-      <button class="docente-tab" role="tab" data-tab="verificador" aria-selected="false" aria-controls="tab-verificador" id="tab-btn-verificador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-key"/></svg> Verificador</button>
+      <button class="docente-tab" role="tab" data-tab="resumen" aria-selected="true" aria-controls="tab-resumen" id="tab-btn-resumen">📊 Resumen</button>
+      <button class="docente-tab" role="tab" data-tab="errores" aria-selected="false" aria-controls="tab-errores" id="tab-btn-errores">🩺 Errores</button>
+      <button class="docente-tab" role="tab" data-tab="predicciones" aria-selected="false" aria-controls="tab-predicciones" id="tab-btn-predicciones">🎯 Predicciones</button>
+      <button class="docente-tab" role="tab" data-tab="casos" aria-selected="false" aria-controls="tab-casos" id="tab-btn-casos">🎓 Casos sugeridos</button>
+      <button class="docente-tab" role="tab" data-tab="dba" aria-selected="false" aria-controls="tab-dba" id="tab-btn-dba">📚 DBA</button>
+      <button class="docente-tab" role="tab" data-tab="fichas" aria-selected="false" aria-controls="tab-fichas" id="tab-btn-fichas">🖨 Fichas</button>
+      <button class="docente-tab" role="tab" data-tab="verificador" aria-selected="false" aria-controls="tab-verificador" id="tab-btn-verificador">🔑 Verificador</button>
     </div>
     <div class="docente-body">
       <section class="docente-section active" id="tab-resumen" role="tabpanel" aria-labelledby="tab-btn-resumen">
@@ -2498,9 +2525,9 @@
         <h3>Fichas imprimibles</h3>
         <p style="font-size:var(--fs-sm);color:var(--muted);margin-bottom:var(--space-3)">Genera fichas listas para imprimir en formato A4. Cada botón abre la ventana de impresión con la ficha seleccionada.</p>
         <div class="fichas-actions">
-          <button class="btn" id="btn-print-diag" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-printer"/></svg> Diagnóstico inicial</button>
-          <button class="btn" id="btn-print-reg" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-printer"/></svg> Registro experimental</button>
-          <button class="btn" id="btn-print-ticket" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-printer"/></svg> Ticket de salida</button>
+          <button class="btn" id="btn-print-diag" type="button">🖨 Diagnóstico inicial</button>
+          <button class="btn" id="btn-print-reg" type="button">🖨 Registro experimental</button>
+          <button class="btn" id="btn-print-ticket" type="button">🖨 Ticket de salida</button>
         </div>
       </section>
 
@@ -2534,11 +2561,11 @@
   <div class="caja-respuesta"></div>
   <h2>3. Si duplicas los dos lados de un rectángulo, ¿qué crees que ocurre con su área?</h2>
   <div class="caja-respuesta"></div>
-  <h2>4. Dos rectángulos tienen el mismo perímetro. ¿Deben tener el mismo área?</h2>
+  <h2>4. Dos rectángulos tienen el mismo perímetro. ¿Deben tener la misma área?</h2>
   <div class="caja-respuesta"></div>
   <h2>5. Dibuja dos rectángulos con área 12 u² pero perímetros distintos.</h2>
   <div class="caja-respuesta" style="min-height:45mm"></div>
-  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.0 · Ficha 1/3</span></div>
+  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.1 · Ficha 1/3</span></div>
 </article>
 
 <article class="ficha-print ficha-reg" aria-hidden="true">
@@ -2575,7 +2602,7 @@
   <div class="caja-respuesta" style="min-height:35mm"></div>
   <h2>Conjetura final</h2>
   <div class="caja-respuesta" style="min-height:25mm"></div>
-  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.0 · Ficha 2/3</span></div>
+  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.1 · Ficha 2/3</span></div>
 </article>
 
 <article class="ficha-print ficha-ticket" aria-hidden="true">
@@ -2593,7 +2620,7 @@
   <div class="caja-respuesta" style="min-height:35mm"></div>
   <h2>4. Una pregunta que aún me queda:</h2>
   <div class="caja-respuesta"></div>
-  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.0 · Ficha 3/3</span></div>
+  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.1 · Ficha 3/3</span></div>
 </article>
 
 <!-- ===== Cambio 4.3 · Diálogo genérico de confirmación ===== -->
@@ -2655,6 +2682,18 @@
 function fmtDec(v){
   return String(v).replace('.', ',');
 }
+/* v2.1 · Número para leer: redondea a 2 decimales, quita ceros sobrantes y
+   usa coma. Corrige 8.1 × 5 = 40.49999… y los puntos que quedaban en la
+   tabla de casos, los avisos y los mensajes de los retos. */
+function fmtNum(v, dec){
+  const d = (typeof dec === 'number') ? dec : 2;
+  const n = Number(v);
+  if (!isFinite(n)) return '—';
+  const f = Math.pow(10, d);
+  const r = Math.round(n * f) / f;
+  return fmtDec(String(r === 0 ? 0 : r));
+}
+const TEXTO_EXPLORAR = 'Mueve los deslizadores o arrastra los vértices rojos. Activa <b>Fijar perímetro</b> para explorar áreas distintas con el mismo contorno.';
 
 /* ================================================================
    v2.0 · Fecha local para los nombres de archivo
@@ -2721,6 +2760,8 @@ const Store = (function(){
       registroPredicciones: { predicciones: [], justificaciones: [], comparaciones: [] },
       registroDiagnostico:  { errores: [] },
       retoActivo: 0,
+      /* v2.1 · progreso de cada nivel por separado: { A:{…}, B:{…}, C:{…} } */
+      progresoPorModo: {},
     };
   }
 
@@ -3038,7 +3079,7 @@ const Evidencia = (function(){
     }
 
     L.push('-'.repeat(56));
-    L.push('Didaxis Lab · Área vs Perímetro v2.0 · Héctor Banquez Buendía · CC BY 4.0');
+    L.push('Didaxis Lab · Área vs Perímetro v2.1 · Héctor Banquez Buendía · CC BY 4.0');
     return L.join('\n');
   }
 
@@ -3608,7 +3649,7 @@ const UI = (function(){
     refs.resRatio.textContent = fmtDec(ratio.toFixed(2));
     refs.resAreaF.textContent  = `Área = ${fmt(W)} × ${fmt(H)} = ${fmt(area)} u²`;
     refs.resPerimF.textContent = `P = 2(${fmt(W)} + ${fmt(H)}) = ${fmt(perim)} u`;
-    refs.resRatioF.textContent = `${fmt(area)} / ${fmt(perim)} = ${fmtDec(ratio.toFixed(2))}`;
+    refs.resRatioF.textContent = `${fmt(area)} u² / ${fmt(perim)} u = ${fmtDec(ratio.toFixed(2))} u`;
 
     if (refs.mResArea)  refs.mResArea.textContent  = fmt(area);
     if (refs.mResPerim) refs.mResPerim.textContent = fmt(perim);
@@ -3620,6 +3661,7 @@ const UI = (function(){
     refs.sliderH.setAttribute('aria-valuenow', H);
 
     updateCercania();
+    if (AppState.getModoConfig().desarrolloAnalitico) _updateDevFormula();
   }
 
   function _fmt05(v){
@@ -3640,7 +3682,7 @@ const UI = (function(){
     const difMax = Math.max(1, semi - 2);
     const pct = Math.min(100, (dif / difMax) * 100);
 
-    refs.cercaniaDif.textContent = fmtDec(dif.toFixed(AppState.getModoConfig().step < 1 ? 1 : 0));
+    refs.cercaniaDif.textContent = fmtNum(dif);
     refs.cercaniaBar.style.width = pct + '%';
     const bar = refs.cercaniaCard.querySelector('.cercania-bar-wrap');
     if (bar) bar.setAttribute('aria-valuenow', Math.round(pct));
@@ -3677,18 +3719,20 @@ const UI = (function(){
     const area = Geometry.area(W, H);
     const perim = Geometry.perimeter(W, H);
     const disc = AppState.get('discoveries');
-    if (W === H && !disc.square) {
+    /* v2.1 · Solo es un descubrimiento si el perímetro está fijo: antes
+       aparecía con cualquier cuadrado, incluso el 4 × 4 de primaria. */
+    if (W === H && AppState.get('fixedPerimeter') && !disc.square) {
       disc.square = true;
       AppState.setState({ discoveries: disc }, { silent:true });
-      showDiscovery('¡Descubrimiento! Entre rectángulos con perímetro fijo, el cuadrado es el que maximiza el área. <br><small style="font-weight:500">(Entre todas las figuras planas, el círculo es el maximizador, pero eso lo verás más adelante.)</small>');
+      showDiscovery('🏆 ¡Descubrimiento! Entre rectángulos con perímetro fijo, el cuadrado es el que maximiza el área. <br><small style="font-weight:500">(Entre todas las figuras planas, el círculo es el maximizador, pero eso lo verás más adelante.)</small>');
       return;
     }
     const casos = AppState.get('casos');
-    const sameArea = casos.slice(0, -1).find(p => p.a === area && p.p !== perim);
+    const sameArea = casos.slice(0, -1).find(p => Math.abs(p.a - area) < 1e-6 && Math.abs(p.p - perim) > 1e-6);
     if (sameArea && !disc.sameArea) {
       disc.sameArea = true;
       AppState.setState({ discoveries: disc }, { silent:true });
-      showDiscovery(`¡Excelente! Dos rectángulos con la misma área (${area} u²) y distinto perímetro.`);
+      showDiscovery(`✨ ¡Excelente! Dos rectángulos con la misma área (${fmtNum(area)} u²) y distinto perímetro.`);
       return;
     }
     if (casos.length >= 2) {
@@ -3696,7 +3740,7 @@ const UI = (function(){
       if (perim > prev.p && area < prev.a && !disc.moreP_lessA) {
         disc.moreP_lessA = true;
         AppState.setState({ discoveries: disc }, { silent:true });
-        showDiscovery('El perímetro aumentó pero el área DISMINUYÓ. ¡Mayor perímetro ≠ mayor área!');
+        showDiscovery('🔍 El perímetro aumentó pero el área DISMINUYÓ. ¡Mayor perímetro ≠ mayor área!');
       }
     }
   }
@@ -3705,7 +3749,7 @@ const UI = (function(){
   function applyModoUI(){
     const modo = AppState.get('modo');
     const cfg  = AppState.getModoConfig(modo);
-    /* Rango y paso de sliders */
+    /* Rango y paso de los deslizadores */
     refs.sliderW.min  = cfg.min;  refs.sliderH.min  = cfg.min;
     refs.sliderW.max  = cfg.max;  refs.sliderH.max  = cfg.max;
     refs.sliderW.step = cfg.step; refs.sliderH.step = cfg.step;
@@ -3722,10 +3766,13 @@ const UI = (function(){
     }
     if (refs.selModo && refs.selModo.value !== modo) refs.selModo.value = modo;
     /* Títulos de gráficas */
-    if (refs.chart1Title) refs.chart1Title.textContent =
-      cfg.graficaParabola ? 'A(x) = x · (P/2 − x)' :
-      cfg.graficaCartesiana ? 'Perímetro → Área' :
-      'Gráfica (Modo A no la usa)';
+    if (refs.chart1Title) {
+      refs.chart1Title.textContent =
+        cfg.graficaParabola ? 'A(x) = x · (P/2 − x)' :
+        cfg.graficaCartesiana ? 'Perímetro → Área' :
+        'Gráfica (Modo A no la usa)';
+      refs.chart1Title.classList.toggle('math', !!cfg.graficaParabola);
+    }
     /* Ocultar solo las gráficas (chart-box) en Modo A, dejando visibles los botones
        de acción (Guardar caso / Limpiar) para que el nivel de primaria también pueda
        guardar y limpiar sus casos. La fila (.charts-row) permanece visible. */
@@ -3751,7 +3798,9 @@ const UI = (function(){
     const P = AppState.get('fixedPerimeter')
       ? AppState.get('pFixed')
       : Geometry.perimeter(AppState.get('w'), AppState.get('h'));
-    refs.devFormula.textContent = `A(x) = x · (${P}/2 − x)  =  x · (${P/2} − x)`;
+    refs.devFormula.textContent = `A(x) = x · (${fmtNum(P)}/2 − x)  =  x · (${fmtNum(P/2)} − x)`;
+    const num = document.getElementById('dev-num');
+    if (num) num.textContent = `Con P = ${fmtNum(P)}: máximo en x = ${fmtNum(P/4)} u, A = ${fmtNum((P/4)*(P/4))} u².`;
   }
 
   return {
@@ -3772,48 +3821,110 @@ const UI = (function(){
 const Challenges = (function(){
   let refs = {};
 
+  /* ---------- Ayudantes de los retos ----------
+     v2.1 — Los retos de parejas (B2 y C3) aceptan las dos formas de
+     trabajar: guardar los dos casos, o guardar el primero y verificar con
+     el segundo en pantalla. Antes se comparaba el ÚLTIMO caso guardado
+     con el rectángulo actual; si el estudiante guardaba el segundo caso,
+     se comparaba consigo mismo y el reto fallaba.
+     La pareja debe incluir el rectángulo actual o el último caso guardado,
+     para que cuente lo que se acaba de hacer y no un caso antiguo.
+     Las comprobaciones devuelven { ok, msg } o { ok:false, fail } para
+     que la retroalimentación diga exactamente qué falta. */
+  const EPS = 1e-6;
+  function _dims(r){ return `${fmtNum(r.w)} × ${fmtNum(r.h)}`; }
+  function _candidatos(s){
+    const casos = Array.isArray(s.casos) ? s.casos : [];
+    const L = casos.map((c, i) => ({
+      w: c.w, h: c.h, a: c.w * c.h, p: 2 * (c.w + c.h),
+      reciente: i === casos.length - 1,
+    }));
+    L.push({ w: s.w, h: s.h, a: s.w * s.h, p: 2 * (s.w + s.h), reciente: true, actual: true });
+    return L;
+  }
+  function _buscarPar(s, pred){
+    const L = _candidatos(s);
+    for (let i = 0; i < L.length; i++) {
+      for (let j = 0; j < L.length; j++) {
+        if (i === j || (!L[i].reciente && !L[j].reciente)) continue;
+        if (pred(L[i], L[j])) return [L[i], L[j]];
+      }
+    }
+    return null;
+  }
+  function _girado(a, b){
+    return Math.abs(a.w - b.h) < EPS && Math.abs(a.h - b.w) < EPS && Math.abs(a.w - a.h) > EPS;
+  }
+  function _perimetroEs(s, P){ return Math.abs(2 * (s.w + s.h) - P) < EPS; }
+  /* Qué falta cuando el reto exige un perímetro concreto (B3, C1, C2) */
+  function _avisoPerimetro(s, P){
+    if (s.fixedPerimeter && Math.abs(s.pFixed - P) > EPS)
+      return `Fijaste el perímetro en ${fmtNum(s.pFixed)} u; el reto pide ${P} u. Cambia el valor de la casilla «Perímetro».`;
+    return `Tu rectángulo tiene perímetro ${fmtNum(2 * (s.w + s.h))} u. Activa «🔒 Fijar perímetro» y escribe ${P}: así solo te mueves entre rectángulos de perímetro ${P}.`;
+  }
+  /* ¿El rectángulo b es el a con cada lado multiplicado por k? (también girado) */
+  function _factor(a, b){
+    const k1 = b.w / a.w, k2 = b.h / a.h, k3 = b.w / a.h, k4 = b.h / a.w;
+    if (Math.abs(k1 - k2) < EPS) return k1;
+    if (Math.abs(k3 - k4) < EPS) return k3;
+    return null;
+  }
+
   /* Retos organizados por modo educativo */
   const RETOS = {
     A: [
       {
         title:'Reto A1 · Cuenta cuadraditos',
         desc:'Construye un rectángulo cuya área sea exactamente 6 cuadraditos. Cuéntalos en la cuadrícula.',
-        check: s => s.w * s.h === 6,
+        check: s => (s.w * s.h === 6) ? true
+          : { ok:false, fail:`Tu rectángulo tiene ${s.w * s.h} cuadraditos; el reto pide 6.` },
         successMsg:'¡Bien hecho! 6 cuadraditos exactos (1×6, 2×3, 3×2 o 6×1).',
         pistas:[
           'El área es la cantidad de cuadraditos que caben dentro del rectángulo. ¿Cuántos hay en cada fila y cuántas filas hay?',
-          'Intenta con 2 filas de 3 cuadraditos, o con 3 filas de 2. También sirve 1 fila de 6.',
-          'Prueba con ancho 2 y alto 3. Multiplícalos: 2 × 3 = 6.'
+          'Si todas las filas tienen los mismos cuadraditos, multiplica: cuadraditos por fila × número de filas.',
+          'Busca dos números que, multiplicados, den 6. Hay más de una pareja que sirve.'
         ],
       },
       {
         title:'Reto A2 · Un rectángulo más largo que alto',
         desc:'Construye un rectángulo cuyo ancho sea mayor que su alto y cuya área sea 8 cuadraditos.',
-        check: s => s.w > s.h && s.w * s.h === 8,
+        check: s => {
+          if (s.w > s.h && s.w * s.h === 8) return true;
+          if (s.w * s.h === 8) return { ok:false, fail:'Tiene 8 cuadraditos, pero no es más largo que alto: el ancho debe ser mayor que el alto.' };
+          return { ok:false, fail:`Tu rectángulo tiene ${s.w * s.h} cuadraditos; el reto pide 8.` };
+        },
         successMsg:'¡Correcto! Es más largo que alto y tiene 8 cuadraditos.',
         pistas:[
-          'Piensa en 8 como producto: 8 = ancho × alto. ¿Qué parejas cumplen?',
-          'Las parejas posibles son (1,8), (2,4), (4,2), (8,1). ¿Cuáles tienen ancho MAYOR que alto?',
-          'Prueba con ancho 4 y alto 2. Multiplica: 4 × 2 = 8.'
+          'Piensa en 8 como producto: 8 = ancho × alto. ¿Qué parejas de números cumplen?',
+          'Escribe todas las parejas que multiplicadas dan 8. ¿En cuáles el primer número es mayor que el segundo?',
+          'El ancho es el deslizador de arriba: debe quedar con el número mayor de la pareja.'
         ],
       },
       {
-        title:'Reto A3 · Todos los lados iguales',
-        desc:'Construye un cuadrado de 4 cuadraditos por lado.',
-        check: s => s.w === s.h && s.w === 4,
+        /* v2.1 — Antes decía «4 cuadraditos por lado» y la predicción
+           preguntaba cuánto mide el lado: la respuesta venía en el enunciado. */
+        title:'Reto A3 · Un cuadrado de 16',
+        desc:'Construye un cuadrado (los cuatro lados iguales) que tenga exactamente 16 cuadraditos.',
+        check: s => {
+          if (s.w === s.h && s.w * s.h === 16) return true;
+          if (s.w === s.h) return { ok:false, fail:`Es un cuadrado, pero tiene ${s.w * s.h} cuadraditos; el reto pide 16.` };
+          if (s.w * s.h === 16) return { ok:false, fail:'Tiene 16 cuadraditos, pero no es un cuadrado: el ancho y el alto deben ser iguales.' };
+          return { ok:false, fail:'Aún no es un cuadrado de 16 cuadraditos: revisa que ancho y alto sean iguales y cuenta los cuadraditos.' };
+        },
         successMsg:'¡Excelente! Es un cuadrado de 4 × 4 = 16 cuadraditos.',
         pistas:[
-          'Un cuadrado tiene los cuatro lados iguales.',
-          'Pon ambos sliders en el mismo valor.',
-          'Prueba con ancho 4 y alto 4.'
+          'Un cuadrado tiene los cuatro lados iguales: el ancho y el alto valen lo mismo.',
+          'Pon los dos deslizadores en el mismo número y cuenta los cuadraditos que quedan dentro.',
+          '¿Qué número multiplicado por sí mismo da 16?'
         ],
       },
     ],
     B: [
       {
         title:'Reto B1 · Tu primer rectángulo',
-        desc:'Construye un rectángulo cuya área sea exactamente 12 u². Usa los sliders o arrastra los vértices.',
-        check: s => (s.w * s.h) === 12,
+        desc:'Construye un rectángulo cuya área sea exactamente 12 u². Usa los deslizadores o arrastra los vértices.',
+        check: s => (Math.abs(s.w * s.h - 12) < EPS) ? true
+          : { ok:false, fail:`Tu rectángulo tiene área ${fmtNum(s.w * s.h)} u²; el reto pide 12 u².` },
         successMsg:'¡Muy bien! Lograste un rectángulo de área 12 u² (por ejemplo 3×4, 2×6 o 1×12).',
         pistas:[
           'El área de un rectángulo depende de cómo se combinan sus dos lados. ¿Qué operación entre ancho y alto produce el área?',
@@ -3823,75 +3934,123 @@ const Challenges = (function(){
       },
       {
         title:'Reto B2 · Misma área, perímetros distintos',
-        desc:'Construye un rectángulo y guárdalo; luego construye OTRO con la MISMA área pero distinto perímetro y guárdalo también.',
-        check: (s) => {
-          if (s.casos.length === 0) return false;
-          const last = s.casos[s.casos.length - 1];
-          const areaActual = s.w * s.h;
-          const perimActual = 2 * (s.w + s.h);
-          return last.a === areaActual && last.p !== perimActual;
+        desc:'Construye un rectángulo y guárdalo con «📍 Guardar caso». Luego construye OTRO con la MISMA área pero distinto perímetro: puedes guardarlo también o verificar con él en pantalla.',
+        check: s => {
+          if (!s.casos || s.casos.length === 0)
+            return { ok:false, fail:'Primero guarda un rectángulo con «📍 Guardar caso». Después construye otro con la misma área.' };
+          const par = _buscarPar(s, (a, b) => Math.abs(a.a - b.a) < EPS && Math.abs(a.p - b.p) > EPS);
+          if (par) {
+            const [a, b] = par;
+            return { ok:true, msg:`¡Excelente! ${_dims(a)} y ${_dims(b)} tienen la misma área (${fmtNum(a.a)} u²) pero perímetros distintos (${fmtNum(a.p)} u y ${fmtNum(b.p)} u). El perímetro NO determina el área.` };
+          }
+          const rot = _buscarPar(s, _girado);
+          if (rot) return { ok:false, fail:`${_dims(rot[0])} y ${_dims(rot[1])} tienen la misma área y el mismo perímetro: es el mismo rectángulo, girado. Cambia los dos lados conservando el producto.` };
+          return { ok:false, fail:`Tu rectángulo actual (${_dims(s)}) tiene área ${fmtNum(s.w * s.h)} u², y ni tu último caso guardado ni los demás forman con él una pareja de igual área. Compara la columna «Área (u²)» de la tabla.` };
         },
         successMsg:'¡Excelente! Dos rectángulos con la misma área y diferente perímetro. Eso muestra que el perímetro NO determina el área.',
         pistas:[
           '¿Puede el mismo número expresarse como producto de parejas distintas? Si sí, esas parejas son rectángulos diferentes con la misma área.',
           'Elige un valor de área que admita varias descomposiciones (busca un número con muchos divisores). Guarda un caso, luego cambia ambos lados conservando ese producto y compara los perímetros.',
-          'Un área cómoda está entre 12 y 36 u² (varios divisores). Para esa área, los rectángulos más "alargados" tienen perímetro mayor que los "casi cuadrados".'
+          'Girar el rectángulo (cambiar ancho por alto) no vale: conserva el área y también el perímetro. Para esa área, los rectángulos más "alargados" tienen perímetro mayor que los "casi cuadrados".'
         ],
       },
       {
+        /* v2.1 — Antes exigía la casilla «Fijar perímetro» marcada: el mismo
+           10 × 10 servía con la casilla y fallaba sin ella, y otros
+           rectángulos de 100 u² (5 × 20, 8 × 12,5) fallaban sin explicar
+           que su perímetro no es 40. */
         title:'Reto B3 · Máxima área con perímetro 40',
-        desc:'Activa "Fijar perímetro" en 40 u y construye, entre los rectángulos posibles, el de mayor área.',
-        check: (s) => s.fixedPerimeter && s.pFixed === 40 && (2 * (s.w + s.h) === 40) && s.w === s.h,
-        successMsg:'¡Perfecto! Entre los RECTÁNGULOS con perímetro 40, el cuadrado da el área máxima.',
+        desc:'Activa «Fijar perímetro» y escribe 40. Entre TODOS los rectángulos de perímetro 40 u, construye el de mayor área.',
+        check: s => {
+          const A = s.w * s.h;
+          if (_perimetroEs(s, 40) && Math.abs(s.w - s.h) < EPS) {
+            const extra = (s.fixedPerimeter && Math.abs(s.pFixed - 40) < EPS) ? ''
+              : ' Para comprobar que es el máximo, activa «Fijar perímetro» en 40 y mueve el ancho: ningún otro rectángulo de perímetro 40 llega a 100 u².';
+            return { ok:true, msg:'🏆 ¡Perfecto! Entre los RECTÁNGULOS con perímetro 40, el cuadrado 10 × 10 da el área máxima: 100 u².' + extra };
+          }
+          if (!_perimetroEs(s, 40) && Math.abs(A - 100) < EPS)
+            return { ok:false, fail:`Tu rectángulo ${_dims(s)} tiene área 100 u², pero su perímetro es ${fmtNum(2 * (s.w + s.h))} u, no 40. El reto solo compara rectángulos de perímetro 40.` };
+          if (!_perimetroEs(s, 40)) return { ok:false, fail:_avisoPerimetro(s, 40) };
+          return { ok:false, fail:`Perímetro 40 ✓. Tu área es ${fmtNum(A)} u². ¿Hay otro rectángulo de perímetro 40 con más área? Mueve el ancho con el perímetro fijo y observa el área.` };
+        },
+        successMsg:'🏆 ¡Perfecto! Entre los RECTÁNGULOS con perímetro 40, el cuadrado da el área máxima.',
         pistas:[
-          'Si dos lados deben sumar lo mismo, ¿qué configuración los hace lo más "parecidos" posible? Piensa qué pasa cuando uno se aleja mucho del otro.',
-          'Con "Fijar perímetro" activo en 40, prueba varios pares (ancho, alto) cuya suma sea la misma. Anota el área de cada uno y observa qué tipo de rectángulo da la mayor.',
-          'El área máxima alcanzable es cercana a un valor de tres cifras (≤ 100 u²). ¿Con qué relación entre ancho y alto se obtiene? Acércalos lo más posible.'
+          'Si dos lados deben sumar siempre lo mismo, ¿qué configuración los hace lo más "parecidos" posible? Piensa qué pasa con el área cuando uno se aleja mucho del otro.',
+          'Con «Fijar perímetro» en 40, prueba varios pares (ancho, alto). Guarda cada uno y compara sus áreas en la tabla de casos.',
+          'No basta con un área grande: el rectángulo debe tener perímetro 40. Con el perímetro fijo, mira la tarjeta «¿Qué tan cerca está del cuadrado?» y observa el área cuando |ancho − alto| se acerca a 0.'
         ],
       },
     ],
+    /* v2.1 — AUDITORÍA DE LA MEDIA (9.°–11.°)
+       · C1 se conserva (vértice de A(x)) con precisión real: antes aceptaba
+         5,9 × 6,1, que no es el máximo; la pista 3 daba la respuesta.
+       · C2 (rectángulo áureo) no trabajaba área ni perímetro: se reemplaza
+         por la ecuación cuadrática x(12 − x) = 32 (DBA 2 de 9.°). El áureo
+         queda en los casos sugeridos del modo docente.
+       · C3 repetía B2 con decimales, tenía el mismo error al guardar y su
+         mensaje decía que 4 × 6 y 6 × 4 «difieren en perímetro». Se
+         reemplaza por semejanza: lados ×3, perímetro ×3, área ×9
+         (DBA 6 de 9.°), que además confronta el error E4 del diagnóstico. */
     C: [
       {
         title:'Reto C1 · Modela A(x) con P = 24',
-        desc:'Activa "Fijar perímetro" en 24 u. Encuentra el valor de x que MAXIMIZA A(x) = x · (P/2 − x) y verifica que coincide con P/4.',
-        check: (s) => s.fixedPerimeter && s.pFixed === 24 && Math.abs(s.w - 6) < 0.15 && Math.abs(s.h - 6) < 0.15,
-        successMsg:'¡Correcto! Con P = 24, el máximo de A(x) se alcanza en x = 24/4 = 6, y el otro lado también vale 6 (cuadrado). Área máxima = 36 u².',
+        desc:'Activa «Fijar perímetro» en 24 u. Encuentra el valor de x (el ancho) que MAXIMIZA A(x) = x · (12 − x) y comprueba que coincide con P/4.',
+        check: s => {
+          if (_perimetroEs(s, 24) && Math.abs(s.w - 6) < EPS && Math.abs(s.h - 6) < EPS) {
+            const extra = (s.fixedPerimeter && Math.abs(s.pFixed - 24) < EPS) ? ''
+              : ' Compruébalo con «Fijar perímetro» en 24: a ambos lados de x = 6 el área baja de forma simétrica.';
+            return { ok:true, msg:'🏆 ¡Correcto! Con P = 24, el máximo de A(x) = x(12 − x) está en x = 24/4 = 6; el otro lado también vale 6 (cuadrado) y el área máxima es 36 u².' + extra };
+          }
+          if (!_perimetroEs(s, 24)) return { ok:false, fail:_avisoPerimetro(s, 24) };
+          return { ok:false, fail:`P = 24 ✓. Con x = ${fmtNum(s.w)}, A(x) = ${fmtNum(s.w * s.h)} u². Prueba valores de x un poco mayores y un poco menores: ¿hacia dónde crece A(x)?` };
+        },
+        successMsg:'🏆 ¡Correcto! Con P = 24, el máximo de A(x) se alcanza en x = 24/4 = 6 (cuadrado). Área máxima = 36 u².',
         pistas:[
-          'La función A(x) = x·(P/2 − x) es una parábola invertida. ¿Dónde alcanza su máximo una parábola de la forma ax² + bx + c con a < 0?',
-          'El vértice de la parábola ocurre en x = −b/(2a). Expande A(x) e identifica a y b.',
-          'Con P = 24, el vértice está en x = P/4 = 6. Coloca el slider de ancho en 6 (el alto se ajustará al mismo valor).'
+          'A(x) = x·(P/2 − x) es una parábola que abre hacia abajo. ¿En qué punto alcanza su máximo una parábola así?',
+          'Escribe A(x) en la forma ax² + bx + c e identifica a y b. El vértice está en x = −b/(2a).',
+          'Con el perímetro fijo, mueve el ancho de 0,1 en 0,1 y observa el área: deja de crecer justo en el vértice. Compara ese x con P/4.'
         ],
       },
       {
-        title:'Reto C2 · Rectángulo áureo',
-        desc:'Construye un rectángulo cuyo cociente ancho/alto se aproxime al número áureo φ ≈ 1.618 (tolerancia ±0.05).',
-        check: (s) => {
-          if (s.h === 0) return false;
-          const r = s.w / s.h;
-          return Math.abs(r - 1.618) < 0.05;
+        title:'Reto C2 · Ecuación cuadrática con P = 24',
+        desc:'Con perímetro 24 u, construye un rectángulo de área exactamente 32 u². Plantea y resuelve x · (12 − x) = 32 antes de mover los deslizadores.',
+        check: s => {
+          const A = s.w * s.h;
+          if (_perimetroEs(s, 24) && Math.abs(A - 32) < EPS)
+            return { ok:true, msg:`¡Correcto! x = ${fmtNum(s.w)} cumple x(12 − x) = 32. La ecuación x² − 12x + 32 = 0 tiene dos raíces, x = 4 y x = 8, a la misma distancia del vértice x = 6: son el mismo rectángulo girado. Reto extra: con área 30 las raíces son 6 ± √6, números irracionales que el deslizador solo puede aproximar.` };
+          if (!_perimetroEs(s, 24)) return { ok:false, fail:_avisoPerimetro(s, 24) };
+          return { ok:false, fail:`P = 24 ✓, pero el área es ${fmtNum(A)} u², no 32. Resuelve x(12 − x) = 32 y lleva el ancho a una de sus raíces.` };
         },
-        successMsg:'¡Excelente! Lograste un rectángulo áureo. Este cociente aparece en arte, arquitectura y biología.',
+        successMsg:'¡Correcto! El área 32 se alcanza en las dos raíces de x² − 12x + 32 = 0.',
         pistas:[
-          'φ ≈ 1.618. Necesitas que el ancho sea aproximadamente 1.618 veces el alto.',
-          'Prueba con alto 5 y ancho ≈ 8.1, o alto 10 y ancho ≈ 16.2.',
-          'Con paso 0.1, prueba ancho 8.1 y alto 5.0. El cociente 8.1/5.0 = 1.62.'
+          'Con P = 24, si el ancho es x, el alto es 12 − x. Escribe el área en función de x e iguálala a 32.',
+          'Lleva la ecuación a la forma x² + bx + c = 0 y resuélvela factorizando o con la fórmula general.',
+          'Una ecuación cuadrática puede tener dos raíces. Aquí las dos quedan a la misma distancia del vértice x = 6.'
         ],
       },
       {
-        title:'Reto C3 · Igual área, distinta forma',
-        desc:'Guarda un rectángulo de área 24 u². Luego construye otro rectángulo distinto que también tenga área 24 u² (con paso decimal) y guárdalo.',
-        check: (s) => {
-          if (s.casos.length === 0) return false;
-          const last = s.casos[s.casos.length - 1];
-          const areaAct = s.w * s.h;
-          return Math.abs(areaAct - 24) < 0.05 && Math.abs(last.a - 24) < 0.05
-                 && (Math.abs(last.w - s.w) > 0.05 || Math.abs(last.h - s.h) > 0.05);
+        title:'Reto C3 · Semejanza: lados ×3',
+        desc:'Guarda un rectángulo con lados de 10 u o menos. Luego construye el rectángulo semejante con cada lado multiplicado por 3 (guárdalo o verifica con él en pantalla). ¿Por cuánto se multiplicaron el perímetro y el área?',
+        check: s => {
+          if (!s.casos || s.casos.length === 0)
+            return { ok:false, fail:'Primero guarda un rectángulo con lados de 10 u o menos con «📍 Guardar caso».' };
+          const par = _buscarPar(s, (a, b) => { const k = _factor(a, b); return k !== null && Math.abs(k - 3) < EPS; });
+          if (par) {
+            const [a, b] = par;
+            return { ok:true, msg:`¡Correcto! De ${_dims(a)} a ${_dims(b)}: el perímetro pasó de ${fmtNum(a.p)} u a ${fmtNum(b.p)} u (×3) y el área de ${fmtNum(a.a)} u² a ${fmtNum(b.a)} u² (×9 = 3²). En figuras semejantes, las longitudes se multiplican por k y las áreas por k².` };
+          }
+          const otro = _buscarPar(s, (a, b) => { const k = _factor(a, b); return k !== null && k > 1 + EPS; });
+          if (otro) {
+            const k = _factor(otro[0], otro[1]);
+            return { ok:false, fail:`${_dims(otro[1])} es semejante a ${_dims(otro[0])} con factor ${fmtNum(k)}, pero el reto pide factor 3.` };
+          }
+          return { ok:false, fail:`Para que sea semejante, los DOS lados deben multiplicarse por el mismo número (3). Tu rectángulo actual es ${_dims(s)}; compáralo con tu último caso guardado.` };
         },
-        successMsg:'¡Correcto! Con paso 0.1 hay infinitas parejas (w, h) con producto 24. Todas comparten área pero difieren en perímetro.',
+        successMsg:'¡Correcto! Lados ×3: perímetro ×3 y área ×9.',
         pistas:[
-          '¿Cuántas parejas (w, h) hay con w · h = 24? Con paso decimal, muchas.',
-          'Guarda una pareja como (4, 6). Luego prueba (3, 8), (2.4, 10) o (4.8, 5).',
-          'Guarda (4, 6) — área 24. Luego cambia a (3, 8) — también área 24 — y guarda.'
+          'Si cada lado se multiplica por 3, ¿qué pasa con la suma de los lados? ¿Y con su producto?',
+          'Guarda un rectángulo pequeño y construye otro con cada lado multiplicado por 3. Después compara las dos filas de la tabla de casos.',
+          'Divide el perímetro nuevo entre el anterior, y luego el área nueva entre la anterior. ¿Los dos cocientes son iguales?'
         ],
       },
     ],
@@ -3924,7 +4083,7 @@ const Challenges = (function(){
     refs.btnNext.classList.toggle('is-locked', !done);
 
     if (!done) {
-      refs.btnNext.innerHTML = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-lock"/></svg> Siguiente reto';
+      refs.btnNext.textContent = '🔒 Siguiente reto';
       refs.btnNext.setAttribute('data-tip', 'Supera este reto para desbloquear el siguiente');
       refs.btnNext.setAttribute('aria-disabled', 'true');
     } else if (!esUltimo) {
@@ -3969,22 +4128,27 @@ const Challenges = (function(){
     const successes = AppState.get('successes');
     attempts[idx]++;
     const yaEstaba = (successes[idx] || 0) > 0;
-    const ok = c.check(AppState.getState());
+    /* v2.1 · check() puede devolver true/false o { ok, msg, fail } */
+    const res = c.check(AppState.getState());
+    const ok = res === true || !!(res && res.ok === true);
+    const info = (res && typeof res === 'object') ? res : {};
     let msg = '';
     if (ok) {
       successes[idx]++;
-      refs.chFeedback.textContent = '✓ ' + c.successMsg;
+      const texto = info.msg || c.successMsg;
+      refs.chFeedback.textContent = '✅ ' + texto;
       refs.chFeedback.className   = 'feedback ok';
-      msg = 'Reto verificado con éxito. ' + c.successMsg;
+      msg = 'Reto verificado con éxito. ' + texto;
       /* Cambio v1.6 · Aviso de desbloqueo la primera vez que se supera */
       if (!yaEstaba && idx < retos.length - 1) {
-        refs.chFeedback.textContent += '  ¡Siguiente reto desbloqueado!';
+        refs.chFeedback.textContent += '  🔓 ¡Siguiente reto desbloqueado!';
         msg += ' Siguiente reto desbloqueado.';
       }
     } else {
-      refs.chFeedback.textContent = '✕ Aún no se cumple la condición del reto. Sigue explorando y, si lo necesitas, pide una pista o revisa la observación conceptual.';
+      const texto = info.fail || 'Aún no se cumple la condición del reto. Sigue explorando y, si lo necesitas, pide una pista.';
+      refs.chFeedback.textContent = '❌ ' + texto;
       refs.chFeedback.className   = 'feedback fail';
-      msg = 'Reto no cumplido. Aún no se cumple la condición.';
+      msg = 'Reto no cumplido. ' + texto;
     }
     refs.chAttempts.textContent = `Intentos: ${attempts[idx]}`;
     refs.chSuccess.textContent  = `Éxitos: ${successes[idx]}`;
@@ -4028,15 +4192,16 @@ const Challenges = (function(){
     loadChallenge();
   }
 
-  /* Cambio 4.2 · Al cambiar de modo, reiniciar el reto activo */
+  /* v2.1 · Al cambiar de modo se carga el progreso propio de ese nivel
+     (el del nivel anterior ya quedó guardado en cambiarModo). */
   function resetOnModoChange(){
+    const p = Persistence.cargarProgreso(AppState.get('modo'));
     AppState.setState({
-      challenge: 0,
-      attempts: [0,0,0],
-      successes: [0,0,0],
-      hintLevel: [0,0,0],
+      challenge: p.challenge,
+      attempts:  p.attempts,
+      successes: p.successes,
+      hintLevel: p.hintLevel,
     }, { silent:true });
-    Persistence.guardarProgreso();
     if (typeof MotorPedagogico !== 'undefined') {
       MotorPedagogico.resetPrediccionesActivas();
     }
@@ -4069,8 +4234,8 @@ const Hints = (function(){
 
     if (lvl === 0) {
       refs.hintBody.className = 'hint-body';
-      refs.hintBody.innerHTML = 'Pulsa <b>«Pedir ayuda»</b> para recibir una pista. Hay 3 niveles, del más conceptual al más acotado: ninguno te dará la respuesta.';
-      refs.btnHint.innerHTML = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bulb"/></svg> Pedir ayuda';
+      refs.hintBody.innerHTML = 'Pulsa <b>"💡 Pedir ayuda"</b> para recibir una pista. Hay 3 niveles, del más conceptual al más acotado: ninguno te dará la respuesta.';
+      refs.btnHint.textContent = '💡 Pedir ayuda';
     } else {
       const nivelClase = `nivel-${lvl}`;
       const etiqueta = lvl === 1 ? 'Nivel 1 · Concepto'
@@ -4078,7 +4243,7 @@ const Hints = (function(){
                                   : 'Nivel 3 · Acotación';
       refs.hintBody.className = 'hint-body ' + nivelClase;
       refs.hintBody.innerHTML = `<span class="nivel-tag">${etiqueta}</span>${c.pistas[lvl - 1]}`;
-      refs.btnHint.innerHTML = lvl < 3 ? '<svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bulb"/></svg> Pedir ayuda' : '↺ Reiniciar pistas';
+      refs.btnHint.textContent = lvl < 3 ? '💡 Pedir ayuda' : '↺ Reiniciar pistas';
     }
   }
 
@@ -4126,16 +4291,16 @@ const Accessibility = (function(){
   /* Onboarding */
   const onbSteps = [
     {
-      title:'Mueve los sliders',
-      desc:'Arrastra los controles de ancho y alto en el panel izquierdo (o en la hoja inferior «Controles» si estás en móvil). Verás cómo el rectángulo cambia y los resultados se actualizan en tiempo real. También puedes usar las flechas del teclado sobre el rectángulo.',
+      title:'Mueve los deslizadores',
+      desc:'Arrastra los deslizadores de ancho y alto en el panel izquierdo (o en el panel 🎛 Controles si estás en el teléfono). Verás cómo el rectángulo cambia y los resultados se actualizan en tiempo real. También puedes usar las flechas del teclado sobre el rectángulo.',
     },
     {
       title:'Fija el perímetro',
-      desc:'Activa <b>Fijar perímetro</b> para conservar el contorno constante. Explorarás distintos rectángulos con el mismo perímetro y descubrirás cuál produce mayor área.',
+      desc:'Activa 🔒 <b>Fijar perímetro</b> para conservar el contorno constante. Explorarás distintos rectángulos con el mismo perímetro y descubrirás cuál produce mayor área.',
     },
     {
       title:'Guarda casos y compara',
-      desc:'Cuando encuentres una configuración interesante, pulsa <b>Guardar caso</b>. Ese punto aparecerá en las gráficas Perímetro→Área y Ancho/Alto→Área. ¡Compara varios casos y descubre patrones!',
+      desc:'Cuando encuentres una configuración interesante, pulsa <b>📍 Guardar caso</b>. Ese punto aparecerá en las gráficas Perímetro→Área y Ancho/Alto→Área. ¡Compara varios casos y descubre patrones!',
     },
   ];
 
@@ -4318,10 +4483,13 @@ const Persistence = (function(){
   }
 
   function addCaso(){
+    /* v2.1 · Se guardan redondeados: con paso 0,1, 8,1 × 5 daba
+       40,49999999999999 en el CSV. */
+    const r4 = v => Math.round(v * 10000) / 10000;
     const W = AppState.get('w'), H = AppState.get('h');
-    const a = Geometry.area(W, H);
-    const p = Geometry.perimeter(W, H);
-    const dif = Geometry.diferenciaLados(W, H);
+    const a = r4(Geometry.area(W, H));
+    const p = r4(Geometry.perimeter(W, H));
+    const dif = r4(Geometry.diferenciaLados(W, H));
     const ratio = p === 0 ? 0 : a / p;
     const casos = AppState.get('casos');
     const nuevo = {
@@ -4375,23 +4543,37 @@ const Persistence = (function(){
      El progreso pertenece al modo activo, que ya se persiste aparte:
      los dos se restauran juntos al arrancar.
      ================================================================ */
+  /* v2.1 · El progreso se guarda POR NIVEL. Antes había un solo registro
+     y cambiar de nivel lo ponía en cero: quien terminaba el nivel B,
+     echaba un vistazo al C y volvía, había perdido sus tres retos. */
   function guardarProgreso(){
-    Store.set('progreso', {
+    const modo = AppState.get('modo') || 'B';
+    const todos = Object.assign({}, Store.get('progresoPorModo') || {});
+    todos[modo] = {
       retosCompletados: (AppState.get('successes') || []).slice(),
       pistasUsadas:     (AppState.get('hintLevel') || []).slice(),
       intentos:         (AppState.get('attempts')  || []).slice(),
-    });
-    Store.set('retoActivo', AppState.get('challenge') || 0);
+      retoActivo:       AppState.get('challenge') || 0,
+    };
+    Store.set('progresoPorModo', todos);
   }
 
-  function cargarProgreso(){
-    const p = Store.get('progreso') || {};
+  function cargarProgreso(modo){
+    const todos = Store.get('progresoPorModo') || {};
+    let p = todos[modo];
+    /* Migración desde v2.0: el registro plano pertenecía al nivel que estaba
+       guardado. El nivel C cambió dos retos en v2.1, así que no lo hereda. */
+    if (!p && Object.keys(todos).length === 0 && modo === Store.get('modo') && modo !== 'C') {
+      const viejo = Store.get('progreso') || {};
+      p = Object.assign({}, viejo, { retoActivo: Store.get('retoActivo') });
+    }
+    p = p || {};
     const tres = (a) => {
       const r = Array.isArray(a) ? a.slice(0, 3) : [];
       while (r.length < 3) r.push(0);
       return r.map(v => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : 0);
     };
-    const reto = Store.get('retoActivo');
+    const reto = p.retoActivo;
     return {
       successes: tres(p.retosCompletados),
       hintLevel: tres(p.pistasUsadas),
@@ -4450,8 +4632,9 @@ const Persistence = (function(){
       empty.style.display = 'none';
     }
 
-    const step = AppState.getModoConfig().step;
-    const fmt = v => step >= 1 ? String(Math.round(v)) : (Math.round(v * 100) / 100).toString();
+    /* v2.1 · Los casos son de cualquier nivel: redondear con el paso del
+       nivel activo mostraba 2,5 como «3» en el nivel A. Y llevaban punto. */
+    const fmt = v => fmtNum(v);
 
     casos.forEach((c, i) => {
       const tr = document.createElement('tr');
@@ -4483,12 +4666,12 @@ const Persistence = (function(){
       btnLoad.addEventListener('click', () => {
         loadCasoIntoState(c.id);
         UI.updateReadouts();
-        Accessibility.announce(`Caso ${i + 1} cargado. Ancho ${c.w}, alto ${c.h}.`);
+        Accessibility.announce(`Caso ${i + 1} cargado. Ancho ${fmtNum(c.w)}, alto ${fmtNum(c.h)}.`);
         AppState.setState({}, { silent:false }); /* dispara markDirty */
       });
       const btnDel = document.createElement('button');
       btnDel.className = 'btn-icon eliminar';
-      btnDel.innerHTML = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-trash"/></svg>';
+      btnDel.textContent = '🗑';
       btnDel.setAttribute('aria-label', `Eliminar caso ${i + 1}`);
       btnDel.addEventListener('click', () => {
         removeCaso(c.id);
@@ -4951,7 +5134,7 @@ const DiagnosticoPedagogico = (function(){
     refs.diagTitulo.textContent = 'Detectamos una idea que vale la pena revisar';
     refs.diagExplicacion.textContent = e.explicacion;
     refs.diagRetro.textContent = e.retroalimentacion;
-    refs.diagSugerencia.textContent = 'Sugerencia: ' + e.sugerencia;
+    refs.diagSugerencia.textContent = '💡 ' + e.sugerencia;
     refs.diagnosticoCard.classList.remove('hidden');
     Accessibility.announce(`Diagnóstico conceptual: ${e.tipo}. ${e.explicacion}`);
   }
@@ -4995,32 +5178,41 @@ const Teacher = (function(){
   let _tabActiva = 'resumen';
 
   /* Casos sugeridos con propósito didáctico */
+  /* v2.1 · «Cuadrado clásico 6 × 6» decía que área y perímetro valen 24:
+     el área es 36. Se sustituye por el 4 × 4, donde los dos valen 16 y se
+     ve que el número coincide pero la magnitud no. Los casos con
+     perímetro fijo lo activan al cargarse. */
   const CASOS_SUGERIDOS = [
-    { titulo:'Cuadrado clásico',       modo:'B', w:6,  h:6,  desc:'Punto de partida: un cuadrado 6×6. Compara área y perímetro y verifica que ambos son 24.' },
-    { titulo:'Alargado extremo',       modo:'B', w:12, h:2,  desc:'Rectángulo muy alargado. Misma familia perimetral que el cuadrado 7×7 pero área muy menor. Ideal para desafiar la intuición.' },
-    { titulo:'Mismas dimensiones × 2', modo:'B', w:8,  h:4,  desc:'Comparar con (4, 2) para descubrir que duplicar ambos lados cuadruplica el área.' },
-    { titulo:'Máximo área con P=20',   modo:'B', w:5,  h:5,  desc:'Fijar perímetro 20 y explorar. El máximo se alcanza en el cuadrado 5×5 con área 25.' },
-    { titulo:'Rectángulo áureo',       modo:'C', w:8.1,h:5.0,desc:'Ancho/alto ≈ 1.62 ≈ φ. Introduce la razón áurea usando el paso decimal del modo C.' },
+    { titulo:'Mismo número, distinta magnitud', modo:'B', w:4,  h:4,  desc:'Un cuadrado 4 × 4: área 16 u² y perímetro 16 u. Los números coinciden, pero uno mide superficie y el otro longitud: no se pueden comparar.' },
+    { titulo:'Alargado extremo',       modo:'B', w:12, h:2,  desc:'Rectángulo muy alargado. Tiene el mismo perímetro (28 u) que el cuadrado 7 × 7, pero mucha menos área: 24 u² frente a 49 u².' },
+    { titulo:'Lados duplicados',       modo:'B', w:8,  h:4,  desc:'Compáralo con (4, 2): duplicar ambos lados duplica el perímetro y cuadruplica el área.' },
+    { titulo:'Máxima área con P = 20', modo:'B', w:5,  h:5,  fijarP:20, desc:'Se carga con el perímetro fijo en 20. Mueve el ancho y comprueba que ningún rectángulo supera los 25 u² del cuadrado 5 × 5.' },
+    { titulo:'Raíces irracionales',    modo:'C', w:3.6,h:8.4,fijarP:24, desc:'Con P = 24, el área 30 exige x = 6 ± √6 ≈ 3,55: con paso 0,1 el deslizador solo se acerca (3,6 × 8,4 = 30,24 u²). Buen cierre del reto C2.' },
+    { titulo:'Rectángulo áureo',       modo:'C', w:8.1,h:5,  desc:'Ancho/alto = 1,62 ≈ φ = (1 + √5)/2. Si le quitas un cuadrado de lado 5, el rectángulo que queda tiene casi la misma forma: w/h = h/(w − h) lleva a x² − x − 1 = 0.' },
     { titulo:'Cuadraditos elementales',modo:'A', w:3,  h:2,  desc:'Primaria: 6 cuadraditos exactos. Ideal para introducir el concepto de área por conteo.' },
   ];
 
-  /* DBA por modo educativo */
+  /* DBA por modo educativo.
+     v2.1 · Revisados contra el documento oficial (DBA Matemáticas v2, MEN
+     2016). Casi todos citaban un número equivocado; p. ej. el DBA 6 de 7.º
+     es justamente representar en el plano cartesiano cómo varían el
+     perímetro y el área, y el simulador citaba el DBA 4. */
   const DBAS = {
     A: [
-      '<b>DBA 5 (3°):</b> Compara y explica características que se pueden medir en objetos y describe el proceso de medir con unidades no convencionales y convencionales.',
-      '<b>DBA 3 (4°):</b> Utiliza el sistema de numeración decimal para establecer relaciones entre cantidades, compararlas y usarlas en situaciones que involucran conteo.',
-      '<b>DBA 8 (5°):</b> Justifica relaciones entre superficie y volumen respecto a las dimensiones de una figura y a partir del análisis identifica cambios de perímetro y área.',
+      '<b>DBA 4 (3.°):</b> Describe y argumenta relaciones entre el área y el perímetro de figuras planas, en especial cuadriláteros: figuras de igual perímetro pueden tener distinta área.',
+      '<b>DBA 5 (4.°):</b> Elige instrumentos y unidades para estimar y medir longitudes, áreas y otras magnitudes, y calcula con ellas.',
+      '<b>DBA 5 (5.°):</b> Explica las relaciones entre perímetro y área: variar el perímetro no implica variar el área, ni al revés.',
     ],
     B: [
-      '<b>DBA 5 (6°):</b> Describe y justifica procesos de medición de longitudes, áreas y volúmenes utilizando patrones e instrumentos estandarizados.',
-      '<b>DBA 4 (7°):</b> Utiliza expresiones numéricas, algebraicas o gráficas para hacer descripciones de situaciones concretas y para tomar decisiones con base en su comprensión.',
-      '<b>DBA 7 (8°):</b> Aproxima el valor de mediciones a través de números racionales y compara magnitudes que tienen la misma unidad de medida.',
+      '<b>DBA 5 (6.°):</b> Propone estrategias de estimación, medición y cálculo de longitudes, áreas y volúmenes para resolver problemas.',
+      '<b>DBA 6 (7.°):</b> Representa en el plano cartesiano la variación del perímetro y del área y la usa para explicar situaciones cotidianas. Son las gráficas Perímetro → Área y Ancho/Alto → Área.',
+      '<b>DBA 8 y 10 (8.°):</b> Relaciona las características de una gráfica con las de su expresión algebraica y propone modelos funcionales para la covariación entre variables.',
     ],
     C: [
-      '<b>DBA 3 (9°):</b> Utiliza los números reales (sus operaciones, relaciones y propiedades) para resolver problemas con expresiones polinómicas.',
-      '<b>DBA 8 (10°):</b> Explora y describe las propiedades de los lugares geométricos y de sus transformaciones a partir de diferentes representaciones.',
-      '<b>DBA 2 (11°):</b> Modela objetos geométricos en diversos sistemas de coordenadas y realiza comparaciones entre representaciones para elegir la más pertinente.',
-      '<b>Extensión funciones:</b> La función A(x) = x·(P/2 − x) es una parábola de vértice en x = P/4. Ideal para conectar optimización con cálculo diferencial.',
+      '<b>DBA 1 y 2 (9.°):</b> Usa los números reales para resolver problemas con expresiones polinómicas y encuentra conjuntos solución de ecuaciones. Retos C1 (vértice) y C2 (x² − 12x + 32 = 0).',
+      '<b>DBA 6 (9.°):</b> Razona con criterios de semejanza. Reto C3: lados ×3, perímetro ×3, área ×9.',
+      '<b>DBA 7 (10.°):</b> Estudia la variación de una función con tablas, gráficas y expresiones algebraicas, incluida la razón de cambio. Gráfica A(x) y su vértice.',
+      '<b>DBA 5 y 8 (11.°):</b> Interpreta la derivada como razón de cambio y la usa para resolver problemas: en el máximo, A′(x) = 0 y A″(x) &lt; 0.',
     ],
   };
 
@@ -5081,7 +5273,9 @@ const Teacher = (function(){
     const hintLevels = AppState.get('hintLevel');
     const casos = AppState.get('casos');
     const totalAttempts = attempts.reduce((s,v) => s + v, 0);
-    const totalSuccess  = successes.reduce((s,v) => s + v, 0);
+    /* v2.1 · «Retos superados» contaba verificaciones repetidas (un reto
+       verificado 5 veces sumaba 5). Ahora cuenta retos distintos. */
+    const totalSuccess  = successes.filter(v => v > 0).length + ' / ' + successes.length;
     const totalHints    = hintLevels.reduce((s,v) => s + v, 0);
     const errores = DiagnosticoPedagogico.getRegistro().errores.length;
     const predicciones = Prediction.getRegistro().predicciones.length;
@@ -5118,7 +5312,7 @@ const Teacher = (function(){
         const s = Math.round((cmp.ts - p.ts) / 1000);
         tiempo = s < 60 ? `${s} s` : `${Math.floor(s/60)} min ${s%60} s`;
       }
-      return `<li><b>Reto ${i + 1}:</b> ${done ? '✓ Completado' : '○ Pendiente'}<span class="meta">Intentos: ${attempts[i]||0} · Éxitos: ${successes[i]||0} · Tiempo aprox.: ${tiempo}</span></li>`;
+      return `<li><b>Reto ${i + 1}:</b> ${done ? '✅ Completado' : '⏳ Pendiente'}<span class="meta">Intentos: ${attempts[i]||0} · Éxitos: ${successes[i]||0} · Tiempo aprox.: ${tiempo}</span></li>`;
     }).join('');
     refs.listaRetosCompletados.innerHTML = items;
   }
@@ -5168,7 +5362,7 @@ const Teacher = (function(){
     refs.casosGaleria.innerHTML = CASOS_SUGERIDOS.map((c, i) => `
       <div class="caso-sugerido">
         <div class="caso-titulo">${_esc(c.titulo)} <span style="font-size:var(--fs-sm);color:var(--muted)">· Modo ${c.modo}</span></div>
-        <div class="caso-dims">${c.w} × ${c.h}</div>
+        <div class="caso-dims">${fmtNum(c.w)} × ${fmtNum(c.h)}${c.fijarP ? ' · P fijo ' + c.fijarP : ''}</div>
         <div class="caso-desc">${_esc(c.desc)}</div>
         <button class="btn" data-caso-idx="${i}" type="button">Cargar este caso</button>
       </div>
@@ -5191,11 +5385,16 @@ const Teacher = (function(){
       sel.value = caso.modo;
       sel.dispatchEvent(new Event('change', { bubbles:true }));
     }
-    /* Aplicar dimensiones */
-    AppState.setState({ w: caso.w, h: caso.h }, { silent:true });
+    /* Aplicar dimensiones (y el perímetro fijo, si el caso lo usa) */
+    const fijo = typeof caso.fijarP === 'number';
+    AppState.setState({ w: caso.w, h: caso.h, fixedPerimeter: fijo, pFixed: fijo ? caso.fijarP : AppState.get('pFixed') }, { silent:true });
+    if (refs.chkFix) refs.chkFix.checked = fijo;
+    if (refs.fixpInput) refs.fixpInput.classList.toggle('hidden', !fijo);
+    if (refs.notaRigor) refs.notaRigor.classList.toggle('hidden', !fijo);
+    if (fijo && refs.inpFixp) refs.inpFixp.value = caso.fijarP;
     UI.updateReadouts();
     App.markDirty();
-    Accessibility.announce(`Caso "${caso.titulo}" cargado: ${caso.w} por ${caso.h}.`);
+    Accessibility.announce(`Caso "${caso.titulo}" cargado: ${fmtNum(caso.w)} por ${fmtNum(caso.h)}${fijo ? ', con perímetro fijo en ' + caso.fijarP : ''}.`);
     cerrar();
   }
 
@@ -5281,23 +5480,31 @@ const MotorPedagogico = (function(){
   function _preguntaPrediccion(reto, idx){
     const modo = AppState.get('modo');
     /* Preguntas específicas por combinación (modo, idx) */
+    /* v2.1 · Cada pregunta declara QUÉ se predice (tipo):
+         dims  → una pareja ancho y alto (se compara su producto con el área)
+         lado  → la medida del lado      x → el valor de x (el ancho)
+         area  → un área en u²           numero → un número puro
+         cualitativa → una idea o hipótesis
+       Antes todo lo que tenía «magnitud: area» se comparaba con el área:
+       «3 y 4» salía como 3 u² frente a 12 u² (error del 75 %) y «x = 6»
+       como 6 u² frente a 36 u². */
     const map = {
-      'A:0': { titulo:'¿Cuántos cuadraditos habrá?', descripcion:'El reto pide un rectángulo con 6 cuadraditos. Antes de construirlo, ¿qué combinación de ancho y alto probarías primero?', label:'Escribe tu predicción (ancho y alto):', placeholder:'ancho y alto', magnitud:'dimensiones', objetivo:6 },
-      'A:1': { titulo:'¿Qué dimensiones probarás?', descripcion:'Se pide un rectángulo más ancho que alto, con área 8. Antes de moverte, ¿qué ancho vas a probar?', label:'Tu predicción de (ancho, alto):', placeholder:'ancho y alto', magnitud:'dimensiones', objetivo:8 },
-      'A:2': { titulo:'¿Qué medida tendrá cada lado?', descripcion:'Un cuadrado con área de 16 cuadraditos. ¿Cuánto medirá cada lado?', label:'Predice el lado del cuadrado:', placeholder:'un número', magnitud:'lado', objetivo:4 },
-      'B:0': { titulo:'¿Qué dimensiones darán área 12?', descripcion:'Antes de mover los sliders, ¿qué ancho y alto probarías para obtener área exactamente 12?', label:'Predice (ancho, alto) o el área que crees obtener:', placeholder:'ancho y alto', magnitud:'dimensiones', objetivo:12 },
-      'B:1': { titulo:'¿Se puede tener la misma área con distinto perímetro?', descripcion:'Antes de intentarlo, ¿crees que dos rectángulos con la misma área siempre tienen el mismo perímetro?', label:'Escribe tu hipótesis (sí/no) y una razón breve:', placeholder:'sí o no, y por qué', magnitud:null, objetivo:null },
-      'B:2': { titulo:'Con P=40, ¿cuál es el área máxima?', descripcion:'Entre todos los rectángulos con perímetro 40, ¿cuál crees que dará el área más grande? Predice el valor.', label:'Predice el área máxima (en u²):', placeholder:'un valor en u²', magnitud:'area', objetivo:100 },
-      'C:0': { titulo:'¿En qué x se maximiza A(x)?', descripcion:'Con P = 24, la función A(x) = x·(12 − x) alcanza un máximo. ¿En qué valor de x?', label:'Predice el valor de x del máximo:', placeholder:'un valor de x', magnitud:'x', objetivo:6 },
-      'C:1': { titulo:'¿Qué proporción tiene un rectángulo áureo?', descripcion:'El número áureo φ ≈ 1.618. ¿Qué ancho aproximado tendrías con alto = 5?', label:'Predice el ancho:', placeholder:'un ancho aproximado', magnitud:null, objetivo:null },
-      'C:2': { titulo:'¿Cuántos rectángulos hay con área 24?', descripcion:'Con paso 0.1, ¿cuántas parejas (ancho, alto) distintas producen área 24? Da tu estimación.', label:'Tu predicción:', placeholder:'tu estimación', magnitud:null, objetivo:null },
+      'A:0': { titulo:'¿Cuántos cuadraditos habrá?', descripcion:'El reto pide un rectángulo con 6 cuadraditos. Antes de construirlo, ¿qué combinación de ancho y alto probarías primero?', label:'Escribe tu predicción (ancho y alto):', placeholder:'ancho y alto', tipo:'dims', objetivo:6 },
+      'A:1': { titulo:'¿Qué dimensiones probarás?', descripcion:'Se pide un rectángulo más ancho que alto, con área 8. Antes de moverte, ¿qué ancho y qué alto vas a probar?', label:'Tu predicción de ancho y alto:', placeholder:'ancho y alto', tipo:'dims', objetivo:8 },
+      'A:2': { titulo:'¿Qué medida tendrá cada lado?', descripcion:'El reto pide un cuadrado de 16 cuadraditos. ¿Cuánto medirá cada lado?', label:'Predice el lado del cuadrado:', placeholder:'un número', tipo:'lado', objetivo:4 },
+      'B:0': { titulo:'¿Qué dimensiones darán área 12?', descripcion:'Antes de mover los deslizadores, ¿qué ancho y alto probarías para obtener área exactamente 12?', label:'Predice el ancho y el alto:', placeholder:'ancho y alto', tipo:'dims', objetivo:12 },
+      'B:1': { titulo:'¿Se puede tener la misma área con distinto perímetro?', descripcion:'Antes de intentarlo, ¿crees que dos rectángulos con la misma área siempre tienen el mismo perímetro?', label:'Escribe tu hipótesis (sí/no) y una razón breve:', placeholder:'sí o no, y por qué', tipo:'cualitativa', objetivo:null },
+      'B:2': { titulo:'Con P = 40, ¿cuál es el área máxima?', descripcion:'Entre todos los rectángulos con perímetro 40, ¿cuál crees que dará el área más grande? Predice el valor.', label:'Predice el área máxima (en u²):', placeholder:'un valor en u²', tipo:'area', objetivo:100 },
+      'C:0': { titulo:'¿En qué x se maximiza A(x)?', descripcion:'Con P = 24, la función A(x) = x·(12 − x) alcanza un máximo. ¿En qué valor de x?', label:'Predice el valor de x del máximo:', placeholder:'un valor de x', tipo:'x', objetivo:6 },
+      'C:1': { titulo:'¿Cuántas soluciones tiene?', descripcion:'Con P = 24, el área es A(x) = x·(12 − x). ¿Cuántos valores de x dan exactamente A(x) = 32?', label:'Predice cuántos valores de x:', placeholder:'un número', tipo:'numero', objetivo:2, reflexion:'Una ecuación cuadrática puede tener hasta dos raíces reales. ¿Por qué aquí son dos y dan el mismo rectángulo?' },
+      'C:2': { titulo:'¿Cuánto crece el área?', descripcion:'Si multiplicas los dos lados de un rectángulo por 3, ¿por cuánto se multiplica su área?', label:'Predice el factor del área:', placeholder:'un número', tipo:'numero', objetivo:9, reflexion:'Cada lado crece ×3, así que el área crece 3 · 3. Las longitudes cambian con el factor k; las áreas, con k².' },
     };
     return map[modo + ':' + idx] || {
       titulo:'Predice antes de resolver',
       descripcion:reto.desc,
       label:'Tu predicción:',
       placeholder:'',
-      magnitud:null, objetivo:null,
+      tipo:'cualitativa', objetivo:null,
     };
   }
 
@@ -5330,17 +5537,18 @@ const MotorPedagogico = (function(){
     }
     const pregunta = _preguntaPrediccion(reto, idx);
     const val = await Prediction.openPrediction(idx, pregunta);
-    if (val !== null) {
-      _predsActivas[k] = { texto: val, magnitud: pregunta.magnitud, objetivo: pregunta.objetivo };
-    } else {
-      _predsActivas[k] = { texto: null, magnitud: pregunta.magnitud, objetivo: pregunta.objetivo };
-    }
+    _predsActivas[k] = {
+      texto: val !== null ? val : null,
+      tipo: pregunta.tipo || 'cualitativa',
+      objetivo: pregunta.objetivo,
+      reflexion: pregunta.reflexion || '',
+    };
   }
 
   /* Se llama desde Challenges.checkChallenge tras verificar */
   async function onRetoChecked(reto, idx, ok, contexto){
     const k = _keyReto(idx);
-    const predInfo = _predsActivas[k] || { texto:null, magnitud:null, objetivo:null };
+    const predInfo = _predsActivas[k] || { texto:null, tipo:'cualitativa', objetivo:null };
 
     if (!ok) {
       /* Analizamos posibles errores conceptuales */
@@ -5351,8 +5559,9 @@ const MotorPedagogico = (function(){
         justificacion: null,
         retoId: idx,
         historial: AppState.get('casos'),
-        retoObjetivo: predInfo.objetivo,
-        retoMagnitud: predInfo.magnitud,
+        /* Solo una predicción de área se puede confundir con un perímetro */
+        retoObjetivo: predInfo.tipo === 'area' ? predInfo.objetivo : null,
+        retoMagnitud: predInfo.tipo === 'area' ? 'area' : null,
       });
       DiagnosticoPedagogico.mostrar(errores);
       return { proceed: false };
@@ -5375,83 +5584,67 @@ const MotorPedagogico = (function(){
     return { proceed: true };
   }
 
-  /* Construye el contexto de comparación según la magnitud predicha */
+  /* Construye el contexto de comparación según lo que se predijo */
   function _construirComparacion(predInfo, ctx, idx){
-    let interpretacion = '';
+    const tipo = predInfo.tipo || 'cualitativa';
+    const nums = _extraerNumeros(predInfo.texto);
+    const f = v => fmtNum(v);
+    let interpretacion = '', tono = 'ok', resultado = ctx.area;
     let difPct = null, difMostrar = null, prediccionMostrar = null, resultadoMostrar = null;
-    let tono = 'ok';
 
-    let numPred = predInfo.texto != null ? _extraerNumero(predInfo.texto) : null;
-    let magnitud = predInfo.magnitud;
-    let detallePred = null;
-    /* Una predicción de dimensiones se compara por el área que producen: «2 y 3» predice 6 u².
-       Si el estudiante escribió un solo número, se lee como el área predicha. */
-    if (magnitud === 'dimensiones' && predInfo.texto != null) {
-      const nums = _extraerNumeros(predInfo.texto);
-      if (nums.length >= 2) { detallePred = fmtDec(String(nums[0])) + ' × ' + fmtDec(String(nums[1])) + ' = '; numPred = nums[0] * nums[1]; }
-      magnitud = 'area';
-    }
-
-    if ((magnitud === 'lado' || magnitud === 'x') && numPred != null) {
-      const real = ctx.w;
-      const pref = magnitud === 'x' ? 'x = ' : '';
-      prediccionMostrar = pref + fmtDec(String(numPred)) + ' u';
-      resultadoMostrar  = pref + fmtDec(String(real)) + ' u';
-      const dif = Math.abs(numPred - real);
-      difPct = real === 0 ? 100 : (dif / real) * 100;
-      difMostrar = fmtDec(dif.toFixed(2)) + ' u (' + fmtDec(difPct.toFixed(1)) + ' %)';
-      if (difPct < 10) {
-        interpretacion = magnitud === 'x'
-          ? `<b>¡Muy buena estimación!</b> Anticipaste dónde está el máximo de A(x): en el vértice de la parábola.`
-          : `<b>¡Muy buena estimación!</b> Anticipaste la medida del lado antes de construir el cuadrado.`;
-        tono = 'ok';
+    if (tipo === 'dims' && nums.length >= 2) {
+      const [pw, ph] = nums;
+      const pa = pw * ph;
+      prediccionMostrar = `${f(pw)} × ${f(ph)} = ${f(pa)} u²`;
+      resultadoMostrar  = `${f(ctx.w)} × ${f(ctx.h)} = ${f(ctx.area)} u²`;
+      const dif = Math.abs(pa - ctx.area);
+      difPct = ctx.area === 0 ? 100 : (dif / ctx.area) * 100;
+      if (dif < 1e-6) {
+        const mismos = (Math.abs(pw - ctx.w) < 1e-6 && Math.abs(ph - ctx.h) < 1e-6) ||
+                       (Math.abs(pw - ctx.h) < 1e-6 && Math.abs(ph - ctx.w) < 1e-6);
+        difMostrar = 'Ninguna';
+        interpretacion = mismos
+          ? '<b>¡Tu predicción era exacta!</b> Construiste justo la pareja de lados que anticipaste.'
+          : '<b>Tu pareja también da el área pedida</b>, aunque construiste otra. El reto tiene varias soluciones: una misma área admite muchas formas.';
       } else {
-        interpretacion = magnitud === 'x'
-          ? `Tu predicción difiere del valor real más allá del 10%. Piensa: <b>¿en qué x es simétrica la parábola A(x)?</b>`
-          : `Tu predicción difiere del valor real más allá del 10%. Piensa: <b>¿qué número multiplicado por sí mismo da el área?</b>`;
+        difMostrar = f(dif) + ' u²';
+        interpretacion = `Tu pareja da un área de <b>${f(pa)} u²</b>, no la del reto. <b>¿Qué operación entre ancho y alto produce el área?</b> Compárala con la pareja que construiste.`;
         tono = 'reflex';
       }
-    } else if (magnitud === 'area' && numPred != null) {
-      const real = ctx.area;
-      prediccionMostrar = (detallePred || '') + fmtDec(String(numPred)) + ' u²';
-      resultadoMostrar  = real + ' u²';
-      const dif = Math.abs(numPred - real);
-      difPct = real === 0 ? 100 : (dif / real) * 100;
-      difMostrar = fmtDec(dif.toFixed(2)) + ' u² (' + fmtDec(difPct.toFixed(1)) + ' %)';
-      if (difPct < 10) {
-        interpretacion = `<b>¡Muy buena estimación!</b> Tu predicción se acercó al valor real con un margen menor al 10%. Estás desarrollando una intuición geométrica sólida.`;
-        tono = 'ok';
+    } else if (['area','lado','x','numero'].indexOf(tipo) >= 0 && nums.length >= 1) {
+      const unidad = tipo === 'area' ? ' u²' : (tipo === 'numero' ? '' : ' u');
+      const real = tipo === 'area' ? ctx.area : (tipo === 'numero' ? predInfo.objetivo : ctx.w);
+      const pv = nums[0];
+      resultado = real;
+      prediccionMostrar = f(pv) + unidad;
+      resultadoMostrar  = f(real) + unidad;
+      const dif = Math.abs(pv - real);
+      difPct = real === 0 ? (dif < 1e-6 ? 0 : 100) : (dif / Math.abs(real)) * 100;
+      if (dif < 1e-6) {
+        difMostrar = 'Ninguna';
+        interpretacion = '<b>¡Acertaste!</b> Tu predicción coincide con el resultado. Explica en la justificación cómo lo anticipaste.';
+      } else if (tipo !== 'numero' && difPct < 10) {
+        difMostrar = f(dif) + unidad + ' (' + fmtDec(difPct.toFixed(1)) + ' %)';
+        interpretacion = '<b>¡Muy buena estimación!</b> Tu predicción quedó a menos del 10 % del valor real.';
       } else {
-        interpretacion = `Tu predicción difiere del valor real más allá del 10%. Es una oportunidad valiosa: <b>¿qué información del rectángulo te llevó a esa estimación?</b> Reflexiona sobre qué considerar la próxima vez.`;
-        tono = 'reflex';
-      }
-    } else if (magnitud === 'perimetro' && numPred != null) {
-      const real = ctx.perimetro;
-      prediccionMostrar = numPred + ' u';
-      resultadoMostrar  = real + ' u';
-      const dif = Math.abs(numPred - real);
-      difPct = real === 0 ? 100 : (dif / real) * 100;
-      difMostrar = fmtDec(dif.toFixed(2)) + ' u (' + fmtDec(difPct.toFixed(1)) + ' %)';
-      if (difPct < 10) {
-        interpretacion = `<b>¡Muy buena estimación!</b> Tu predicción del perímetro se acercó al valor real. Excelente intuición.`;
-        tono = 'ok';
-      } else {
-        interpretacion = `Tu predicción difiere del valor real más allá del 10%. Piensa: <b>¿cómo cambia el perímetro al modificar los lados?</b>`;
+        difMostrar = f(dif) + unidad + (tipo === 'numero' ? '' : ' (' + fmtDec(difPct.toFixed(1)) + ' %)');
+        interpretacion = predInfo.reflexion
+          ? predInfo.reflexion
+          : 'Tu predicción se alejó del resultado. <b>¿Qué información del rectángulo te llevó a esa estimación?</b> Reflexiona sobre qué considerar la próxima vez.';
         tono = 'reflex';
       }
     } else {
-      /* Predicción cualitativa: interpretación amable */
+      /* Predicción cualitativa, o sin los números que pedía la pregunta */
       prediccionMostrar = predInfo.texto || '—';
-      resultadoMostrar  = `w=${ctx.w}, h=${ctx.h}, A=${ctx.area}, P=${ctx.perimetro}`;
+      resultadoMostrar  = `${f(ctx.w)} × ${f(ctx.h)}: A = ${f(ctx.area)} u², P = ${f(ctx.perimetro)} u`;
       difMostrar = 'Comparación cualitativa';
-      interpretacion = `Tu predicción fue cualitativa. <b>Compárala con el resultado real y observa qué tan cerca estuvo tu razonamiento.</b> Este ejercicio fortalece tu pensamiento matemático más allá del cálculo.`;
-      tono = 'ok';
+      interpretacion = 'Tu predicción fue cualitativa. <b>Compárala con el resultado y observa qué tan cerca estuvo tu razonamiento.</b> Este ejercicio fortalece tu pensamiento matemático más allá del cálculo.';
     }
 
     return {
       retoId: idx,
       prediccion: predInfo.texto,
-      resultado: ctx.area,
+      resultado,
       difPct,
       difMostrar,
       prediccionMostrar,
@@ -5463,14 +5656,8 @@ const MotorPedagogico = (function(){
 
   function _extraerNumeros(str){
     if (!str) return [];
-    return (String(str).match(/-?\d+(?:[.,]\d+)?/g) || []).map(t => parseFloat(t.replace(',', '.')));
-  }
-
-  function _extraerNumero(str){
-    if (!str) return null;
-    const m = String(str).match(/-?\d+(?:[.,]\d+)?/);
-    if (!m) return null;
-    return parseFloat(m[0].replace(',', '.'));
+    const m = String(str).match(/-?\d+(?:[.,]\d+)?/g) || [];
+    return m.map(x => parseFloat(x.replace(',', '.'))).filter(isFinite);
   }
 
   function getRegistro(){
@@ -5553,7 +5740,7 @@ const App = (function(){
   const ctx2   = chart2.getContext('2d');
 
   const refs = {
-    /* Sliders y controles */
+    /* Deslizadores y controles */
     sliderW: $('slider-w'),
     sliderH: $('slider-h'),
     valW:    $('val-w'),
@@ -5667,7 +5854,7 @@ const App = (function(){
      bindEvents · registro central de eventos
      ============================================================ */
   function bindEvents(){
-    /* Sliders */
+    /* Deslizadores */
     refs.sliderW.addEventListener('input', e => {
       const step = AppState.getModoConfig().step;
       const v = parseFloat(e.target.value);
@@ -5694,10 +5881,10 @@ const App = (function(){
         const p = Geometry.perimeter(AppState.get('w'), AppState.get('h'));
         AppState.setState({ pFixed: p }, { silent:true });
         refs.inpFixp.value = p;
-        refs.hintText.innerHTML = `<svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-lock"/></svg> Perímetro fijado en <b>${p} u</b>. Mueve un slider y observa cómo se ajusta el otro. Entre <b>rectángulos</b> con este perímetro, busca el de mayor área.`;
-        Accessibility.announce(`Perímetro fijado en ${p} unidades.`);
+        refs.hintText.innerHTML = `🔒 Perímetro fijado en <b>${fmtNum(p)} u</b>. Mueve un deslizador y observa cómo se ajusta el otro. Entre <b>rectángulos</b> con este perímetro, busca el de mayor área.`;
+        Accessibility.announce(`Perímetro fijado en ${fmtNum(p)} unidades.`);
       } else {
-        refs.hintText.innerHTML = 'Mueve los sliders o arrastra los vértices rojos. Activa <b>Fijar perímetro</b> para explorar áreas distintas con el mismo contorno.';
+        refs.hintText.innerHTML = TEXTO_EXPLORAR;
         Accessibility.announce('Perímetro liberado.');
       }
       afterInteraction({announce:false});
@@ -5734,7 +5921,7 @@ const App = (function(){
       refs.chkFix.checked = false;
       refs.fixpInput.classList.add('hidden');
       refs.notaRigor.classList.add('hidden');
-      refs.hintText.innerHTML = 'Mueve los sliders o arrastra los vértices rojos. Activa <b>Fijar perímetro</b> para explorar áreas distintas con el mismo contorno.';
+      refs.hintText.innerHTML = TEXTO_EXPLORAR;
       afterInteraction();
     });
 
@@ -5742,8 +5929,8 @@ const App = (function(){
     $('btn-save-point').addEventListener('click', () => {
       const nuevo = Persistence.addCaso();
       markDirty(['chart1','chart2']);
-      UI.showToast(`Caso guardado ✓  (${nuevo.w} × ${nuevo.h} = ${nuevo.a})`);
-      Accessibility.announce(`Caso guardado. Ancho ${nuevo.w}, alto ${nuevo.h}, área ${nuevo.a}, perímetro ${nuevo.p}.`);
+      UI.showToast(`Caso guardado ✓  (${fmtNum(nuevo.w)} × ${fmtNum(nuevo.h)} = ${fmtNum(nuevo.a)} u²)`);
+      Accessibility.announce(`Caso guardado. Ancho ${fmtNum(nuevo.w)}, alto ${fmtNum(nuevo.h)}, área ${fmtNum(nuevo.a)} unidades cuadradas, perímetro ${fmtNum(nuevo.p)} unidades.`);
     });
     $('btn-clear-charts').addEventListener('click', async () => {
       if (AppState.get('casos').length === 0) return;
@@ -5796,10 +5983,7 @@ const App = (function(){
     /* Cambio 4.2 · Desarrollo analítico (Modo C) */
     if (refs.btnToggleDev) {
       refs.btnToggleDev.addEventListener('click', () => {
-        const exp = !AppState.get('desarrolloExpandido');
-        AppState.setState({ desarrolloExpandido: exp }, { silent:true });
-        refs.btnToggleDev.setAttribute('aria-expanded', exp ? 'true' : 'false');
-        refs.btnToggleDev.textContent = exp ? 'Ocultar desarrollo matemático' : 'Ver desarrollo matemático';
+        abrirDesarrollo(!AppState.get('desarrolloExpandido'));
       });
     }
 
@@ -6043,8 +6227,8 @@ const App = (function(){
         refs.notaRigor.classList.add('hidden');
 
         UI.applyModoUI();
+        if (refs.btnToggleDev) cerrarDesarrollo();
         Challenges.resetOnModoChange();
-        Challenges.loadChallenge();
         Persistence.renderTablaCasos();
         UI.updateReadouts();
         markDirty(['main','chart1','chart2']);
@@ -6054,6 +6238,16 @@ const App = (function(){
       });
     }
   }
+
+  /* v2.1 · El botón ahora muestra y oculta el detalle de verdad */
+  function abrirDesarrollo(exp){
+    AppState.setState({ desarrolloExpandido: exp }, { silent:true });
+    const det = $('dev-detalle');
+    if (det) det.hidden = !exp;
+    refs.btnToggleDev.setAttribute('aria-expanded', exp ? 'true' : 'false');
+    refs.btnToggleDev.textContent = exp ? 'Ocultar desarrollo matemático' : 'Ver desarrollo matemático';
+  }
+  function cerrarDesarrollo(){ abrirDesarrollo(false); }
 
   function handleLayoutChangeSafe(){
     if (typeof handleLayoutChange === 'function') handleLayoutChange();
@@ -6088,8 +6282,7 @@ const App = (function(){
     /* Cambio 5.2 · Al interactuar de nuevo, ocultamos el diagnóstico previo */
     if (typeof DiagnosticoPedagogico !== 'undefined') DiagnosticoPedagogico.ocultar();
     if (!opts || opts.announce !== false) {
-      const step = AppState.getModoConfig().step;
-      const fmt = v => step >= 1 ? String(Math.round(v)) : fmtDec(v.toFixed(1));
+      const fmt = v => fmtNum(v);
       Accessibility.announce(
         `Ancho ${fmt(AppState.get('w'))}, alto ${fmt(AppState.get('h'))}. Área ${fmt(Geometry.area(AppState.get('w'), AppState.get('h')))} unidades cuadradas. Perímetro ${fmt(Geometry.perimeter(AppState.get('w'), AppState.get('h')))} unidades.`
       );
@@ -6100,6 +6293,9 @@ const App = (function(){
   /* Cambio 4.2 · Cambio de modo educativo */
   function cambiarModo(nuevo){
     if (!['A','B','C'].includes(nuevo)) return;
+    if (nuevo === AppState.get('modo')) return;
+    /* v2.1 · Guardar el progreso del nivel que se deja */
+    Persistence.guardarProgreso();
     const cfg = AppState.getModoConfig(nuevo);
     AppState.setState({
       modo: nuevo,
@@ -6110,7 +6306,8 @@ const App = (function(){
     refs.chkFix.checked = false;
     refs.fixpInput.classList.add('hidden');
     refs.notaRigor.classList.add('hidden');
-    refs.hintText.innerHTML = 'Mueve los sliders o arrastra los vértices rojos. Activa <b>Fijar perímetro</b> para explorar áreas distintas con el mismo contorno.';
+    refs.hintText.innerHTML = TEXTO_EXPLORAR;
+    if (refs.btnToggleDev) cerrarDesarrollo();
     Persistence.saveModo(nuevo);
     UI.applyModoUI();
     Challenges.resetOnModoChange();
@@ -6118,7 +6315,7 @@ const App = (function(){
     Persistence.renderTablaCasos();
     UI.updateReadouts();
     markDirty(['main','chart1','chart2']);
-    Accessibility.announce(`Nivel cambiado a ${cfg.textoModo}. Rango de 1 a ${cfg.max}, paso ${cfg.step}. Se ha reiniciado el reto; los casos guardados se conservan.`);
+    Accessibility.announce(`Nivel cambiado a ${cfg.textoModo}. Rango de 1 a ${cfg.max}, paso ${fmtDec(cfg.step)}. Tu progreso en cada nivel y tus casos guardados se conservan.`);
   }
 
   /* ============================================================
@@ -6218,7 +6415,10 @@ const App = (function(){
     const cerca     = $('cercania-card');
     const dev       = $('desarrollo-card');
     const explorar  = Array.from(panelRight.querySelectorAll('.result-card')).find(c => c.querySelector('#hint-text'));
-    const order = [h3, challenge, hint, cerca, dev, explorar].filter(Boolean);
+    /* v2.1 · Faltaba la tarjeta de evidencia: al volver del teléfono al
+       escritorio quedaba encima del título «Retos». */
+    const evid      = $('evid-card');
+    const order = [h3, challenge, hint, cerca, dev, explorar, evid].filter(Boolean);
     order.forEach(n => panelRight.appendChild(n));
   }
 
@@ -6333,7 +6533,7 @@ const App = (function(){
     const cfg = AppState.getModoConfig(modoGuardado);
     /* v2.0 · El progreso de los retos se restaura con el modo al que
        pertenece, antes del primer loadChallenge(). */
-    const progresoGuardado = Persistence.cargarProgreso();
+    const progresoGuardado = Persistence.cargarProgreso(modoGuardado);
     AppState.setState({
       modo: modoGuardado,
       casos: casosGuardados,
