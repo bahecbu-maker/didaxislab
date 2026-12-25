@@ -52,7 +52,10 @@ svg{display:block}
 .topbar{border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(8px);backdrop-filter:saturate(180%) blur(8px);position:sticky;top:0;z-index:30}
 .topbar-inner{max-width:1080px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:0 0 auto}
-.brand .logo-mark{width:30px;height:30px;flex:0 0 auto}
+.brand .logo-mark{width:30px;height:30px;flex:0 0 auto;transform-origin:center;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+.topbar .brand .logo-mark{animation:logoSpinIntro 1.4s cubic-bezier(.22,1,.36,1) .18s 1}
+.topbar .brand:hover .logo-mark{transform:rotate(90deg)}
+@keyframes logoSpinIntro{0%{transform:rotate(0deg) scale(1)}38%{transform:rotate(235deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
 .brand .name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy)}
 .nav{display:flex;align-items:center;gap:22px}
 .nav a{font-size:14.5px;font-weight:600;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
@@ -353,13 +356,12 @@ td small{display:block;font-size:15px;color:var(--muted)}
 /* pie de página del sitio */
 footer{border-top:1px solid var(--line);background:var(--panel)}
 .foot-inner{max-width:1080px;margin:0 auto;padding:34px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.foot-brand{display:flex;flex-direction:column;gap:8px;max-width:300px}
+.foot-brand{display:flex;flex-direction:column;gap:8px;max-width:320px}
 .foot-brand .row{display:flex;align-items:center;gap:9px}
 .foot-brand .logo-mark{width:26px;height:26px}
 .foot-brand .name{font-weight:800;font-size:17px;color:var(--navy)}
 .foot-brand small{color:var(--muted);font-size:13px;line-height:1.5}
-.foot-links{display:flex;gap:38px;flex-wrap:wrap}
-.foot-col{max-width:230px}
+.foot-links{display:flex;gap:44px;flex-wrap:wrap}
 .foot-col h2{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;line-height:1.6}
 .foot-col a{display:block;font-size:14px;color:var(--ink);margin-bottom:7px}
 .foot-col a:hover{color:var(--cyan-deep)}
@@ -529,7 +531,7 @@ footer{border-top:1px solid var(--line);background:var(--panel)}
       <h1 id="titulo">Alguien dice algo que suena lógico. <span class="duda" style="--w:6.19"><span class="sr">¿Tendrá razón?</span><svg class="mano" viewBox="0 0 557.1 95.4" aria-hidden="true" focusable="false"><path d="M26 46.9C26.1 52.4 25.3 56.1 22.6 59.8C16.3 66.3 7.3 74.6 14.7 84.6C22.2 92.7 34.9 88.8 37.5 77.8" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.08s;--e:0.35s"/><path d="M25.8 30.5L26.3 31" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:0.46s"/><path d="M46.8 12.3C60.3 11.4 73.8 11.4 87.2 12.3" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:0.54s"/><path d="M66.6 12.3C65.7 31.2 65.7 50.9 66.5 70.6" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.06s;--e:0.62s"/><path d="M97 50.3C106 51.1 116 50.1 124.9 47.3C124.8 36.5 118.5 29.3 110.4 30.3C100.5 31.3 95.1 41.3 96.1 52.1C97.1 63.8 105.3 70.9 113.4 69.9C118.8 69 123.3 66.3 126 62.6" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.14s;--e:0.71s"/><path d="M139.1 32.3C138.3 45.7 138.4 58.2 139.4 70.6" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:0.88s"/><path d="M139.3 50.2C141.8 38.6 148.9 30.5 156 32.2C164.1 33.9 165 41.9 165.1 52.6C165.2 58.8 165.2 65.1 166.2 70.4" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.08s;--e:0.96s"/><path d="M207.6 39.6C204.1 32.4 196 29.8 188.9 33.3C180.9 37.8 178.2 46.7 180 56.5C181.8 67.2 188.9 71.7 195.1 69.9C202.3 67.2 205.8 58.3 207.6 47.6" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.11s;--e:1.07s"/><path d="M209.4 10.1C207.6 30.7 206.7 48.5 208.5 63.7C209.4 69 212.1 70.8 214.7 69" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.07s;--e:1.21s"/><path d="M227.4 31.1C226.6 44.6 226.7 57.3 227.7 69.9" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:1.31s"/><path d="M227.6 50C230.2 38.3 236.4 30.2 245.5 32.8" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:1.39s"/><path d="M282.9 39C279.4 31.8 271.4 29 264.2 32.5C256.1 36.8 253.3 45.7 254.9 55.5C256.5 66.3 263.6 70.9 269.9 69.2C277.1 66.6 280.8 57.7 282.7 47.1" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.11s;--e:1.47s"/><path d="M283.9 31C282.8 43.5 281.7 54.2 283.4 63.2C284.2 68.5 286.8 70.4 289.5 68.6" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:1.61s"/><path d="M277.1 8.5C273.5 12.1 270.8 15.6 267.1 20" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:1.69s"/><path d="M324.4 32.7C323.7 46 323.8 58.5 324.8 70.9" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:1.77s"/><path d="M324.6 51.4C327.2 39.8 333.3 31.7 342.2 34.3" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:1.85s"/><path d="M379.6 37.7C376 30.5 367.8 27.8 360.6 31.5C352.6 36.1 349.9 45.1 351.8 55C353.7 65.8 360.9 70.3 367.2 68.4C374.4 65.7 378 56.6 379.7 45.8" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.11s;--e:1.93s"/><path d="M380.5 29.6C379.6 42.2 378.8 53 380.7 62C381.6 67.4 384.4 69.2 387 67.4" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:2.07s"/><path d="M396.4 32.4C405.5 31.4 414.6 31.3 422.8 32C414.8 44.9 405 57.8 396 69.8C406 68.8 416.1 68.6 425.2 69.4" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.11s;--e:2.15s"/><path d="M451.2 30.6C440.3 30.5 433.9 40.5 434.8 52.2C435.6 64 442.9 71.3 451 70.4C461 69.5 466.4 60.5 465.6 49.6C464.7 37.9 458.4 30.6 449.4 31.5" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.13s;--e:2.29s"/><path d="M458.5 8C454.9 11.6 452.1 15.2 448.5 19.7" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:2.45s"/><path d="M480 32C479 45.7 478.9 58.5 479.8 71.2" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:2.53s"/><path d="M479.9 50.3C482.7 38.4 490 30.3 497.3 32.1C505.5 34 506.3 42.2 506.3 53.1C506.3 59.5 506.2 65.9 507.1 71.4" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.08s;--e:2.61s"/><path d="M519.4 23.6C521.9 11.1 535.2 7.3 542.5 16.1C549.8 26.7 540.1 34.9 534.8 41.2C532.2 44.8 531.4 48.4 531.5 53.7" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.08s;--e:2.72s"/><path d="M531.7 68.9L532.3 69.3" pathLength="1" stroke="#1B2A5A" stroke-width="8.6" style="--t:0.05s;--e:2.83s"/></svg></span></h1>
       <div class="entrada">
         <p>Así empiezan estas doce cápsulas de aprendizaje, de&nbsp;4.º&nbsp;a&nbsp;11.º. Oyes una idea de matemáticas, la pones a prueba y explicas por qué funciona o por qué falla.</p>
-        <div class="mandos"><button type="button" class="boton" id="todos" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.500V19.500L19.500 12Z" fill="currentColor"/></svg><span>Oírlos a todos</span></button><button type="button" class="boton claro" id="quieto" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5V19M16 5V19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>Pausar movimiento</span></button></div>
+        <div class="mandos"><button type="button" class="boton claro" id="quieto" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5V19M16 5V19" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>Pausar movimiento</span></button></div>
         <p class="sigue" id="sigue" hidden></p>
       </div>
     </div>
@@ -880,34 +882,30 @@ footer{border-top:1px solid var(--line);background:var(--panel)}
         <a href="/recursos/fracciones-vivas/">Fracciones Vivas</a>
         <a href="/recursos/area-vs-perimetro/">Área vs Perímetro</a>
         <a href="/recursos/poliedros-redes-3d/">Poliedros y Redes 3D</a>
-        <a href="/recursos/pitagoras/">Pitágoras Interactivo</a>
-        <a href="/recursos/funcion-cuadratica/">Función Cuadrática</a>
-        <a href="/recursos/circulo-ondas/">Círculo Unitario y Ondas</a>
-        <a href="/recursos/azar-probabilidad/">Azar y Probabilidad</a>
+        <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
+        <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
+        <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
+        <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 12 laboratorios →</a>
       </div>
       <div class="foot-col">
         <h2>Juegos</h2>
         <a href="/juegos/rumbo-cartesiano.html">Rumbo Cartesiano</a>
-        <a href="/juegos/guardianes-del-claro.html">Guardianes del Claro</a>
         <a href="/juegos/el-ultimo-pliegue.html">El último pliegue</a>
-        <a href="/juegos/senda-del-arquero.html">La senda del arquero</a>
-        <a href="/juegos/guardianes-del-cero.html">Guardianes del Cero</a>
-        <a href="/juegos/mision-numero-secreto.html">Misión Número Secreto</a>
+        <a href="/juegos/aetheria.html">Aetheria: funciones 3D</a>
+        <a href="/juegos/vigia.html">Vigía</a>
+        <a href="/juegos/astral-math.html">Astral Math</a>
+        <a href="/juegos/museo-matematicas.html">Museo de Historia</a>
+        <a href="/juegos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 10 juegos →</a>
       </div>
       <div class="foot-col">
         <h2>Cápsulas</h2>
         <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
-        <a href="/capsulas/quien-salto-mas-lejos.html">¿Quién saltó más lejos?</a>
-        <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico?</a>
-        <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca cabe el mismo huerto?</a>
-        <a href="/capsulas/metio-3-goles-en-cada-partido.html">¿Metió 3 goles en cada partido?</a>
-        <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo?</a>
+        <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca…?</a>
         <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
-        <a href="/capsulas/queda-al-mismo-precio.html">¿Queda al mismo precio?</a>
         <a href="/capsulas/quien-deformo-al-robot.html">¿Quién deformó al robot?</a>
-        <a href="/capsulas/con-la-misma-hoja.html">¿Con la misma hoja cabe lo mismo?</a>
         <a href="/capsulas/sube-lo-mismo-en-cada-parada.html">¿Sube lo mismo en cada parada?</a>
         <a href="/capsulas/quien-iba-mas-rapido.html">¿Quién iba más rápido?</a>
+        <a href="/capsulas/" style="font-weight:700;color:var(--cyan-deep)">Ver las 12 cápsulas →</a>
       </div>
       <div class="foot-col">
         <h2>Proyecto</h2>
@@ -1161,19 +1159,11 @@ footer{border-top:1px solid var(--line);background:var(--panel)}
   }
 
   // ---------- la voz: si el equipo no tiene una en español, los botones no se muestran ----------
-  var bTodos = $('todos'), corre = false;
   function conVoz() { return VOZ.able() && VOZ.pref.on !== false; }
-  function pintaVoz() { var si = VOZ.able(); bTodos.hidden = !si; CAPS.forEach(function (c) { FICHA[c.id].oir.hidden = !si; }); raiz.classList.toggle('sin-voz', !si); $('nota').textContent = 'Toca a cualquiera y ' + (si ? 'oye' : 'lee') + ' lo que dice.'; }
+  function pintaVoz() { var si = VOZ.able(); CAPS.forEach(function (c) { FICHA[c.id].oir.hidden = !si; }); raiz.classList.toggle('sin-voz', !si); $('nota').textContent = 'Toca a cualquiera y ' + (si ? 'oye' : 'lee') + ' lo que dice.'; }
   function sinVoz() { pintaVoz(); avisa('La voz de este dispositivo no respondió. Puedes leer lo que dice cada uno.', false); }
-  function pintaTodos() { bTodos.innerHTML = (corre ? ICO.alto : ICO.va) + '<span>' + (corre ? 'Detener' : 'Oírlos a todos') + '</span>'; }
-  function para() { corre = false; calla(); pintaTodos(); pintaOir(null); }
+  function para() { calla(); pintaOir(null); }
   function pintaOir(el) { CAPS.forEach(function (c) { var b = FICHA[c.id].oir; b.classList.toggle('suena', b === el); b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); }); }
-  bTodos.addEventListener('click', function () {
-    paraRonda(); if (corre) { para(); return; }
-    calla(); pintaOir(null); corre = true; pintaTodos();
-    var voz = true; // si la voz falla, el recorrido sigue en silencio
-    (function sig(i) { if (!corre) return; if (i >= figs.length) { para(); return; } dice(figs[i], voz, function (bien) { if (!bien) { voz = false; sig(i); return; } luego(function () { sig(i + 1); }, voz ? 420 : 1600); }); })(0);
-  });
   figs.forEach(function (b) {
     b.addEventListener('click', function () { var era = hablando === b; paraRonda(); para(); if (era) return; dice(b, conVoz()); });
   });
@@ -1181,7 +1171,7 @@ footer{border-top:1px solid var(--line);background:var(--panel)}
     var F = FICHA[c.id];
     F.oir.addEventListener('click', function () { var era = F.oir.classList.contains('suena'); paraRonda(); para(); if (era) return; pintaOir(F.oir); habla(c.id, F.panel, F.dicho, true, function () { pintaOir(null); }); });
   });
-  pintaVoz(); pintaTodos();
+  pintaVoz();
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { window.setTimeout(pintaVoz, 0); });
   window.setTimeout(pintaVoz, 700); window.setTimeout(pintaVoz, 2600);
   doc.addEventListener('visibilitychange', function () { if (doc.hidden) para(); }); window.addEventListener('pagehide', para);
