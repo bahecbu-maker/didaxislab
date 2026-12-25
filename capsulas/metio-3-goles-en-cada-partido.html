@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YCmCUBPZJWge46wq/vCu3HbMlyyz98fHFDTaBbiD+LQ='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-swieF9dsUH6Ge+AzIu7EI7AoTRMchz+8VhaUjdhbIwA='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Metió 3 goles en cada partido? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/metio-3-goles-en-cada-partido">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -309,8 +309,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 @media(orientation:landscape) and (max-height:540px){
 .pzin{gap:4px 12px;padding:4px 10px 8px}
 .pzm{border-width:5px;border-radius:13px;width:min(calc(100vw - 256px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 256px),calc((100dvh - 66px)*4/3))}
-.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px}.pzt{gap:7px}
+.pzcap{flex:1 0 auto}.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px;flex:0 0 auto}.pzt{gap:7px}
 .pzb{min-width:40px;height:40px;padding:0 6px}.pzplay{min-width:50px;height:44px}.pzpaso{display:none}.pzc{gap:5px}
+}
+@media(orientation:landscape) and (max-width:760px) and (max-height:540px){
+.pzm{width:min(calc(100vw - 304px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 304px),calc((100dvh - 66px)*4/3))}
+.pzc{gap:4px;flex-wrap:nowrap}.pzc .pzb{min-width:36px;padding:0 5px;font-size:.88rem}.pzc .pzplay{min-width:46px}
 }
 /* ---------- escenas vivas ---------- */
 .ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 5.2s infinite;animation-delay:var(--d,0s)}
@@ -383,6 +387,19 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 }
 @media(orientation:landscape) and (min-width:640px) and (max-width:730px) and (max-height:520px){
  .topin{gap:4px}.top-actions{gap:3px}.top-actions .btn{min-width:38px;padding:4px}.step{min-width:33px}.path li+li::before{width:4px}
+}
+/* celulares grandes acostados: igual que los demás celulares */
+@media(orientation:landscape) and (min-width:900px) and (max-width:970px) and (max-height:520px){
+ .bsub{display:none}.top-actions{order:1}
+ .path{flex:0 1 auto;order:0;margin:0 auto}
+ .path li+li::before{width:6px}
+ .step{min-width:38px;padding:0 2px}.dot{width:28px;height:28px}
+ .slabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ .app .stage,.app.portada .stage,.app:not(.portada) .stage{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start;min-height:0;padding-top:8px}
+ .frame,.portada .frame{position:sticky;top:8px}.scene{border-radius:18px}
+ .app:not(.portada) .panel{padding:0;background:none;border:0;box-shadow:none}
+ .app:not(.portada) .panel h2{padding:0;border:0;margin:.05em 0 .35em;font-size:1.45rem}
+ .panel h1{font-size:2.05rem}
 }
 
 footer a{color:var(--cyan-a);font-weight:bold}
@@ -500,6 +517,9 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .error{margin:10px 0 0!important;color:var(--amber-a);font-weight:bold}
 
 /* afirmación, evidencia y justificación */
+#argRevisa .status{margin-top:0}#argRevisa .status b{display:block;margin-bottom:4px}
+#argRevisa .eleccion{margin-top:16px}#argBox .probada{display:block;margin-top:1px;font-size:.92rem;font-weight:400}
+#argBox .opt.off{background:#F3F5F9;border-style:dashed;color:var(--muted)}
 .cuenta{font-weight:bold;font-size:.95rem;color:#0E6877;margin:0 0 8px!important}
 .antes{color:var(--muted);font-size:.98rem}
 .evid{margin:8px 0;padding:10px 12px;border:1px solid #CBD8E4;background:#F7FAFC;border-radius:14px}
@@ -561,7 +581,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .quieta{overflow:hidden}
 .salaTop,.salaBtns,#salaMando{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
 .salaTop{background:var(--navy);color:#fff;padding:9px 4vw;justify-content:space-between}
-#salaIr{font:inherit;font-weight:bold;min-height:44px;border:1px solid #A9F4FC;border-radius:10px;padding:4px 12px;color:#fff;background:var(--navy)}
+#salaIr{-webkit-appearance:none;appearance:none;font:inherit;font-weight:bold;min-height:44px;border:1px solid #A9F4FC;border-radius:10px;padding:4px 34px 4px 12px;color:#fff;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500L6 6l4.500-4.500' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 8px}#salaIr option{color:var(--navy);background:#fff}
 #salaSale{color:var(--navy);background:#fff}#salaSale:hover{background:#DDF6F9}
 .salaTop :focus-visible{outline-color:var(--cyan)}
 .salaIn{width:min(96%,max(1120px,76vw));margin:auto;text-align:center;padding:clamp(12px,2.4vh,32px) 0;font-size:clamp(18px,1.7vw,34px);line-height:1.3}
@@ -573,7 +593,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 #salaMando input{width:min(70%,620px)}
 .salaBtns{margin:16px auto 0}
 #salaPor{background:#DDF6F9;text-align:left;border-left:6px solid var(--cyan-a);margin:14px auto 0;padding:12px 18px;border-radius:10px;max-width:max(950px,58vw)}
-@media(max-width:650px){.salaTop strong{display:none}#salaIr{padding:4px;font-size:16px}.salaBtns{gap:6px}.salaBtns .btn{padding:6px 10px;font-size:16px}#salaSigue{width:100%}#salaMando input{width:92%}}
+@media(max-width:650px){.salaTop strong{display:none}#salaIr{padding:4px 28px 4px 8px;font-size:16px;background-position:right 8px center}.salaBtns{gap:6px}.salaBtns .btn{padding:6px 10px;font-size:16px}#salaSigue{width:100%}#salaMando input{width:92%}}
 
 /* simulador de rutas */
 .rutas{width:min(94vw,900px);max-height:92vh;max-height:92dvh;padding:clamp(12px,3vw,25px);overscroll-behavior:contain}
@@ -621,6 +641,16 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
  #modal .field{font-size:.95rem}#fxVol{margin-left:6px}
  .valores button{font-size:.74rem;letter-spacing:-.01em}.valores tbody th{padding-left:4px;font-size:.93rem}
 }
+/* fracciones: apiladas en los textos y escritas en dos casillas */
+.nw{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;font-size:.8em;line-height:1.08;font-weight:700;font-variant-numeric:tabular-nums}
+.fr b{font-weight:700;padding:0 .16em}.fr b:last-child{border-top:.115em solid currentColor}
+.fr i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.casillas{display:inline-grid;justify-items:center;gap:6px;width:86px}
+.casillas input[type=text]{width:74px;min-height:46px;padding:4px;text-align:center;font-weight:700;font-size:1.4rem}
+.casillas i{display:block;width:86px;height:3.500px;border-radius:2px;background:var(--navy)}
+.casillas input:disabled{background:var(--tint)}
+.con-unidad.en-fr{grid-template-columns:auto minmax(0,1fr)}
 /* ---------- escenas de los goles ---------- */
 .nube{animation:nube 46s linear infinite alternate}.nube2{animation-duration:62s;animation-direction:alternate-reverse}.nube3{animation-duration:54s}
 @keyframes nube{from{transform:translateX(-16px)}to{transform:translateX(30px)}}
@@ -722,6 +752,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .inf .detalle section{padding:12px 0}
 .inf footer{font-size:.85em;margin-top:18px;color:#45566c}
 @media(max-width:570px){.inf{font-size:16px}.inf .casos,.inf .flujo{grid-template-columns:1fr}.inf .flujo>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:7px 10px;gap:4px}.inf header h1{font-size:1.55em}}
+.inf .nw{white-space:nowrap}
+.inf .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;font-size:.8em;line-height:1.08;font-weight:bold}
+.inf .fr b{padding:0 .16em}.inf .fr b:last-child{border-top:.115em solid currentColor}
+.inf .fr i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 @media print{@page{size:A4;margin:14mm}body{background:#fff}.inf{font-size:10.5pt;color:#172950;line-height:1.3}.inf header{background:#fff;color:#1b2a5a;padding:0 0 8pt;border-bottom:2pt solid #0e7888}.inf .sobre,.inf .datos{color:#1b2a5a}.inf .cuerpo{padding:0}.inf .detalle{padding:8pt 0 0}.inf footer{margin-top:5pt;break-before:avoid}.inf h2,.inf h3,.inf b{break-after:avoid}.inf section{padding:5pt 0}.inf .dicho,.inf .flujo,.inf .casos,.inf .sigue,.inf li,.inf p{break-inside:avoid}.inf .flujo>div,.inf .casos>div{padding:6pt}.inf .dicho{margin:6pt 0}.inf p,.inf li{margin:3pt 0}.inf .sigue{padding:7pt;margin:6pt 0 0}}
 </style>
 </head>
@@ -790,7 +824,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 <div id="argBox">
 <p class="cuenta" id="argCuenta"></p>
 <div id="argA"><p class="antes" id="argAntes"></p><fieldset><legend>Ya viste los marcadores. ¿Metió 3 goles en cada partido?</legend><div class="opts"></div></fieldset></div>
-<div id="argB" hidden><p id="argIntro"></p><div id="argPares"></div><div id="argRevisa" hidden><label class="field" for="argCambia">¿A cuál respuesta le dan la razón las cuentas?</label><select id="argCambia" class="sel"></select></div><details class="fold"><summary>Ver una pista</summary><p>Junta los goles de los cinco partidos. Después repártelos por igual, como si en todos hubiera metido lo mismo.</p></details></div>
+<div id="argB" hidden><p id="argIntro"></p><div id="argPares"></div><div id="argRevisa" hidden><p class="status revisa" id="argChoca"></p><fieldset class="eleccion" id="argOtra" tabindex="-1"><legend>¿Qué respuesta sí va con tus cuentas?</legend><div class="opts"></div></fieldset><button class="btn ver-pizarra" type="button" id="argPiz" data-pz="porque" hidden></button></div><details class="fold" id="argPista"><summary>Ver una pista</summary><p>Junta los goles de los cinco partidos. Después repártelos por igual, como si en todos hubiera metido lo mismo.</p></details></div>
 <div id="argC" hidden><button class="pzcard" type="button" data-pz="porque"><span class="mini"><svg viewBox="0 0 132 88" aria-hidden="true" focusable="false"><path d="M8 80h116" stroke="#1B2A5A" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="73" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="20" cy="73" r="2.3" fill="#1B2A5A"/><circle cx="20" cy="60.4" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="20" cy="60.4" r="2.3" fill="#1B2A5A"/><circle cx="43" cy="73" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="43" cy="73" r="2.3" fill="#1B2A5A"/><circle cx="43" cy="60.4" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="43" cy="60.4" r="2.3" fill="#1B2A5A"/><circle cx="43" cy="47.8" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="43" cy="47.8" r="2.3" fill="#1B2A5A"/><circle cx="43" cy="35.2" r="6" fill="#FFD98F" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="43" cy="35.2" r="2.3" fill="#1B2A5A"/><circle cx="43" cy="22.6" r="6" fill="#FFD98F" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="43" cy="22.6" r="2.3" fill="#1B2A5A"/><circle cx="43" cy="10" r="6" fill="#FFD98F" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="43" cy="10" r="2.3" fill="#1B2A5A"/><circle cx="89" cy="73" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="89" cy="73" r="2.3" fill="#1B2A5A"/><circle cx="89" cy="60.4" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="89" cy="60.4" r="2.3" fill="#1B2A5A"/><circle cx="89" cy="47.8" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="89" cy="47.8" r="2.3" fill="#1B2A5A"/><circle cx="89" cy="35.2" r="6" fill="#FFD98F" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="89" cy="35.2" r="2.3" fill="#1B2A5A"/><circle cx="89" cy="22.6" r="6" fill="#FFD98F" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="89" cy="22.6" r="2.3" fill="#1B2A5A"/><circle cx="112" cy="73" r="6" fill="#fff" stroke="#1B2A5A" stroke-width="1.8"/><circle cx="112" cy="73" r="2.3" fill="#1B2A5A"/><path d="M8 41.5h116" stroke="#B91C1C" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/></svg><span class="play"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#1B2A5A" stroke="#fff" stroke-width="3"/><path d="M19 15l16 9-16 9z" fill="#fff"/></svg></span></span><span><span class="k">Pizarra animada</span><span class="n">¿Qué quiere decir promedio 3?</span></span></button><div class="prueba" id="argCarta"></div><fieldset id="razon" class="eleccion" tabindex="-1"><legend>¿Por qué el promedio es 3 si ningún partido tuvo 3?</legend><div class="opts"></div></fieldset><p class="status" id="argFin" role="status" tabindex="-1" hidden></p></div>
 </div></section>
 <section id="s4" hidden><h2>Los partidos de Sara</h2>
@@ -992,9 +1026,8 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function nowISO() { return new Date().toISOString(); }
   function announce(t) { $('status').textContent = ''; window.setTimeout(function () { $('status').textContent = t; }, 40); }
-  // Un número y su unidad no se separan al cambiar de línea.
   // Un número no se separa de su unidad, ni queda solo en el último renglón.
-  function nb(t) { return String(t).replace(/(\d) (m|cm|mm|kg|L|s|min)(?![\wáéíóúñ])/g, '$1\u00a0$2').replace(/ ([÷×]) /g, '\u00a0$1\u00a0').replace(/ (\d+(?:,\d+)?[.?!»]*)$/, '\u00a0$1'); }
+  function nb(t) { return String(t).replace(/(\d) (m|cm|mm|kg|L|s|min)(?![\wáéíóúñ])/g, '$1\u00a0$2').replace(/ ([÷×]) /g, '\u00a0$1\u00a0').replace(/ (\d+(?:[,\/]\d+)?[.?!»]*)$/, '\u00a0$1'); }
   // Texto de un aviso: si queda vacío, el espacio desaparece.
   function dice(id, t, clase) { var e = $(id); e.textContent = nb(t || ''); e.hidden = !t; if (clase != null) { e.classList.toggle('bien', clase === 'bien'); e.classList.toggle('revisa', clase === 'revisa'); } if (e.getAttribute('role') === 'status') LEER.auto(e); }
   function calma() { reduced = sistemaQuieto.matches || state.pausa === true; document.body.classList.toggle('paused', state.pausa === true); }
@@ -1010,11 +1043,24 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   }
   // Se aceptan coma o punto y también la unidad escrita al final: «1,65», «1.65 m», «80 cm».
   function num(raw) {
-    var s = String(raw == null ? '' : raw).trim().toLowerCase().replace(/\s*(metros?|cent[ií]metros?|mil[ií]metros?|cent[eé]simas?|segundos?|minutos?|kilos?|goles|gol|partidos?|libros?|canicas?|cm|mm|kg|min|m|s)\.?$/, '').replace(/\s+/g, '').replace(',', '.');
+    var s = String(raw == null ? '' : raw).trim().toLowerCase().replace(/^(\d+)(?:\s*½|\s+1\/2|(?:\s+[a-záéíóúñ]+)?\s+y\s+medi[oa])(?:\s+[a-záéíóúñ]+)?\.?$/, '$1.5').replace(/^(?:½|1\/2|medi[oa])(?:\s+[a-záéíóúñ]+)?\.?$/, '0.5').replace(/\s*(metros?|cent[ií]metros?|mil[ií]metros?|cent[eé]simas?|segundos?|minutos?|kilos?|goles|gol|partidos?|libros?|canicas?|recreos?|fichas?|lunas?|sol(?:es)?|estrellas?|grupos?|boletas?|vasos?|jarras?|partes?|tarros?|vueltas?|litros?|tazas?|recetas?|columnas?|filas?|cuadritos?|dobleces|doblez|a[ñn]os?|veces|vez|cm|mm|kg|min|m|s)(\s+de\s+[a-záéíóúñ]+)?\.?$/, '').replace(/\s+/g, '').replace(',', '.');
     return /^(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
   }
   function decimales(raw) { var m = String(raw).trim().match(/[.,](\d+)/); return m ? m[1].length : 0; }
   function igual(a, b) { return Math.abs(a - b) < 1e-9; }
+
+  // ---------- una fracción se escribe en dos casillas, una sobre otra ----------
+  // El valor se guarda como «3/8». Si falta un número queda «3/» o «/8», y todavía no cuenta.
+  function casillas(id, nombre) { return '<span class="casillas" role="group" aria-label="' + esc(nombre) + '"><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" id="' + id + '" aria-label="Número de arriba"><i aria-hidden="true"></i><input type="text" inputmode="numeric" autocomplete="off" maxlength="3" id="' + id + '_b" aria-label="Número de abajo"></span>'; }
+  function deCasillas(id) { var a = $(id).value, b = $(id + '_b').value; return a || b ? a + '/' + b : ''; }
+  function aCasillas(id, v, fijo) { var p = String(v || '').split('/'); [$(id), $(id + '_b')].forEach(function (e, i) { var t = p[i] || ''; if (e.value !== t) e.value = t; e.disabled = !!fijo; }); }
+  function atiende(id, f) { // f recibe el valor con cada cambio. También se puede escribir «3/8» de corrido
+    var a = $(id), b = $(id + '_b');
+    [a, b].forEach(function (e) { e.addEventListener('input', function () { var m = e.value.match(/^\s*(\d{1,2})\s*\/\s*(\d{0,2})/); if (e === a && m) { a.value = m[1]; b.value = m[2] || b.value; b.focus(); } else e.value = e.value.replace(/\D/g, '').slice(0, 2); f(deCasillas(id)); }); });
+    a.addEventListener('keydown', function (e) { if (e.key === '/' || e.key === 'ArrowDown' || (e.key === 'Enter' && a.value && !b.value)) { e.preventDefault(); e.stopPropagation(); b.focus(); b.select(); } });
+    b.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp' || (e.key === 'Backspace' && !b.value)) { e.preventDefault(); a.focus(); } });
+  }
+  function enfoca(id) { var a = $(id), b = $(id + '_b'); (b && a.value && !b.value ? b : a).focus(); }
 
   // ---------- fechas del calendario local ----------
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -1555,7 +1601,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     // Las voces naturales de Edge no cambian de tono: ahí cada personaje necesita otra voz.
     function flat(v) { return !!v && /microsoft.*(natural|online)/i.test(v.name || ''); }
     // Cada personaje tiene su timbre: otra voz del equipo si la hay; si no, la misma con otro tono.
-    var CAST = { sara: ['F', 1.28], elena: ['F', 1.22], leo: ['M', 1.18], bruno: ['M', 1.12], pajaro: ['F', 1.6] };
+    var CAST = { sara: ['F', 1.28], elena: ['F', 1.22], leo: ['M', 1.18], bruno: ['M', 1.12], abril: ['F', 1.25], samuel: ['M', 1.15], nico: ['M', 1.24], pajaro: ['F', 1.6] };
     function cast(who) {
       var m = main(), c = CAST[who];
       if (!c) return { v: m, p: 1 };
@@ -1615,22 +1661,43 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     }
 
     // ---------- del texto escrito al hablado ----------
-    var DN = { 2: ['medio', 'medios'], 3: ['tercio', 'tercios'], 4: ['cuarto', 'cuartos'], 5: ['quinto', 'quintos'], 6: ['sexto', 'sextos'], 7: ['séptimo', 'séptimos'], 8: ['octavo', 'octavos'], 9: ['noveno', 'novenos'], 10: ['décimo', 'décimos'], 12: ['doceavo', 'doceavos'], 15: ['quinceavo', 'quinceavos'], 100: ['centésimo', 'centésimos'], 1000: ['milésimo', 'milésimos'] };
-    function say(t) {
+    var DN = { 2: ['medio', 'medios'], 3: ['tercio', 'tercios'], 4: ['cuarto', 'cuartos'], 5: ['quinto', 'quintos'], 6: ['sexto', 'sextos'], 7: ['séptimo', 'séptimos'], 8: ['octavo', 'octavos'], 9: ['noveno', 'novenos'], 10: ['décimo', 'décimos'], 11: ['onceavo', 'onceavos'], 12: ['doceavo', 'doceavos'], 13: ['treceavo', 'treceavos'], 14: ['catorceavo', 'catorceavos'], 15: ['quinceavo', 'quinceavos'], 16: ['dieciseisavo', 'dieciseisavos'], 18: ['dieciochoavo', 'dieciochoavos'], 20: ['veinteavo', 'veinteavos'], 24: ['veinticuatroavo', 'veinticuatroavos'], 100: ['centésimo', 'centésimos'], 1000: ['milésimo', 'milésimos'] };
+    function say(t) { // las unidades no se confunden con «más» o «séptimos»: en JavaScript una vocal con tilde corta la palabra
       return String(t).replace(/\u00a0/g, ' ')
         .replace(/(\d+)\s*\/\s*(\d+)/g, function (m, a, b) { var d = DN[Number(b)]; return d ? (Number(a) === 1 ? 'un ' + d[0] : a + ' ' + d[1]) : a + ' de ' + b; })
-        .replace(/(^|[^\d])1 (tercio|cuarto|quinto|sexto|medio|octavo|noveno|décimo|vaso|cuadrito|niño|sol|gol|partido|balón|libro|amigo|punto)\b/g, '$1un $2')
-        .replace(/(^|[^\d])1 (chocolatina|luna|columna|fila|ficha|franja|parte|canica|torre)\b/g, '$1una $2')
-        .replace(/(^|[^\d,])1 m\b/g, '$1un metro').replace(/(^|[^\d,])1 cm\b/g, '$1un centímetro')
+        .replace(/(^|[^\d])1 (tercio|cuarto|quinto|sexto|séptimo|medio|octavo|noveno|décimo|doceavo|vaso|cuadrito|niño|pedazo|corte|grupo|plato|metro|sol|gol|partido|balón|libro|amigo|punto)\b/g, '$1un $2')
+        .replace(/(^|[^\d])1 (chocolatina|entera|mesa|mitad|cola|luna|columna|fila|ficha|franja|parte|canica|torre)\b/g, '$1una $2')
+        .replace(/(^|[^\d,])1 m(?![\wà-ü])/g, '$1un metro').replace(/(^|[^\d,])1 cm(?![\wà-ü])/g, '$1un centímetro')
         .replace(/(\d),0(\d*)/g, function (m, a, b) { return a + ' coma cero' + (b ? ' ' + b.split('').join(' ') : ''); }).replace(/(\d),(\d)/g, '$1 coma $2')
-        .replace(/(^|[^\d,])1 mm\b/g, '$1un milímetro').replace(/(\d) mm\b/g, '$1 milímetros').replace(/(\d) cm\b/g, '$1 centímetros').replace(/(\d) m\b/g, '$1 metros').replace(/(\d) kg\b/g, '$1 kilos').replace(/(\d) L\b/g, '$1 litros').replace(/(\d) s\b/g, '$1 segundos')
-        .replace(/\b([A-Q])(\d)\b/g, '$1 $2').replace(/×\s*/g, ' por ').replace(/÷\s*/g, ' dividido entre ').replace(/→/g, ', ').replace(/=/g, ' igual a ').replace(/−/g, ' menos ')
+        .replace(/(^|[^\d,])1 mm(?![\wà-ü])/g, '$1un milímetro').replace(/(\d) mm(?![\wà-ü])/g, '$1 milímetros').replace(/(\d) cm(?![\wà-ü])/g, '$1 centímetros').replace(/(\d) m(?![\wà-ü])/g, '$1 metros').replace(/(\d) kg(?![\wà-ü])/g, '$1 kilos').replace(/(\d) L(?![\wà-ü])/g, '$1 litros').replace(/(\d) s(?![\wà-ü])/g, '$1 segundos')
+        .replace(/\b([A-Q])(\d)\b/g, '$1 $2').replace(/(^|[\s(¿¡])I(?=[\s.,;:?!)…]|$)/g, '$1i').replace(/×\s*/g, ' por ').replace(/÷\s*/g, ' dividido entre ').replace(/→/g, ', ').replace(/=/g, ' igual a ').replace(/−/g, ' menos ')
         .replace(/</g, ' menor que ').replace(/>/g, ' mayor que ').replace(/&/g, ' y ').replace(/[«»"]/g, '').replace(/ · /g, '. ').replace(/\bmin\b/g, 'minutos').replace(/\s+/g, ' ').trim();
     }
     return {
       pref: pref, keep: keep, able: able, stop: stop, speak: speak, say: say, hablando: function () { return !!(hold && syn && syn.speaking); },
       voices: function () { return list; }, current: main, onlist: function (f) { changed = f; },
       supported: !!(syn && Utt), tag: tag, retry: function (uri) { fails = 0; late = 0; slow = {}; if (uri) delete bad[uri]; }
+    };
+  })();
+
+  // ---------- fracciones en los textos: 3/4 se ve como en el cuaderno, un número sobre otro ----------
+  // Se vigilan los textos de la página y cada «3/4» nuevo se apila. Al copiarlo o leerlo en voz alta sigue siendo 3/4.
+  var APILA = (function () {
+    var RE = /((?:\S+\u00a0)*[¿¡(«]*)(\d{1,3})\/(\d{1,3})(?![\d\/])([.,;:?!»)…]*)/; // si viene pegada a la palabra anterior, siguen juntas
+    function html(a, b, q, c) { return '<span class="nw">' + a + '<span class="fr" role="img" aria-label="' + VOZ.say(b + '/' + q) + '"><b>' + b + '</b><i>/</i><b>' + q + '</b></span>' + c + '</span>'; }
+    function hoja(n) {
+      var t = n.nodeValue, p = n.parentNode, m, s; if (!p || !t || t.indexOf('/') < 0 || !RE.test(t) || /[a-z]\/|\/[a-z]/i.test(t)) return;
+      while ((m = RE.exec(t))) { if (m.index) p.insertBefore(document.createTextNode(t.slice(0, m.index)), n); s = document.createElement('span'); s.innerHTML = html(esc(m[1]), m[2], m[3], m[4]); p.insertBefore(s.firstChild, n); t = t.slice(m.index + m[0].length); }
+      if (t) n.nodeValue = t; else p.removeChild(n);
+    }
+    function pasa(e) { if (e.nodeType === 3) { hoja(e); return; } if (e.nodeType !== 1 || /^(svg|input|select|textarea|canvas|script|style)$/i.test(e.nodeName) || e.classList.contains('fr')) return; Array.prototype.slice.call(e.childNodes).forEach(pasa); }
+    function vigila(e) {
+      pasa(e); if (!window.MutationObserver) return;
+      new window.MutationObserver(function (L) { L.forEach(function (r) { var d = r.target.nodeType === 1 ? r.target : r.target.parentNode; if (!d || !d.closest || d.closest('svg,select,.fr')) return; if (r.type === 'characterData') hoja(r.target); else Array.prototype.slice.call(r.addedNodes).forEach(function (x) { if (x.parentNode) pasa(x); }); }); }).observe(e, { childList: true, subtree: true, characterData: true });
+    }
+    return {
+      wire: function () { if (CAP.apila) [$('tituloMovil'), $('panel'), $('modal'), $('rutas'), document.querySelector('.salaIn'), $('pizTexto'), $('pizOpts'), $('pizGuionTexto')].concat(todos('#frame > *').filter(function (e) { return e.id !== 'escena'; })).forEach(vigila); },
+      texto: function (t) { return CAP.apila ? t.replace(new RegExp(RE.source.replace('\\S+', '[^\\s<>]+'), 'g'), function (m, a, b, q, c) { return html(a, b, q, c); }) : t; } // para textos que ya son HTML, como el informe
     };
   })();
 
@@ -1641,7 +1708,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function textOf(e) {
       if (e.hasAttribute('data-lee')) return VOZ.say(e.getAttribute('data-lee'));
       var c = e.cloneNode(true);
-      todos('[aria-hidden=true],svg,button,input,textarea,select,output', c).forEach(function (x) { x.parentNode.removeChild(x); });
+      todos('[aria-hidden=true],[hidden],svg,button,input,textarea,select,output', c).forEach(function (x) { x.parentNode.removeChild(x); });
       var t = VOZ.say(c.textContent || '');
       return t && !/[.?!:…]$/.test(t) ? t + '.' : t;
     }
@@ -1836,6 +1903,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
           var e = mk('path', { d: ds[0], fill: 'none', stroke: c, 'stroke-width': o.w || 4, 'stroke-linecap': 'round', 'stroke-dasharray': o.dash }, n.g);
           pivot(n); var bb = e.getBBox(), cid = 'pzc' + (++uid), cp = mk('clipPath', { id: cid }, defs), r = mk('rect', { x: bb.x - 8, y: bb.y - 8, width: bb.width + 16, height: bb.height + 16 }, cp), hor = bb.width >= bb.height;
           e.setAttribute('clip-path', 'url(#' + cid + ')');
+          if (!instant && !reduced) r.setAttribute(hor ? 'width' : 'height', 0.1); // mientras espera su turno no se ve
           add(o.dur || clamp((bb.width + bb.height) / 900, 0.3, 1.2), function (p) { r.setAttribute(hor ? 'width' : 'height', Math.max(0.1, (hor ? bb.width + 16 : bb.height + 16) * p)); if (!instant && !reduced) penAt(hor ? bb.x + bb.width * p : bb.x + bb.width / 2, hor ? bb.y + bb.height / 2 : bb.y + bb.height * p, c); if (p >= 1) e.removeAttribute('clip-path'); });
           return n;
         }
@@ -1884,11 +1952,11 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       // Borrador: barre la zona en zigzag y lo borrado desaparece a su paso.
       wipe: function (ids, o) {
         ids = Array.isArray(ids) ? ids : [ids]; var L = ids.map(function (i) { return reg[i]; }).filter(Boolean);
-        if (!L.length) return; var b = null, c = null;
+        if (!L.length) return; var b = null, c = null, o0 = null; // lo que ya estaba escondido no reaparece
         add((o && o.dur) || 0.75, function (p) {
-          if (!b) { b = bounds(ids); c = L.map(function (n) { var q = bounds([n.id]); return (q.x + q.X) / 2; }); }
+          if (!b) { b = bounds(ids); o0 = L.map(function (n) { return n.o; }); c = L.map(function (n) { var q = bounds([n.id]); return (q.x + q.X) / 2; }); }
           var w = Math.max(1, b.X - b.x), x = b.x + w * p;
-          L.forEach(function (n, i) { n.o = clamp(1 - (x - c[i] + w * 0.12) / (w * 0.24 + 1), 0, 1); if (p >= 1) n.o = 0; put(n); });
+          L.forEach(function (n, i) { n.o = o0[i] * clamp(1 - (x - c[i] + w * 0.12) / (w * 0.24 + 1), 0, 1); if (p >= 1) n.o = 0; put(n); });
           if (!instant && !reduced) { eraG.setAttribute('opacity', p < 1 ? 1 : 0); eraG.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1((b.y + b.Y) / 2 + Math.sin(p * 26) * (b.Y - b.y) * 0.42) + ')'); penS.o = 0; }
           if (p >= 1) L.forEach(function (n) { n.g.remove(); if (reg[n.id] === n) delete reg[n.id]; });
         }, { e: EASE.lin });
@@ -2308,9 +2376,9 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       var s = paso(r), n, ok, antes = r.fallo;
       if (s === 'fin') { r.hecho = true; return { hecho: true }; }
       if (s === 'compara') { r.visto = true; return {}; }
-      n = num(txt); if (isNaN(n)) return { falta: 'Escribe un número.' };
-      ok = igual(n, dialogo(r).ok);
-      r.intentos.push({ n: r.nivel, s: s, q: dialogo(r).q, a: String(txt).trim().slice(0, 16), ok: ok, pista: !!r.pista });
+      var D = dialogo(r); n = D.lee ? D.lee(txt) : num(txt); if (isNaN(n)) return { falta: D.falta || 'Escribe un número.' }; // D.lee: respuestas que no son un número, como «K5»
+      ok = igual(n, D.ok);
+      r.intentos.push({ n: r.nivel, s: s, q: dialogo(r).q, a: (D.lee ? String(txt).toUpperCase() : String(txt)).trim().slice(0, 16), ok: ok, pista: !!r.pista });
       r.escrito = ''; r.fallo = false; r.pista = false;
       if (s === 'orienta' || s === 'prueba') { if (ok) r.fin = true; else r.nivel++; }
       else if (!ok && !antes) { r.fallo = true; r.pista = true; }
@@ -2324,18 +2392,18 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function vista(caja, r, o) {
       var s = paso(r), d = dialogo(r), id = o.id;
       caja.innerHTML = '<p id="' + id + 'Lead">' + nb(esc(d.lead)) + '</p>' + (d.q
-        ? '<form id="' + id + 'F" novalidate><label class="field" for="' + id + 'N">' + nb(esc(d.q)) + '</label><div class="con-unidad"><input type="text" inputmode="decimal" autocomplete="off" maxlength="16" id="' + id + 'N" aria-describedby="' + id + 'Lead"><b>' + d.u + '</b></div>'
+        ? '<form id="' + id + 'F" novalidate><label class="field" for="' + id + 'N">' + nb(esc(d.q)) + '</label><div class="con-unidad' + (d.fr ? ' en-fr' : '') + '">' + (d.fr ? casillas(id + 'N', d.q) : '<input type="text" ' + (d.lee ? 'inputmode="text" autocapitalize="characters" spellcheck="false"' : 'inputmode="decimal"') + ' autocomplete="off" maxlength="16" id="' + id + 'N" aria-describedby="' + id + 'Lead">') + (d.u ? '<b>' + d.u + '</b>' : '') + '</div>'
           + (r.pista ? '<div class="tiras" role="status">' + CAP.ruta.tiras(r, s) + '</div>' : '<button class="btn btn-quiet btn-small" type="button" id="' + id + 'P" style="margin-top:10px">Ver pista visual</button>')
           + '<p class="error" id="' + id + 'E" role="alert" hidden></p><button class="btn btn-primary ancho" type="submit" style="margin-top:14px">Comprobar</button></form>'
         : '<button class="btn btn-primary ancho" type="button" id="' + id + 'S">' + (s === 'compara' ? CAP.ruta.otro : CAP.ruta.sigue) + '</button>');
       if (!d.q) { $(id + 'S').addEventListener('click', function () { o.cambia(responde(r)); }); return; }
       var n = $(id + 'N'), p = $(id + 'P');
-      n.value = r.escrito || '';
-      n.addEventListener('input', function () { r.escrito = n.value; $(id + 'E').hidden = true; if (o.guarda) o.guarda(); });
+      function escribe(v) { r.escrito = v; $(id + 'E').hidden = true; if (o.guarda) o.guarda(); }
+      if (d.fr) { aCasillas(id + 'N', r.escrito); atiende(id + 'N', escribe); } else { n.value = r.escrito || ''; n.addEventListener('input', function () { escribe(n.value); }); } // d.fr: la respuesta es una fracción, en dos casillas
       if (p) p.addEventListener('click', function () { r.pista = true; r.pistas = (r.pistas || 0) + 1; SFX.hint(); o.cambia({ pista: true }); });
       $(id + 'F').addEventListener('submit', function (e) {
-        e.preventDefault(); var x = responde(r, n.value);
-        if (x.falta) { SFX.review(); $(id + 'E').textContent = x.falta; $(id + 'E').hidden = false; n.focus(); return; }
+        e.preventDefault(); var x = responde(r, d.fr ? deCasillas(id + 'N') : n.value);
+        if (x.falta) { SFX.review(); $(id + 'E').textContent = x.falta; $(id + 'E').hidden = false; enfoca(id + 'N'); return; }
         o.cambia(x);
       });
     }
@@ -2355,40 +2423,45 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   })();
 
   // ================= Afirmar, probar y justificar =================
-  // La conclusión se contrasta con medidas elegidas por el estudiante; si no concuerdan, puede cambiarla.
+  // La conclusión se contrasta con cuentas hechas por el estudiante. Si las cuentas están bien y la conclusión no,
+  // la pantalla cambia: dice por qué no van juntas, deja fuera la que ya probó y muestra las que quedan. Nadie se atasca.
   var ARG = (function () {
     var C = null;
-    function nuevo() { return { parte: 0, afirma: '', primera: '', v: {}, intentos: [], listo: false, revisar: false, razon: false }; }
+    function nuevo() { return { parte: 0, afirma: '', primera: '', v: {}, fuera: [], intentos: [], listo: false, revisar: false, razon: false }; }
+    function probada(k) { return state.arg.fuera.indexOf(k) >= 0; }
     function lista(o) { return Object.keys(o); }
     function medidas(a) { return C.filas.every(function (f) { return a.v[f.id] === f.ok; }); }
     function bien() { var a = state.arg; return a.listo && a.afirma === C.ok && medidas(a) && a.razon; }
-    function linea(f, v) { return f.signo ? f.izq + ' ' + (v || '…') + ' ' + f.der : f.izq + ' = ' + (v || '…'); }
+    function linea(f, v) { return f.signo ? f.izq + '\u00a0' + (v || '…') + '\u00a0' + f.der : f.izq + ' = ' + (v || '…'); }
     function monta() {
       C = CAP.argumento;
-      var caja = $('argA').querySelector('.opts');
-      caja.innerHTML = lista(C.op).map(function (k) { return '<label class="opt"><input type="radio" name="afirma" value="' + k + '"><span>' + C.op[k] + '</span></label>'; }).join('');
-      caja.addEventListener('change', function (e) { elige(e.target.value); });
+      [['argA', 'afirma'], ['argOtra', 'otra']].forEach(function (q) {
+        var caja = $(q[0]).querySelector('.opts');
+        caja.innerHTML = lista(C.op).map(function (k) { return '<label class="opt"><input type="radio" name="' + q[1] + '" value="' + k + '"><span>' + C.op[k] + '<small class="probada" hidden><span class="sr-only">. </span>Ya la probaste</small></span></label>'; }).join('');
+        caja.addEventListener('change', function (e) { elige(e.target.value); });
+      });
       $('argPares').innerHTML = C.filas.map(function (f) {
         var o = '<option value="">' + (f.signo ? '?' : 'Elige') + '</option>' + f.op.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
         return '<div class="evid"><div class="linea' + (f.signo ? ' signo' : '') + '"><span>' + nb(f.izq) + '</span>' + (f.signo ? '' : '<span>=</span>') + '<select id="ev_' + f.id + '" aria-label="' + f.nombre + '">' + o + '</select>' + (f.signo ? '<span>' + nb(f.der) + '</span>' : '') + '</div></div>';
       }).join('');
       C.filas.forEach(function (f) { $('ev_' + f.id).addEventListener('change', function () { var a = state.arg; a.v[f.id] = this.value; a.revisar = false; sucio(); SFX.tick(); NAV.repinta(); }); });
-      $('argCambia').innerHTML = lista(C.op).map(function (k) { return '<option value="' + k + '">' + C.op[k] + '</option>'; }).join('');
-      $('argCambia').addEventListener('change', function () { elige(this.value); });
+      $('argPiz').setAttribute('data-solo', ''); $('argPiz').textContent = 'Ver pizarra · ' + CAP.boards.porque.title;
     }
     function sucio() { var a = state.arg; a.listo = false; a.razon = false; state.termina = false; NAV.limpia(); todos('#argB [aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); }); save(); }
     function elige(k) { var a = state.arg; if (a.afirma === k) return; a.afirma = k; sucio(); SFX.tick(); NAV.repinta(); }
     function pinta() {
-      var a = state.arg, p = a.parte;
-      NAV.titulo(C.titulos[p]);
+      var a = state.arg, p = a.parte, rev = p === 1 && a.revisar;
+      NAV.titulo(rev ? 'Tus ' + (C.cosa || 'cuentas') + ' dicen otra cosa' : C.titulos[p]);
       $('argCuenta').textContent = (p + 1) + ' de 3 · ' + ['Afirmación', 'Evidencia', 'Justificación'][p];
       ['argA', 'argB', 'argC'].forEach(function (id, i) { $(id).hidden = i !== p; });
       $('argAntes').textContent = nb(C.antes());
-      todos('#argA input').forEach(function (r) { r.checked = r.value === a.afirma; });
+      todos('#argA input, #argOtra input').forEach(function (r) { var ya = probada(r.value); r.disabled = ya; r.checked = !ya && r.value === a.afirma; r.parentNode.querySelector('.probada').hidden = !ya; });
       $('argIntro').innerHTML = nb(C.intro.replace('*', '<b>' + (C.op[a.afirma] || '') + '</b>'));
       C.filas.forEach(function (f) { $('ev_' + f.id).value = a.v[f.id] || ''; });
-      $('argRevisa').hidden = !a.revisar; $('argCambia').value = a.afirma || lista(C.op)[0];
-      $('argCarta').innerHTML = '<b>' + C.carta(a.afirma) + '</b>' + C.filas.map(function (f) { return '<div><span>' + f.corto + '</span><span>' + nb(esc(linea(f, a.v[f.id]))) + '</span></div>'; }).join('');
+      ['argIntro', 'argPares', 'argPista'].forEach(function (id) { $(id).hidden = rev; });
+      $('argRevisa').hidden = !rev; $('argPiz').hidden = a.fuera.length < 2;
+      if (rev) $('argChoca').innerHTML = '<b>Tus ' + (C.cosa || 'cuentas') + ' están bien, pero tu respuesta no va con ellas.</b> ' + nb(C.choca[a.fuera[a.fuera.length - 1]]).replace(/(\d) (?=de \d)/g, '$1\u00a0').replace(/(\d de) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=(?:vaso|partido|columna|gol|ficha)(?:s|es)?(?![a-zà-ü]))/g, '$1\u00a0');
+      $('argCarta').innerHTML = '<b>' + C.carta(a.afirma) + '</b>' + C.filas.map(function (f) { return '<div><span>' + f.corto + '<span class="sr-only">: </span></span><span>' + nb(esc(linea(f, a.v[f.id]))) + '</span></div>'; }).join('');
       OPC.pinta('razon', a.razon);
       dice('argFin', a.razon ? C.cierre : '', a.razon ? 'bien' : '');
     }
@@ -2396,26 +2469,27 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function avanza() {
       var a = state.arg;
       if (a.parte === 0) {
-        if (!a.afirma) { NAV.avisa('Elige la conclusión que quieres comprobar.'); $('argA').querySelector('input').focus(); return; }
+        if (!a.afirma || probada(a.afirma)) { NAV.avisa(a.afirma ? 'Esa ya la probaste. Elige otra.' : 'Elige la conclusión que quieres comprobar.'); $('argA').querySelector('input:not(:disabled)').focus({ preventScroll: true }); return; }
         if (!a.primera) a.primera = a.afirma;
         a.parte = 1; save(); NAV.repinta(); NAV.alTitulo(); return;
       }
       if (a.parte === 1) {
+        if (a.revisar && probada(a.afirma)) { NAV.avisa('Elige otra respuesta y compruébala.'); $('argOtra').querySelector('input:not(:disabled)').focus({ preventScroll: true }); return; }
         var i, f, falta = C.filas.filter(function (x) { return !a.v[x.id]; })[0];
         if (falta) return falla('ev_' + falta.id, C.incompleta || 'Completa las comparaciones antes de continuar.');
         var ok = medidas(a) && a.afirma === C.ok, reg = C.op[a.afirma] + ' · ' + C.filas.map(function (x) { return linea(x, a.v[x.id]); }).join(' · ') + ' · ' + (ok ? 'Coherente' : 'Revisar');
         if (reg !== a.intentos[a.intentos.length - 1]) a.intentos = a.intentos.concat(reg).slice(-60);
         save();
         for (i = 0; i < C.filas.length; i++) { f = C.filas[i]; if (a.v[f.id] !== f.ok) return falla('ev_' + f.id, f.p[a.v[f.id]]); }
-        if (!ok) { a.revisar = true; save(); NAV.repinta(); return falla('argCambia', C.choca.replace('*', C.op[a.afirma])); }
+        if (!ok) { a.revisar = true; if (!probada(a.afirma)) a.fuera = a.fuera.concat(a.afirma); save(); SFX.review(); NAV.limpia(); NAV.repinta(); NAV.alTitulo(); if (VOZ.pref.auto) LEER.auto($('argChoca')); return; }
         a.listo = true; a.parte = 2; a.revisar = false; save(); SFX.ok(); NAV.repinta(); NAV.alTitulo(); return;
       }
       if (a.razon) { go(4); return; }
       if (!OPC.revisa('razon')) { NAV.repinta(); return; }
       a.razon = true; save(); SFX.ok(); if (C.alProbar) C.alProbar(); NAV.repinta(); NAV.logro($('argFin'));
     }
-    function atras() { var a = state.arg; if (a.parte === 0) { go(2); return; } a.parte--; a.revisar = false; save(); SFX.nav(); NAV.repinta(); NAV.alTitulo(); }
-    function botones() { var a = state.arg, p = a.parte; return [{ t: p === 2 && a.razon ? C.sigue : (C.pasos || ['Comparar medidas', 'Comprobar evidencia', 'Comprobar mi razón'])[p], f: avanza, p: true }, { t: ['Atrás', 'Revisar elección', C.vuelve || 'Revisar medidas'][p], f: atras }]; }
+    function atras() { var a = state.arg; if (a.parte === 0) { go(2); return; } if (!(a.parte === 1 && a.revisar)) a.parte--; a.revisar = false; save(); SFX.nav(); NAV.repinta(); NAV.alTitulo(); }
+    function botones() { var a = state.arg, p = a.parte; if (p === 1 && a.revisar) return [{ t: 'Comprobar mi respuesta', f: avanza, p: true }, { t: 'Ver mis ' + (C.cosa || 'cuentas'), f: atras }]; return [{ t: p === 2 && a.razon ? C.sigue : (C.pasos || ['Comparar medidas', 'Comprobar evidencia', 'Comprobar mi razón'])[p], f: avanza, p: true }, { t: ['Atrás', 'Revisar elección', C.vuelve || 'Revisar medidas'][p], f: atras }]; }
     function sano(v) {
       var a = nuevo(); v = obj(v);
       ['afirma', 'primera'].forEach(function (k) { if (tiene(CAP.argumento.op, v[k])) a[k] = v[k]; });
@@ -2423,6 +2497,8 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       a.intentos = arr(v.intentos).filter(function (t) { return typeof t === 'string'; });
       C = CAP.argumento; a.listo = v.listo === true && a.afirma === C.ok && medidas(a);
       a.razon = a.listo && v.razon === true && OPC.bien('razon'); a.parte = a.listo && v.parte === 2 ? 2 : (v.parte >= 1 && a.afirma ? 1 : 0);
+      a.fuera = arr(v.fuera).filter(function (k, i, L) { return typeof k === 'string' && tiene(C.op, k) && k !== C.ok && L.indexOf(k) === i; }); if (v.revisar === true && !v.fuera && a.afirma && a.afirma !== C.ok && medidas(a)) a.fuera = [a.afirma]; // avance que quedó detenido aquí en la versión anterior
+      a.revisar = a.parte === 1 && v.revisar === true && medidas(a) && a.fuera.length > 0;
       return a;
     }
     function filas() {
@@ -2535,9 +2611,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       $('encForma').addEventListener('submit', function (x) { x.preventDefault(); comprueba(); });
     }
     // Los campos aparecen de uno en uno, a medida que se responden.
+    function lleno(c, v) { return c.fr ? !isNaN(c.lee(v)) : !!String(v || '').trim(); } // c.fr: el campo es una fracción, en dos casillas
     function campos(q, d, animado) {
       var L = todos('#encCampos > *'), sig = 0;
-      d.campos.forEach(function (c, i) { if (String(q.v[c.k] || '').trim()) sig = i + 1; });
+      d.campos.forEach(function (c, i) { if (lleno(c, q.v[c.k])) sig = i + 1; });
       L.forEach(function (e, i) { if (muestra(e, i <= sig, animado) && animado) NAV.aparece(d.campos[i].t); });
       $('encVer').hidden = sig < L.length - 1;
     }
@@ -2561,11 +2638,13 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
             var o = document.createElement('div'); o.className = 'opts' + (c.op.length === 4 ? ' grid2' : '');
             c.op.forEach(function (x, j) { var l = document.createElement('label'), r = document.createElement('input'), sp = document.createElement('span'); l.className = 'opt'; r.type = 'radio'; r.name = 'enc' + c.k; r.value = String(j); r.checked = q.v[c.k] === String(j); sp.textContent = nb(x); r.addEventListener('change', function () { SFX.tick(); pon(r.value); NAV.opciones(); }); l.appendChild(r); l.appendChild(sp); o.appendChild(l); });
             f.appendChild(o);
+          } else if (c.fr) {
+            var g = document.createElement('div'); g.className = 'con-unidad en-fr'; g.innerHTML = casillas('enc' + c.k, c.t); t.htmlFor = 'enc' + c.k; if (c.u) { var bu = document.createElement('b'); bu.textContent = c.u; g.appendChild(bu); } f.appendChild(g);
           } else {
-            var w = document.createElement('div'), n = document.createElement('input'); w.className = c.u ? 'con-unidad' : ''; n.id = 'enc' + c.k; t.htmlFor = n.id; n.type = 'text'; n.inputMode = 'decimal'; n.maxLength = 12; n.autocomplete = 'off'; n.value = q.v[c.k] || ''; n.addEventListener('input', function () { pon(n.value); });
+            var w = document.createElement('div'), n = document.createElement('input'); w.className = c.u ? 'con-unidad' : ''; n.id = 'enc' + c.k; t.htmlFor = n.id; n.type = 'text'; n.inputMode = c.lee ? 'text' : 'decimal'; if (c.lee) { n.setAttribute('autocapitalize', 'characters'); n.spellcheck = false; } n.maxLength = 12; n.autocomplete = 'off'; n.value = q.v[c.k] || ''; n.addEventListener('input', function () { pon(n.value); });
             w.appendChild(n); if (c.u) { var b = document.createElement('b'); b.textContent = c.u; w.appendChild(b); } f.appendChild(w);
           }
-          caja.appendChild(f);
+          caja.appendChild(f); if (c.fr) { aCasillas('enc' + c.k, q.v[c.k]); atiende('enc' + c.k, pon); }
         });
       }
       campos(q, d); $('encPista').disabled = q.pistas > 1; $('encPista').textContent = q.pistas > 1 ? 'Pistas consultadas' : 'Pista ' + (q.pistas + 1) + ' de 2';
@@ -2578,7 +2657,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       var d = dato(q), i, c, v;
       for (i = 0; i < d.campos.length; i++) {
         c = d.campos[i]; v = String(q.v[c.k] || '').trim();
-        if (!v || (!c.op && isNaN(num(v)))) { NAV.avisa(!v ? 'Completa «' + c.t + '».' : 'Escribe un número. Puedes usar coma o punto.'); var f = c.op ? document.querySelector('#encCampos [name="enc' + c.k + '"]') : $('enc' + c.k); if (f) f.focus(); return; }
+        if (!v || (!c.op && isNaN(c.lee ? c.lee(v) : num(v)))) { NAV.avisa(!v ? 'Completa «' + c.t + '».' : c.falta || 'Escribe un número. Puedes usar coma o punto.'); var f = c.op ? document.querySelector('#encCampos [name="enc' + c.k + '"]') : $('enc' + c.k); if (f && c.fr) enfoca('enc' + c.k); else if (f) f.focus(); return; }
       }
       var mal = d.califica(q.v);
       q.log.push({ v: Object.assign({}, q.v), pistas: q.pistas, c: mal || d.prueba, ok: !mal });
@@ -2650,14 +2729,14 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       function cada(L, f) { return L.map(f).join(''); }
       function lista(L) { return '<ul>' + cada(L, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul>'; }
       function H(n, t) { return '<h2><span>' + n + '</span>' + t + '</h2>'; }
-      return '<article class="inf"><header><div class="sobre"><strong>Didaxis Lab</strong> · ' + CAP.informe.materia + '</div><h1>' + CAP.name + '</h1><div class="quien1">' + esc(p.quien) + '</div><div class="datos">' + esc(p.estado) + (p.cuando !== '—' ? ' · ' + (state.termina ? '' : 'Inicio · ') + esc(p.cuando) : '') + (p.codigo ? ' · Código ' + p.codigo : '') + '</div></header><div class="cuerpo">'
+      return APILA.texto('<article class="inf"><header><div class="sobre"><strong>Didaxis Lab</strong> · ' + CAP.informe.materia + '</div><h1>' + CAP.name + '</h1><div class="quien1">' + esc(p.quien) + '</div><div class="datos">' + esc(p.estado) + (p.cuando !== '—' ? ' · ' + (state.termina ? '' : 'Inicio · ') + esc(p.cuando) : '') + (p.codigo ? ' · Código ' + p.codigo : '') + '</div></header><div class="cuerpo">'
         + '<section>' + H('01', 'Evolución del razonamiento') + '<div class="flujo">' + cada(p.camino, function (c) { return '<div><small>' + esc(c[0]) + '</small><strong>' + esc(nb(c[1])) + '</strong></div>'; }) + '</div><p>' + esc(p.razones) + '. Mayor apoyo en Explicar · ' + esc(p.ruta) + '.</p></section>'
         + '<section>' + H('02', 'Autonomía en la transferencia') + '<p>' + esc(p.auto) + '</p><div class="casos">' + cada(p.casos, function (t) { return '<div><b>' + esc(t.nombre) + '</b><span class="sello">' + esc(t.estado) + '</span><small>' + esc(t.meta) + '</small>' + (t.detalle ? '<small>Último intento · ' + esc(nb(t.detalle)) + '</small>' : '') + '</div>'; }) + '</div><small>Las pistas se cuentan por encargo. El registro no permite determinar si hubo ayuda externa.</small></section>'
         + '<section>' + H('03', 'Observaciones del proceso') + (p.hallazgos.length ? lista(p.hallazgos.map(nb)) : '<p>Sin incidencias identificadas en las respuestas registradas.</p>') + '<p>' + esc(p.opcional) + ' ' + esc(p.pizarras) + '</p></section>'
         + '<section class="sigue">' + H('04', 'Siguiente intervención docente') + lista(p.pasos.map(nb)) + '</section>'
         + '<section>' + H('05', 'Argumentación para revisar') + '<p>' + esc(CAP.informe.preguntaArg) + '</p>' + cada(p.escrito, function (c) { return '<div class="dicho"><b>' + esc(c[0]) + '</b><p>' + esc(nb(c[1])) + '</p></div>'; }) + '<small>La cápsula comprueba ' + (CAP.informe.cuentas || 'medidas').toLowerCase() + ' y elecciones. Pide al estudiante que explique su elección con sus propias palabras.</small></section>'
         + (completo ? '<div class="detalle">' + H('06', 'Registro detallado') + cada(secciones(), function (s) { return '<section><h3>' + esc(s[0]) + '</h3>' + cada(s[1], function (t) { return '<p>' + esc(nb(t)) + '</p>'; }) + '</section>'; }) + '</div>' : '')
-        + '<footer>Didaxis Lab · ' + CAP.informe.tema + ' · Informe individual</footer></div></article>';
+        + '<footer>Didaxis Lab · ' + CAP.informe.tema + ' · Informe individual</footer></div></article>');
     }
     function texto() {
       var p = perfil();
@@ -2703,7 +2782,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
         below = 280 + Math.round(sz * 1.15) + 56;
       }
       if (name) { shrink(ctx, 'completó «' + CAP.name + '»', LW, 32, 400, 22); ctx.fillText('completó «' + CAP.name + '»', LX, below); }
-      var ly = Math.max(470, below + 90), lsz = 40;
+      var ly = Math.max(470, below + 90), lsz = Math.min(40, Math.floor((620 - ly) / (o.lines.length - 1) / 1.35)); // con cuatro líneas, la letra baja un poco para no tocar las estrellas
       o.lines.forEach(function (l) { lsz = Math.min(lsz, shrink(ctx, l, LW, 40, 700, 26)); });
       ctx.font = fontAt(700, lsz);
       o.lines.forEach(function (l, i) { ctx.fillText(l, LX, ly + i * Math.round(lsz * 1.35)); });
@@ -2865,6 +2944,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     arm(P.a[0]); leg(P.l[0]); leg(P.l[1]);
     s.push({ t: 'p', d: 'M-16 36C-16 30 -9 28 0 28C9 28 16 30 16 36L' + (17 + hx) + ' ' + (74 + hy) + 'C' + (8 + hx) + ' ' + (79 + hy) + ' ' + (-8 + hx) + ' ' + (79 + hy) + ' ' + (-17 + hx) + ' ' + (74 + hy) + 'Z', f: L.shirt, s: NAVY, sw: 2.4 }, { t: 'p', d: 'M-7 29.5L0 38L7 29.5', s: '#FFFFFF', sw: 2.8 });
     if (L.rayas) s.push({ t: 'p', d: 'M-10 38L' + (-10 + hx) + ' ' + (73 + hy) + 'M0 45L' + hx + ' ' + (75 + hy) + 'M10 38L' + (10 + hx) + ' ' + (73 + hy), s: L.rayas, sw: 3.6, o: 0.9 });
+    if (L.insignia) s = s.concat(L.insignia(hx / 2, 53 + hy / 2)); // escudo en el pecho
     arm(P.a[1]);
     s.push({ t: 'r', x: -5.5, y: 19, w: 11, h: 12, rx: 4, f: L.skin });
     return s.concat(kidShapes(L, mood || 'smile', false).filter(function (q) { return !q.body; }));
@@ -3513,7 +3593,11 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       { id: 'b', corto: 'Reparto', nombre: '15 goles dividido entre 5 partidos', izq: '15 ÷ 5', op: ['2 por partido', '3 por partido', '10 por partido'], ok: '3 por partido', p: { '2 por partido': 'Con 2 en cada partido solo repartes 10 goles. Todavía quedan 5.', '10 por partido': 'Ahí restaste. Reparte 15 goles en 5 partidos, la misma cantidad en cada uno.' } },
       { id: 'c', corto: 'Conteo', nombre: 'Partidos en los que metió 3 goles', izq: 'Partidos con 3 goles', op: ['0', '1', '5'], ok: '0', p: { 1: 'Revisa los marcadores: 2, 7, 0, 5 y 1. ¿Alguno es 3?', 5: 'Revisa los marcadores: 2, 7, 0, 5 y 1. El 3 es del promedio, no de un partido.' } }
     ],
-    choca: 'Las cuentas están bien. Elegiste «*». ¿El promedio da 3, como dice la cartelera? ¿Metió 3 en algún partido?',
+    choca: {
+      si: 'Contaste 0 partidos con 3 goles. Si hubiera metido 3 en cada uno, habrías contado 5.',
+      mal: 'Es verdad que no metió 3 en cada uno. Pero mira tu reparto: 15 ÷ 5 da 3, el mismo número de la cartelera.',
+      nose: 'Sí se puede saber. Mira dos cosas: cuántos partidos tuvieron 3 goles y cuánto te dio el reparto.'
+    },
     carta: function () { return 'No metió 3 en cada partido, y la cartelera está bien.'; },
     cierre: '¡Eso es! Lo que sobra en unos partidos completa lo que falta en otros. El promedio puede ser un número que no salió nunca.',
     sigue: 'Ir con el equipo de Sara', alProbar: function () { toma = { n: 'parte' }; }
@@ -4513,7 +4597,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   (function () {
     var raw = null; state = CAP.nuevo();
     try { raw = window.localStorage.getItem(CAP.key); } catch (e) { $('temp').hidden = false; }
-    NAV.wire(); CAP.monta(); INFORME.wire(); SALA.wire(); SIMULA.wire();
+    NAV.wire(); CAP.monta(); INFORME.wire(); SALA.wire(); SIMULA.wire(); APILA.wire();
     if (raw) {
       try { state = CAP.recupera(JSON.parse(raw)); }
       catch (e) { state = CAP.nuevo(); $('temp').textContent = 'No se pudo recuperar el avance anterior. Puedes iniciar un recorrido nuevo.'; $('temp').hidden = false; }

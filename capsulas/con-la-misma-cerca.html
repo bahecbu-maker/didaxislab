@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iLOH+Vk905WZcby4kNKmRb5+P1XHSP7f7W1g3LY6IoI=' 'sha256-9D5u7cWi3/mQg93QeloPO7Ak0rQrpuKLGsbucu3YfL4='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5bQotpTJa2NjBWxHLgXOb0BUag0Ycu4MCNSFpY4mi14=' 'sha256-9D5u7cWi3/mQg93QeloPO7Ak0rQrpuKLGsbucu3YfL4='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://didaxislab.com/capsulas/con-la-misma-cerca">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="description" content="Compara los huertos de Tomás y Lucía con 24 metros de cerca y descubre por qué el perímetro no determina el área. Cápsula de matemáticas de 5.º con laboratorio de cercas, pizarras narradas y cinco encargos.">
@@ -85,7 +85,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .panel section{min-width:0}
 .panel h1{font-size:clamp(1.95rem,7.2vw,3.05rem);line-height:1.05;letter-spacing:-.025em;margin:.1em 0 .35em}
 .panel h2{font-size:clamp(1.48rem,5vw,2rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-.panel h1:focus,.panel h2:focus{outline:none}
+.panel h1:focus,.panel h2:focus,#awardT:focus{outline:none}
 .panel p{margin:0 0 .75em;max-width:60ch;overflow-wrap:anywhere}
 .lead{font-size:1.12rem;max-width:38ch}
 .meta{color:var(--muted);font-size:.95rem}
@@ -112,6 +112,25 @@ footer a{color:var(--cyan-a);font-weight:700}
   .portada .panel section .actions{justify-content:center}
   #moves>.btn-primary,#keep.btn-primary{width:100%}
 }
+@media(orientation:landscape) and (min-width:640px) and (max-width:970px) and (max-height:520px){
+  .bsub{display:none}.top-actions{order:1}
+  .path{flex:0 1 auto;order:0;margin:0 auto;padding:0}
+  .path li+li::before{width:6px}
+  .step{min-width:38px;padding:0 2px}.dot{width:28px;height:28px}
+  #where{display:none}
+  .app .stage,.app:not(.portada) .stage{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start;max-width:none;margin-top:0;padding-top:8px}
+  .app .frame,.app.portada .frame{position:sticky;top:8px}.scene,#board{border-radius:18px}
+  .app:not(.portada) .panel{padding:0;background:none;border:0;box-shadow:none}
+  .app:not(.portada) .panel h2{padding:0;border:0}
+  .app.portada .stage{min-height:0;align-items:start}
+  .panel h1{font-size:2.05rem}.panel h2{font-size:1.45rem}
+  .panel .lead,.portada .meta{text-align:left}.portada .panel section .actions{justify-content:flex-start}
+}
+@media(orientation:landscape) and (min-width:640px) and (max-width:730px) and (max-height:520px){
+  .topin{gap:4px}.top-actions{gap:3px}.top-actions button{min-width:38px;padding:4px}.step{min-width:33px}.path li+li::before{width:4px}
+  .opts.row .opt{font-size:.92rem;letter-spacing:-.015em}
+}
+@media(max-width:365px){.opts.row .opt{font-size:.92rem;letter-spacing:-.015em}.brTabs button{font-size:.88rem;padding-inline:4px}}
 /* Opciones, choiceV, campos y estados */
 fieldset{border:0;margin:6px 0 4px;padding:0;min-width:0}
 legend{font-weight:700;font-size:1.04rem;margin-bottom:6px;padding:0}
@@ -269,6 +288,10 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 .evidenceCard10{border-radius:12px;border-left:4px solid var(--cyan-a);background:#ECF8FA;padding:10px 14px;margin-bottom:10px;line-height:1.38}
 #proof10{display:grid;gap:4px;margin-top:6px;font-variant-numeric:tabular-nums;font-size:.96rem}
 #proof10 div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+@media(max-width:520px){#proof10 div{flex-direction:column;gap:0}#proof10 div+div{margin-top:4px}}
+#clash10{border-left-color:#D98405;background:#FFFBF3;margin-top:0}#clash10 b{display:block;margin-bottom:4px}
+.tried10{display:block;margin-top:1px;font-size:.92rem;font-weight:400}
+#arg10 .opt:has(input:disabled){background:#F3F5F9;border-style:dashed;color:var(--muted);opacity:1}
 #initial{background:transparent;border:0;padding:0;color:var(--muted);font-size:.96rem;margin:0 0 10px}
 #review10 p,#teacher11 p{overflow-wrap:anywhere;margin:4px 0 8px;font-size:.95rem}
 #review10 b{display:block;color:#0E6877;margin-top:8px}
@@ -290,7 +313,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 #result11:focus,#help11:focus{outline:2px solid var(--cyan-a);outline-offset:3px}
 #perimTipV{margin:5px 0 8px;font-size:.92rem;color:#45566C}
 #repairExtras{margin:14px 0 4px}
-#repairExtras summary{cursor:pointer;font-weight:700;color:var(--cyan-a);min-height:40px;display:flex;align-items:center}
+#repairExtras summary{cursor:pointer;font-weight:700;color:var(--cyan-a);padding:10px 0}
 #repairExtras p{margin:8px 0}
 
 
@@ -371,7 +394,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 .pzg p{max-width:62ch;margin:0 0 .65em}
 #pizarra.frozen #pizSvg *{animation-play-state:paused!important}
 .paused .pzop,.paused .unfold3{animation:none!important}
-@media(min-width:960px) and (min-height:540px){
+@media(orientation:landscape) and (min-width:600px){
   .pzin{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 22px;padding:8px 20px 14px}
   .pzh{grid-column:1/-1;max-width:none}
   .pzm{align-self:start;width:min(calc(100vw - 380px),calc((100vh - 86px)*4/3));width:min(calc(100vw - 380px),calc((100dvh - 86px)*4/3))}
@@ -384,8 +407,20 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   .pzc{margin-top:0}
   .pzpaso{order:9;flex:1 0 100%}
 }
+@media(orientation:landscape) and (max-height:540px){
+  .pzin{gap:4px 12px;padding:4px 10px 8px}
+  .pzm{border-width:5px;border-radius:13px;width:min(calc(100vw - 256px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 256px),calc((100dvh - 66px)*4/3))}
+  .pzcap{flex:1 0 auto}.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px;flex:0 0 auto}.pzt{gap:7px}
+  .pzb{min-width:40px;height:40px;padding:0 6px}.pzplay{min-width:50px;height:44px}.pzpaso{display:none}.pzc{gap:5px}
+}
+@media(orientation:landscape) and (max-width:760px) and (max-height:540px){
+  .pzm{width:min(calc(100vw - 304px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 304px),calc((100dvh - 66px)*4/3))}
+  .pzc{gap:4px;flex-wrap:nowrap}.pzc .pzb{min-width:36px;padding:0 5px;font-size:.88rem}.pzc .pzplay{min-width:46px}
+}
 @media(max-width:520px){
   .pzh>svg,#fxBoard span{display:none}
+  .pzpaso{order:9;flex:1 0 100%;min-width:0}
+  .pzc{gap:5px}.pzc .pzb{min-width:42px;padding:0 7px}.pzc .pzplay{min-width:56px}
   .pzm{border-width:5px;border-radius:14px}
   .pzcap p{font-size:1.02rem}
 }
@@ -403,7 +438,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
 
 /* ---------- Momento 6 (Cierre), Diploma PNG, Informe (#report12), Proyección (#class13) y Simulador (#branch) ---------- */
-#answers14 summary{cursor:pointer;font-weight:700;color:var(--cyan-a);min-height:44px;display:flex;align-items:center}
+#answers14 summary{cursor:pointer;font-weight:700;color:var(--cyan-a);padding:11px 0}
 #answers14[open]>summary[hidden]{display:none}
 #first14{font-size:.96rem;color:var(--muted);margin:0 0 10px}
 #challenge10 blockquote{margin:12px 0 8px;padding:10px 14px;border-left:5px solid var(--amber);background:#FFF8E7;border-radius:10px;font-weight:700;color:var(--navy)}
@@ -452,17 +487,22 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
 /* Proyección en clase (#class13) */
 #class13{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#F4F8FC;color:var(--navy);overflow:auto}
+#class13[open]{display:flex;flex-direction:column}
 #class13::backdrop{background:#0F1838}
 .top13{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 18px;background:var(--navy);color:#fff}
 .top13 strong{font-size:1.08rem;margin-right:auto}
 .top13 select{width:auto;min-height:42px;padding:6px 12px;border-radius:10px;border:2px solid #7FE3F0;background:#162452;color:#fff;font-weight:700}
 .top13 .btn{border-color:#fff;background:transparent;color:#fff}
 .top13 .btn:hover{background:rgba(255,255,255,.15)}
-.room13{max-width:980px;margin:0 auto;padding:18px 20px 28px;display:grid;gap:14px}
+.top13{flex:none}
+.room13{flex:1 0 auto;width:100%;max-width:1100px;margin:0 auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.room13>*{flex:none}
+.room13 h2,#cue13{text-wrap:balance}
+@media(min-height:560px){.room13{flex:1 1 0;min-height:480px}}
 .room13 h2{margin:0;font-size:clamp(1.6rem,3.6vw,2.45rem);line-height:1.12;color:var(--navy);text-align:center}
-#cue13{margin:0;font-size:clamp(1.06rem,2vw,1.32rem);color:var(--muted);text-align:center;max-width:58ch;justify-self:center}
-#graph13{background:#fff;border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -26px rgba(27,42,90,.45)}
-#graph13 svg{display:block;width:100%;height:auto}
+#cue13{margin:0;font-size:clamp(1.06rem,2vw,1.32rem);color:var(--muted);text-align:center;max-width:72ch;align-self:center}
+#graph13{flex:1 1 0;min-height:170px;background:#F7FBF8;border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -26px rgba(27,42,90,.45)}
+#graph13 svg{display:block;width:100%;height:100%}
 #graph13 text{font-family:var(--font);font-weight:700}
 #control13{background:#EEF7FA;border:1.5px solid #B5DFE6;border-radius:16px;padding:12px 18px;display:grid;gap:6px}
 #control13 label{font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
@@ -486,17 +526,21 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 .brExamples button{min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:.9rem;cursor:pointer}
 .brExamples button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 #brWork{background:#F7FAFC;border:1px solid #D5E0EC;border-radius:14px;padding:12px 14px;display:grid;gap:10px}
-#brWork h4{margin:0;font-size:1.05rem;color:var(--navy)}
+#brWork h3{margin:0;font-size:1.05rem;color:var(--navy)}
 #brWork .brRow{display:flex;flex-wrap:wrap;gap:6px}
 #brWork .brPill{display:inline-block;padding:3px 10px;border-radius:999px;background:#E6F7FA;color:var(--cyan-a);font-weight:700;font-size:.86rem}
 .brFoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .routeR{margin:8px 0 12px 18px;padding:0;display:grid;gap:8px;font-size:.95rem}
 .routeR li{line-height:1.42}
 #branch details{border-top:1px solid var(--line);padding:8px 0}
-#branch summary{cursor:pointer;font-weight:700;color:var(--cyan-a);min-height:38px;display:flex;align-items:center}
+#branch summary{cursor:pointer;font-weight:700;color:var(--cyan-a);padding:9px 0}
+
+#jump13{-webkit-appearance:none;appearance:none;padding-right:34px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500L6 6l4.500-4.500' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/12px no-repeat;color:#fff}
+#jump13 option{background:#fff;color:#1B2A5A}
 
 /* Impresión directa A4 del Informe (#report12) */
 @media print{
+  html,body{background:#fff!important}
   body>*:not(#report12){display:none!important}
   #report12{position:static!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;border:0!important;padding:0!important;margin:0!important;background:#fff!important;overflow:visible!important}
   #rhead12{display:none!important}
@@ -584,8 +628,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <table id="scales"><caption class="sr-only">Magnitud, qué mide, cálculo y valor</caption>
 <thead><tr><th scope="col">Magnitud</th><th scope="col">Qué mide</th><th scope="col">Cálculo</th><th scope="col">Valor</th></tr></thead>
 <tbody>
-<tr id="s1Row9"><th scope="row"><button type="button" id="s1Btn9" aria-label="Resaltar el borde de la cerca en el tablero">Perímetro</button></th><td>Borde (cerca)</td><td id="s1Calc9"></td><td id="s1Val9"></td></tr>
-<tr id="s2Row9"><th scope="row"><button type="button" id="s2Btn9" aria-label="Resaltar los cuadrados interiores en el tablero">Área</button></th><td>Interior (m²)</td><td id="s2Calc9"></td><td id="s2Val9"></td></tr>
+<tr id="s1Row9"><th scope="row"><button type="button" id="s1Btn9" aria-label="Perímetro: resaltar el borde de la cerca en el tablero">Perímetro</button></th><td>Borde (cerca)</td><td id="s1Calc9"></td><td id="s1Val9"></td></tr>
+<tr id="s2Row9"><th scope="row"><button type="button" id="s2Btn9" aria-label="Área: resaltar los cuadrados interiores en el tablero">Área</button></th><td>Interior (m²)</td><td id="s2Calc9"></td><td id="s2Val9"></td></tr>
 </tbody></table>
 <p id="help9">Elige una fila para resaltar en el huerto el borde (cerca) o el interior (metros cuadrados).</p>
 </div>
@@ -648,8 +692,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <fieldset id="why" class="choiceV" tabindex="-1" hidden>
 <legend class="field">Antes de contar las plantas, ¿qué tienen exactamente igual los dos huertos?</legend>
 <div class="opts">
-<label class="opt"><input type="radio" name="pick_why" value="El borde total: ambos usan 24 m de cerca."><span>El borde total: ambos usan 24 m de cerca.</span></label>
 <label class="opt"><input type="radio" name="pick_why" value="El espacio interior: ambos tienen la misma área."><span>El espacio interior: ambos tienen la misma área.</span></label>
+<label class="opt"><input type="radio" name="pick_why" value="El borde total: ambos usan 24 m de cerca."><span>El borde total: ambos usan 24 m de cerca.</span></label>
 <label class="opt"><input type="radio" name="pick_why" value="El largo y el ancho: miden lo mismo en cada lado."><span>El largo y el ancho: miden lo mismo en cada lado.</span></label>
 </div>
 </fieldset>
@@ -674,7 +718,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 </div>
 <div class="extras" id="labExtras" hidden>
 <button class="btn btn-small" type="button" id="rotateGarden">Girar huerto</button>
-<button class="btn btn-small btn-quiet" type="button" id="restore">Restaurar 6 m × 6 m</button>
+<button class="btn btn-small btn-quiet" type="button" id="restore">Volver a 10 m × 2 m</button>
 </div>
 </div>
 <div class="actions">
@@ -717,9 +761,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div class="opts grid2" id="vote10"></div></fieldset>
 </div>
 <div id="evidence10" hidden>
-<p>Elegiste «<b id="chosen10"></b>». Completa cuánta cerca usa cada huerto (perímetro) y cuántas plantas caben en su interior (área).</p>
+<p id="intro10">Elegiste «<b id="chosen10"></b>». Completa cuánta cerca usa cada huerto (perímetro) y cuántas plantas caben en su interior (área).</p>
 <div id="pairs10"></div>
-<div id="revision10" hidden><label for="revise10" class="field">¿Qué conclusión respaldan las dos comparaciones?</label><select id="revise10"></select></div>
+<div id="revision10" hidden><p class="status" id="clash10"></p><fieldset class="choiceV" id="other10" tabindex="-1"><legend class="field">¿Qué conclusión sí va con tus medidas?</legend><div class="opts"></div></fieldset><button class="btn boardLink7" type="button" id="support10" data-pz="porque" hidden>Ver pizarra · Borde no es interior</button></div>
 <details class="fold" id="hint10"><summary>Ver una pista</summary><p>Para la cerca suma los cuatro lados (largo + ancho + largo + ancho). Para las plantas multiplica filas por columnas (largo × ancho).</p></details>
 </div>
 <div id="warrant10" hidden>
@@ -727,8 +771,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <fieldset id="reason" class="choiceV" tabindex="-1">
 <legend class="field">¿Por qué el huerto de Lucía tiene 12 m² más que el de Tomás si ambos usan 24 m de cerca?</legend>
 <div class="opts">
-<label class="opt"><input type="radio" name="pick_reason" value="Porque los rectángulos más largos siempre tienen menos área que los cortos."><span>Porque los rectángulos más largos siempre tienen menos área que los cortos.</span></label>
 <label class="opt"><input type="radio" name="pick_reason" value="Porque el perímetro mide solo el borde, mientras el área cuenta los cuadrados interiores y crece al acercar largo y ancho."><span>Porque el perímetro mide solo el borde, mientras el área cuenta los cuadrados interiores y crece al acercar largo y ancho.</span></label>
+<label class="opt"><input type="radio" name="pick_reason" value="Porque los rectángulos más largos siempre tienen menos área que los cortos."><span>Porque los rectángulos más largos siempre tienen menos área que los cortos.</span></label>
 <label class="opt"><input type="radio" name="pick_reason" value="Porque al tener el mismo perímetro el área cambia al azar."><span>Porque al tener el mismo perímetro el área cambia al azar.</span></label>
 </div>
 </fieldset>
@@ -742,15 +786,15 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <section id="sec4" hidden>
 <h2 tabindex="-1">24 m² con la menor cerca posible</h2>
 <div id="garden11">
-<p>Ahora necesitan sembrar exactamente 24 m² (largo × ancho = 24), pero quieren gastar la menor cantidad de cerca posible.</p>
+<p>Ahora necesitan sembrar exactamente 24 m² (largo × ancho = 24) con lados de metros enteros, y quieren gastar la menor cantidad de cerca posible.</p>
 <label class="field" for="answer">¿Cuántos metros de cerca necesita el huerto de 24 m² que gasta menos cerca?</label>
-<input id="answer" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Escribe los metros de cerca">
+<input id="answer" type="text" inputmode="numeric" maxlength="22" autocomplete="off" placeholder="Escribe los metros de cerca">
 <fieldset id="method" class="choiceV" tabindex="-1" hidden>
-<legend class="field">¿Qué medidas de 24 m² logran esa cerca mínima?</legend>
+<legend class="field">¿Cuál de las tres formas gasta esa cerca?</legend>
 <div class="opts">
-<label class="opt"><input type="radio" name="pick_method" value="6 m × 4 m (cerca: 20 m)"><span>6 m × 4 m (cerca: 20 m)</span></label>
-<label class="opt"><input type="radio" name="pick_method" value="8 m × 3 m (cerca: 22 m)"><span>8 m × 3 m (cerca: 22 m)</span></label>
-<label class="opt"><input type="radio" name="pick_method" value="12 m × 2 m (cerca: 28 m)"><span>12 m × 2 m (cerca: 28 m)</span></label>
+<label class="opt"><input type="radio" name="pick_method" value="12 m × 2 m"><span>12 m × 2 m</span></label>
+<label class="opt"><input type="radio" name="pick_method" value="8 m × 3 m"><span>8 m × 3 m</span></label>
+<label class="opt"><input type="radio" name="pick_method" value="6 m × 4 m"><span>6 m × 4 m</span></label>
 </div>
 </fieldset>
 <div class="actions"><button class="btn" type="button" id="check" hidden>Comprobar cerca</button></div>
@@ -764,7 +808,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <summary>Probar otros tres terrenos</summary>
 <p id="order"></p>
 <label class="field" for="extraAnswer">Menor cerca posible (en metros)</label>
-<input id="extraAnswer" type="text" inputmode="numeric" maxlength="8" autocomplete="off">
+<input id="extraAnswer" type="text" inputmode="numeric" maxlength="22" autocomplete="off">
 <div class="actions"><button id="testExtra" type="button" class="btn btn-small">Comprobar terreno</button><button id="nextExtra" type="button" class="btn btn-small" hidden>Siguiente terreno</button></div>
 <p class="status" role="status" id="extraMsg" hidden></p>
 </details>
@@ -775,15 +819,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <p id="mission11"></p>
 <div id="corral11">
 <label class="field" for="val11a">¿Cuál es el mayor espacio interior (en m²)?</label>
-<input type="text" id="val11a" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="Ej.: 16">
+<input type="text" id="val11a" maxlength="22" inputmode="numeric" autocomplete="off" placeholder="Escribe los metros cuadrados">
 <div id="whyCorral11" hidden>
-<label for="proof11" class="field">¿Qué regla justifica tu resultado?</label>
-<select id="proof11">
-<option value="">Elige una regla</option>
-<option value="1">Hacer el corral lo más largo posible (7 m × 1 m)</option>
-<option value="2">Igualar los cuatro lados en un cuadrado de 4 m × 4 m (4 × 4 = 16 m²)</option>
-<option value="3">Multiplicar 16 × 16 porque la malla mide 16 m</option>
-</select>
+<fieldset id="proof11" class="choiceV" tabindex="-1"><legend class="field">¿Cómo encontraste el mayor espacio?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="rule11" value="1"><span>Haciendo el corral lo más largo posible</span></label>
+<label class="opt"><input type="radio" name="rule11" value="2"><span>Haciendo iguales el largo y el ancho</span></label>
+<label class="opt"><input type="radio" name="rule11" value="3"><span>Multiplicando 16 × 16, porque la malla mide 16 m</span></label>
+</div></fieldset>
 </div>
 </div>
 <div id="mural11">
@@ -796,7 +839,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 </fieldset>
 <div id="whyMural11" hidden>
 <label class="field" for="perim11">¿Cuántos metros de moldura necesita alrededor de todo el borde?</label>
-<input type="text" id="perim11" maxlength="8" inputmode="numeric" aria-describedby="perimTipV" placeholder="Ej.: 22" autocomplete="off">
+<input type="text" id="perim11" maxlength="22" inputmode="numeric" aria-describedby="perimTipV" placeholder="Escribe los metros de moldura" autocomplete="off">
 <p id="perimTipV">Recuerda sumar los cuatro lados del mural rectangular.</p>
 </div>
 </div>
@@ -833,20 +876,20 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <details id="answers14" open>
 <summary id="answers14Sum" hidden>Revisar mi predicción y mi respuesta</summary>
 <p id="first14" hidden></p>
-<p>Para la feria de ciencias quieren armar un huerto rectangular de exactamente <strong>32 m²</strong> (largo × ancho = 32, lados enteros) gastando la <strong>menor cantidad de cerca posible</strong>.</p>
-<label class="field" for="mini">¿Cuántos metros de cerca necesita el diseño más económico de 32 m²?</label>
-<input type="text" id="mini" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Ej.: 24">
+<p>Para la feria de ciencias quieren armar un huerto rectangular de exactamente <strong>48 m²</strong> (largo × ancho = 48, lados de metros enteros) gastando la <strong>menor cantidad de cerca posible</strong>.</p>
+<label class="field" for="mini">¿Cuántos metros de cerca necesita el huerto de 48 m² que gasta menos?</label>
+<input type="text" id="mini" inputmode="numeric" maxlength="22" autocomplete="off" placeholder="Escribe los metros de cerca">
 <div id="challenge10" hidden>
 <blockquote>«Si dos huertos usan la misma cerca tienen la misma área; y si tienen la misma área, siempre gastan la misma cerca». — Tomás</blockquote>
 <fieldset id="note" class="choiceV" tabindex="-1">
 <legend class="field">¿Qué contraargumento con ejemplos refuta por completo a Tomás?</legend>
 <div class="opts">
-<label class="opt"><input type="radio" name="pick_note" value="10 m × 2 m y 8 m × 4 m tienen 24 m de cerca pero distinta área (20 m² y 32 m²); además 12 m × 2 m y 6 m × 4 m tienen 24 m² pero distinta cerca (28 m y 20 m)."><span>10 m × 2 m y 8 m × 4 m tienen 24 m de cerca pero distinta área (20 m² y 32 m²); además 12 m × 2 m y 6 m × 4 m tienen 24 m² pero distinta cerca (28 m y 20 m).</span></label>
-<label class="opt"><input type="radio" name="pick_note" value="Un terreno de 32 m² siempre necesita 32 m de cerca porque el borde y el espacio interior miden lo mismo."><span>Un terreno de 32 m² siempre necesita 32 m de cerca porque el borde y el espacio interior miden lo mismo.</span></label>
-<label class="opt"><input type="radio" name="pick_note" value="Basta girar el rectángulo de lado para que quepan más plantas con la misma cerca."><span>Basta girar el rectángulo de lado para que quepan más plantas con la misma cerca.</span></label>
+<label class="opt"><input type="radio" name="pick_note" value="Un huerto de 32 m² siempre necesita 32 m de cerca, porque el borde y el interior miden lo mismo."><span>Un huerto de 32 m² siempre necesita 32 m de cerca, porque el borde y el interior miden lo mismo.</span></label>
+<label class="opt"><input type="radio" name="pick_note" value="Con 24 m de cerca, 10 m × 2 m tiene 20 m² y 8 m × 4 m tiene 32 m². Y con 24 m², 12 m × 2 m gasta 28 m y 6 m × 4 m gasta 20 m."><span>Con 24 m de cerca, 10 m × 2 m tiene 20 m² y 8 m × 4 m tiene 32 m². Y con 24 m², 12 m × 2 m gasta 28 m y 6 m × 4 m gasta 20 m.</span></label>
+<label class="opt"><input type="radio" name="pick_note" value="Basta girar el huerto de 10 m × 2 m para que quepan más plantas con la misma cerca."><span>Basta girar el huerto de 10 m × 2 m para que quepan más plantas con la misma cerca.</span></label>
 </div>
 </fieldset>
-<details class="fold"><summary>Consultar los datos del patio escolar</summary><p>Con 24 m de cerca: Tomás (10 m × 2 m = 20 m²), Lucía (8 m × 4 m = 32 m²), cuadrado (6 m × 6 m = 36 m²).<br>Con 24 m² fijos: 12 m × 2 m (28 m de cerca), 8 m × 3 m (22 m), 6 m × 4 m (20 m).</p><p>Para 32 m² con lados enteros: 32×1 (66 m), 16×2 (36 m) y 8×4 (24 m).</p></details>
+<details class="fold"><summary>Consultar los datos del patio escolar</summary><p>Con 24 m de cerca: Tomás (10 m × 2 m = 20 m²), Lucía (8 m × 4 m = 32 m²), cuadrado (6 m × 6 m = 36 m²).<br>Con 24 m² fijos: 12 m × 2 m (28 m de cerca), 8 m × 3 m (22 m), 6 m × 4 m (20 m).</p><p>Para 48 m² busca primero todas las parejas de números enteros que multiplicadas dan 48. Después suma los cuatro lados de cada una.</p></details>
 </div>
 <div class="probeD" id="probe6" hidden>
 <label for="strategy6"><strong id="query6"></strong> <small>Opcional</small></label>
@@ -857,7 +900,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <p id="recap" class="status ok" hidden></p>
 <button class="btn boardLink7" type="button" id="support7_6" data-pz="pared" hidden></button>
 <div id="award" hidden>
-<h3>Tu diploma del huerto escolar</h3>
+<h3 id="awardT" tabindex="-1">Tu diploma del huerto escolar</h3>
 <label class="field" for="studentName">Nombre o seudónimo (opcional)</label>
 <input type="text" id="studentName" maxlength="60" autocomplete="off" placeholder="Escribe cómo quieres aparecer">
 <p class="small">Aparecerá en el diploma y en el informe de aprendizaje. Se guarda solo en este navegador.</p>
@@ -870,7 +913,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 </div>
 <details class="fold"><summary>Repasar las 9 pizarras</summary><div class="actions">
 <button class="btn btn-small btn-quiet" type="button" data-pz="historia">Historia</button>
-<button class="btn btn-small btn-quiet" type="button" data-pz="porque">Borde vs. interior</button>
+<button class="btn btn-small btn-quiet" type="button" data-pz="porque">Borde e interior</button>
 <button class="btn btn-small btn-quiet" type="button" data-pz="truco">Acercar lados</button>
 <button class="btn btn-small btn-quiet" type="button" data-pz="confunde">Perímetro y área</button>
 <button class="btn btn-small btn-quiet" type="button" data-pz="mitad">Medio borde</button>
@@ -952,7 +995,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div class="pzcap" id="pizTexto"><p id="pizCap"></p></div>
 <div class="pzops" id="pizOpts" role="group" aria-label="Elige una respuesta" hidden></div>
 <div class="pzfin" id="pizFin" hidden><button class="btn btn-primary" type="button" id="pizSeguir"></button><button class="btn" type="button" id="pizOtra">Ver otra vez</button></div>
-<p class="pzav" id="pizAviso" hidden></p>
+<p class="pzav" id="pizAviso" role="status" hidden></p>
 <p class="pzav" id="pizEspera" hidden>Preparando la voz…</p>
 <div class="pzc">
 <button class="pzb" type="button" id="pizPrev" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-8 6 8 6zM6 6v12" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
@@ -975,7 +1018,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <button class="btn btn-small btn-quiet" type="button" id="txt12">TXT</button>
 <button class="btn btn-quiet btn-small" type="button" id="close12">Cerrar</button>
 </div>
-<div id="bodyReport12"></div>
+<div id="bodyReport12" tabindex="0" role="group" aria-label="Contenido del informe"></div>
 </dialog>
 
 <dialog id="class13" aria-labelledby="ask13">
@@ -1019,7 +1062,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div class="brLayout">
 <div>
 <svg id="rFig" viewBox="0 0 348 248" role="img" aria-label="Propuesta simulada con 24 m de cerca"></svg>
-<div class="brExamples" aria-label="Ejemplos de propuesta">
+<div class="brExamples" role="group" aria-label="Ejemplos de propuesta">
 <button type="button">6 × 6</button>
 <button type="button">7 × 5</button>
 <button type="button">8 × 4</button>
@@ -1038,7 +1081,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <li><b>Investigar · El mayor huerto con 24 m.</b> Inicia en 10 m × 2 m con largo + ancho = 12 m y manipulador táctil. Tras guardar, desbloquea modo libre, Escáner de 3 pestañas, superposición 10×2 y comparación fija.</li>
 <li><b>Explicar · Ruta adaptativa + Argumentación en 3 pasos.</b> Según la propuesta guardada y la estrategia declarada, entra por <em>Breve</em>, <em>Orientación</em> o <em>Refuerzo</em> (escalando a <em>Recuperación</em> con 20 m si lo necesita). Luego construye Afirmación → Evidencia → Justificación.</li>
 <li><b>Transferir · 24 m² con menor cerca + 2 contextos.</b> Resuelve 24 m² (6 m × 4 m → 20 m), más el corral de gallinas (16 m → 16 m²) y el mural del patio (30 m² → 6 m × 5 m = 22 m).</li>
-<li><b>Practicar y Cerrar.</b> 5 encargos renovables (23 variantes), reto final de 32 m² (8 m × 4 m → 24 m), refutación de Tomás, ampliación contra pared, diploma PNG e informe A4/PDF.</li>
+<li><b>Practicar y Cerrar.</b> 5 encargos renovables (23 variantes), reto final de 48 m² (8 m × 6 m → 28 m), refutación de Tomás, ampliación contra pared, diploma PNG e informe A4/PDF.</li>
 </ol>
 </section>
 <section hidden>
@@ -1060,7 +1103,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   // ---------- Formateadores y matemáticas de perímetro y área ----------
   const perim = (w, h) => 2 * (w + h);
   const area = (w, h) => w * h;
-  const dimTxt = (w, h) => w + ' m × ' + h + ' m';
+  const dimTxt = (w, h) => w + '\u00a0m\u00a0×\u00a0' + h + '\u00a0m';
+  // una medida no se parte entre dos renglones
+  const pega = t => String(t).replace(/(\d) (m²|m|plantas?)(?![\wà-ü])/g, '$1\u00a0$2').replace(/ ([×÷]) /g, '\u00a0$1\u00a0');
   const fmtNum = (n, dec = 2) => {
     if (!Number.isFinite(n)) return '—';
     let s = Number(n).toFixed(dec);
@@ -1068,7 +1113,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     return s.replace('-', '−').replace('.', ',');
   };
   function num(raw) {
-    const clean = String(raw == null ? '' : raw).trim().replace(/m²|m/gi, '').replace(/\s+/g, '').replace('−', '-').replace(',', '.');
+    // se acepta el número con su unidad: «24 m», «24 metros», «24 m2» o «24 metros cuadrados»
+    const clean = String(raw == null ? '' : raw).toLowerCase().replace(/\s+/g, '').replace('−', '-').replace(/(metros?cuadrados?|metros?|mts?\.?|m²|m2|m|plantas?)$/, '').replace(',', '.');
     if (!clean || !/^\d+(\.\d+)?$/.test(clean)) return NaN;
     return Number(clean);
   }
@@ -1088,7 +1134,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       return '<path' + attrs({ d: s.d }) + attrs(a) + '/>';
     }).join('');
   }
+  const angosta = matchMedia('(max-width:479px),(orientation:landscape) and (max-width:899px) and (max-height:520px)');
   function label(x, y, t, color = NAVY, size = 16, anchor = 'middle', extra = '') {
+    if (angosta.matches) size = +(size * 1.17).toFixed(1); // en el celular el dibujo se reduce: la letra crece para compensar
     return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="' + FONT + '" font-weight="700" font-size="' + size + '" fill="' + color + '"' + extra + '>' + t + '</text>';
   }
   function kidShapes(L, mood, up) {
@@ -1127,10 +1175,16 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     lucia: { skin: '#D49A72', shirt: '#D7F3E3', hair: 'curls', hairC: '#2A1C17', collar: '#FFFFFF', clip: AMBER },
     tomas: { skin: '#C4885F', shirt: '#FCE6C2', hair: 'short2', hairC: '#231A16', cap: CYAN_A, brim: NAVY }
   };
-  function kidSVG(L, cx, cy, sc, mood, up, tag) {
+  function kidSVG(L, cx, cy, sc, mood, up, tag, grande) {
     return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + sc + ')"><g class="vivo" style="--d:-' + ((cx * 7) % 35 / 10) + 's">' + svgOf(kidShapes(L, mood, up)) +
-      (tag ? '<rect x="-26" y="54" width="52" height="18" rx="6" fill="' + NAVY + '"/><text y="67" text-anchor="middle" fill="#fff" font-size="11.5">' + tag + '</text>' : '') +
+      (tag ? (grande || angosta.matches ? '<rect x="-39" y="48" width="78" height="28" rx="9" fill="' + NAVY + '"/><text y="69" text-anchor="middle" fill="#fff" font-size="22">' : '<rect x="-29" y="52" width="58" height="21" rx="7" fill="' + NAVY + '"/><text y="68" text-anchor="middle" fill="#fff" font-size="15.5">') + tag + '</text>' : '') +
       '</g></g>';
+  }
+
+  // Planta pequeña: tallo y dos hojas
+  function brote(x, y, r) {
+    const q = (a, b) => (x + a * r).toFixed(1) + ' ' + (y + b * r).toFixed(1) + ' ';
+    return 'M' + q(0, 1.05) + 'L' + q(0, 0.05) + 'M' + q(0, 0.25) + 'C' + q(-0.5, 0.2) + q(-1.35, 0) + q(-1.25, -0.8) + q(-0.45, -0.9) + q(0, -0.4) + q(0, 0.25) + 'ZM' + q(0, 0.05) + 'C' + q(0.45, 0) + q(1.25, -0.3) + q(1.15, -1.1) + q(0.35, -1.15) + q(0, -0.65) + q(0, 0.05) + 'Z';
   }
 
   // Dibuja un huerto rectangular con tierra, cuadrícula de 1 m², brotes y postes de cerca
@@ -1151,19 +1205,19 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
         if (gd) s += '<path d="' + gd + '" stroke="' + (opts.gridCol || '#7AC5B8') + '" stroke-width="' + (u >= 18 ? 1.3 : 1) + '"/>';
       }
       if (opts.plants && u >= 12) {
-        const r = Math.min(4.2, u * 0.21);
+        const r = Math.min(13, u * 0.21);
         let pd = '';
         for (let j = 0; j < h; j++) {
           for (let i = 0; i < w; i++) {
             const cx = x + (i + 0.5) * u, cy = y + (j + 0.54) * u;
-            pd += 'M' + cx.toFixed(1) + ' ' + (cy + r * 0.8).toFixed(1) + 'Q' + (cx - r * 1.1).toFixed(1) + ' ' + (cy - r * 0.9).toFixed(1) + ' ' + (cx - r * 1.2).toFixed(1) + ' ' + (cy - r * 0.1).toFixed(1) + 'Q' + (cx - r * 0.4).toFixed(1) + ' ' + (cy + r * 0.5).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + (cy + r * 0.8).toFixed(1) +
-              'M' + cx.toFixed(1) + ' ' + (cy + r * 0.8).toFixed(1) + 'Q' + (cx + r * 1.1).toFixed(1) + ' ' + (cy - r * 0.9).toFixed(1) + ' ' + (cx + r * 1.2).toFixed(1) + ' ' + (cy - r * 0.1).toFixed(1) + 'Q' + (cx + r * 0.4).toFixed(1) + ' ' + (cy + r * 0.5).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + (cy + r * 0.8).toFixed(1);
+            pd += brote(cx, cy, r);
           }
         }
         s += '<path d="' + pd + '" fill="#10B981" stroke="' + OK + '" stroke-width="0.9"/>';
       }
     } else {
-      s += label(x + W / 2, y + H / 2 + 5, '¿Cuántas m²?', MUTED, Math.min(14, Math.max(10.5, H * 0.36)));
+      const cabe = W >= 100 && H >= 22, tam = cabe ? Math.min(15.5, W / 9.8, Math.max(12, H * 0.4)) : Math.max(12, Math.min(20, Math.min(W, H) * 0.72));
+      s += label(x + W / 2, y + H / 2 + tam * 0.35, cabe ? '¿Cuántos m²?' : '?', MUTED, tam);
     }
     // Borde de la cerca (resaltable)
     const fCol = opts.fenceCol || AMBER_A;
@@ -1182,12 +1236,32 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   const KEY = 'didaxis.capsulas.cerca.1.1';
   const OPTIONS = ['Caben igual (misma cerca)', 'Caben más en el de Lucía', 'Caben más en el de Tomás', 'Aún no sé'];
   const CHOICES_V = {
-    why: ['El borde total: ambos usan 24 m de cerca.', 'Suma los cuatro lados de cada huerto: 10+2+10+2 = 24 m y 8+4+8+4 = 24 m. Eso es el borde total (perímetro).'],
-    reason: ['Porque el perímetro mide solo el borde, mientras el área cuenta los cuadrados interiores y crece al acercar largo y ancho.', 'Compara los dos huertos: ambos tienen 24 m de borde, pero 8 m × 4 m acerca el largo y el ancho y encierra 32 cuadrados frente a 20.'],
-    method: ['6 m × 4 m (cerca: 20 m)', 'Compara la cerca de las tres formas de 24 m²: 12×2 usa 28 m, 8×3 usa 22 m y 6×4 usa solo 20 m.'],
-    note: ['10 m × 2 m y 8 m × 4 m tienen 24 m de cerca pero distinta área (20 m² y 32 m²); además 12 m × 2 m y 6 m × 4 m tienen 24 m² pero distinta cerca (28 m y 20 m).', 'Revisa los dos contraejemplos: con 24 m de cerca hay áreas de 20 m² y 32 m², y con 24 m² hay cercas de 28 m y 20 m.']
+    why: ['El borde total: ambos usan 24 m de cerca.', {
+      'El espacio interior: ambos tienen la misma área.': 'Eso todavía no lo has contado. Lo que ya puedes sumar son los cuatro lados: 10 + 2 + 10 + 2 y 8 + 4 + 8 + 4.',
+      'El largo y el ancho: miden lo mismo en cada lado.': 'Uno mide 10 m × 2 m y el otro, 8 m × 4 m. Suma los cuatro lados de cada uno y compara.'
+    }],
+    reason: ['Porque el perímetro mide solo el borde, mientras el área cuenta los cuadrados interiores y crece al acercar largo y ancho.', {
+      'Porque los rectángulos más largos siempre tienen menos área que los cortos.': 'No siempre: 12 m × 6 m es más largo que 8 m × 4 m y tiene más área. Aquí la cerca es la misma. ¿Qué cambió entre los dos huertos?',
+      'Porque al tener el mismo perímetro el área cambia al azar.': 'No es al azar: 10 m × 2 m siempre da 20 m² y 8 m × 4 m siempre da 32 m². ¿Qué cambió entre los dos huertos?'
+    }],
+    method: ['6 m × 4 m', {
+      '8 m × 3 m': 'Con 8 m × 3 m sí hay 24 m². Suma sus cuatro lados y compáralos con los de las otras dos formas.',
+      '12 m × 2 m': 'Con 12 m × 2 m sí hay 24 m². Suma sus cuatro lados y compáralos con los de las otras dos formas.'
+    }],
+    note: ['Con 24 m de cerca, 10 m × 2 m tiene 20 m² y 8 m × 4 m tiene 32 m². Y con 24 m², 12 m × 2 m gasta 28 m y 6 m × 4 m gasta 20 m.', {
+      'Un huerto de 32 m² siempre necesita 32 m de cerca, porque el borde y el interior miden lo mismo.': 'Eso no es cierto: el de Lucía tiene 32 m² y usa 24 m de cerca. Busca ejemplos que respondan las dos partes de la frase de Tomás.',
+      'Basta girar el huerto de 10 m × 2 m para que quepan más plantas con la misma cerca.': 'Al girarlo no cambian ni su cerca ni su área. Busca ejemplos que respondan las dos partes de la frase de Tomás.'
+    }]
   };
-  const CLAIMS10 = ['En el de Lucía (32 m²)', 'En los dos igual (24 m²)', 'En el de Tomás (20 m²)', 'Depende de dónde esté la puerta'];
+  // Un avance guardado con los textos anteriores sigue sirviendo.
+  const limpiaV = t => /^10 m × 2 m y 8 m × 4 m tienen 24 m de cerca/.test(t) ? CHOICES_V.note[0] : t.replace(/ \((cerca: )?\d+ m²?\)$/, '');
+  const CLAIMS10 = ['En los dos igual', 'En el de Tomás', 'En el de Lucía', 'Depende de dónde esté la puerta'], CLAIM_OK = 'En el de Lucía';
+  // Por qué cada conclusión no va con las medidas, cuando las medidas ya están bien.
+  const CLASH10 = {
+    'En los dos igual': 'Las dos cercas sí miden 24 m. Pero por dentro encontraste 20 m² en el de Tomás y 32 m² en el de Lucía.',
+    'En el de Tomás': 'El de Tomás es más largo. Pero por dentro encontraste 20 m², y en el de Lucía, 32 m².',
+    'Depende de dónde esté la puerta': 'La puerta no pone ni quita cuadrados. Por dentro encontraste 20 m² en el de Tomás y 32 m² en el de Lucía.'
+  };
   const PERIM_OPTS10 = ['20 m', '24 m', '32 m'];
   const AREA_OPTS10 = ['20 m²', '24 m²', '32 m²'];
   const KEYS10 = ['perim1', 'area1', 'perim2', 'area2'];
@@ -1197,7 +1271,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     { area: 36, w: 6, h: 6, ok: 24, txt: 'Terreno 2 de 3 · Necesitas exactamente 36 m² con la menor cerca posible (lados enteros). ¿Cuántos metros de cerca gasta?' },
     { area: 18, w: 6, h: 3, ok: 18, txt: 'Terreno 3 de 3 · Necesitas exactamente 18 m² con la menor cerca posible (lados enteros). ¿Cuántos metros de cerca gasta?' }
   ];
-  const fresh10 = () => ({ part: 0, claim: '', first: '', tries: [], verified: false, revise: false, perim1: '', area1: '', perim2: '', area2: '' });
+  const fresh10 = () => ({ part: 0, claim: '', first: '', out: [], tries: [], verified: false, revise: false, perim1: '', area1: '', perim2: '', area2: '' });
   const fresh11 = () => ({ part: 0, cases: [1, 2].map(() => ({ x: '', y: '', hints: 0, log: [] })) });
   const METHODS_D = {
     square: 'Acerqué el largo y el ancho para hacerlo más cuadrado',
@@ -1241,13 +1315,13 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function verifyV(id) {
     logV(id);
     if (validV(id)) return true;
-    error(state[id] ? CHOICES_V[id][1] : 'Elige una de las respuestas.', id);
+    error(state[id] ? CHOICES_V[id][1][state[id]] || 'Revisa tu respuesta.' : 'Elige una de las respuestas.', id);
     FX.play('review');
     return false;
   }
 
   function checks10(a) { return a.perim1 === '24 m' && a.area1 === '20 m²' && a.perim2 === '24 m' && a.area2 === '32 m²'; }
-  function valid10(a) { return !!(a && a.verified && a.claim === CLAIMS10[0] && checks10(a)); }
+  function valid10(a) { return !!(a && a.verified && a.claim === CLAIM_OK && checks10(a)); }
   function ready10() { return !!(state.route5?.done && valid10(state.arg10) && validV('reason')); }
   function assess11(i, t) {
     if (i === 1) return num(t.x) === 16 && t.y === '2';
@@ -1268,13 +1342,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error();
       const bounded = (n, lo, hi, fb) => Number.isInteger(n) && n >= lo && n <= hi ? n : fb;
       for (const k of ['start', 'end', 'choice', 'why', 'reason', 'answer', 'method', 'mini', 'note', 'voice', 'name', 'answered8', 'extraDraft']) if (typeof v[k] === 'string') state[k] = v[k];
+      state.method = limpiaV(state.method); state.note = limpiaV(state.note);
       for (const k of ['show', 'grid', 'overlay', 'scanner', 'pause', 'effects', 'touched']) if (typeof v[k] === 'boolean') state[k] = v[k];
       state.level = bounded(v.level, 0, 100, 55);
       state.plan = bounded(v.plan, 0, 2, 0);
       state.view9 = ['table', 'math', 'words'].includes(v.view9) ? v.view9 : 'table';
       state.axis9 = v.axis9 === 's2' ? 's2' : 's1';
       if (v.answersV && typeof v.answersV === 'object') {
-        for (const id in CHOICES_V) if (Array.isArray(v.answersV[id])) state.answersV[id] = v.answersV[id].filter(x => typeof x === 'string');
+        for (const id in CHOICES_V) if (Array.isArray(v.answersV[id])) state.answersV[id] = v.answersV[id].filter(x => typeof x === 'string').map(limpiaV);
       }
       state.locked = !!(v.locked && OPTIONS.includes(state.choice) && state.why === CHOICES_V.why[0]);
       const okPair24 = p => Array.isArray(p) && p.length === 2 && Number.isInteger(p[0]) && Number.isInteger(p[1]) && p[0] >= 1 && p[0] <= 11 && p[1] >= 1 && p[1] <= 11 && p[0] + p[1] === 12;
@@ -1296,19 +1371,20 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       if (Number.isFinite(v.tested)) state.tested = v.tested;
       if (Number.isFinite(v.extraTried)) state.extraTried = v.extraTried;
       if (v.route5 && typeof v.route5 === 'object' && Number.isInteger(v.route5.w) && Number.isInteger(v.route5.h) && [0, 1, 2, 3].includes(v.route5.level) && [0, 1, 2].includes(v.route5.first) && Array.isArray(v.route5.tries)) {
-        state.route5 = v.route5;
+        state.route5 = { ...v.route5, tries: v.route5.tries.filter(t => t && typeof t === 'object') };
       }
       if (v.arg10 && typeof v.arg10 === 'object') {
         const a = state.arg10, t = v.arg10;
-        for (const k of ['claim', 'first']) if (CLAIMS10.includes(t[k])) a[k] = t[k];
+        for (const k of ['claim', 'first']) if (typeof t[k] === 'string' && CLAIMS10.includes(limpiaV(t[k]))) a[k] = limpiaV(t[k]);
         if (PERIM_OPTS10.includes(t.perim1)) a.perim1 = t.perim1;
         if (AREA_OPTS10.includes(t.area1)) a.area1 = t.area1;
         if (PERIM_OPTS10.includes(t.perim2)) a.perim2 = t.perim2;
         if (AREA_OPTS10.includes(t.area2)) a.area2 = t.area2;
-        a.verified = !!(t.verified && checks10(a) && a.claim === CLAIMS10[0]);
-        a.revise = !!(t.revise && checks10(a));
+        a.verified = !!(t.verified && checks10(a) && a.claim === CLAIM_OK);
+        a.out = Array.isArray(t.out) ? t.out.filter((x, i, L) => CLAIMS10.includes(x) && x !== CLAIM_OK && L.indexOf(x) === i) : (t.revise && a.claim && a.claim !== CLAIM_OK && checks10(a) ? [a.claim] : []);
         a.tries = Array.isArray(t.tries) ? t.tries.filter(x => typeof x === 'string').slice(-60) : [];
         a.part = t.part === 2 && valid10(a) ? 2 : (t.part >= 1 && a.claim ? 1 : 0);
+        a.revise = a.part === 1 && !!t.revise && checks10(a) && a.out.length > 0;
       }
       state.correct = !!(v.correct && num(state.answer) === 20 && validV('method'));
       if (state.correct) state.tested = 20;
@@ -1345,7 +1421,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       const limit = !state.locked ? 1 : !state.kept ? 2 : !ready10() ? 3 : !(state.correct && complete11()) ? 4 : 6;
       state.max = bounded(v.max, 0, limit, 0);
       state.resume = Math.min(limit, bounded(v.resume, 1, Math.max(1, state.max), 1));
-      state.finished = !!(v.finished && num(state.mini) === 24 && validV('note') && limit === 6);
+      if (v.finished && num(state.mini) === 24) { // el cierre anterior pedía 32 m²: quien ya lo terminó no lo pierde
+        state.mini = '28';
+        const z = state.diag4.filter(r => r.step === 6).at(-1); if (z) Object.assign(z, { w: 8, h: 6, val: 28, auto: 'min6' });
+      }
+      state.finished = !!(v.finished && num(state.mini) === 28 && validV('note') && limit === 6);
       state.stage = Math.min(limit, bounded(v.stage, 0, state.max, 0));
     } catch {
       state = fresh();
@@ -1508,46 +1588,112 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
 
   // ---------- Lectura en voz alta y Ajustes ----------
-  const syn = window.speechSynthesis;
-  let voices = [];
+  const VOZ = (() => {
+    const syn = window.speechSynthesis || null, Utt = window.SpeechSynthesisUtterance, AND = /Android/i.test(navigator.userAgent);
+    const R3 = { usa: 'us', mex: 'mx', esp: 'es', col: 'co', arg: 'ar' }, malas = new Set();
+    let list = [], token = 0, hold = null, lastCancel = 0, fails = 0, timers = [], cambio = null;
+    const tag = v => { const q = String(v?.lang || '').replace(/_/g, '-').toLowerCase().split('-'); return (q[0] === 'spa' ? 'es' : q[0]) + (q[1] ? '-' + (R3[q[1]] || q[1]) : ''); };
+    function score(v) {
+      const l = tag(v), n = v.name || '';
+      let s = l === 'es-co' ? 100 : (l === 'es-mx' ? 92 : (l === 'es-us' || l === 'es-419' ? 90 : (l === 'es-es' ? 62 : (l.startsWith('es-') ? 82 : 55))));
+      if (AND && l === 'es-us') s += 12;
+      if (/natural|neural|premium|enhanced|mejorad|siri/i.test(n)) s += 16;
+      if (/google/i.test(n)) s += 6;
+      if (/espeak|compact|eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(n)) s -= 45;
+      return s;
+    }
+    function load() {
+      let all = []; const ya = new Set();
+      try { all = [...(syn?.getVoices() || [])]; } catch {}
+      list = all.filter(v => { const k = v.name + '|' + tag(v); if (ya.has(k) || !/^es(-|$)/.test(tag(v))) return false; ya.add(k); return true; }).sort((a, b) => score(b) - score(a));
+      list.hay = all.length > 0;
+      cambio?.();
+    }
+    if (syn) { load(); if (syn.addEventListener) syn.addEventListener('voiceschanged', load); else syn.onvoiceschanged = load; setTimeout(load, 500); setTimeout(load, 2000); }
+    const sirve = v => !malas.has(v.voiceURI) && !(v.localService === false && navigator.onLine === false);
+    const able = () => !!(syn && Utt) && (list.some(sirve) || !list.hay) && fails < 2;
+    const main = () => list.find(v => v.voiceURI === state.voice && sirve(v)) || list.find(sirve) || null;
+    const later = (f, ms) => timers.push(setTimeout(f, ms));
+    function quiet() { try { syn.cancel(); } catch {} lastCancel = Date.now(); }
+    function stop() { token++; timers.forEach(clearTimeout); timers = []; hold = null; if (syn && (syn.speaking || syn.pending)) quiet(); }
+    // o: rate, start(), word(índice de letra), end('end' | 'cut' | 'error')
+    function speak(text, o = {}, otra = 0) {
+      stop();
+      if (!able()) return false;
+      const my = token, v = main(), u = hold = new Utt(text), rate = Math.max(0.6, Math.min(1.6, o.rate || 1));
+      let empezo = false, listo = false, t1 = 0, callada = 0;
+      const fin = kind => {
+        if (my !== token || listo) return;
+        listo = true; timers.forEach(clearTimeout); timers = [];
+        if (kind !== 'end') quiet();
+        if (kind === 'error') { if (v) malas.add(v.voiceURI); fails++; if (!empezo && otra < 2 && list.some(sirve)) { fails--; if (speak(text, o, otra + 1)) return; } } else fails = 0;
+        o.end?.(kind);
+      };
+      const arranca = () => { if (empezo || my !== token) return; empezo = true; t1 = Date.now(); o.start?.(); };
+      if (v) { u.voice = v; u.lang = tag(v).replace(/-(\w+)$/, m => m.toUpperCase()); } else u.lang = 'es-CO';
+      u.rate = rate;
+      u.onstart = arranca;
+      u.onboundary = e => { if (my !== token || (e.name && e.name !== 'word')) return; arranca(); o.word?.(e.charIndex); };
+      u.onend = () => fin('end');
+      u.onerror = e => { if (e?.error === 'interrupted' || e?.error === 'canceled') return; fin('error'); };
+      // Algunos equipos no avisan cuando terminan de hablar: se revisa cada tanto.
+      const vigila = () => later(() => { if (empezo && !syn.speaking && !syn.pending) callada++; else callada = 0; if (callada > 1 && Date.now() - t1 > text.length * 55 / rate) fin('end'); else vigila(); }, 350);
+      const corre = () => {
+        if (my !== token) return;
+        try { if (syn.paused) syn.resume(); syn.speak(u); } catch { fin('error'); return; }
+        later(() => { if (!empezo) fin('error'); }, 4500);
+        later(() => fin('cut'), 5500 + text.length * 135 / rate);
+        vigila();
+      };
+      const falta = 160 - (Date.now() - lastCancel);
+      if (falta > 0) later(corre, falta); else corre();
+      return true;
+    }
+    return { able, stop, speak, list: () => list, sirve: () => !!(syn && Utt), retry() { fails = 0; malas.clear(); }, onlist(f) { cambio = f; } };
+  })();
   function listVoices() {
-    voices = (syn?.getVoices() || []).filter(v => /^es/i.test(v.lang));
-    $('voice').replaceChildren(new Option('Español del dispositivo', ''), ...voices.map(v => new Option(v.name + ' · ' + v.lang, v.voiceURI)));
+    $('voice').replaceChildren(new Option('La mejor de este dispositivo', ''), ...VOZ.list().map(v => new Option(v.name + ' · ' + v.lang, v.voiceURI)));
     $('voice').value = state.voice || '';
     if ($('voice').selectedIndex < 0) $('voice').selectedIndex = 0;
   }
-  if (syn) syn.onvoiceschanged = listVoices;
+  VOZ.onlist(listVoices);
   listVoices();
-  $('voice').onchange = () => { state.voice = $('voice').value; save(); };
+  $('voice').onchange = () => { state.voice = $('voice').value; VOZ.retry(); save(); VOZ.speak('Hola. Así suena esta voz.'); };
   function stopRead() {
-    speech = null; syn?.cancel();
+    speech = null; VOZ.stop();
     $('read').setAttribute('aria-pressed', 'false');
     $('read').title = 'Leer en voz alta'; $('read').setAttribute('aria-label', 'Leer en voz alta');
   }
+  // Cómo se dice en voz alta lo que está escrito con signos y unidades.
   function sayClean(t) {
-    return String(t)
-      .replace(/m²/g, 'metros cuadrados')
-      .replace(/(\d+)\s*m\b/g, '$1 metros')
-      .replace(/×\s*/g, ' por ').replace(/÷\s*/g, ' dividido entre ')
-      .replace(/→/g, ', ').replace(/=/g, ' igual a ').replace(/≠/g, ' distinto de ')
-      .replace(/−/g, ' menos ');
+    return String(t).replace(/\u00a0/g, ' ')
+      .replace(/\(en m²\)/g, 'en metros cuadrados').replace(/\(en m\)/g, 'en metros').replace(/ \+ /g, ' más ')
+      .replace(/¿\?/g, ' cuántos ')
+      .replace(/(^|[^\d,.])1 m²/g, '$11 metro cuadrado').replace(/ ?m²/g, ' metros cuadrados')
+      .replace(/(^|[^\d,.])1 m(?![\wà-ü])/g, '$11 metro').replace(/(\d) ?m(?![\wà-ü])/g, '$1 metros')
+      .replace(/ ?× ?/g, ' por ').replace(/ ?÷ ?/g, ' dividido entre ').replace(/(\d) ?\+ ?(?=\d)/g, '$1 más ').replace(/ ?− ?(?=\d)/g, ' menos ')
+      .replace(/ ?= ?/g, ' es igual a ').replace(/ ?≠ ?/g, ' distinto de ').replace(/ ?(→|·|↔) ?/g, ', ').replace(/5\.º/g, 'quinto').replace(/\bvs\.? /g, 'frente a ')
+      .replace(/[«»"★☆✓]/g, '').replace(/\s+/g, ' ').replace(/ ([,.)])/g, '$1').replace(/\( /g, '(').replace(/([.!?])\.+/g, '$1').trim();
   }
+  const frases = t => (sayClean(t).match(/[^.!?]+[.!?]*/g) || []).map(x => x.trim()).filter(x => /[a-zà-ü0-9]/i.test(x));
   $('read').onclick = () => {
     if (speech) return stopRead();
-    if (!syn || !window.SpeechSynthesisUtterance || (!voices.length && syn.getVoices().length)) return openModal('speech', 'Lectura en voz alta');
+    VOZ.retry();
+    if (!VOZ.able()) return openModal('speech', 'Lectura en voz alta');
     const sec = pages[state.stage];
-    let text = [titlesUI[state.stage], ...sec.querySelectorAll('h3,p,legend,label,#proof10')].filter(e => e.offsetHeight && !e.closest('[hidden]')).map(e => e.innerText).join('. ');
-    if ($('scanData').offsetHeight && $('scanData').dataset.read) text += '. ' + $('scanData').dataset.read;
-    const u = speech = new SpeechSynthesisUtterance(sayClean(text));
-    u.lang = 'es-CO';
-    const v = voices.find(x => x.voiceURI === state.voice) || voices.find(x => x.lang === 'es-CO') || voices[0];
-    if (v) { u.lang = v.lang; u.voice = v; }
-    u.onend = () => { if (speech === u) stopRead(); };
-    u.onerror = () => { if (speech === u) openModal('speech', 'Lectura en voz alta'); };
+    const L = [titlesUI[state.stage], ...sec.querySelectorAll('h3,p,legend,label,summary,#proof10>div')].filter(e => e.offsetHeight && !e.closest('[hidden]')).flatMap(e => frases(e.innerText.replace(/\n+/g, '. ')));
+    if ($('scanData').offsetHeight && $('scanData').dataset.read) L.push(...frases($('scanData').dataset.read));
+    const my = speech = {};
     $('read').setAttribute('aria-pressed', 'true');
     $('read').title = 'Detener lectura'; $('read').setAttribute('aria-label', 'Detener lectura');
-    syn.speak(u);
+    (function sigue(i) { // una frase a la vez: una lectura larga de un tirón se corta sola en varios navegadores
+      if (speech !== my) return;
+      if (i >= L.length) return stopRead();
+      if (!VOZ.speak(L[i], { end: k => { if (speech !== my) return; if (k === 'error') { stopRead(); openModal('speech', 'Lectura en voz alta'); } else sigue(i + 1); } })) { stopRead(); openModal('speech', 'Lectura en voz alta'); }
+    })(0);
   };
+  document.addEventListener('visibilitychange', () => { if (document.hidden && speech) stopRead(); });
+  window.addEventListener('pagehide', () => VOZ.stop());
 
   function applyPause() { document.body.classList.toggle('paused', !!state.pause); $('pause').checked = !!state.pause; $('pizarra')?.classList.toggle('frozen', !!state.pause); }
   $('pause').onchange = () => { state.pause = $('pause').checked; applyPause(); save(); };
@@ -1596,48 +1742,33 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     s += kidSVG(LOOKS.lucia, 44, 68, 0.66, moodL, ring, 'Lucía');
     s += kidSVG(LOOKS.tomas, 436, 68, 0.66, moodT, ring, 'Tomás');
 
+    // Mientras el estudiante cuenta (Explicar), la escena muestra los cuadrados pero no los totales.
+    const totales = rev && !(state.stage === 3 && !valid10(state.arg10) && !state.arg10.revise), pinta = { hidden: !rev, plants: rev, grid: rev }, cian = { ...pinta, fenceCol: CYAN_A, railCol: CYAN };
     if (idx === 0) {
-      // Ambos huertos a la misma escala u = 18 px/m para comparación honesta
-      const u = 17.5;
-      // Tomás: 10×2 arriba centrado
-      const tx = 240 - 5 * u, ty = 152;
-      s += label(240, 144, 'Tomás · 10 m × 2 m' + (rev ? ' → 20 m² (20 plantas)' : ''), AMBER_T, 13.5);
-      s += plotSVG(tx, ty, 10, 2, u, { hidden: !rev, plants: rev, grid: rev });
+      const u = 19, tx = 61, lx = 302, yc = 228; // los dos a la misma escala
+      s += label(tx + 5 * u, 156, 'Tomás · 10 m × 2 m', AMBER_T, 15.5) + label(lx + 4 * u, 156, 'Lucía · 8 m × 4 m', CYAN_T, 15.5);
+      if (totales) s += label(tx + 5 * u, 177, '20 m² · 20 plantas', AMBER_T, 14.5) + label(lx + 4 * u, 177, '32 m² · 32 plantas', CYAN_T, 14.5);
+      s += plotSVG(tx, yc - u, 10, 2, u, pinta) + plotSVG(lx, yc - 2 * u, 8, 4, u, cian);
       if (state.show) {
-        s += label(240, ty + 2 * u + 16, '10 m', NAVY, 12);
-        s += label(tx - 10, ty + u + 4, '2 m', NAVY, 12, 'end');
+        s += label(tx + 5 * u, yc + u + 20, '10 m', NAVY, 14.5) + label(tx - 9, yc + 5, '2 m', NAVY, 14.5, 'end');
+        s += label(lx + 4 * u, yc + 2 * u + 20, '8 m', NAVY, 14.5) + label(lx - 9, yc + 5, '4 m', NAVY, 14.5, 'end');
       }
-      // Lucía: 8×4 abajo centrado
-      const lx = 240 - 4 * u, ly = 224;
-      s += label(240, 216, 'Lucía · 8 m × 4 m' + (rev ? ' → 32 m² (32 plantas)' : ''), CYAN_T, 13.5);
-      s += plotSVG(lx, ly, 8, 4, u, { hidden: !rev, plants: rev, grid: rev, fenceCol: CYAN_A, railCol: CYAN });
-      if (state.show) {
-        s += label(240, ly + 4 * u + 16, '8 m', NAVY, 12);
-        s += label(lx - 10, ly + 2 * u + 4, '4 m', NAVY, 12, 'end');
-      }
-    } else if (idx === 1) {
-      const u = 28, tx = 240 - 5 * u, ty = 192;
-      s += label(240, 152, 'Huerto de Tomás · 10 m × 2 m', AMBER_T, 16);
-      s += plotSVG(tx, ty, 10, 2, u, { hidden: !rev, plants: rev, grid: rev });
-      if (state.show) {
-        s += label(240, ty - 10, '10 m', NAVY, 13.5) + label(240, ty + 2 * u + 18, '10 m', NAVY, 13.5);
-        s += label(tx - 10, ty + u + 5, '2 m', NAVY, 13.5, 'end') + label(tx + 10 * u + 10, ty + u + 5, '2 m', NAVY, 13.5, 'start');
-      }
-      s += label(240, 304, rev ? 'Cerca: 24 m · Interior: 20 m² (20 plantas)' : 'Cerca total: 10 + 2 + 10 + 2 = 24 m', rev ? OK : MUTED, 14);
+      s += label(240, 311, 'Cada uno usa 24 m de cerca', MUTED, 14.5);
     } else {
-      const u = 28, lx = 240 - 4 * u, ly = 166;
-      s += label(240, 150, 'Huerto de Lucía · 8 m × 4 m', CYAN_T, 16);
-      s += plotSVG(lx, ly, 8, 4, u, { hidden: !rev, plants: rev, grid: rev, fenceCol: CYAN_A, railCol: CYAN });
+      const T = idx === 1, u = T ? 28 : 21, w = T ? 10 : 8, h = T ? 2 : 4, x = 240 - (w * u) / 2, y = T ? 194 : 186;
+      s += label(240, 150, (T ? 'Huerto de Tomás · ' : 'Huerto de Lucía · ') + dimTxt(w, h), T ? AMBER_T : CYAN_T, 16.5);
+      s += plotSVG(x, y, w, h, u, T ? pinta : cian);
       if (state.show) {
-        s += label(240, ly - 8, '8 m', NAVY, 13.5) + label(240, ly + 4 * u + 17, '8 m', NAVY, 13.5);
-        s += label(lx - 10, ly + 2 * u + 5, '4 m', NAVY, 13.5, 'end') + label(lx + 8 * u + 10, ly + 2 * u + 5, '4 m', NAVY, 13.5, 'start');
+        s += label(240, y - 10, w + ' m', NAVY, 14.5) + label(240, y + h * u + 19, w + ' m', NAVY, 14.5);
+        s += label(x - 11, y + (h * u) / 2 + 5, h + ' m', NAVY, 14.5, 'end') + label(x + w * u + 11, y + (h * u) / 2 + 5, h + ' m', NAVY, 14.5, 'start');
       }
-      s += label(240, 311, rev ? 'Cerca: 24 m · Interior: 32 m² (32 plantas)' : 'Cerca total: 8 + 4 + 8 + 4 = 24 m', rev ? OK : MUTED, 14);
+      const suma = 'Cerca: ' + [w, h, w, h].join(' + ') + ' = 24 m';
+      s += label(240, 312, totales ? 'Cerca: 24 m · Interior: ' + w * h + ' m² (' + w * h + ' plantas)' : (rev ? 'Suma los lados y cuenta los cuadrados' : suma), totales ? OK : MUTED, 14.5);
     }
 
     $('gardenStage').innerHTML = s;
-    $('caption').innerHTML = '<span>' + p.name + '</span> · ' + (rev ? 'Tomás: 20 m² · Lucía: 32 m²' : p.sub);
-    $('desc').textContent = 'Lucía y Tomás en el patio escolar. ' + p.name + '. ' + (rev ? 'Áreas reveladas: 20 m² y 32 m².' : 'Ambos huertos usan 24 m de cerca.');
+    $('caption').innerHTML = '<span>' + p.name + '</span> · ' + pega(totales ? 'Tomás: 20 m² · Lucía: 32 m²' : p.sub);
+    $('desc').textContent = 'Lucía y Tomás en el patio escolar. ' + p.name + '. ' + (totales ? 'Áreas reveladas: 20 m² y 32 m².' : (rev ? 'Los dos huertos muestran sus cuadrados de 1 m².' : 'Ambos huertos usan 24 m de cerca.'));
     planBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
     if (ring) ringTimer = setTimeout(() => renderGarden(false), 1400);
   }
@@ -1646,21 +1777,23 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function classifyD(r) {
     if (r.step === 6) {
       const p = r.val;
-      if (p === 24 && r.auto === 'min6') return ['Cierre correcto (24 m · 8 × 4)', '¡Exacto! 8 m × 4 m encierra 32 m² con solo 24 m de cerca.'];
-      if (p === 24) return ['Cerca correcta (24 m) · revisar refutación', '24 m es la cerca mínima de 32 m², revisa el contraargumento elegido.'];
-      if (p === 12) return ['Medio borde (12 m)', '12 m es solo largo + ancho (8 + 4). Suma los cuatro lados completos.'];
-      if (p === 32) return ['Confundió área con perímetro (32)', '32 m² es el interior; la cerca rodea los 4 lados de 8 m × 4 m.'];
-      return ['Cierre por revisar (' + fmtNum(p, 1) + ' m)', 'Compara las formas de 32 m²: 32×1 (66 m), 16×2 (36 m) y 8×4 (24 m).'];
+      if (p === 28 && r.auto === 'min6') return ['Cierre correcto (28 m · 8 × 6)', '¡Exacto! 8 m × 6 m encierra 48 m² con solo 28 m de cerca.'];
+      if (p === 28) return ['Cerca correcta (28 m) · revisar refutación', 'Los 28 m están bien. Revisa el ejemplo que elegiste para Tomás.'];
+      if (p === 14) return ['Medio borde (14 m)', '14 m es solo un largo y un ancho. La cerca rodea los cuatro lados.'];
+      if (p === 48) return ['Confundió área con perímetro (48)', '48 m² es el espacio de adentro. La cerca va por el borde: suma los cuatro lados.'];
+      if (p === 32) return ['Cerca de 12 m × 4 m (32 m)', 'Con 12 m × 4 m se gastan 32 m. Hay otra pareja que también da 48 y tiene los lados más parecidos.'];
+      if ([38, 52, 98].includes(p)) return ['Cerca de un huerto alargado (' + p + ' m)', { 38: '16 m × 3 m', 52: '24 m × 2 m', 98: '48 m × 1 m' }[p] + ' sí da 48 m², pero gasta ' + p + ' m. Busca otras parejas que den 48 y tengan los lados más parecidos.'];
+      return ['Cierre por revisar (' + fmtNum(p, 1) + ' m)', 'Busca parejas de números enteros que multiplicadas den 48 y suma los cuatro lados de cada una.'];
     }
     if (r.step === 4) {
       const p = r.val;
       if (p === 20 && r.auto === 'min') return ['Mínima cerca correcta (20 m · 6 × 4)', '¡Exacto! El huerto de 6 m × 4 m tiene 24 m² y solo usa 20 m de cerca (6 + 4 + 6 + 4), 8 m menos que 12 m × 2 m.'];
-      if (p === 20) return ['Cerca correcta (20 m) · revisar medidas', '20 m es la cerca mínima para 24 m², pero revisa qué pareja de medidas suma 20 m alrededor.'];
-      if (p === 22) return ['Cerca de 8 m × 3 m (22 m)', '8 m × 3 m encierra 24 m² con 22 m de cerca, pero aún puedes acercar más el largo y el ancho (6 m × 4 m) para ahorrar 2 m.'];
-      if (p === 28) return ['Cerca de 12 m × 2 m (28 m)', '12 m × 2 m es un terreno muy alargado y gasta 28 m de cerca. Acerca largo y ancho manteniendo 24 m².'];
-      if (p === 10) return ['Confundió medio perímetro (10 m)', '10 m es solo la suma de un largo y un ancho (6 + 4). Recuerda rodear los cuatro lados del huerto.'];
-      if (p === 24) return ['Confundió área con perímetro (24)', '24 m² es el espacio interior, pero la cerca rodea el borde. Suma los cuatro lados de 6 m × 4 m.'];
-      return ['Cerca por revisar (' + fmtNum(p, 1) + ' m)', 'Compara el borde de las formas de 24 m²: 12×2 (28 m), 8×3 (22 m) y 6×4 (20 m).'];
+      if (p === 20) return ['Cerca correcta (20 m) · revisar medidas', 'Sí, 20 m es lo menos posible. Falta la forma: ¿en cuál de las tres los cuatro lados suman 20 m?'];
+      if (p === 22) return ['Cerca de 8 m × 3 m (22 m)', 'La forma de 8 m × 3 m sí gasta 22 m. Pero hay otra de 24 m² que gasta menos. Suma los lados de las que faltan.'];
+      if (p === 28) return ['Cerca de 12 m × 2 m (28 m)', 'La forma de 12 m × 2 m sí gasta 28 m, pero es la más alargada. Suma los lados de las otras dos.'];
+      if (p === 10) return ['Confundió medio perímetro (10 m)', '10 m es solo un largo y un ancho. La cerca rodea los cuatro lados del huerto.'];
+      if (p === 24) return ['Confundió área con perímetro (24)', '24 m² es el espacio de adentro. La cerca va por el borde: suma los cuatro lados de cada forma.'];
+      return ['Cerca por revisar (' + fmtNum(p, 1) + ' m)', 'Suma los cuatro lados de cada forma: largo + ancho + largo + ancho. ¿Cuál suma menos?'];
     }
     const w = r.w, h = r.h, A = area(w, h), m = r.mode;
     if (!m && r.defaulted || m === 'suggested') return ['Huerto inicial sin modificar (10 × 2)', 'Dejaste el huerto de Tomás (20 m²). Prueba acortar el largo para ganar filas en el ancho: la cerca sigue siendo 24 m.'];
@@ -1673,7 +1806,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     return ['Huerto alargado (' + dimTxt(w, h) + ' → ' + A + ' m²)', 'Con lados muy desiguales se desperdicia cerca. Prueba acercar el largo y el ancho manteniendo la suma en 12 m.'];
   }
   function recordD(step, w, h, val = null, text = '') {
-    const auto = step === 4 ? (text === CHOICES_V.method[0] ? 'min' : (val === 24 ? 'confuse' : '')) : (step === 6 ? (val === 24 && text === CHOICES_V.note[0] ? 'min6' : '') : '');
+    const auto = step === 4 ? (text === CHOICES_V.method[0] ? 'min' : '') : (step === 6 ? (val === 28 && text === CHOICES_V.note[0] ? 'min6' : '') : '');
     const r = { step, w, h, val, text, auto, mode: auto, defaulted: step === 2 && w === 10 && h === 2 && !state.touched && !state.kept };
     state.diag4.push(r);
     paintD(step);
@@ -1696,9 +1829,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const sel = $('strategy' + step);
     sel.replaceChildren(new Option('Elegir una opción…', ''));
     const optsMap = step === 4
-      ? { square: 'Busqué las medidas de 24 m² más cercanas entre sí (6 y 4)', grid: 'Probé parejas que multiplican 24 y sumé sus cuatro lados', trial: 'Fui estimando la cerca sin comparar todas las parejas', unsure: 'Aún no estoy seguro' }
+      ? { square: 'Busqué las medidas de 24 m² más cercanas entre sí', grid: 'Probé parejas que multiplican 24 y sumé sus cuatro lados', trial: 'Fui estimando la cerca sin comparar todas las parejas', unsure: 'Aún no estoy seguro' }
       : (step === 6
-        ? { square: 'Busqué las medidas de 32 m² más cercanas entre sí (8 y 4)', grid: 'Probé parejas que multiplican 32 y sumé sus cuatro lados', trial: 'Fui estimando la cerca sin comparar todas las parejas', unsure: 'Aún no estoy seguro' }
+        ? { square: 'Busqué las medidas de 48 m² más cercanas entre sí', grid: 'Probé parejas que multiplican 48 y sumé sus cuatro lados', trial: 'Fui estimando la cerca sin comparar todas las parejas', unsure: 'Aún no estoy seguro' }
         : METHODS_D);
     for (const [k, v] of Object.entries(optsMap)) {
       if (k === 'suggested' && (step !== 2 || !(r.w === 10 && r.h === 2))) continue;
@@ -1769,7 +1902,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
   function syncScanner(w, h, pin) {
     const view = state.view9 || 'table', axis = state.axis9 || 's1';
-    const P = perim(w, h), A = area(w, h);
+    const P = perim(w, h), A = area(w, h), fija = state.stage === 4;
 
     ['table', 'math', 'words'].forEach(name => {
       const on = name === view, btn = $('t9' + name);
@@ -1791,7 +1924,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     $('pVal9').textContent = P + ' m';
     $('pOp9').textContent = '2 × (' + w + ' + ' + h + ')';
     $('aVal9').textContent = A + ' m²';
-    $('aOp9').textContent = w + ' filas × ' + h + ' col.';
+    $('aOp9').textContent = h + (h === 1 ? ' fila' : ' filas') + ' de ' + w;
     $('formula9').setAttribute('aria-label', 'Perímetro ' + P + ' metros. Área ' + A + ' metros cuadrados.');
 
     let verdict = '';
@@ -1804,12 +1937,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       verdict = '<strong>Cerca de ' + P + ' m · Interior de ' + A + ' m² (' + A + ' plantas).</strong> ' +
         (P === 24
           ? (A === 36 ? 'Es el mayor huerto posible con 24 m de cerca: 16 m² más que el de Tomás (20 m²).' : 'Con los mismos 24 m de cerca que Tomás (20 m²), la diferencia es de ' + (A >= 20 ? '+' : '−') + Math.abs(A - 20) + ' m².')
-          : 'Al modificar largo y ancho por separado, ahora usas ' + P + ' m de cerca.');
+          : (fija ? 'Ninguna otra forma de ' + A + ' m² con lados enteros gasta menos cerca.' : 'Al modificar largo y ancho por separado, ahora usas ' + P + ' m de cerca.'));
     }
-    $('verdict').innerHTML = verdict;
+    $('verdict').innerHTML = pega(verdict);
     $('baseNote9').textContent = w === h
       ? 'Cuando el largo y el ancho son iguales (' + w + ' m × ' + h + ' m), el rectángulo es un cuadrado y encierra la mayor área para su cerca.'
-      : 'Si acercas el largo (' + w + ' m) y el ancho (' + h + ' m) manteniendo la misma cerca, el área crece.';
+      : (fija ? 'Con la misma área, mientras más se acercan el largo y el ancho, menos cerca se gasta.' : 'Si acercas el largo (' + w + ' m) y el ancho (' + h + ' m) manteniendo la misma cerca, el área crece.');
 
     const summary = 'Huerto de ' + w + ' por ' + h + ' metros. Perímetro ' + P + ' metros. Área ' + A + ' metros cuadrados.';
     $('scanData').dataset.read = summary;
@@ -1869,13 +2002,13 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
         const u = Math.min(28, 176 / Math.max(w, h));
         const gx = 240 - (w * u) / 2, gy = 166 - (h * u) / 2;
         const hlPerim = scan && state.axis9 === 's1', hlArea = scan && state.axis9 === 's2';
-        svg += plotSVG(gx, gy, w, h, u, {
-          hidden: !showReal, grid: state.grid, plants: showReal,
+        if (!showReal) svg += bosquejo(160, 112, 160, 100, SOIL, AMBER_A, AMBER) + label(240, 100, 'largo: ? m', NAVY, 14.5) + label(148, 167, 'ancho: ? m', NAVY, 14.5, 'end');
+        else svg += plotSVG(gx, gy, w, h, u, {
+          grid: state.grid, plants: showReal,
           fill: hlArea ? '#B7F0D8' : SOIL,
           fenceCol: hlPerim ? CYAN_A : OK, railCol: hlPerim ? CYAN : '#34D399', fenceSw: hlPerim ? 6.2 : 4.6
         });
-        svg += label(240, Math.max(48, gy - 10), showReal ? (w + ' m') : '? m', NAVY, 14.5);
-        svg += label(Math.max(16, gx - 10), gy + (h * u) / 2 + 5, showReal ? (h + ' m') : '? m', NAVY, 14.5, 'end');
+        if (showReal) svg += label(240, Math.max(48, gy - 10), w + ' m', NAVY, 14.5) + label(Math.max(16, gx - 10), gy + (h * u) / 2 + 5, h + ' m', NAVY, 14.5, 'end');
         svg += '<rect x="24" y="290" width="210" height="28" rx="9" fill="#E6F7F0" stroke="' + OK + '" stroke-width="1.6"/>';
         svg += label(129, 309, 'Área fija: ' + targetA + ' m²', OK, 13.5);
         svg += '<rect x="246" y="290" width="210" height="28" rx="9" fill="#FFF6E5" stroke="' + AMBER_A + '" stroke-width="1.6"/>';
@@ -1883,7 +2016,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       }
 
       $('paper').innerHTML = svg;
-      $('labHelp').textContent = showReal ? 'Usa el Escáner para comparar el borde (perímetro) con el interior (área).' : 'Compara las tres formas de 24 m²: la más cercana a un cuadrado gasta menos cerca.';
+      $('labHelp').textContent = showReal ? 'Usa el Escáner para comparar el borde (perímetro) con el interior (área).' : 'Suma los cuatro lados de cada forma y compara cuánta cerca gasta.';
       $('scanData').hidden = !scan;
       if (scan) syncScanner(w, h, null);
       else { clearTimeout(announce9); $('speech9').textContent = ''; $('scanData').dataset.read = ''; }
@@ -1931,12 +2064,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       if (overlay) {
         const ox = 240 - 5 * u, oy = 172 - u;
         svg += '<rect x="' + ox.toFixed(1) + '" y="' + oy.toFixed(1) + '" width="' + (10 * u).toFixed(1) + '" height="' + (2 * u).toFixed(1) + '" rx="3" fill="rgba(245,158,11,0.14)" stroke="' + ERR + '" stroke-width="2.4" stroke-dasharray="6 4"/>';
-        svg += label(ox + 10 * u - 4, oy - 6, 'Tomás 10×2 (20 m²)', ERR, 11.8, 'end');
+        const abajo = Math.max(gy + h * u, oy + 2 * u) + 21; // el rótulo queda fuera de los dos huertos
+        if (abajo <= 289) svg += label(240, abajo, 'Tomás: 10 m × 2 m = 20 m²', ERR, 14.5);
+        else svg += label(250 + Math.max(w, 10) * u / 2, 168, 'Tomás:', ERR, 14.5, 'start') + label(250 + Math.max(w, 10) * u / 2, 187, '20 m²', ERR, 14.5, 'start');
       }
 
       // Cotas de largo y ancho
-      svg += label(240, Math.max(46, gy - 10), w + ' m', NAVY, 14);
-      svg += label(Math.max(14, gx - 10), gy + (h * u) / 2 + 5, h + ' m', NAVY, 14, 'end');
+      svg += label(240, Math.max(46, gy - 11), w + ' m', NAVY, 14.5);
+      svg += label(Math.max(14, (overlay ? Math.min(gx, 240 - 5 * u) : gx) - 11), gy + (h * u) / 2 + 5, h + ' m', NAVY, 14.5, 'end');
 
       // Pie de tablero con perímetro y área
       svg += '<rect x="20" y="294" width="212" height="28" rx="9" fill="#FFF6E5" stroke="' + AMBER_A + '" stroke-width="1.6"/>';
@@ -2065,6 +2200,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (!state.firstDim) state.firstDim = [state.w, state.h];
     state.pin8 = null; state.answered8 = '';
     paintLab(); path(); moves(); save();
+    if (document.activeElement === document.body || document.activeElement === $('keep')) $('scan').focus({ preventScroll: true });
     const isMax = state.w === 6 && state.h === 6;
     FX.play(isMax ? 'ok' : 'save');
     if (isMax) react('ok');
@@ -2078,7 +2214,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const t = state.w; state.w = state.h; state.h = t;
     state.answered8 = ''; FX.play('gear'); paintLab(); save();
   };
-  $('restore').onclick = () => { state.w = 6; state.h = 6; state.pin8 = null; state.answered8 = ''; FX.play('gear'); paintLab(); save(); };
+  $('restore').onclick = () => { state.w = 10; state.h = 2; state.pin8 = null; state.answered8 = ''; FX.play('gear'); paintLab(); save(); };
   $('pin8').onclick = () => { if (!state.kept) return; state.pin8 = state.pin8 ? null : [state.w, state.h]; state.answered8 = ''; FX.play('gear'); paintLab(); save(); };
   function answer8(yes) {
     if (!state.pin8 || state.answered8 === trialKey8()) return;
@@ -2109,7 +2245,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const el = $('observationsD'); el.replaceChildren();
     const lines = [
       ...routeLog5(),
-      ...state.diag4.map((r, i) => (i + 1) + '. ' + (r.step === 2 ? 'Laboratorio (' + dimTxt(r.w, r.h) + ' → ' + area(r.w, r.h) + ' m²)' : (r.step === 6 ? 'Cierre 32 m² (cerca ' + fmtNum(r.val, 1) + ' m)' : 'Reto 24 m² (cerca ' + fmtNum(r.val, 1) + ' m)')) + ' · ' + classifyD(r)[0] + (r.picked ? ' · Declaró: «' + (METHODS_D[r.mode] || r.mode) + '»' : '')),
+      ...state.diag4.map((r, i) => (i + 1) + '. ' + (r.step === 2 ? 'Laboratorio (' + dimTxt(r.w, r.h) + ' → ' + area(r.w, r.h) + ' m²)' : (r.step === 6 ? 'Cierre 48 m² (cerca ' + fmtNum(r.val, 1) + ' m)' : 'Reto 24 m² (cerca ' + fmtNum(r.val, 1) + ' m)')) + ' · ' + classifyD(r)[0] + (r.picked ? ' · Declaró: «' + (METHODS_D[r.mode] || r.mode) + '»' : '')),
       ...state.trials8.map((t, i) => {
         const eqA = area(t.a[0], t.a[1]) === area(t.b[0], t.b[1]);
         return 'Comparación ' + (i + 1) + ' · ' + dimTxt(t.a[0], t.a[1]) + ' vs ' + dimTxt(t.b[0], t.b[1]) + ' · Respondió misma área: ' + (t.yes ? 'Sí' : 'No') + ' · ' + (t.yes === eqA ? 'Correcto' : 'Revisar');
@@ -2169,10 +2305,10 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   const pages = [...document.querySelectorAll('.panel section')];
   const steps = [...document.querySelectorAll('.step')];
   const titlesUI = pages.map(p => p.querySelector('h1,h2'));
-  const smallUI = matchMedia('(max-width:899px)');
+  const smallUI = matchMedia('(max-width:639px),(max-width:899px) and (orientation:portrait),(max-width:899px) and (min-height:521px)');
   const planBtns = [...document.querySelectorAll('#gardenPlans button')];
 
-  function msg(id, t = '') { $(id).textContent = t; $(id).hidden = !t; }
+  function msg(id, t = '') { $(id).textContent = pega(t); $(id).hidden = !t; }
   function error(t, id) { msg('tip', t); if (id && $(id)) $(id).focus(); $('tip').scrollIntoView({ block: 'nearest' }); }
   function cue3(t) { if ($('unfold').textContent !== t) $('unfold').textContent = t; }
   function show3(el, on, anim = false) {
@@ -2202,8 +2338,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     } else if (state.stage === 4 && state.transfer11.part === 0) {
       const field = $('method'), on = !!(state.answer.trim() || state.method);
       if (show3(field, on, anim) && anim) cue3(field.querySelector('legend').textContent);
-      show3($('check'), on, anim);
-      $('check').classList.toggle('btn-primary', !state.correct);
+      show3($('check'), on && !state.correct, anim);
+      $('check').classList.add('btn-primary');
     } else if (state.stage === 6) {
       const box = $('challenge10'), on = !!(state.mini.trim() || state.note || state.finished);
       if (show3(box, on, anim) && anim) cue3('Refuta la afirmación de Tomás');
@@ -2228,6 +2364,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     }
   }
   smallUI.addEventListener('change', titleUI);
+  angosta.addEventListener('change', () => go(state.stage, false));
 
   function requiredStage() {
     if (!state.locked) return 1;
@@ -2338,7 +2475,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     $('answer').value = state.answer || '';
     msg('first', state.locked ? 'Guardamos tu predicción («' + state.choice + '»). Con los mismos 24 m de cerca, en el de Tomás caben 20 plantas y en el de Lucía caben 32.' : '');
     const fd = state.firstDim || state.kept || [10, 2];
-    $('initial').textContent = 'En Anticipar elegiste «' + state.choice + '». En el laboratorio guardaste ' + dimTxt(fd[0], fd[1]) + ' (' + area(fd[0], fd[1]) + ' m²).';
+    $('initial').textContent = pega('En Anticipar elegiste «' + state.choice + '». En el laboratorio guardaste ' + dimTxt(fd[0], fd[1]) + ' (' + area(fd[0], fd[1]) + ' m²).');
     const last4 = latestD(4);
     msg('result', state.correct ? classifyD({ step: 4, w: 6, h: 4, val: 20, auto: 'min' })[1] : (last4 && last4.val === num(state.answer) && last4.text === state.method ? classifyD(last4)[1] : ''));
     $('result').classList.toggle('ok', state.correct);
@@ -2415,6 +2552,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function dialogue6(r) {
     const s = step6(r), prior = r.tries.at(-1);
     const retry = r.miss6 ? 'Tu respuesta fue ' + prior.a + '. ' : '';
+    const baja = !r.miss6 && prior && !prior.ok && prior.l === r.level - 1 ? 'Tu respuesta fue ' + prior.a + ', y no es esa. Vamos paso a paso. ' : ''; // acaba de pasar a una ruta con más apoyo
     const isMax = r.w === 6 && r.h === 6;
     switch (s) {
       case 'orientation':
@@ -2422,7 +2560,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           ? ['Comprueba tu ganancia de espacio', 'Tu cuadrado de 6 m × 6 m alcanza 36 m² con los mismos 24 m de cerca de Tomás (20 m²).', '¿Cuántos metros cuadrados más tiene 6 m × 6 m que 10 m × 2 m?', 16]
           : ['Busca el mayor huerto con 24 m', 'Con 24 m de cerca, largo + ancho siempre suman 12 m. Para encerrar la mayor área, el largo y el ancho deben ser iguales.', 'Si largo + ancho = 12 m y ambos miden lo mismo, ¿cuánto mide cada lado (en m)?', 6];
       case 'side':
-        return ['Reparte los 12 m en dos lados iguales', retry + (r.miss6 ? 'Divide 12 m en 2 partes iguales para el largo y el ancho.' : 'Tu propuesta de ' + dimTxt(r.w, r.h) + ' encerró ' + area(r.w, r.h) + ' m². Con 24 m de cerca, largo + ancho suman 12 m.'), '¿Cuánto mide cada lado si largo y ancho son iguales (en m)?', 6];
+        return ['Reparte los 12 m en dos lados iguales', retry + baja + (r.miss6 ? 'Divide 12 m en 2 partes iguales para el largo y el ancho.' : 'Tu propuesta de ' + dimTxt(r.w, r.h) + ' encerró ' + area(r.w, r.h) + ' m². Con 24 m de cerca, largo + ancho suman 12 m.'), '¿Cuánto mide cada lado si largo y ancho son iguales (en m)?', 6];
       case 'area':
         return ['Cuenta los metros cuadrados del cuadrado', retry + (r.miss6 ? 'Multiplica 6 filas por 6 cuadrados en cada fila.' : (r.side2 === 'given' ? 'Al dividir 12 m en dos lados iguales resulta un cuadrado de 6 m × 6 m.' : '¡Exacto! El cuadrado mide 6 m de largo y 6 m de ancho.')), '¿Cuántas plantas (m²) caben en un huerto de 6 m × 6 m?', 36];
       case 'comparison':
@@ -2433,11 +2571,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       case 'trial':
         return ['Pon a prueba tu idea con otra cerca', 'Ahora tienes 20 m de cerca (largo + ancho suman 10 m). Imagina el rectángulo con mayor espacio interior posible.', '¿Cuál es la mayor área (en m²) que puedes encerrar con 20 m de cerca?', 25];
       case 'recoverSide':
-        return ['Encuentra el lado del cuadrado de 20 m', retry + (r.miss6 ? 'Divide los 10 m de medio borde en 2 lados iguales.' : 'Con 20 m de cerca, medio borde (largo + ancho) suma 10 m.'), 'Si largo y ancho son iguales y suman 10 m, ¿cuánto mide cada lado (en m)?', 5];
+        return ['Encuentra el lado del cuadrado de 20 m', retry + baja + (r.miss6 ? 'Divide los 10 m de medio borde en 2 lados iguales.' : 'Con 20 m de cerca, medio borde (largo + ancho) suma 10 m.'), 'Si largo y ancho son iguales y suman 10 m, ¿cuánto mide cada lado (en m)?', 5];
       case 'recoverArea':
         return ['Calcula el área del cuadrado de 5 m × 5 m', retry + (r.miss6 ? 'Multiplica 5 filas por 5 cuadrados por fila.' : 'Cada lado mide 5 m (5 + 5 + 5 + 5 = 20 m de cerca).'), '¿Cuántos metros cuadrados caben en 5 m × 5 m?', 25];
       case 'end':
-        return [r.pending ? 'Revisemos el ejemplo' : '¡Relación cerca-área dominada!',
+        return [r.pending ? 'Revisemos el ejemplo' : '¡El cuadrado encierra más!',
           r.level === 1
             ? 'Con 24 m de cerca, acercar largo y ancho hasta el cuadrado 6 m × 6 m maximiza el espacio interior (36 m²).'
             : (r.pending ? 'Comenta este ejemplo con tu docente. ' : '') + 'Con 20 m de cerca, el cuadrado de 5 m × 5 m encierra 25 m², el mayor espacio posible.'];
@@ -2459,7 +2597,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       for (let i = 0; i < side; i++) { const b = document.createElement('span'); b.textContent = side + ' m²'; line.append(b); }
     } else {
       p.textContent = 'Reparte los ' + (side * 2) + ' m (largo + ancho) en dos lados iguales:';
-      ['Largo: ' + side + ' m', 'Ancho: ' + side + ' m'].forEach(t => { const b = document.createElement('span'); b.textContent = t; line.append(b); });
+      [side * 2 + ' m', '÷', '2', '=', '? m'].forEach(t => { const b = document.createElement('span'); b.textContent = t; line.append(b); });
     }
     areaEl.append(p, line);
   }
@@ -2483,15 +2621,15 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       svg += label(356, 264, '36 m² (24 m de cerca)', OK, 13);
       svg += label(240, 304, 'Ganancia: +' + (36 - area(r.w, r.h)) + ' m² sin agregar ni 1 m de cerca', OK, 13.5);
     } else if (is20) {
-      svg += label(240, 30, 'Nuevo reto: cerca de 20 m (largo + ancho = 10 m)', NAVY, 15);
+      svg += label(240, 30, 'Nuevo reto: 20 m de cerca · largo + ancho = 10 m', NAVY, 15);
       const u = 26;
       const showGrid = solved || s === 'recoverArea';
       svg += plotSVG(240 - 2.5 * u, 88, 5, 5, u, { hidden: !showGrid, plants: solved, fenceCol: solved ? OK : CYAN_A, railCol: solved ? '#34D399' : CYAN });
       svg += label(240, 78, showGrid ? '5 m' : '? m', NAVY, 14.5);
       svg += label(240 - 2.5 * u - 12, 88 + 2.5 * u + 5, showGrid ? '5 m' : '? m', NAVY, 14.5, 'end');
-      svg += label(240, 262, solved ? '5 m × 5 m = 25 m² (cerca: 20 m)' : (s === 'recoverArea' ? '5 filas × 5 cuadrados = ? m²' : '¿Cuánto mide cada lado si largo + ancho = 10 m?'), solved ? OK : CYAN_T, 14.5);
+      svg += label(240, 262, solved ? '5 m × 5 m = 25 m² con 20 m de cerca' : (s === 'recoverArea' ? '5 filas × 5 cuadrados = ? m²' : '¿Cuánto mide cada lado si largo + ancho = 10 m?'), solved ? OK : CYAN_T, 14.5);
     } else {
-      svg += label(240, 30, 'Caso del huerto: cerca de 24 m (largo + ancho = 12 m)', NAVY, 15);
+      svg += label(240, 30, '24 m de cerca · largo + ancho = 12 m', NAVY, 15);
       const u = 23;
       const showGrid = solved || s === 'area' || (s === 'orientation' && r.w === 6 && r.h === 6);
       svg += plotSVG(240 - 3 * u, 84, 6, 6, u, { hidden: !showGrid, plants: showGrid, fenceCol: solved ? OK : AMBER_A, railCol: solved ? '#34D399' : AMBER });
@@ -2514,9 +2652,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     $('scene11').hidden = true;
     const s = step6(r), [title, lead, q] = dialogue6(r);
     titlesUI[3].textContent = title;
-    $('lead5').textContent = lead;
+    $('lead5').textContent = pega(lead);
     $('ask5').hidden = !q;
-    $('question5').textContent = q || '';
+    $('question5').textContent = pega(q || '');
     $('number5').value = r.draft || '';
     $('try5').textContent = s === 'comparison' ? 'Probar con 20 m de cerca' : (s === 'end' ? 'Pasar a la explicación' : 'Comprobar');
     msg('notice5', '');
@@ -2537,7 +2675,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const r = state.route5;
     if (state.stage !== 3 || !r || r.done) return;
     const s = step6(r);
-    if (s === 'end') { r.done = true; save(); go(3); return; }
+    if (s === 'end') { r.done = true; state.plan = 0; save(); go(3); return; }
     if (s === 'comparison') { r.seen = true; FX.play('gear'); }
     else {
       const n = num(r.draft);
@@ -2567,15 +2705,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
   // ---------- Momento 3B: Argumentación estructurada en 3 pasos (#arg10) ----------
   function mount10() {
-    CLAIMS10.forEach(s => {
-      const lbl = document.createElement('label'), rad = document.createElement('input');
-      rad.name = 'claim10'; rad.type = 'radio'; rad.value = s; lbl.className = 'opt';
+    [['claim10', $('vote10')], ['other10', $('other10').querySelector('.opts')]].forEach(([name, box]) => CLAIMS10.forEach(s => {
+      const lbl = document.createElement('label'), rad = document.createElement('input'), sp = document.createElement('span'), ya = document.createElement('small');
+      rad.name = name; rad.type = 'radio'; rad.value = s; lbl.className = 'opt'; ya.className = 'tried10'; ya.textContent = 'Ya la probaste'; ya.hidden = true;
       rad.onchange = () => choose10(s);
-      lbl.append(rad, document.createTextNode(s));
-      $('vote10').append(lbl);
-      $('revise10').add(new Option(s, s));
-    });
-    $('revise10').onchange = () => choose10($('revise10').value);
+      sp.append(s, ya); lbl.append(rad, sp); box.append(lbl);
+    }));
 
     const rows = [
       { title: 'Huerto de Tomás · 10 m × 2 m', pKey: 'perim1', aKey: 'area1', planIdx: 1 },
@@ -2601,7 +2736,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
         sel.onchange = () => {
           const a = state.arg10;
           a[sel.id] = sel.value;
-          resetMark10(); a.revise = false; $('revision10').hidden = true;
+          resetMark10(); a.revise = false;
           state.plan = row.planIdx; renderGarden(false);
           dirty10(); FX.play('tick');
         };
@@ -2611,7 +2746,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       $('pairs10').append(box);
     });
   }
-  function resetMark10() { [...KEYS10, 'revise10'].forEach(id => $(id).removeAttribute('aria-invalid')); }
+  function resetMark10() { KEYS10.forEach(id => $(id).removeAttribute('aria-invalid')); }
   function dirty10() { state.arg10.verified = false; msg('tip', ''); path(); save(); }
   function choose10(choice) {
     if (state.arg10.claim === choice) return;
@@ -2622,14 +2757,16 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function panel10(focus = false) {
     if (state.stage !== 3 || !state.route5?.done) return;
     const a = state.arg10, k = a.part;
-    titlesUI[3].textContent = ['Tu conclusión', 'Prueba tu conclusión', '¿Por qué el borde no decide el interior?'][k];
+    const rev = k === 1 && a.revise, last = a.out.at(-1);
+    titlesUI[3].textContent = rev ? 'Tus medidas dicen otra cosa' : ['Tu conclusión', 'Prueba tu conclusión', '¿Por qué el borde no decide el interior?'][k];
     $('chosen10').textContent = a.claim;
     $('part10').textContent = (k + 1) + ' de 3 · ' + ['Afirmación', 'Evidencia', 'Justificación'][k];
     ['claim10', 'evidence10', 'warrant10'].forEach((id, i) => $(id).hidden = i !== k);
-    $('vote10').querySelectorAll('input').forEach(el => el.checked = el.value === a.claim);
+    document.querySelectorAll('[name=claim10],[name=other10]').forEach(el => { const ya = a.out.includes(el.value); el.disabled = ya; el.checked = !ya && el.value === a.claim; el.parentNode.querySelector('.tried10').hidden = !ya; });
     KEYS10.forEach(id => $(id).value = a[id] || '');
-    $('revision10').hidden = !a.revise;
-    $('revise10').value = a.claim || '';
+    ['intro10', 'pairs10', 'hint10'].forEach(id => $(id).hidden = rev);
+    $('revision10').hidden = !rev;
+    if (rev) $('clash10').innerHTML = '<b>Tus medidas están bien, pero tu conclusión no va con ellas.</b> ' + pega(CLASH10[last] || '');
     $('statement10').textContent = 'Concluiste: «' + a.claim + '».';
     $('proof10').replaceChildren();
     if (valid10(a)) {
@@ -2640,8 +2777,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       });
     }
     const btns = $('moves').querySelectorAll('button');
-    if (btns[0]) btns[0].textContent = ['Comprobar con medidas', 'Verificar evidencia', 'Ir a 24 m² con menor cerca'][k];
-    if (btns[1]) btns[1].textContent = ['Atrás', 'Cambiar conclusión', 'Revisar evidencia'][k];
+    if (btns[0]) btns[0].textContent = rev ? 'Comprobar mi conclusión' : ['Comprobar con medidas', 'Verificar evidencia', 'Ir a 24 m² con menor cerca'][k];
+    if (btns[1]) btns[1].textContent = rev ? 'Ver mis medidas' : ['Atrás', 'Cambiar conclusión', 'Revisar evidencia'][k];
     resetMark10(); msg('tip', ''); save();
     if (focus) {
       stopRead(); titlesUI[3].focus({ preventScroll: true });
@@ -2651,29 +2788,30 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
   function back10() {
     const a = state.arg10;
-    if (state.stage === 3 && state.route5?.done && a.part > 0) { a.part--; a.revise = false; panel10(true); return; }
+    if (state.stage === 3 && state.route5?.done && a.part > 0) { if (!(a.part === 1 && a.revise)) a.part--; a.revise = false; panel10(true); renderGarden(false); refresh7(3); return; }
     go(state.stage - 1);
   }
   function advance10() {
     const a = state.arg10;
     if (a.part === 0) {
-      if (!a.claim) { error('Elige la conclusión que quieres comprobar.'); $('vote10').querySelector('input').focus(); FX.play('review'); return false; }
+      if (!a.claim || a.out.includes(a.claim)) { error(a.claim ? 'Esa ya la probaste. Elige otra.' : 'Elige la conclusión que quieres comprobar.'); $('vote10').querySelector('input:not(:disabled)').focus(); FX.play('review'); return false; }
       if (!a.first) a.first = a.claim;
       a.part = 1; FX.play('gear'); panel10(true); return false;
     }
     if (a.part === 1) {
       const fail = (id, t) => { $(id).setAttribute('aria-invalid', 'true'); error(t, id); FX.play('review'); save(); return false; };
+      if (a.revise && a.out.includes(a.claim)) { error('Elige otra conclusión y compruébala.'); $('other10').querySelector('input:not(:disabled)').focus({ preventScroll: true }); FX.play('review'); return false; }
       for (const id of KEYS10) if (!a[id]) return fail(id, 'Completa la cerca y el área de ambos huertos antes de verificar.');
-      const coherent = checks10(a) && a.claim === CLAIMS10[0];
+      const coherent = checks10(a) && a.claim === CLAIM_OK;
       const rec = a.claim + ' · Tomás: ' + a.perim1 + ', ' + a.area1 + ' · Lucía: ' + a.perim2 + ', ' + a.area2 + ' · ' + (coherent ? 'Coherente' : 'Revisar');
       if (rec !== a.tries.at(-1)) { a.tries.push(rec); if (a.tries.length > 60) a.tries.shift(); }
-      if (a.perim1 !== '24 m') return fail('perim1', 'Suma los cuatro lados de Tomás: 10 + 2 + 10 + 2 = 24 m de cerca.');
-      if (a.area1 !== '20 m²') return fail('area1', 'Multiplica las filas por las columnas de Tomás: 10 × 2 = 20 m².');
-      if (a.perim2 !== '24 m') return fail('perim2', 'Suma los cuatro lados de Lucía: 8 + 4 + 8 + 4 = 24 m de cerca.');
-      if (a.area2 !== '32 m²') return fail('area2', 'Multiplica las filas por las columnas de Lucía: 8 × 4 = 32 m².');
+      if (a.perim1 !== '24 m') return fail('perim1', 'Suma los cuatro lados del huerto de Tomás: 10 + 2 + 10 + 2.');
+      if (a.area1 !== '20 m²') return fail('area1', 'En el de Tomás hay 2 filas de 10 cuadrados. ¿Cuántos son?');
+      if (a.perim2 !== '24 m') return fail('perim2', 'Suma los cuatro lados del huerto de Lucía: 8 + 4 + 8 + 4.');
+      if (a.area2 !== '32 m²') return fail('area2', 'En el de Lucía hay 4 filas de 8 cuadrados. ¿Cuántos son?');
       if (!coherent) {
-        a.revise = true; $('revision10').hidden = false; $('revise10').value = a.claim;
-        return fail('revise10', 'Las medidas están perfectas (20 m² frente a 32 m²), pero elegiste «' + a.claim + '». ¿En cuál huerto caben más plantas?');
+        a.revise = true; if (!a.out.includes(a.claim)) a.out.push(a.claim);
+        msg('tip', ''); save(); FX.play('review'); state.plan = 0; renderGarden(false); panel10(true); refresh7(3); return false;
       }
       a.verified = true; a.part = 2; a.revise = false;
       state.plan = 0; renderGarden(false); path(); FX.play('ok'); panel10(true); return false;
@@ -2685,20 +2823,25 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   mount10();
 
   // ---------- Momento 4 · Transferencia multicontexto (24 m² mínima cerca + Corral + Mural) ----------
-  const PROOFS11 = ['', 'Hacer el corral lo más largo posible (7 m × 1 m)', 'Igualar los cuatro lados en un cuadrado de 4 m × 4 m (4 × 4 = 16 m²)', 'Multiplicar 16 × 16 porque la malla mide 16 m'];
+  const PROOFS11 = ['', 'Haciendo el corral lo más largo posible', 'Haciendo iguales el largo y el ancho', 'Multiplicando 16 × 16, porque la malla mide 16 m'];
   const TITLES11 = ['24 m² con la menor cerca posible', 'El corral de las gallinas', 'El mural del patio'];
   const HINTS11 = [null,
     [
       'Con 16 m de malla alrededor, largo + ancho suman la mitad: 8 m. Prueba parejas que sumen 8 (7+1, 6+2, 5+3, 4+4).',
-      'El rectángulo con mayor área siempre tiene los lados lo más iguales posible: 4 m de largo y 4 m de ancho.',
+      'Mientras más se parecen el largo y el ancho, más espacio cabe. ¿Cuál pareja que suma 8 tiene los dos números más parecidos?',
       'Ejemplo resuelto: 4 m + 4 m + 4 m + 4 m = 16 m de malla, y su interior mide 4 × 4 = 16 m². La regla correcta es igualar los lados en un cuadrado.'
     ],
     [
       'Busca parejas de números enteros que multiplicados den 30 m²: 15×2, 10×3 y 6×5. ¿Cuál pareja está más cerca de ser un cuadrado?',
-      'El mural de 6 m × 5 m tiene los lados más cercanos (30 m²). Para hallar la moldura, suma sus cuatro lados: 6 + 5 + 6 + 5.',
+      'Mientras más se parecen el largo y el ancho, menos borde se gasta. Elige esa pareja y suma sus cuatro lados.',
       'Ejemplo resuelto: 6 m × 5 m encierra 30 m² con el borde más corto: 2 × (6 + 5) = 22 m de moldura (menos que 26 m en 10×3 o 34 m en 15×2).'
     ]
   ];
+
+  // Un rectángulo cualquiera, para no adelantar la forma que se busca.
+  function bosquejo(x, y, W, H, fill, col, rail) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="5" fill="' + fill + '" stroke="' + col + '" stroke-width="4.4" stroke-dasharray="11 7"/>' + label(x + W / 2, y + H / 2 + 12, '?', MUTED, 34);
+  }
 
   // Ilustración SVG 1: El corral de las gallinas (16 m de malla → 4 m × 4 m = 16 m²)
   function corralArtSVG(t, done) {
@@ -2709,10 +2852,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     s += label(240, 29, 'Granja escolar · Corral con 16 m de malla', AMBER_T, 15.5);
 
     // Corral 4×4 a la izquierda
-    const u = 34, cx = 42, cy = 88;
-    s += plotSVG(cx, cy, 4, 4, u, { hidden: !done, grid: done, plants: false, fill: '#E7F6E5', fenceCol: AMBER_A, railCol: AMBER });
+    const u = done ? 34 : 14, cx = 66, cy = done ? 88 : 108, W = done ? 4 * u : 146, H = done ? 4 * u : 88;
+    if (done) s += plotSVG(cx, cy, 4, 4, u, { plants: false, fill: '#E7F6E5', fenceCol: AMBER_A, railCol: AMBER });
+    else s += bosquejo(cx, cy, W, H, '#E7F6E5', AMBER_A, AMBER);
     // Dos gallinitas estilizadas dentro del corral si está resuelto o en el borde
-    const hens = done ? [[cx + 50, cy + 52], [cx + 96, cy + 92]] : [[cx + 152, cy + 124]];
+    const hens = done ? [[cx + 50, cy + 52], [cx + 96, cy + 92]] : [[cx + 34, cy + 172], [cx + 104, cy + 178]];
     hens.forEach(([hx, hy]) => {
       s += '<g transform="translate(' + hx + ' ' + hy + ')">';
       s += '<ellipse cx="0" cy="4" rx="14" ry="10" fill="#FFFFFF" stroke="' + NAVY + '" stroke-width="2"/>';
@@ -2722,8 +2866,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       s += '<circle cx="12" cy="-7" r="1.4" fill="' + NAVY + '"/>';
       s += '</g>';
     });
-    s += label(cx + 2 * u, cy - 10, done ? '4 m' : 'Largo', NAVY, 14);
-    s += label(cx - 10, cy + 2 * u + 5, done ? '4 m' : 'Ancho', NAVY, 13, 'end');
+    s += label(cx + W / 2, cy - 12, done ? '4 m' : 'largo', NAVY, 14.5);
+    s += label(cx - 10, cy + H / 2 + 5, done ? '4 m' : 'ancho', NAVY, 14.5, 'end');
 
     // Tarjeta de datos a la derecha
     s += '<g transform="translate(232 68)">';
@@ -2740,7 +2884,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     s += label(26, 196, 'ÁREA MÁX.', NAVY, 13, 'start') + label(198, 196, esc(aTxt), aCol, 18, 'end');
     s += '</g>';
 
-    s += label(110, 294, done ? '4 × 4 = 16 m² (máximo)' : '¿Cuál área máxima cabe?', done ? OK : CYAN_T, 14);
+    s += label(cx + W / 2, done ? 262 : 230, done ? '4 × 4 = 16 m²' : '¿de qué medidas?', done ? OK : CYAN_T, 14.5);
     return s;
   }
 
@@ -2754,9 +2898,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     // Muestra las 3 proporciones posibles de 30 m² a la izquierda (escala 11 px/m)
     const u = 11.5;
     const opts = [
-      { k: '15×2', w: 15, h: 2, y: 74, p: 34 },
-      { k: '10×3', w: 10, h: 3, y: 130, p: 26 },
-      { k: '6×5', w: 6, h: 5, y: 196, p: 22 }
+      { k: '15×2', w: 15, h: 2, y: 86, p: 34 },
+      { k: '10×3', w: 10, h: 3, y: 148, p: 26 },
+      { k: '6×5', w: 6, h: 5, y: 222, p: 22 }
     ];
     opts.forEach(o => {
       const sel = t.x === o.k, best = done && o.k === '6×5';
@@ -2765,11 +2909,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       // Trazo decorativo de paisaje dentro del mural
       s += '<path d="M' + (x + 4) + ' ' + (o.y + H - 3) + ' L' + (x + W * 0.35).toFixed(1) + ' ' + (o.y + H * 0.45).toFixed(1) + ' L' + (x + W * 0.65).toFixed(1) + ' ' + (o.y + H - 3) + ' Z" fill="#93C5FD" opacity="0.55"/>';
       s += '<circle cx="' + (x + W - 10).toFixed(1) + '" cy="' + (o.y + Math.min(12, H * 0.35)).toFixed(1) + '" r="' + Math.min(5, H * 0.2).toFixed(1) + '" fill="' + AMBER + '"/>';
-      s += label(x + W + 10, o.y + H / 2 + 5, o.k.replace('×', ' m × ') + ' m' + (done ? ' (' + o.p + ' m)' : ''), best ? OK : NAVY, 13, 'start');
+      s += label(x, o.y - 8, o.k.replace('×', ' m × ') + ' m' + (done ? ' · borde ' + o.p + ' m' : ''), best ? OK : NAVY, 14.5, 'start');
     });
 
     // Caja resumen derecha
-    s += '<g transform="translate(274 74)">';
+    s += '<g transform="translate(278 74)">';
     s += '<rect x="0" y="0" width="184" height="218" rx="14" fill="#FFFFFF" stroke="' + (done ? OK : (show ? ERR : NAVY)) + '" stroke-width="2.4"/>';
     s += label(92, 30, 'MURAL DE 30 m²', NAVY, 14);
     s += '<path d="M16 44 H168" stroke="#C9CFDC" stroke-width="1.5" stroke-dasharray="4 3"/>';
@@ -2779,7 +2923,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     s += label(92, 178, done ? '22 m' : (t.y ? esc(t.y) + ' m' : '? m'), done ? OK : NAVY, 22);
     s += label(92, 204, done ? '2 × (6 + 5) = 22 m' : 'Borde más corto', done ? OK : MUTED, 12);
     s += '</g>';
-    s += label(240, 318, done ? 'Todos miden 30 m², pero 6 m × 5 m gasta solo 22 m de moldura' : 'Compara los bordes de los tres murales de 30 m²', done ? OK : MUTED, 13);
+    s += label(240, 324, done ? 'Los tres miden 30 m² y el de 6 m × 5 m gasta menos' : 'Los tres miden 30 m²', done ? OK : MUTED, 14.5);
     return s;
   }
 
@@ -2799,19 +2943,20 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     }
     if (i === 1) {
       const v = num(t.x);
-      if (v === 16) return '¡El área máxima de 16 m² es correcta! Revisa la regla elegida: ¿qué forma encierra mayor área?';
-      if (v === 15) return '15 m² corresponde a 5 m × 3 m (muy cerca). Si igualas los lados a 4 m × 4 m ganas 1 m² más.';
-      if (v === 12) return '12 m² corresponde a 6 m × 2 m. Acerca más el largo y el ancho (que sigan sumando 8 m).';
-      if (v === 7) return '7 m² corresponde a 7 m × 1 m, el corral más angosto. Al acercar largo y ancho cabe más espacio.';
-      if (v === 256 || v === 64) return 'Recuerda: los 16 m son todo el borde (4 lados), no la medida de un solo lado. Divide 16 entre 4.';
-      return 'Con 16 m de malla, largo + ancho suman 8 m. Prueba el cuadrado de 4 m × 4 m.';
+      if (v === 16) return '16 m² está bien. Revisa cómo se llega: ¿qué largo y qué ancho dan 16?';
+      if (v === 15) return '15 m² es el de 5 m × 3 m. Falta probar otra pareja que sume 8 m.';
+      if (v === 12) return '12 m² es el de 6 m × 2 m. Prueba otras parejas que sumen 8 m.';
+      if (v === 7) return '7 m² es el de 7 m × 1 m, el más angosto. Prueba otras parejas que sumen 8 m.';
+      if (v === 256 || v === 64) return 'Los 16 m son todo el borde, no un solo lado. ¿Cuánto suman un largo y un ancho?';
+      return 'Con 16 m de malla, un largo y un ancho suman 8 m. Busca parejas que sumen 8 y multiplica cada una.';
     }
-    const p = num(t.y);
-    if (t.x === '6×5' && p === 11) return '¡Elegiste bien 6 m × 5 m! Pero 11 m es solo medio borde (6 + 5). Recuerda sumar los 4 lados del mural.';
-    if (t.x === '6×5' && p === 30) return '¡Elegiste bien 6 m × 5 m! 30 m² es el área interior; para la moldura suma los cuatro lados: 6 + 5 + 6 + 5.';
-    if (t.x === '6×5') return '¡Elegiste bien el mural de 6 m × 5 m! Suma sus cuatro lados para hallar los metros de moldura.';
-    if (p === 22) return '¡22 m es la moldura mínima correcta! Ahora elige las medidas que suman 22 m alrededor (6 m × 5 m).';
-    return 'Compara el borde de las tres formas: 15×2 gasta 34 m, 10×3 gasta 26 m y 6×5 gasta 22 m.';
+    const q = num(t.y), D = { '15×2': [34, 17], '10×3': [26, 13], '6×5': [22, 11] }[t.x] || [0, 0];
+    if (q === D[1]) return D[1] + ' m es un largo y un ancho. La moldura va por los cuatro lados.';
+    if (q === 30) return '30 m² es el área del mural. La moldura va por el borde: suma los cuatro lados.';
+    if (t.x === '6×5') return 'Las medidas están bien. Suma otra vez los cuatro lados: 6 + 5 + 6 + 5.';
+    if (q === D[0]) return 'Sí, ese mural gasta ' + D[0] + ' m. ¿Alguno de los otros dos gasta menos?';
+    if (q === 22) return '22 m está bien, pero no es la moldura de ese mural. ¿En cuál de los tres los lados suman 22 m?';
+    return 'Suma los cuatro lados de cada mural: largo + ancho + largo + ancho. ¿Cuál suma menos?';
   }
 
   function task11() {
@@ -2829,7 +2974,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     $('counter11').textContent = isCorral ? '1 de 2 · Máxima área con borde fijo' : '2 de 2 · Mínimo borde con área fija';
     $('corral11').hidden = !isCorral; $('mural11').hidden = isCorral;
     $('val11a').value = isCorral ? t.x : '';
-    $('proof11').value = isCorral ? t.y : '';
+    document.querySelectorAll('[name=rule11]').forEach(el => { el.checked = isCorral && el.value === t.y; });
     $('perim11').value = isCorral ? '' : t.y;
     document.querySelectorAll('[name=dim11]').forEach(el => el.checked = !isCorral && el.value === t.x);
     $('whyCorral11').hidden = !isCorral || (!t.x.trim() && !t.y);
@@ -2850,7 +2995,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     msg('tip', ''); task11(); path(); moves(); save();
   }
   $('val11a').oninput = () => edit11('x', $('val11a').value);
-  $('proof11').onchange = () => { edit11('y', $('proof11').value); FX.play('tick'); };
+  document.querySelectorAll('[name=rule11]').forEach(el => el.onchange = () => { edit11('y', el.value); FX.play('tick'); });
   $('perim11').oninput = () => edit11('y', $('perim11').value);
   document.querySelectorAll('[name=dim11]').forEach(el => el.onchange = () => { edit11('x', el.value); FX.play('tick'); });
   $('hint11').onclick = () => {
@@ -2864,8 +3009,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (!t || done11(i)) return;
     if (i === 1) {
       const a = num(t.x);
-      if (!Number.isFinite(a) || a <= 0) return error('Escribe el área máxima en m², por ejemplo 16.', 'val11a');
-      if (!t.y) return error('Elige la regla que justifica tu resultado.', 'proof11');
+      if (!Number.isFinite(a) || a <= 0) return error('Escribe el número de metros cuadrados.', 'val11a');
+      if (!t.y) return error('Elige cómo encontraste el mayor espacio.', 'proof11');
     } else {
       if (!t.x) return error('Selecciona las dimensiones del mural de 30 m².', 'first11');
       const p = num(t.y);
@@ -2895,7 +3040,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function checkArea24() {
     if (!state.answer.trim()) return error('Escribe la cantidad mínima de cerca en metros.', 'answer');
     const v = num(state.answer);
-    if (!Number.isFinite(v) || v <= 0 || v > 100) return error('Escribe un número positivo de metros (por ejemplo 20).', 'answer');
+    if (!Number.isFinite(v) || v <= 0 || v > 100) return error('Escribe solo el número de metros.', 'answer');
     if (!state.method) return error('Elige las medidas del huerto de 24 m² que logran esa cerca.', 'method');
     logV('method');
     recordD(4, 6, 4, v, state.method);
@@ -2906,7 +3051,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     msg('result', classifyD(obs)[1]);
     $('result').classList.toggle('ok', state.correct);
     $('result').classList.toggle('review', !state.correct);
-    path(); moves(); paintLab(); refresh7(4); save();
+    path(); moves(); questions3(); paintLab(); refresh7(4); save();
+    if (state.correct) $('moves').querySelector('.btn-primary')?.focus({ preventScroll: true });
     react(state.correct ? 'ok' : 'review');
     $('result').scrollIntoView({ block: 'nearest' });
     return state.correct;
@@ -2940,7 +3086,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const easeIO = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     const easeBack = p => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
 
-    let curId = null, idx = 0, playing = false, raf = 0, timer = 0, capTimer = 0, utter = null, runToken = 0;
+    let curId = null, idx = 0, playing = false, raf = 0, timer = 0, capTimer = 0, waitTimer = 0, utter = null, runToken = 0;
     let queue = [], qCursor = 0, qClock = 0, qLastTs = 0, qDone = true, speechDone = true, animActive = false, pendingAdvance = null;
     let clipUid = 0, penColor = NAVY, penState = { x: 480, y: 360, o: 0, active: false };
 
@@ -3074,14 +3220,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
     // Encabezado animado: tarjeta + título escrito + subtítulo
     function head(g, title, sub = '') {
-      const card = elNS('rect', { x: 44, y: 34, width: 872, height: 76, rx: 16, fill: '#EEF6FA', stroke: '#C9CFDC', 'stroke-width': 2, opacity: 0 });
+      const card = elNS('rect', { x: 36, y: 20, width: 888, height: sub ? 110 : 86, rx: 18, fill: '#EEF6FA', stroke: '#C9CFDC', 'stroke-width': 2, opacity: 0 });
       g.append(card);
       addTask(0.22, p => {
         card.setAttribute('opacity', p.toFixed(2));
         card.setAttribute('transform', 'translate(0 ' + f1(-14 * (1 - p)) + ')');
       }, { gap: 0.02, onEnd: () => { card.setAttribute('opacity', '1'); card.removeAttribute('transform'); } });
-      txt(g, 480, sub ? 70 : 82, title, 33, 'navy');
-      if (sub) txt(g, 480, 99, sub, 21, 'cyan');
+      txt(g, 480, sub ? 69 : 76, title, title.length > 36 ? 36 : 42, 'navy');
+      if (sub) txt(g, 480, 112, sub, 30, 'cyan');
       else strokePath(g, 'M300 98Q480 93 660 98', 'amberL', 4.5, 0.28);
     }
 
@@ -3096,24 +3242,33 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     }
 
     // Insignia de conclusión con entrada elástica + texto escrito a mano
-    function badge(g, x, y, w, text, bg = '#E6F7F0', border = OK, color = OK) {
-      const bw = Math.min(860, Math.max(w, Math.ceil(text.length * 14.2) + 44));
-      const fz = text.length > 48 ? 22 : (text.length > 38 ? 24 : 26);
+    function badge(g, x, y, w, text, bg = '#E6F7F0', border = OK, color = OK, fz = 36) {
+      const bw = Math.min(900, Math.max(w, Math.ceil(text.length * fz * 0.5) + 60)), bh = fz + 40;
       const gr = elNS('g', { opacity: 0 });
-      gr.append(elNS('rect', { x: x - bw / 2, y: y - 34, width: bw, height: 62, rx: 16, fill: bg, stroke: border, 'stroke-width': 3 }));
+      gr.append(elNS('rect', { x: x - bw / 2, y: y - bh / 2, width: bw, height: bh, rx: 18, fill: bg, stroke: border, 'stroke-width': 3.5 }));
       g.append(gr);
       addTask(0.28, p => {
         const sc = 0.72 + 0.28 * easeBack(p);
         gr.setAttribute('opacity', Math.min(1, p * 1.6).toFixed(2));
-        gr.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(y - 3) + ') scale(' + sc.toFixed(3) + ') translate(' + f1(-x) + ' ' + f1(-(y - 3)) + ')');
+        gr.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1(y) + ') scale(' + sc.toFixed(3) + ') translate(' + f1(-x) + ' ' + f1(-y) + ')');
       }, { ease: p => p, gap: 0.02, onEnd: () => { gr.setAttribute('opacity', '1'); gr.removeAttribute('transform'); } });
-      txt(g, x, y + 8, text, fz, color, 'middle');
+      txt(g, x, f1(y + fz * 0.34), text, fz, color, 'middle');
+    }
+
+    // Contorno que gira un cuarto de vuelta mientras viaja de un huerto al otro
+    function gira(g, x, y, w, h, X, Y) {
+      const r = elNS('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 6, fill: 'rgba(14,120,136,.12)', stroke: CYAN_A, 'stroke-width': 4, 'stroke-dasharray': '13 9', opacity: 0 });
+      g.append(r);
+      addTask(1.05, p => {
+        r.setAttribute('opacity', '1');
+        r.setAttribute('transform', 'translate(' + f1(x + (X - x) * p) + ' ' + f1(y + (Y - y) * p) + ') rotate(' + f1(90 * p) + ')');
+      }, { ease: easeIO, gap: 0.05, onStart: () => { hidePen(); FX.play('gear'); } });
     }
 
     // Personaje (Lucía o Tomás) con entrada elástica en la pizarra
     function drawKid(g, L, cx, cy, sc, mood, up, tag) {
       const wrap = elNS('g', { opacity: 0 });
-      wrap.innerHTML = kidSVG(L, cx, cy, sc, mood, up, tag);
+      wrap.innerHTML = kidSVG(L, cx, cy, sc, mood, up, tag, true);
       g.append(wrap);
       addTask(0.32, p => {
         const s = 0.55 + 0.45 * easeBack(p);
@@ -3150,16 +3305,15 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
         }
         if (opts.plants && u >= 12) {
           plantsG = elNS('g');
-          const r = Math.min(4.2, u * 0.21);
+          const r = Math.min(13, u * 0.21);
           let pd = '';
           for (let j = 0; j < h; j++) {
             for (let i = 0; i < w; i++) {
               const cx = x + (i + 0.5) * u, cy = y + (j + 0.54) * u;
-              pd += 'M' + f1(cx) + ' ' + f1(cy + r * 0.8) + 'Q' + f1(cx - r * 1.1) + ' ' + f1(cy - r * 0.9) + ' ' + f1(cx - r * 1.2) + ' ' + f1(cy - r * 0.1) + 'Q' + f1(cx - r * 0.4) + ' ' + f1(cy + r * 0.5) + ' ' + f1(cx) + ' ' + f1(cy + r * 0.8) +
-                'M' + f1(cx) + ' ' + f1(cy + r * 0.8) + 'Q' + f1(cx + r * 1.1) + ' ' + f1(cy - r * 0.9) + ' ' + f1(cx + r * 1.2) + ' ' + f1(cy - r * 0.1) + 'Q' + f1(cx + r * 0.4) + ' ' + f1(cy + r * 0.5) + ' ' + f1(cx) + ' ' + f1(cy + r * 0.8);
+              pd += brote(cx, cy, r);
             }
           }
-          plantsG.append(elNS('path', { d: pd, fill: '#10B981', stroke: OK, 'stroke-width': 0.9 }));
+          plantsG.append(elNS('path', { d: pd, fill: '#10B981', stroke: OK, 'stroke-width': u > 30 ? 1.8 : 0.9 }));
           const pid = 'pzc' + (++clipUid), pcp = elNS('clipPath', { id: pid });
           const pcr = elNS('rect', { x: f1(x), y: f1(y), width: 0, height: f1(H) });
           pcp.append(pcr); $('pizDefs').append(pcp);
@@ -3167,22 +3321,22 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           plantsG._cr = pcr;
         }
       } else {
-        const qt = elNS('text', { x: f1(x + W / 2), y: f1(y + H / 2 + 5), 'text-anchor': 'middle', fill: MUTED, 'font-size': Math.min(18, Math.max(12, H * 0.34)), 'font-weight': 700 });
-        qt.textContent = '¿Cuántas m²?';
+        const qt = elNS('text', { x: f1(x + W / 2), y: f1(y + H / 2 + 11), 'text-anchor': 'middle', fill: MUTED, 'font-size': 32, 'font-weight': 700 });
+        qt.textContent = '¿Cuántos m²?';
         innerG.append(qt);
       }
       g.append(innerG);
       if (plantsG) g.append(plantsG);
 
       // 1) Trazar la cerca completa alrededor con el marcador
-      const fenceD = rectPath(x, y, W, H, 4);
+      const fenceD = opts.tres ? 'M' + f1(x) + ' ' + f1(y) + 'V' + f1(y + H) + 'H' + f1(x + W) + 'V' + f1(y) : rectPath(x, y, W, H, 4);
       strokePath(g, fenceD, fCol, fSw, 0.48);
-      const rail = elNS('rect', { x: f1(x), y: f1(y), width: f1(W), height: f1(H), rx: 4, fill: 'none', stroke: rCol, 'stroke-width': f1(fSw * 0.42), 'stroke-dasharray': '6 4', opacity: 0 });
+      const rail = elNS('path', { d: fenceD, fill: 'none', stroke: rCol, 'stroke-width': f1(fSw * 0.42), 'stroke-dasharray': '6 4', opacity: 0 });
       g.append(rail);
 
       // 2) Postes en las 4 esquinas
       const postsG = elNS('g', { opacity: 0 });
-      const pr = Math.max(3.6, Math.min(5.2, u * 0.22));
+      const pr = Math.max(3.6, Math.min(8, u * 0.13));
       [[x, y], [x + W, y], [x, y + H], [x + W, y + H]].forEach(([px, py]) => {
         postsG.append(elNS('circle', { cx: f1(px), cy: f1(py), r: f1(pr), fill: POST, stroke: NAVY, 'stroke-width': 1.8 }));
       });
@@ -3215,29 +3369,30 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Tomás y Lucía recibieron exactamente veinticuatro metros de cerca para armar su huerto escolar. En cada metro cuadrado cabe una planta.',
             draw(g) {
-              head(g, 'El reto de los 24 metros de cerca', 'Dos huertos con el mismo rollo de madera');
-              drawPlot(g, 110, 195, 10, 2, 42, { hidden: true });
-              txt(g, 320, 175, 'Tomás: 10 m × 2 m', 26, 'amber');
-              txt(g, 570, 245, '10 + 2 + 10 + 2 = 24 m', 25, 'navy', 'start');
-              drawPlot(g, 110, 385, 8, 4, 42, { hidden: true, fenceCol: CYAN_A, railCol: CYAN });
-              txt(g, 278, 365, 'Lucía: 8 m × 4 m', 26, 'cyan');
-              txt(g, 570, 475, '8 + 4 + 8 + 4 = 24 m', 25, 'navy', 'start');
-              badge(g, 480, 635, 620, 'Ambos usan exactamente 24 m alrededor', '#FFF6E5', AMBER_A, AMBER_T);
+              head(g, 'El reto de los 24 metros de cerca', 'Dos huertos con el mismo rollo');
+              drawPlot(g, 60, 212, 10, 2, 44, { hidden: true });
+              txt(g, 280, 192, 'Tomás: 10 m × 2 m', 34, 'amber');
+              txt(g, 538, 268, '10 + 2 + 10 + 2 = 24 m', 34, 'navy', 'start');
+              drawPlot(g, 60, 386, 8, 4, 44, { hidden: true, fenceCol: CYAN_A, railCol: CYAN });
+              txt(g, 236, 366, 'Lucía: 8 m × 4 m', 34, 'cyan');
+              txt(g, 538, 486, '8 + 4 + 8 + 4 = 24 m', 34, 'navy', 'start');
+              badge(g, 480, 650, 560, 'Los dos usan 24 m de cerca', '#FFF6E5', AMBER_A, AMBER_T);
             }
           },
           {
             say: 'Tomás afirma que, como los dos huertos usan veinticuatro metros de cerca, adentro deben caber exactamente las mismas plantas.',
             draw(g) {
-              head(g, '¿Qué afirma Tomás?', '¿Misma cerca significa mismo espacio interior?');
-              box(g, 140, 165, 680, 146, '#FFF8E7', AMBER_A, 18, 3);
-              txt(g, 480, 224, '«Usamos la misma cerca de 24 m,', 29, 'navy');
-              txt(g, 480, 274, 'así que caben las mismas plantas». — Tomás', 27, 'amber');
-              drawKid(g, LOOKS.tomas, 88, 250, 1.15, 'big', true, 'Tomás');
-              drawKid(g, LOOKS.lucia, 872, 250, 1.15, 'flat', false, 'Lucía');
-              drawPlot(g, 120, 405, 10, 2, 30, { hidden: true });
-              txt(g, 270, 505, '10 m × 2 m · ¿? m²', 24, 'amber');
-              drawPlot(g, 535, 385, 8, 4, 30, { hidden: true, fenceCol: CYAN_A, railCol: CYAN });
-              txt(g, 655, 545, '8 m × 4 m · ¿? m²', 24, 'cyan');
+              head(g, '¿Qué afirma Tomás?', '¿Con la misma cerca hay el mismo espacio?');
+              box(g, 172, 156, 616, 164, '#FFF8E7', AMBER_A, 22, 3.5);
+              txt(g, 480, 224, '«Usamos la misma cerca,', 37, 'navy');
+              txt(g, 480, 282, 'así que caben las mismas plantas»', 34, 'amber');
+              drawKid(g, LOOKS.tomas, 90, 226, 1.45, 'big', true, 'Tomás');
+              drawKid(g, LOOKS.lucia, 870, 226, 1.45, 'flat', false, 'Lucía');
+              drawPlot(g, 60, 452, 10, 2, 38, { hidden: true });
+              txt(g, 250, 430, 'Tomás: 10 m × 2 m', 32, 'amber');
+              drawPlot(g, 560, 432, 8, 4, 38, { hidden: true, fenceCol: CYAN_A, railCol: CYAN });
+              txt(g, 712, 410, 'Lucía: 8 m × 4 m', 32, 'cyan');
+              badge(g, 480, 660, 380, '¿Tendrá razón?', '#E8F8FB', CYAN_A, CYAN_T);
             }
           },
           {
@@ -3246,13 +3401,13 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
             opts: ['El perímetro (24 m de cerca)', 'El área interior (m²)', 'El largo de los lados'],
             ok: 0,
             okSay: '¡Exacto! Ambos comparten el perímetro de veinticuatro metros de cerca. Ahora descubre en el laboratorio qué ocurre con el espacio interior.',
-            badSay: 'Fíjate en las medidas de los lados: 10+2+10+2 y 8+4+8+4 suman 24 m. Lo que es igual en ambos es el borde total (perímetro).',
+            badSay: 'Mira las dos sumas de la pizarra. ¿Qué parte del huerto miden: el borde o lo de adentro?',
             draw(g) {
-              head(g, 'Comprueba el dato común', 'Borde total vs. espacio interior');
-              txt(g, 480, 230, 'Tomás: 10 + 2 + 10 + 2 = 24 m', 34, 'amber');
-              txt(g, 480, 320, 'Lucía:   8 + 4 + 8 + 4 = 24 m', 34, 'cyan');
-              badge(g, 480, 470, 580, 'El borde se llama PERÍMETRO (en m)', '#E8F8FB', CYAN_A, CYAN_T);
-              txt(g, 480, 585, '¿Tendrán también la misma área por dentro?', 30, 'navy');
+              head(g, '¿Qué tienen igual los dos huertos?', 'Compara las dos sumas');
+              txt(g, 480, 238, 'Tomás: 10 + 2 + 10 + 2 = 24 m', 46, 'amber');
+              txt(g, 480, 326, 'Lucía: 8 + 4 + 8 + 4 = 24 m', 46, 'cyan');
+              badge(g, 480, 470, 600, 'El borde se llama perímetro', '#E8F8FB', CYAN_A, CYAN_T, 40);
+              txt(g, 480, 610, '¿Tendrán también la misma área?', 42, 'navy');
             }
           }
         ]
@@ -3264,23 +3419,24 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Destapemos los cuadrados de un metro por un metro. En el huerto de Tomás hay dos filas de diez cuadrados, es decir, veinte metros cuadrados.',
             draw(g) {
-              head(g, 'Tomás · 10 m × 2 m', 'Cerca (perímetro): 24 m');
-              drawPlot(g, 130, 220, 10, 2, 70, { plants: true });
-              txt(g, 480, 196, '10 m', 30, 'navy');
-              txt(g, 106, 298, '2 m', 30, 'navy', 'end');
-              txt(g, 480, 445, '10 × 2 = 20 m² (20 plantas)', 40, 'amber');
-              badge(g, 480, 575, 580, 'Muy largo y angosto: solo 20 m²', '#FFF6E5', AMBER_A, AMBER_T);
+              head(g, 'El huerto de Tomás', '10 m × 2 m, con 24 m de cerca');
+              drawPlot(g, 140, 224, 10, 2, 72, { plants: true });
+              txt(g, 500, 202, '10 m', 38, 'navy');
+              txt(g, 116, 310, '2 m', 38, 'navy', 'end');
+              txt(g, 480, 456, '2 filas de 10 cuadrados', 40, 'navy');
+              txt(g, 480, 542, '10 × 2 = 20 m²', 60, 'amber');
+              badge(g, 480, 652, 460, 'Caben 20 plantas', '#FFF6E5', AMBER_A, AMBER_T, 40);
             }
           },
           {
             say: 'Ahora destapemos el huerto de Lucía. Tiene cuatro filas de ocho cuadrados, lo que da treinta y dos metros cuadrados con la misma cerca de veinticuatro metros.',
             draw(g) {
-              head(g, 'Lucía · 8 m × 4 m', 'Misma cerca (24 m), ¡pero más interior!');
-              drawPlot(g, 200, 165, 8, 4, 70, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
-              txt(g, 480, 150, '8 m', 30, 'navy');
-              txt(g, 174, 315, '4 m', 30, 'navy', 'end');
-              txt(g, 480, 515, '8 × 4 = 32 m² (32 plantas)', 40, 'ok');
-              badge(g, 480, 620, 660, '¡12 plantas más con exactamente la misma cerca!', '#ECFAF4', OK, OK);
+              head(g, 'El huerto de Lucía', '8 m × 4 m, también con 24 m de cerca');
+              drawPlot(g, 210, 196, 8, 4, 70, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
+              txt(g, 490, 176, '8 m', 38, 'navy');
+              txt(g, 186, 350, '4 m', 38, 'navy', 'end');
+              txt(g, 480, 560, '8 × 4 = 32 m²', 60, 'ok');
+              badge(g, 480, 658, 700, '¡12 plantas más con la misma cerca!', '#ECFAF4', OK, OK);
             }
           },
           {
@@ -3289,13 +3445,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
             opts: ['24 plantas', '27 plantas', '36 plantas'],
             ok: 1,
             okSay: '¡Correcto! Nueve por tres son veintisiete plantas. Tres huertos con la misma cerca de veinticuatro metros tienen veinte, veintisiete y treinta y dos metros cuadrados.',
-            badSay: 'Cuenta las filas y columnas: 9 m de largo por 3 m de ancho son 9 × 3 = 27 m².',
+            badSay: 'Son 3 filas de 9 cuadrados. ¿Cuántos hay en total?',
             draw(g) {
-              head(g, 'Comprueba otro huerto con 24 m de cerca', '9 m × 3 m → 9 + 3 + 9 + 3 = 24 m');
-              drawPlot(g, 210, 210, 9, 3, 60, { hidden: true, fenceCol: OK, railCol: '#34D399' });
-              txt(g, 480, 190, '9 m', 30, 'navy');
-              txt(g, 185, 310, '3 m', 30, 'navy', 'end');
-              txt(g, 480, 480, '9 × 3 = ¿? m²', 42, 'cyan');
+              head(g, 'Otro huerto con 24 m de cerca', '9 + 3 + 9 + 3 = 24 m');
+              drawPlot(g, 156, 226, 9, 3, 72, { hidden: true, fenceCol: OK, railCol: '#34D399' });
+              txt(g, 480, 204, '9 m', 38, 'navy');
+              txt(g, 132, 348, '3 m', 38, 'navy', 'end');
+              txt(g, 480, 560, '¿Cuántos cuadrados', 50, 'cyan');
+              txt(g, 480, 624, 'de 1 m² caben?', 50, 'cyan');
             }
           }
         ]
@@ -3307,77 +3464,75 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Mira qué pasa cuando mantienes fija la cerca de veinticuatro metros y vas acercando el largo y el ancho. Cada paso que se acercan, el área crece.',
             draw(g) {
-              head(g, 'Con 24 m de cerca (largo + ancho = 12 m)', 'Al acercar los lados, el área aumenta');
-              const rows = [
-                ['11 m × 1 m', '11 m²', AMBER_A],
-                ['10 m × 2 m', '20 m²', AMBER_A],
-                ['9 m × 3 m', '27 m²', CYAN_A],
-                ['8 m × 4 m', '32 m²', CYAN_A],
-                ['7 m × 5 m', '35 m²', OK],
-                ['6 m × 6 m', '36 m² (máximo)', OK]
-              ];
-              rows.forEach((r, i) => {
-                const y = 165 + i * 74;
-                box(g, 120, y - 34, 720, 58, i === 5 ? '#E6F7F0' : '#F8FAFC', r[2], 12, i === 5 ? 3.5 : 2);
-                txt(g, 280, y + 6, r[0], 26, 'navy');
-                txt(g, 470, y + 6, '→', 26, 'muted');
-                txt(g, 660, y + 6, r[1], 26, r[2]);
+              head(g, 'Siempre con 24 m de cerca', 'Si el largo y el ancho se acercan, cabe más');
+              [[11, 1, 'err', ERR, '#FCA5A5'], [10, 2, 'amber', AMBER_A, AMBER], [9, 3, 'amber', AMBER_A, AMBER], [8, 4, 'cyan', CYAN_A, CYAN], [7, 5, 'cyan', CYAN_A, CYAN], [6, 6, 'ok', OK, '#34D399']].forEach(([w, h, c, f, r], i) => {
+                const y = 190 + i * 92, u = 13;
+                if (i === 5) box(g, 60, y - 46, 840, 92, '#E6F7F0', OK, 16, 4);
+                drawPlot(g, 92, y - h * u / 2, w, h, u, { fenceCol: f, railCol: r, fenceSw: 3 });
+                txt(g, 292, y + 13, w + ' m × ' + h + ' m', 38, 'navy', 'start');
+                txt(g, 558, y + 14, w * h + ' m²' + (i === 5 ? ': el mayor' : ''), 42, c, 'start');
               });
             }
           },
           {
             say: 'Y el mismo secreto funciona al revés: si el área es fija, como veinticuatro metros cuadrados, la forma más parecida a un cuadrado gasta menos cerca.',
             draw(g) {
-              head(g, 'Con 24 m² fijos, acerca los lados para ahorrar cerca', 'Misma área, distintos perímetros');
-              drawPlot(g, 80, 175, 12, 2, 28, { plants: true });
-              txt(g, 450, 212, '12 m × 2 m → 28 m de cerca', 28, 'err', 'start');
-              drawPlot(g, 80, 290, 8, 3, 28, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
-              txt(g, 450, 342, '8 m × 3 m  → 22 m de cerca', 28, 'cyan', 'start');
-              drawPlot(g, 80, 425, 6, 4, 28, { plants: true, fenceCol: OK, railCol: '#34D399' });
-              txt(g, 450, 488, '6 m × 4 m  → 20 m (mínima)', 30, 'ok', 'start');
-              badge(g, 480, 625, 680, 'Forma más compacta = más área y menos borde', '#ECFAF4', OK, OK);
+              head(g, 'Ahora el área fija: 24 m²', 'Mientras más se acercan los lados, menos cerca');
+              drawPlot(g, 90, 192, 12, 2, 32, { plants: true });
+              txt(g, 282, 174, '12 m × 2 m', 32, 'amber');
+              txt(g, 540, 240, '28 m de cerca', 44, 'amber', 'start');
+              drawPlot(g, 90, 326, 8, 3, 32, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
+              txt(g, 218, 308, '8 m × 3 m', 32, 'cyan');
+              txt(g, 540, 388, '22 m de cerca', 44, 'cyan', 'start');
+              drawPlot(g, 90, 492, 6, 4, 32, { plants: true, fenceCol: OK, railCol: '#34D399' });
+              txt(g, 186, 474, '6 m × 4 m', 32, 'ok');
+              txt(g, 540, 570, '20 m: la menor', 46, 'ok', 'start');
+              txt(g, 480, 682, 'Más parecido a un cuadrado, menos cerca', 36, 'navy');
             }
           },
           {
             say: 'Aplica el secreto en una pregunta rápida antes de los encargos.',
             q: 'Con 20 m de cerca, ¿qué huerto encierra más plantas?',
-            opts: ['8 m × 2 m (16 m²)', '6 m × 4 m (24 m²)', '5 m × 5 m (25 m²)'],
+            opts: ['8 m × 2 m', '6 m × 4 m', '5 m × 5 m'],
             ok: 2,
             okSay: '¡Perfecto! El cuadrado de cinco por cinco encierra veinticinco metros cuadrados, el mayor huerto posible con veinte metros de cerca.',
-            badSay: 'Recuerda el secreto: cuanto más iguales son el largo y el ancho, mayor es el área. 5 × 5 = 25 m².',
+            badSay: 'Cuenta los cuadrados de cada huerto: filas por columnas. ¿Cuál tiene más?',
             draw(g) {
-              head(g, 'Aplica el secreto del cuadrado', 'Tres huertos con 20 m de cerca');
-              txt(g, 480, 235, '8 m × 2 m  →  16 m²', 32, 'amber');
-              txt(g, 480, 325, '6 m × 4 m  →  24 m²', 32, 'cyan');
-              txt(g, 480, 415, '5 m × 5 m  →  25 m²', 34, 'ok');
-              badge(g, 480, 560, 620, 'Lados iguales = máxima área posible', '#ECFAF4', OK, OK);
+              head(g, 'Tres huertos con 20 m de cerca', '¿En cuál caben más plantas?');
+              drawPlot(g, 40, 306, 8, 2, 38, { plants: true });
+              txt(g, 192, 284, '8 m × 2 m', 35, 'amber');
+              drawPlot(g, 396, 268, 6, 4, 38, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
+              txt(g, 510, 246, '6 m × 4 m', 35, 'cyan');
+              drawPlot(g, 700, 249, 5, 5, 38, { plants: true, fenceCol: NAVY, railCol: '#94A3B8' });
+              txt(g, 795, 227, '5 m × 5 m', 35, 'navy');
+              badge(g, 480, 570, 700, 'En los tres, largo + ancho = 10 m', '#E8F8FB', CYAN_A, CYAN_T, 38);
             }
           }
         ]
       },
       confunde: {
-        title: 'Perímetro (borde) vs. área (interior)',
+        title: 'Perímetro (borde) y área (interior)',
         kind: 'micro',
         steps: [
           {
             say: 'No confundas el perímetro con el área. El perímetro se mide en metros caminando por el borde de la cerca: sumas los cuatro lados.',
             draw(g) {
-              head(g, 'Perímetro: lo que rodea el borde (en m)', 'Ejemplo: huerto de 6 m × 4 m');
-              drawPlot(g, 270, 175, 6, 4, 70, { grid: false, plants: false, fill: '#F8FAFC', fenceCol: CYAN_A, railCol: CYAN, fenceSw: 8 });
-              txt(g, 480, 156, '6 m', 30, 'cyan');
-              txt(g, 480, 492, '6 m', 30, 'cyan');
-              txt(g, 240, 325, '4 m', 30, 'cyan', 'end');
-              txt(g, 720, 325, '4 m', 30, 'cyan', 'start');
-              badge(g, 480, 600, 600, 'Perímetro = 6 + 4 + 6 + 4 = 20 m', '#E8F8FB', CYAN_A, CYAN_T);
+              head(g, 'El perímetro es el borde', 'Se mide en metros (m)');
+              drawPlot(g, 264, 206, 6, 4, 72, { grid: false, plants: false, fill: '#F8FAFC', fenceCol: CYAN_A, railCol: CYAN, fenceSw: 11 });
+              txt(g, 480, 184, '6 m', 42, 'cyan');
+              txt(g, 726, 364, '4 m', 42, 'cyan', 'start');
+              txt(g, 480, 546, '6 m', 42, 'cyan');
+              txt(g, 234, 364, '4 m', 42, 'cyan', 'end');
+              badge(g, 480, 640, 600, '6 + 4 + 6 + 4 = 20 m', '#E8F8FB', CYAN_A, CYAN_T, 48);
             }
           },
           {
             say: 'En cambio, el área se mide en metros cuadrados contando los cuadros que caben adentro: multiplicas el largo por el ancho.',
             draw(g) {
-              head(g, 'Área: los cuadrados de adentro (en m²)', 'Mismo huerto de 6 m × 4 m');
-              drawPlot(g, 270, 175, 6, 4, 70, { grid: true, plants: true, fill: '#B7F0D8', fenceCol: NAVY, railCol: '#94A3B8', fenceSw: 3 });
-              txt(g, 480, 520, '4 filas de 6 cuadrados = 24 cuadrados de 1 m²', 28, 'ok');
-              badge(g, 480, 615, 580, 'Área = 6 × 4 = 24 m²', '#ECFAF4', OK, OK);
+              head(g, 'El área es lo de adentro', 'Se mide en metros cuadrados (m²)');
+              drawPlot(g, 264, 162, 6, 4, 72, { grid: true, plants: true, fill: '#B7F0D8', fenceCol: NAVY, railCol: '#94A3B8', fenceSw: 3 });
+              txt(g, 480, 526, '4 filas de 6 cuadrados', 44, 'navy');
+              badge(g, 480, 638, 480, '6 × 4 = 24 m²', '#ECFAF4', OK, OK, 50);
             }
           }
         ]
@@ -3389,13 +3544,17 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Un rectángulo tiene dos largos iguales y dos anchos iguales. Por eso un largo más un ancho es exactamente la mitad de toda la cerca.',
             draw(g) {
-              head(g, 'Un largo + un ancho = medio borde', 'Nunca olvides los otros dos lados');
-              drawPlot(g, 270, 170, 6, 4, 68, { grid: false, plants: false, fill: '#F8FAFC' });
-              strokePath(g, 'M270 442 V170 H678', 'err', 9, 0.56);
-              txt(g, 474, 150, '6 m (lado 1)', 26, 'err');
-              txt(g, 248, 310, '4 m (lado 2)', 24, 'err', 'end');
-              txt(g, 480, 515, '6 + 4 = 10 m es SOLO medio borde', 30, 'err');
-              badge(g, 480, 610, 660, 'Borde completo = 10 × 2 = 20 m (los 4 lados)', '#ECFAF4', OK, OK);
+              head(g, 'Largo + ancho = media cerca', 'Faltan los otros dos lados');
+              drawPlot(g, 276, 204, 6, 4, 68, { grid: false, plants: false, fill: '#F8FAFC' });
+              strokePath(g, 'M276 476 V204 H684', 'amber', 12, 0.6);
+              txt(g, 480, 184, '6 m', 42, 'amber');
+              txt(g, 250, 354, '4 m', 42, 'amber', 'end');
+              txt(g, 480, 324, '6 + 4 = 10 m', 44, 'amber');
+              strokePath(g, 'M684 204 V476 H276', 'cyan', 12, 0.6);
+              txt(g, 710, 354, '4 m', 42, 'cyan', 'start');
+              txt(g, 480, 528, '6 m', 42, 'cyan');
+              txt(g, 480, 392, '6 + 4 = 10 m', 44, 'cyan');
+              badge(g, 480, 636, 760, 'Toda la cerca: 10 × 2 = 20 m', '#ECFAF4', OK, OK, 44);
             }
           }
         ]
@@ -3407,14 +3566,15 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Cuando alargas demasiado un rectángulo, las cercas de arriba y abajo quedan casi pegadas y dejan muy poco espacio en el centro.',
             draw(g) {
-              head(g, 'Alargado vs. cuadrado con 24 m de cerca', 'Compara 11×1, 10×2 y 6×6');
-              drawPlot(g, 110, 160, 11, 1, 34, { plants: true, fenceCol: ERR, railCol: '#FCA5A5' });
-              txt(g, 520, 185, '11×1 → solo 11 m²', 26, 'err', 'start');
-              drawPlot(g, 110, 240, 10, 2, 34, { plants: true });
-              txt(g, 520, 282, '10×2 → 20 m²', 26, 'amber', 'start');
-              drawPlot(g, 110, 355, 6, 6, 34, { plants: true, fenceCol: OK, railCol: '#34D399' });
-              txt(g, 360, 465, '6×6 → ¡36 m²! (el máximo)', 30, 'ok', 'start');
-              badge(g, 480, 625, 680, 'Separar las cercas igualando lados maximiza el interior', '#ECFAF4', OK, OK);
+              head(g, '¿Por qué gana el cuadrado?', 'Los tres usan 24 m de cerca');
+              drawPlot(g, 60, 166, 11, 1, 38, { plants: true, fenceCol: ERR, railCol: '#FCA5A5' });
+              txt(g, 508, 198, '11 m × 1 m: 11 m²', 37, 'err', 'start');
+              drawPlot(g, 60, 240, 10, 2, 38, { plants: true });
+              txt(g, 508, 291, '10 m × 2 m: 20 m²', 37, 'amber', 'start');
+              drawPlot(g, 60, 356, 6, 6, 38, { plants: true, fenceCol: OK, railCol: '#34D399' });
+              txt(g, 336, 458, '6 m × 6 m: 36 m²', 50, 'ok', 'start');
+              txt(g, 336, 524, '¡El mayor de todos!', 42, 'ok', 'start');
+              badge(g, 480, 658, 600, 'Con lados iguales cabe más', '#ECFAF4', OK, OK, 40);
             }
           }
         ]
@@ -3426,21 +3586,15 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Para cercar veinticuatro metros cuadrados puedes usar muchas formas distintas. Busca todas las parejas de números enteros que multiplicados dan veinticuatro.',
             draw(g) {
-              head(g, 'Todas las formas enteras de 24 m²', 'Multiplica = 24 · Suma los 4 lados = cerca');
-              const list = [
-                ['24 m × 1 m', '24 m²', '50 m de cerca', ERR],
-                ['12 m × 2 m', '24 m²', '28 m de cerca', AMBER_A],
-                ['8 m × 3 m', '24 m²', '22 m de cerca', CYAN_A],
-                ['6 m × 4 m', '24 m²', '20 m (¡mínima!)', OK]
-              ];
-              list.forEach((r, i) => {
-                const y = 195 + i * 96;
-                box(g, 90, y - 38, 780, 72, i === 3 ? '#E6F7F0' : '#F8FAFC', r[3], 14, i === 3 ? 3.5 : 2);
-                txt(g, 220, y + 8, r[0], 28, 'navy');
-                txt(g, 430, y + 8, r[1], 28, 'muted');
-                txt(g, 680, y + 8, r[2], 28, r[3]);
+              head(g, 'Huertos de 24 m²', 'Misma área, ¿cuánta cerca?');
+              [[24, 1, '50 m de cerca', 'err', ERR, '#FCA5A5'], [12, 2, '28 m de cerca', 'amber', AMBER_A, AMBER], [8, 3, '22 m de cerca', 'cyan', CYAN_A, CYAN], [6, 4, '20 m: la menor', 'ok', OK, '#34D399']].forEach(([w, h, t, c, f, r], i) => {
+                const y = 200 + i * 110, u = 11;
+                box(g, 36, y - 46, 888, 92, i === 3 ? '#E6F7F0' : '#F8FAFC', f, 16, i === 3 ? 4 : 2.4);
+                drawPlot(g, 62, y - h * u / 2, w, h, u, { fenceCol: f, railCol: r, fenceSw: 3 });
+                txt(g, 458, y + 13, w + ' m × ' + h + ' m', 37, 'navy');
+                txt(g, 748, y + 14, t, 41, c);
               });
-              badge(g, 480, 620, 660, 'Misma área NO obliga a gastar la misma cerca', '#E8F8FB', CYAN_A, CYAN_T);
+              badge(g, 480, 656, 600, 'Misma área, distinta cerca', '#E8F8FB', CYAN_A, CYAN_T, 40);
             }
           }
         ]
@@ -3452,15 +3606,17 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           {
             say: 'Girar un huerto de seis metros por cuatro metros a cuatro metros por seis metros no cambia ni la cerca ni el número de plantas.',
             draw(g) {
-              head(g, 'Girar un rectángulo conserva borde e interior', '6 m × 4 m frente a 4 m × 6 m');
-              drawPlot(g, 110, 215, 6, 4, 46, { plants: true });
-              txt(g, 248, 195, '6 m × 4 m', 28, 'amber');
-              txt(g, 248, 445, 'Cerca: 20 m · Área: 24 m²', 24, 'navy');
-              txt(g, 480, 315, '=', 54, 'ok');
-              drawPlot(g, 580, 175, 4, 6, 46, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
-              txt(g, 672, 158, '4 m × 6 m', 28, 'cyan');
-              txt(g, 672, 495, 'Cerca: 20 m · Área: 24 m²', 24, 'navy');
-              badge(g, 480, 605, 640, '6 × 4 = 4 × 6 = 24 m²  y  2×(6+4) = 20 m', '#ECFAF4', OK, OK);
+              head(g, 'Si giras el huerto, nada cambia', '6 m × 4 m frente a 4 m × 6 m');
+              drawPlot(g, 80, 240, 6, 4, 50, { plants: true });
+              txt(g, 230, 218, '6 m × 4 m', 38, 'amber');
+              gira(g, 230, 340, 300, 200, 728, 340);
+              drawPlot(g, 628, 190, 4, 6, 50, { plants: true, fenceCol: CYAN_A, railCol: CYAN });
+              txt(g, 728, 172, '4 m × 6 m', 38, 'cyan');
+              txt(g, 230, 494, 'Cerca: 20 m', 36, 'navy');
+              txt(g, 230, 542, 'Área: 24 m²', 36, 'navy');
+              txt(g, 728, 542, 'Cerca: 20 m', 36, 'navy');
+              txt(g, 728, 590, 'Área: 24 m²', 36, 'navy');
+              badge(g, 480, 660, 380, '6 × 4 = 4 × 6', '#ECFAF4', OK, OK, 46);
             }
           }
         ]
@@ -3470,14 +3626,17 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
         kind: 'micro',
         steps: [
           {
-            say: '¿Y si apoyas el huerto contra una pared del colegio? Entonces solo necesitas cercar tres lados con los veinticuatro metros de madera.',
+            say: '¿Y si apoyas el huerto contra una pared del colegio? Entonces solo necesitas cercar tres lados con los veinticuatro metros de madera. Con doce metros de largo y seis de ancho caben setenta y dos plantas: el doble que en el cuadrado.',
             draw(g) {
-              head(g, 'Reto de ampliación: 24 m de cerca contra una pared', 'Solo cercas 3 lados (1 largo + 2 anchos)');
-              box(g, 140, 165, 680, 28, '#475569', NAVY, 6, 3);
-              txt(g, 480, 186, 'PARED DEL PATIO (no gasta cerca)', 18, '#FFFFFF');
-              drawPlot(g, 180, 195, 12, 6, 50, { plants: true, fenceCol: OK, railCol: '#34D399' });
-              txt(g, 480, 525, 'Largo: 12 m  ·  Anchos: 6 m + 6 m  →  6 + 12 + 6 = 24 m', 25, 'navy');
-              badge(g, 480, 620, 740, '12 m × 6 m = ¡72 m²! (el doble que el cuadrado aislado)', '#ECFAF4', OK, OK);
+              head(g, 'Un huerto contra la pared', 'Solo cercas tres lados');
+              box(g, 130, 152, 700, 56, '#475569', NAVY, 8, 3);
+              txt(g, 480, 191, 'Pared del patio: aquí no va cerca', 33, '#FFFFFF');
+              drawPlot(g, 204, 210, 12, 6, 46, { plants: true, tres: true, fenceCol: OK, railCol: '#34D399' });
+              txt(g, 180, 362, '6 m', 40, 'navy', 'end');
+              txt(g, 480, 532, '12 m', 40, 'navy');
+              txt(g, 780, 362, '6 m', 40, 'navy', 'start');
+              txt(g, 480, 592, '6 + 12 + 6 = 24 m de cerca', 40, 'navy');
+              badge(g, 480, 664, 620, '12 × 6 = 72 m², ¡el doble!', '#ECFAF4', OK, OK, 42);
             }
           }
         ]
@@ -3504,8 +3663,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     function stopTimers() {
       cancelAnimationFrame(raf); raf = 0;
       clearTimeout(timer); timer = 0;
-      clearTimeout(capTimer); capTimer = 0;
-      if (utter) { utter = null; syn?.cancel(); }
+      clearTimeout(capTimer); capTimer = 0; clearTimeout(waitTimer); waitTimer = 0;
+      if (utter) { utter = null; VOZ.stop(); }
       $('pizEspera').hidden = true;
     }
 
@@ -3537,7 +3696,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
         const dt = Math.min(0.08, (now - qLastTs) / 1000);
         qLastTs = now;
         if (playing) {
-          qClock += dt * SPEEDS[state.pizVel || 1];
+          qClock += dt * SPEEDS[state.pizVel ?? 1];
           let allFin = true;
           for (const t of queue) {
             if (t.finished) continue;
@@ -3562,7 +3721,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
     function eraseThen(token, cb) {
       if (isReduced() || !$('pizArt').childNodes.length) { cb(); return; }
-      const art = $('pizArt'), era = $('pizEra'), start = performance.now(), dur = 260 / SPEEDS[state.pizVel || 1];
+      const art = $('pizArt'), era = $('pizEra'), start = performance.now(), dur = 260 / SPEEDS[state.pizVel ?? 1];
       era.setAttribute('opacity', '0.95');
       function frame(now) {
         if (token !== runToken) { hideEra(); return; }
@@ -3576,52 +3735,32 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       raf = requestAnimationFrame(frame);
     }
 
-    function speakOrWait(text, token, onDone) {
-      const spd = SPEEDS[state.pizVel || 1];
-      const useVoice = state.pizVoz !== false && !!syn && !!window.SpeechSynthesisUtterance && (voices.length > 0 || syn.getVoices().length === 0);
-      const words = text.split(/\s+/);
+    const NOVOZ = 'Este dispositivo no tiene una voz en español. La pizarra sigue con subtítulos.';
+    function sinVoz() { $('pizAviso').textContent = NOVOZ; $('pizAviso').hidden = false; }
+    function speakOrWait(text, token, onDone, otra = false) {
+      const spd = SPEEDS[state.pizVel ?? 1], words = text.split(/\s+/);
       renderCaption(text, -1);
-
-      if (useVoice) {
-        try {
-          syn.cancel();
-          const u = utter = new SpeechSynthesisUtterance(sayClean(text));
-          u.lang = 'es-CO'; u.rate = spd;
-          const v = voices.find(x => x.voiceURI === state.voice) || voices.find(x => x.lang === 'es-CO') || voices[0];
-          if (v) { u.lang = v.lang; u.voice = v; }
-          let wIdx = 0, gotBoundary = false;
-          const estMs = Math.round(290 / spd);
-          let fbIdx = 0;
-          function fbTick() {
-            if (token !== runToken || gotBoundary || !playing || !utter) return;
-            if (fbIdx < words.length) {
-              renderCaption(text, fbIdx++);
-              capTimer = setTimeout(fbTick, estMs);
-            }
-          }
-          capTimer = setTimeout(fbTick, Math.round(220 / spd));
-
-          u.onboundary = ev => {
-            if (token !== runToken) return;
-            if (ev.name === 'word') {
-              gotBoundary = true; clearTimeout(capTimer);
-              renderCaption(text, Math.min(words.length - 1, wIdx++));
-            }
-          };
-          u.onend = () => {
-            if (token !== runToken) return;
-            clearTimeout(capTimer); renderCaption(text, -1); utter = null;
+      if (state.pizVoz !== false && VOZ.able()) {
+        const dicho = sayClean(text); let oyo = false;
+        const cierra = () => { clearTimeout(capTimer); clearTimeout(waitTimer); $('pizEspera').hidden = true; utter = null; };
+        const solos = i => { // si la voz no avisa en qué palabra va, los subtítulos avanzan solos
+          if (token !== runToken || oyo || !playing || !utter || i >= words.length) return;
+          renderCaption(text, i); capTimer = setTimeout(() => solos(i + 1), Math.round(290 / spd));
+        };
+        const ok = VOZ.speak(dicho, {
+          rate: spd,
+          start() { clearTimeout(waitTimer); $('pizEspera').hidden = true; capTimer = setTimeout(() => solos(1), Math.round(420 / spd)); },
+          word(ci) { if (token !== runToken) return; oyo = true; clearTimeout(capTimer); renderCaption(text, Math.min(words.length - 1, Math.floor(ci / dicho.length * words.length + 0.2))); },
+          end(kind) {
+            cierra(); if (token !== runToken) return;
+            if (kind === 'error') { if (!otra && playing && VOZ.able()) speakOrWait(text, token, onDone, true); else { sinVoz(); fallbackTimer(text, spd, token, onDone); } return; }
+            renderCaption(text, -1);
             if (playing) timer = setTimeout(() => { if (token === runToken && playing) onDone(); }, 450);
-          };
-          u.onerror = () => {
-            if (token !== runToken) return;
-            clearTimeout(capTimer); utter = null;
-            fallbackTimer(text, spd, token, onDone);
-          };
-          syn.speak(u);
-          return;
-        } catch {}
-      }
+          }
+        });
+        if (ok) { utter = true; waitTimer = setTimeout(() => { if (utter && token === runToken) $('pizEspera').hidden = false; }, 1100); return; }
+        sinVoz();
+      } else if (state.pizVoz !== false) sinVoz();
       fallbackTimer(text, spd, token, onDone);
     }
 
@@ -3713,7 +3852,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     function presentQuestion(st, token) {
       setPlaying(false);
       renderCaption(st.q, -1);
-      const box = $('pizOpts');
+      const box = $('pizOpts'), traia = $('pizarra').contains(document.activeElement);
       box.replaceChildren(); box.hidden = false;
       st.opts.forEach((opt, j) => {
         const btn = document.createElement('button');
@@ -3738,12 +3877,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
             });
           } else {
             save();
-            $('pizAviso').textContent = st.badSay;
+            $('pizAviso').textContent = pega(st.badSay);
             $('pizAviso').hidden = false;
+            box.querySelector('button:not(:disabled)')?.focus({ preventScroll: true });
           }
         };
         box.append(btn);
       });
+      if (traia) box.querySelector('button')?.focus({ preventScroll: true });
     }
 
     function showEnd() {
@@ -3752,6 +3893,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       setPlaying(false);
       $('pizSeguir').textContent = 'Volver a la cápsula';
       $('pizFin').hidden = false;
+      $('pizSeguir').focus({ preventScroll: true });
       FX.play('ok');
     }
 
@@ -3765,7 +3907,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     }
 
     function syncControls() {
-      const spd = SPEEDS[state.pizVel || 1];
+      const spd = SPEEDS[state.pizVel ?? 1];
       $('pizVel').textContent = fmtNum(spd, 2) + '×';
       const vOn = state.pizVoz !== false;
       $('pizVoz').setAttribute('aria-pressed', String(vOn));
@@ -3786,6 +3928,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       $('pizVerGuion').setAttribute('aria-expanded', 'false');
       buildScript(b);
       syncControls();
+      VOZ.retry();
       if (!$('pizarra').open) $('pizarra').showModal();
       showStep(0, true, false);
       save();
@@ -3811,8 +3954,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       $('pizPlay').onclick = () => {
         if (!curId) return;
         if (playing) {
-          clearTimeout(timer); clearTimeout(capTimer);
-          if (utter) { utter = null; syn?.cancel(); }
+          clearTimeout(timer); clearTimeout(capTimer); clearTimeout(waitTimer); $('pizEspera').hidden = true;
+          if (utter) { utter = null; VOZ.stop(); }
           setPlaying(false);
         } else if (animActive && !qDone) {
           qLastTs = 0; setPlaying(true);
@@ -3837,7 +3980,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       $('fxBoard').onclick = () => { $('fxToggle').click(); syncControls(); };
       $('pizVerGuion').onclick = () => {
         const openG = $('pizGuion').hidden;
-        if (openG && playing) { clearTimeout(timer); clearTimeout(capTimer); if (utter) { utter = null; syn?.cancel(); } setPlaying(false); }
+        if (openG && playing) { clearTimeout(timer); clearTimeout(capTimer); clearTimeout(waitTimer); $('pizEspera').hidden = true; if (utter) { utter = null; VOZ.stop(); } setPlaying(false); }
         $('pizGuion').hidden = !openG;
         $('pizVerGuion').setAttribute('aria-expanded', String(openG));
       };
@@ -3849,7 +3992,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           else await $('pizarra').requestFullscreen();
         } catch {}
       };
-      $('pizarra').addEventListener('close', () => { stopTimers(); runToken++; curId = null; animActive = false; pendingAdvance = null; hidePen(); hideEra(); });
+      $('pizarra').addEventListener('close', () => { if ($('pizarra').open) return; stopTimers(); runToken++; curId = null; animActive = false; pendingAdvance = null; hidePen(); hideEra(); });
       $('pizarra').addEventListener('keydown', ev => {
         if (!curId || !$('pizarra').open) return;
         const tag = document.activeElement?.tagName;
@@ -3881,7 +4024,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
   function refresh7(i) {
     if (i === 3) {
-      const r = state.route5;
+      const r = state.route5, a = state.arg10;
+      $('support10').hidden = !(r?.done && a.part === 1 && a.revise && a.out.length > 1);
       if (!r || r.done) { suggest7(3, null); return; }
       const s = step6(r);
       let id = null;
@@ -3914,7 +4058,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (i === 6) {
       const r = latestD(6);
       if (state.finished) suggest7(6, 'pared');
-      else if (r && r.val !== 24) suggest7(6, r.val === 12 ? 'mitad' : (r.val === 32 ? 'confunde' : 'minima'));
+      else if (r && r.val !== 28) suggest7(6, r.val === 14 ? 'mitad' : (r.val === 48 ? 'confunde' : 'minima'));
       else suggest7(6, null);
     }
   }
@@ -3935,11 +4079,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       { item: 'Huerto de fresas', w: 11, h: 2, p: 26, a: 22 }
     ],
     j2: [
-      { item: 'Cerca de 16 m', p: 16, side: 4, ok: 16 },
-      { item: 'Cerca de 20 m', p: 20, side: 5, ok: 25 },
-      { item: 'Cerca de 28 m', p: 28, side: 7, ok: 49 },
-      { item: 'Cerca de 32 m', p: 32, side: 8, ok: 64 },
-      { item: 'Cerca de 36 m', p: 36, side: 9, ok: 81 }
+      { item: '16 m de cerca', p: 16, side: 4, ok: 16 },
+      { item: '20 m de cerca', p: 20, side: 5, ok: 25 },
+      { item: '28 m de cerca', p: 28, side: 7, ok: 49 },
+      { item: '32 m de cerca', p: 32, side: 8, ok: 64 },
+      { item: '36 m de cerca', p: 36, side: 9, ok: 81 }
     ],
     j3: [
       { item: 'Huerto de 12 m²', a: 12, w: 4, h: 3, ok: 14 },
@@ -4005,8 +4149,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       return {
         text: d.item + ' rectangular de ' + dimTxt(d.w, d.h) + '. Calcula por separado su cerca total (perímetro) y su espacio interior (área).',
         fields: [
-          { id: 'p', type: 'num', inputmode: 'numeric', label: 'Cerca total alrededor (en m)', placeholder: 'Ej.: ' + d.p },
-          { id: 'a', type: 'num', inputmode: 'numeric', label: 'Espacio interior (en m²)', placeholder: 'Ej.: ' + d.a }
+          { id: 'p', type: 'num', inputmode: 'numeric', label: 'Cerca total alrededor (en m)', placeholder: 'Escribe los metros' },
+          { id: 'a', type: 'num', inputmode: 'numeric', label: 'Espacio interior (en m²)', placeholder: 'Escribe los metros cuadrados' }
         ],
         tips: [
           'Perímetro = suma de los 4 lados (' + d.w + ' + ' + d.h + ' + ' + d.w + ' + ' + d.h + ').',
@@ -4029,7 +4173,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (i === 2) {
       const d = JOB_POOLS.j2[q.v];
       return {
-        text: d.item + ' para rodear un huerto rectangular. ¿Cuál es la mayor área (en m²) que puedes encerrar?',
+        text: 'Tienes ' + d.item + ' para rodear un huerto rectangular. ¿Cuál es la mayor área (en m²) que puedes encerrar?',
         fields: [{ id: 'a', type: 'num', inputmode: 'numeric', label: 'Área máxima posible (en m²)', placeholder: 'Escribe el área' }],
         tips: [
           'El mayor rectángulo siempre es un cuadrado: divide los ' + d.p + ' m de cerca en 4 lados iguales.',
@@ -4138,24 +4282,26 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       s += plotSVG(gx, gy, d.w, d.h, u, { grid: true, plants: solved, fenceCol: solved ? OK : AMBER_A, railCol: solved ? '#34D399' : AMBER });
       s += label(240, Math.max(92, gy - 8), d.w + ' m', NAVY, 13.5);
       s += label(gx - 10, gy + (d.h * u) / 2 + 5, d.h + ' m', NAVY, 13.5, 'end');
-      s += label(240, 286, solved ? ('Cerca: ' + d.p + ' m · Área: ' + d.a + ' m²') : 'Halla el borde (m) y el interior (m²)', solved ? OK : MUTED, 14.5);
+      s += label(240, 286, solved ? ('Cerca: ' + d.p + ' m · Área: ' + d.a + ' m²') : '¿Cuánto mide el borde? ¿Cuánto cabe adentro?', solved ? OK : MUTED, 14.5);
     } else if (i === 2) {
       const d = JOB_POOLS.j2[q.v];
-      const u = Math.min(20, 148 / d.side);
-      const gx = 240 - (d.side * u) / 2, gy = 166 - (d.side * u) / 2;
-      s += label(240, 72, esc(d.item) + ' alrededor · Busca la mayor área', CYAN_T, 15);
-      s += plotSVG(gx, gy, d.side, d.side, u, { hidden: !solved, grid: solved, plants: solved, fenceCol: solved ? OK : CYAN_A, railCol: solved ? '#34D399' : CYAN });
-      s += label(240, gy - 8, solved ? (d.side + ' m') : '? m', NAVY, 14);
-      s += label(gx - 10, gy + (d.side * u) / 2 + 5, solved ? (d.side + ' m') : '? m', NAVY, 14, 'end');
-      s += label(240, 286, solved ? (dimTxt(d.side, d.side) + ' = ' + d.ok + ' m² (máximo)') : '¿Qué área encierra la forma más compacta?', solved ? OK : MUTED, 14.5);
+      const u = Math.min(20, 138 / d.side);
+      const gx = solved ? 240 - (d.side * u) / 2 : 160, gy = solved ? 182 - (d.side * u) / 2 : 134;
+      s += label(240, 72, esc(d.item) + ' · Busca la mayor área', CYAN_T, 15.5);
+      if (solved) s += plotSVG(gx, gy, d.side, d.side, u, { plants: true, fenceCol: OK, railCol: '#34D399' });
+      else s += bosquejo(160, 134, 160, 96, '#F5ECE2', CYAN_A, CYAN);
+      s += label(240, gy - 11, solved ? (d.side + ' m') : 'largo: ? m', NAVY, 14.5);
+      s += label(gx - 12, solved ? gy + (d.side * u) / 2 + 5 : 187, solved ? (d.side + ' m') : 'ancho: ? m', NAVY, 14.5, 'end');
+      s += label(240, 286, solved ? (dimTxt(d.side, d.side) + ' = ' + d.ok + ' m² (máximo)') : '¿Qué largo y qué ancho encierran más?', solved ? OK : MUTED, 14.5);
     } else if (i === 3) {
       const d = JOB_POOLS.j3[q.v];
-      const u = Math.min(24, 150 / Math.max(d.w, d.h));
-      const gx = 240 - (d.w * u) / 2, gy = 166 - (d.h * u) / 2;
+      const u = Math.min(24, 138 / Math.max(d.w, d.h));
+      const gx = solved ? 240 - (d.w * u) / 2 : 160, gy = solved ? 182 - (d.h * u) / 2 : 134;
       s += label(240, 72, esc(d.item) + ' fijos · Busca la menor cerca', AMBER_T, 15);
-      s += plotSVG(gx, gy, d.w, d.h, u, { hidden: !solved, grid: solved, plants: solved, fenceCol: solved ? OK : AMBER_A, railCol: solved ? '#34D399' : AMBER });
-      s += label(240, gy - 8, solved ? (d.w + ' m') : '? m', NAVY, 14);
-      s += label(gx - 10, gy + (d.h * u) / 2 + 5, solved ? (d.h + ' m') : '? m', NAVY, 14, 'end');
+      if (solved) s += plotSVG(gx, gy, d.w, d.h, u, { plants: true, fenceCol: OK, railCol: '#34D399' });
+      else s += bosquejo(160, 134, 160, 96, SOIL, AMBER_A, AMBER);
+      s += label(240, gy - 11, solved ? (d.w + ' m') : 'largo: ? m', NAVY, 14.5);
+      s += label(gx - 12, solved ? gy + (d.h * u) / 2 + 5 : 187, solved ? (d.h + ' m') : 'ancho: ? m', NAVY, 14.5, 'end');
       s += label(240, 286, solved ? (dimTxt(d.w, d.h) + ' → cerca mínima: ' + d.ok + ' m') : ('Largo × ancho = ' + d.a + ' m² con lados enteros'), solved ? OK : MUTED, 14.5);
     } else {
       const d = JOB_POOLS.j4[q.v], [w1, h1] = d.a, [w2, h2] = d.b;
@@ -4163,11 +4309,11 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       s += '<rect x="18" y="60" width="212" height="200" rx="14" fill="#FFFFFF" stroke="' + AMBER_A + '" stroke-width="2"/>';
       s += label(124, 82, 'Huerto A · ' + dimTxt(w1, h1), AMBER_T, 14);
       s += plotSVG(124 - (w1 * u) / 2, 162 - (h1 * u) / 2, w1, h1, u, { grid: true, plants: solved });
-      s += label(124, 246, solved ? ('P: ' + perim(w1, h1) + ' m · A: ' + area(w1, h1) + ' m²') : 'Compara P y A', NAVY, 13);
+      s += label(124, 246, solved ? ('Cerca ' + perim(w1, h1) + ' m · área ' + area(w1, h1) + ' m²') : '¿cerca? ¿área?', NAVY, 13.5);
       s += '<rect x="250" y="60" width="212" height="200" rx="14" fill="#FFFFFF" stroke="' + CYAN_A + '" stroke-width="2"/>';
       s += label(356, 82, 'Huerto B · ' + dimTxt(w2, h2), CYAN_T, 14);
       s += plotSVG(356 - (w2 * u) / 2, 162 - (h2 * u) / 2, w2, h2, u, { grid: true, plants: solved, fenceCol: CYAN_A, railCol: CYAN });
-      s += label(356, 246, solved ? ('P: ' + perim(w2, h2) + ' m · A: ' + area(w2, h2) + ' m²') : 'Compara P y A', NAVY, 13);
+      s += label(356, 246, solved ? ('Cerca ' + perim(w2, h2) + ' m · área ' + area(w2, h2) + ' m²') : '¿cerca? ¿área?', NAVY, 13.5);
       s += label(240, 290, solved ? '¡Comparación comprobada!' : 'Calcula perímetro y área de cada huerto', solved ? OK : MUTED, 14);
     }
     $('drawing7').innerHTML = s;
@@ -4185,13 +4331,13 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     $('problem').hidden = finishedRound || !!state.review3;
     $('again').hidden = !finishedRound;
     $('advanceJob').hidden = !state.review3;
-    msg('review7', state.review3 ? (state.jobs[state.n - 1]?.lastOkMsg || '¡Encargo resuelto!') : (finishedRound ? '¡Completaste los 5 encargos de esta ronda! Puedes iniciar otra ronda con datos nuevos o pasar al cierre.' : ''));
+    msg('review7', state.review3 ? (state.jobs[state.n - 1]?.lastOkMsg || '¡Encargo resuelto!') : (finishedRound ? (state.jobs[4]?.lastOkMsg ? state.jobs[4].lastOkMsg + ' ' : '') + '¡Completaste los 5 encargos de esta ronda! Puedes iniciar otra ronda con datos nuevos o pasar al cierre.' : ''));
     if (finishedRound) msg('feedback', '');
 
     if (!finishedRound && !state.review3) {
       const q = state.jobs[state.n], d = describeJob(q, state.n);
       $('jobName').textContent = (state.n + 1) + ' de 5 · ' + q.name;
-      $('task').textContent = d.text;
+        $('task').textContent = pega(d.text);
       const box = $('inputs7'); box.replaceChildren();
       d.fields.forEach(f => {
         if (f.type === 'radio') {
@@ -4203,7 +4349,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
             const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'j_' + f.id; inp.value = f.vals[k];
             inp.checked = q.values[f.id] === f.vals[k];
             inp.onchange = () => { q.values[f.id] = inp.value; msg('tip', ''); msg('feedback', ''); FX.play('tick'); save(); };
-            const sp = document.createElement('span'); sp.textContent = lblTxt;
+            const sp = document.createElement('span'); sp.textContent = pega(lblTxt);
             lb.append(inp, sp); opts.append(lb);
           });
           fs.append(lg, opts); box.append(fs);
@@ -4211,7 +4357,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           const wrap = document.createElement('div');
           const lb = document.createElement('label'); lb.className = 'field'; lb.htmlFor = 'jf_' + f.id; lb.textContent = f.label;
           const inp = document.createElement('input'); inp.type = 'text'; inp.id = 'jf_' + f.id;
-          inp.inputMode = f.inputmode || 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 10;
+          inp.inputMode = f.inputmode || 'numeric'; inp.autocomplete = 'off'; inp.maxLength = 22;
           inp.placeholder = f.placeholder || ''; inp.value = q.values[f.id] || '';
           inp.oninput = () => { q.values[f.id] = inp.value; msg('tip', ''); msg('feedback', ''); save(); };
           inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('verify').click(); } };
@@ -4220,7 +4366,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       });
       $('hint7').hidden = q.hints >= d.tips.length;
       $('hint7').textContent = 'Pista ' + (q.hints + 1) + ' de ' + d.tips.length;
-      msg('tips7', q.hints ? d.tips.slice(0, q.hints).join(' · ') : '');
+      msg('tips7', q.hints ? d.tips.slice(0, q.hints).join(' ') : '');
       const last = q.log.at(-1);
       msg('feedback', last && !q.solved ? last.comment : '');
       $('feedback').classList.toggle('review', !!(last && !q.solved));
@@ -4254,7 +4400,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       state.review3 = state.n < 5;
       FX.play('ok');
       save(); renderPractice(); moves(); path();
-      if (state.review3) $('review7').focus({ preventScroll: true });
+      $('review7').focus({ preventScroll: true });
     } else {
       FX.play('review');
       save(); renderPractice();
@@ -4284,18 +4430,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   }
 
   function finish6() {
-    if (!state.mini.trim()) { error('Escribe los metros de cerca para el huerto de 32 m².', 'mini'); FX.play('review'); return false; }
+    if (!state.mini.trim()) { error('Escribe los metros de cerca para el huerto de 48 m².', 'mini'); FX.play('review'); return false; }
     const v = num(state.mini);
-    if (!Number.isFinite(v) || v <= 0 || v > 200) { error('Escribe un número positivo de metros (por ejemplo 24).', 'mini'); FX.play('review'); return false; }
+    if (!Number.isFinite(v) || v <= 0 || v > 200) { error('Escribe solo el número de metros.', 'mini'); FX.play('review'); return false; }
     if (!state.note) { error('Elige el contraargumento que refuta a Tomás.', 'note'); FX.play('review'); return false; }
     logV('note');
-    recordD(6, 8, 4, v, state.note);
-    if (Math.abs(v - 24) >= 1e-6) {
-      let msg6 = 'Revisa las formas enteras de 32 m²: 32×1 gasta 66 m, 16×2 gasta 36 m y 8×4 gasta 24 m.';
-      if (v === 12) msg6 = '12 m es solo medio borde (8 + 4). Suma los cuatro lados completos del huerto de 8 m × 4 m.';
-      else if (v === 32) msg6 = '32 m² es el área interior; la cerca mide el borde. Suma los cuatro lados de 8 m × 4 m.';
-      else if (v === 36) msg6 = '36 m corresponde a 16 m × 2 m. Si acercas el largo y el ancho (8 m × 4 m) ahorras 12 m de cerca.';
-      else if (v === 66) msg6 = '66 m corresponde a 32 m × 1 m, el huerto más largo. Acerca los lados para gastar menos cerca.';
+    recordD(6, 8, 6, v, state.note);
+    if (Math.abs(v - 28) >= 1e-6) {
+      const msg6 = classifyD(latestD(6))[1];
       error(msg6, 'mini');
       paintD(6); refresh7(6); FX.play('review'); return false;
     }
@@ -4306,6 +4448,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     save();
     go(6, false);
     react('ok');
+    $('awardT').focus({ preventScroll: true });
     $('recap').scrollIntoView({ block: 'nearest' });
     return true;
   }
@@ -4336,7 +4479,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     document.querySelectorAll('[name=pick_note]').forEach(r => r.checked = r.value === state.note);
     const roundsDone = state.history.length + (state.jobs && state.jobs.every(q => q.solved) ? 1 : 0);
     msg('recap', done
-      ? '¡Recorrido completado! Comprobaste que 8 m × 4 m encierra 32 m² con solo 24 m de cerca, refutaste con ejemplos la idea de Tomás y resolviste ' + (roundsDone ? roundsDone + (roundsDone === 1 ? ' ronda' : ' rondas') + ' de encargos.' : 'los tres retos de transferencia.')
+      ? '¡Recorrido completado! Comprobaste que 8 m × 6 m encierra 48 m² con solo 28 m de cerca, refutaste con ejemplos la idea de Tomás y resolviste ' + (roundsDone ? roundsDone + (roundsDone === 1 ? ' ronda' : ' rondas') + ' de encargos.' : 'los tres retos de transferencia.')
       : '');
     $('award').hidden = !done;
     $('studentName').value = state.name || '';
@@ -4475,7 +4618,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const cards = [
       { k: 'LABORATORIO (24 m)', v: dimTxt(kept[0], kept[1]) + ' → ' + area(kept[0], kept[1]) + ' m²', s: 'Borde fijo, área variable', col: AMBER_A, bg: '#FFF8E7' },
       { k: 'TRANSFERENCIA', v: '24 m² · 16 m · 30 m²', s: 'Huerto, corral y mural resueltos', col: CYAN_A, bg: '#E8F8FB' },
-      { k: 'CIERRE Y PRÁCTICA', v: '32 m² → 24 m (8×4)', s: roundsDone ? (roundsDone + (roundsDone === 1 ? ' ronda' : ' rondas') + ' de encargos') : 'Reto final y refutación logrados', col: OK, bg: '#ECFAF4' }
+      { k: 'CIERRE Y PRÁCTICA', v: '48 m² → 28 m (8×6)', s: roundsDone ? (roundsDone + (roundsDone === 1 ? ' ronda' : ' rondas') + ' de encargos') : 'Reto final y refutación logrados', col: OK, bg: '#ECFAF4' }
     ];
     cards.forEach((cd, idx) => {
       const cx = 112 + idx * 438, cy = 540, cw = 400, ch = 166;
@@ -4537,7 +4680,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     let nextAdvice = 'Consolidar la relación entre perímetro y área explorando el reto de ampliación contra una pared del patio (3 lados con 24 m → 12 m × 6 m = 72 m²).';
     if (r5?.pending) nextAdvice = 'Acompañamiento docente sugerido: el estudiante concluyó la ruta de Recuperación con ejemplo resuelto. Conviene construir rectángulos en papel cuadriculado diferenciando borde (cm) y cuadrados interiores (cm²).';
     else if (r5 && r5.level >= 2) nextAdvice = 'Reforzar el cálculo de medio perímetro (largo + ancho = cerca ÷ 2) con ejemplos cotidianos de cercas y manteles antes de pasar a figuras compuestas.';
-    else if (!state.finished) nextAdvice = 'Completar el Momento 6 (reto de 32 m² y refutación de Tomás) para emitir el diploma de finalización.';
+    else if (!state.finished) nextAdvice = 'Completar el Momento 6 (reto de 48 m² y refutación de Tomás) para emitir el diploma de finalización.';
 
     const inner = '<div class="rp12">' +
       '<header>' +
@@ -4552,13 +4695,13 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       '<div><small>Predicción inicial (M1)</small><strong>' + esc(state.choice || 'Pendiente') + '</strong></div>' +
       '<div><small>Propuesta en 24 m (M2)</small><strong>' + (state.kept ? esc(dimTxt(kept[0], kept[1]) + ' (' + area(kept[0], kept[1]) + ' m²)') : 'Pendiente') + '</strong></div>' +
       '<div><small>Ruta adaptativa (M3)</small><strong>' + (r5 ? esc(NAMES5[r5.first] + (r5.level !== r5.first ? ' → ' + NAMES5[r5.level] : '')) : 'Pendiente') + '</strong></div>' +
-      '<div><small>Cierre 32 m² (M6)</small><strong>' + (state.finished ? 'Resuelto (24 m · 8×4)' : 'Pendiente') + '</strong></div>' +
+      '<div><small>Cierre 48 m² (M6)</small><strong>' + (state.finished ? 'Resuelto (28 m · 8×6)' : 'Pendiente') + '</strong></div>' +
       '</div>' +
       '<p><strong>Dato común verificado (M1):</strong> ' + esc(state.why || 'Pendiente') + '</p>' +
       '</section>' +
       '<section><h2><span>2</span>Laboratorio y argumentación</h2>' +
       '<ul>' +
-      '<li><strong>Comparaciones en modo libre:</strong> ' + (state.trials8.length ? state.trials8.length + ' ensayos realizados (' + state.trials8.filter(t => (area(t.a[0], t.a[1]) === area(t.b[0], t.b[1])) === t.yes).length + ' aciertos).' : 'Sin comparaciones fijadas.') + '</li>' +
+      '<li><strong>Comparaciones en modo libre:</strong> ' + (state.trials8.length ? state.trials8.length + (state.trials8.length === 1 ? ' ensayo realizado (' : ' ensayos realizados (') + state.trials8.filter(t => (area(t.a[0], t.a[1]) === area(t.b[0], t.b[1])) === t.yes).length + (state.trials8.filter(t => (area(t.a[0], t.a[1]) === area(t.b[0], t.b[1])) === t.yes).length === 1 ? ' acierto).' : ' aciertos).') : 'Sin comparaciones fijadas.') + '</li>' +
       '<li><strong>Conclusión tras laboratorio:</strong> ' + esc(a10.claim || 'Pendiente') + '</li>' +
       '<li><strong>Evidencia verificada:</strong> ' + (valid10(a10) ? 'Tomás (10×2): 24 m y 20 m² · Lucía (8×4): 24 m y 32 m².' : 'Pendiente de completar.') + '</li>' +
       '</ul>' +
@@ -4624,7 +4767,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       '5. PRACTICAR (M5)',
       '   ' + (allRounds.length ? allRounds.map((r, i) => 'Ronda ' + (i + 1) + ': ' + stats7(r)).join(' | ') : 'Opcional sin iniciar'),
       '6. CERRAR (M6)',
-      '   Reto 32 m² y refutación: ' + (state.finished ? 'Completado (24 m · 8 m × 4 m)' : 'Pendiente')
+      '   Reto 48 m² y refutación: ' + (state.finished ? 'Completado (28 m · 8 m × 6 m)' : 'Pendiente')
     ].join('\n');
   }
 
@@ -4680,14 +4823,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   function renderClass13() {
     const sl = SLIDES13[slide13];
     $('jump13').selectedIndex = slide13;
-    $('ask13').textContent = sl.ask;
-    $('cue13').textContent = sl.cue;
+    $('ask13').textContent = pega(sl.ask);
+    $('cue13').textContent = pega(sl.cue);
     $('control13').hidden = slide13 !== 1;
     $('board13').dataset.pz = sl.pz;
     $('reveal13').setAttribute('aria-expanded', String(rev13));
     $('reveal13').textContent = rev13 ? 'Ocultar explicación' : 'Mostrar explicación';
     $('reason13').hidden = !rev13;
-    $('reason13').textContent = sl.reason;
+    $('reason13').textContent = pega(sl.reason);
     $('next13').textContent = slide13 === 3 ? 'Volver al inicio ↺' : 'Siguiente →';
 
     let svg = '<svg viewBox="0 0 760 360" role="img" aria-label="' + esc(sl.ask) + '"><rect width="760" height="360" fill="#F7FBF8"/>';
@@ -4707,16 +4850,16 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
       $('value13').textContent = dimTxt(w, h) + ' → ' + A + ' m²';
       svg += label(380, 38, 'Cerca fija: 24 m · ' + dimTxt(w, h) + ' → Área: ' + A + ' m²', A === 36 ? OK : NAVY, 24);
       svg += plotSVG(380 - (w * u) / 2, 188 - (h * u) / 2, w, h, u, { plants: true, fenceCol: A === 36 ? OK : CYAN_A, railCol: A === 36 ? '#34D399' : CYAN });
-      svg += label(380, 340, A === 36 ? '¡Máximo alcanzado! 6 m × 6 m = 36 m²' : ('Comparado con Tomás (20 m²): ' + (A >= 20 ? '+' : '−') + Math.abs(A - 20) + ' m²'), A === 36 ? OK : MUTED, 19);
+      svg += label(380, 340, A === 36 ? '¡Máximo alcanzado! 6 m × 6 m = 36 m²' : ('Comparado con Tomás (20 m²): ' + (A === 20 ? 'igual' : (A > 20 ? '+' : '−') + Math.abs(A - 20) + ' m²')), A === 36 ? OK : MUTED, 19);
     } else if (slide13 === 2) {
       const rows = [[11, 1], [10, 2], [9, 3], [8, 4], [7, 5], [6, 6]];
-      svg += label(380, 36, 'Todos los rectángulos enteros con 24 m de cerca', NAVY, 22);
+      svg += label(380, 36, 'Seis rectángulos con 24 m de cerca', NAVY, 22);
       rows.forEach(([w, h], i) => {
-        const y = 60 + i * 46, isMax = w === 6;
+        const y = 60 + i * 46, isMax = rev13 && w === 6;
         svg += '<rect x="64" y="' + y + '" width="632" height="38" rx="10" fill="' + (isMax ? '#E6F7F0' : '#FFFFFF') + '" stroke="' + (isMax ? OK : '#C9CFDC') + '" stroke-width="' + (isMax ? 2.5 : 1.5) + '"/>';
         svg += label(160, y + 26, dimTxt(w, h), NAVY, 19);
         svg += label(365, y + 26, 'Cerca: 24 m', AMBER_T, 18);
-        svg += label(575, y + 26, 'Área: ' + area(w, h) + ' m²' + (isMax ? ' ★' : ''), isMax ? OK : CYAN_T, 19);
+        svg += label(575, y + 26, 'Área: ' + (rev13 ? area(w, h) + ' m²' + (isMax ? ' ★' : '') : '? m²'), isMax ? OK : CYAN_T, 19);
       });
     } else {
       const u = 16;
@@ -4728,6 +4871,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     }
     svg += '</svg>';
     $('graph13').innerHTML = svg;
+    $('class13').classList.toggle('open13', rev13);
   }
 
   $('openClass13').onclick = () => {
@@ -4790,7 +4934,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 
     work.append(rowTop, lblM, selM);
 
-    const h4 = document.createElement('h4'), p = document.createElement('p');
+    const h4 = document.createElement('h3'), p = document.createElement('p');
     if (sim5.done) {
       h4.textContent = sim5.first === 0 ? 'Sin desvío → Argumentación directa' : (sim5.pending ? 'Salida con alerta docente' : 'Ruta superada → Argumentación');
       p.textContent = sim5.first === 0
@@ -4869,6 +5013,8 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   $('brClose').onclick = () => $('branch').close();
 
   PIZ.setup();
+  // Los textos fijos de la página: cada medida en un solo renglón.
+  for (const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); w.nextNode();) if (/\d (m|m²)|[×÷]/.test(w.currentNode.data)) w.currentNode.data = pega(w.currentNode.data);
   go(state.stage, false);
 })();</script>
 </body>

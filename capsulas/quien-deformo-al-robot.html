@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XicjpB40Nlo/u5ChfRmBse7sEZXO1s/Mhpg0BqGI7Uo=' 'sha256-lTftmf5TIkHfSSkSPOuUh1qD0Btt/zGe17n5zP4Z7rk='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><link rel="canonical" href="https://didaxislab.com/capsulas/quien-deformo-al-robot">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QDLQnFmIy6LKNplNfXCLti2c/iUtchBlN2onBhX0pFc=' 'sha256-lTftmf5TIkHfSSkSPOuUh1qD0Btt/zGe17n5zP4Z7rk='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><link rel="canonical" href="https://didaxislab.com/capsulas/quien-deformo-al-robot">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="description" content="Compara los planos de R-8 y descubre cuándo una réplica conserva su forma. Cápsula de matemáticas de 8.º con laboratorio, tres pizarras narradas y cinco retos.">
 <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
@@ -245,8 +245,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 @media(orientation:landscape) and (max-height:540px){
 .pzin{gap:4px 12px;padding:4px 10px 8px}
 .pzm{border-width:5px;border-radius:13px;width:min(calc(100vw - 256px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 256px),calc((100dvh - 66px)*4/3))}
-.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px}.pzt{gap:7px}
+.pzcap{flex:1 0 auto}.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px;flex:0 0 auto}.pzt{gap:7px}
 .pzb{min-width:40px;height:40px;padding:0 6px}.pzplay{min-width:50px;height:44px}.pzpaso{display:none}.pzc{gap:5px}
+}
+@media(orientation:landscape) and (max-width:760px) and (max-height:540px){
+.pzm{width:min(calc(100vw - 304px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 304px),calc((100dvh - 66px)*4/3))}
+.pzc{gap:4px;flex-wrap:nowrap}.pzc .pzb{min-width:36px;padding:0 5px;font-size:.88rem}.pzc .pzplay{min-width:46px}
 }
 /* ---------- escenas vivas ---------- */
 .ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 5.2s infinite;animation-delay:var(--d,0s)}
@@ -552,6 +556,8 @@ footer a{color:var(--cyan-a);font-weight:bold}.stage .btn:disabled{opacity:.65}
 #labview:has(#scanData:not([hidden])) #labHelp:not(.overlay9){display:none}
 @media(max-width:420px){#scanData{padding:7px}#view9 button,#scales button,#scales thead th{font-size:.875rem}#scales{font-size:1rem}#scales button{padding:0}#formula9 small{font-size:.93rem}}
 @media(min-width:900px) and (max-height:870px){.labstage .frame:has(#scanData:not([hidden])){position:static}}
+#arg10 #clash10{border-left-color:#d98405;background:#fffbf3;margin-top:0}#arg10 #clash10 b{display:block;margin-bottom:4px}
+#arg10 .opt.out10{border-style:dashed;background:#f1f4f8;color:#56617a;cursor:default}.tried10{display:block;margin-top:1px;font-size:.92rem;font-weight:400}
 #arg10 .tag10{font-size:.95rem;font-weight:bold;color:#0e6877;margin:0 0 8px}
 #arg10 fieldset{min-width:0;padding:0;margin:0;border:0}
 #arg10 legend{font-weight:bold;padding:0;margin:2px 0 10px}
@@ -691,6 +697,15 @@ body:has(#class13[open]){overflow:hidden}
 }
 @media(orientation:landscape) and (min-width:640px) and (max-width:730px) and (max-height:520px){
  .topin{gap:4px}.top-actions{gap:3px}.top-actions button{min-width:38px;padding:4px}.step{min-width:33px}.path li+li::before{width:4px}
+}
+@media(orientation:landscape) and (min-width:900px) and (max-width:970px) and (max-height:520px){
+ .bsub{display:none}.top-actions{order:1}.path{flex:0 1 auto;order:0;margin:0 auto}
+ .path li+li::before{width:6px}.step{min-width:38px;padding:0 2px}.dot{width:28px;height:28px}
+ .app .stage,.app.labstage .stage,.app.portada .stage{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start;min-height:0;padding-top:8px;margin-top:0}
+ .app #where{display:none}
+ .app .frame,.app.portada .frame,.app.labstage .frame{position:sticky;top:8px}.app.labstage[data-moment="2"] .frame{position:static}
+ .app .panel{padding:0;background:none;border:0;box-shadow:none}
+ .panel h1{font-size:2.05rem}.panel h2{font-size:1.45rem;padding:0;border:0}
 }
 </style>
 <style id="reportCSS12">#report12{width:min(94vw,835px);padding:0;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
@@ -872,9 +887,9 @@ body:has(#class13[open]){overflow:hidden}
 <div class="opts grid2" id="vote10"></div></fieldset>
 </div>
 <div id="evidence10" hidden>
-<p>Elegiste «<b id="chosen10"></b>». Compara los factores de ancho y altura de cada plano con el original de 4 × 6.</p>
+<p id="intro10">Elegiste «<b id="chosen10"></b>». Compara los factores de ancho y altura de cada plano con el original de 4 × 6.</p>
 <div id="pairs10"></div>
-<div id="revision10" hidden><label for="revise10" class="field">¿Qué elección respaldan las dos comparaciones?</label><select id="revise10"></select></div>
+<div id="revision10" hidden><p class="status" id="clash10"></p><fieldset class="choiceV" id="other10" tabindex="-1"><legend class="field">¿Qué respuesta sí va con tus comparaciones?</legend><div class="opts grid2"></div></fieldset></div>
 <details class="fold" id="hint10"><summary>Ver una pista</summary><p>Divide cada medida nueva entre la original del mismo lado. Utiliza = si ambos factores coinciden y ≠ si son distintos.</p></details>
 </div>
 <div id="warrant10" hidden>
@@ -1470,7 +1485,8 @@ const claims10=['Sofía','Martín','Ambos','Ninguno'];
 const names10=['Sofía','Martín'];
 const eqs10=[['6 ÷ 12','12 ÷ 6','12 ÷ 4'],['10 ÷ 4','6 ÷ 10','10 ÷ 6']];
 const keys10=['signS','ratioS','signM','ratioM'];
-const fresh10=()=>({part:0,claim:'',first:'',tries:[],verified:false,revise:false,signS:'',ratioS:'',signM:'',ratioM:''});
+const CLASH10={'Martín':'En el plano de Martín escribiste que 8 ÷ 4 y 10 ÷ 6 no dan lo mismo. El ancho creció 2 veces, pero la altura creció menos.','Ambos':'En el plano de Sofía los dos factores son iguales. En el de Martín, 8 ÷ 4 y 10 ÷ 6 son distintos.','Ninguno':'Es verdad que en el plano de Martín los factores son distintos. Pero en el de Sofía 8 ÷ 4 y 12 ÷ 6 dan lo mismo: 2.'};
+const fresh10=()=>({part:0,claim:'',first:'',out:[],tries:[],verified:false,revise:false,signS:'',ratioS:'',signM:'',ratioM:''});
 function checks10(a){
  return a.signS==='='&&a.ratioS==='12 ÷ 6'&&a.signM==='≠'&&a.ratioM==='10 ÷ 6'
 }
@@ -1488,7 +1504,9 @@ function restore10(v){
  for(const k of ['claim','first'])if(claims10.includes(t[k]))a[k]=t[k];
  keys10.forEach((k,i)=>{if((i%2?eqs10[Math.floor(i/2)]:['=','≠']).includes(t[k]))a[k]=t[k]});
  a.verified=!!(t.verified&&checks10(a)&&a.claim==='Sofía');
- a.revise=!!t.revise&&checks10(a);
+ a.out=Array.isArray(t.out)?claims10.filter(c=>c!=='Sofía'&&t.out.includes(c)):[];
+ if(t.revise&&checks10(a)&&a.claim&&a.claim!=='Sofía'&&!a.out.includes(a.claim))a.out.push(a.claim); // avance guardado con el paso anterior
+ a.revise=!!t.revise&&checks10(a)&&a.out.length>0;
  a.tries=Array.isArray(t.tries)?t.tries.filter(x=>typeof x==='string').slice(-100):[];
  a.part=t.part===2&&valid10(a)?2:t.part>=1&&a.claim?1:0;
 }
@@ -1516,7 +1534,7 @@ function dirty10(){
  msg('tip');path();save()
 }
 function resetMark10(){
- for(const id of [...keys10,'revise10'])$(id).removeAttribute('aria-invalid')
+ for(const id of keys10)$(id).removeAttribute('aria-invalid')
 }
 function choose10(choice){
  const a=state.arg10;
@@ -1524,13 +1542,11 @@ function choose10(choice){
  a.claim=choice;$('chosen10').textContent=choice;resetMark10();dirty10()
 }
 function mount10(){
- claims10.forEach((s,i)=>{
- const label=document.createElement('label'),radio=document.createElement('input');
- radio.name='claim10';radio.type='radio';radio.value=s;label.className='opt';
- radio.onchange=()=>choose10(s);label.append(radio,s);$('vote10').append(label);
- $('revise10').add(new Option(s,s))
- });
- $('revise10').onchange=()=>choose10($('revise10').value);
+ [['claim10',$('vote10')],['other10',$('other10').querySelector('.opts')]].forEach(([name,box])=>claims10.forEach(s=>{
+ const label=document.createElement('label'),radio=document.createElement('input'),text=document.createElement('span'),ya=document.createElement('small');
+ radio.name=name;radio.type='radio';radio.value=s;label.className='opt';ya.className='tried10';ya.textContent='Ya la probaste';ya.hidden=true;
+ radio.onchange=()=>choose10(s);text.append(s,ya);label.append(radio,text);box.append(label)
+ }));
  names10.forEach((s,i)=>{
  const box=document.createElement('div'),line=document.createElement('div');
  box.className='eq10';line.className='line10';
@@ -1553,39 +1569,43 @@ function mount10(){
 function panel10(focus=false){
  if(state.stage!==3||!state.route5?.done)return;
  const a=state.arg10,k=a.part;
- titlesUI[3].textContent=['Tu conclusión','Prueba tu elección','¿Qué cambió en la placa?'][k];
+ const rev=k===1&&a.revise,last=a.out.at(-1);
+ titlesUI[3].textContent=rev?'Tus comparaciones dicen otra cosa':['Tu conclusión','Prueba tu elección','¿Qué cambió en la placa?'][k];
  $('chosen10').textContent=a.claim;
  $('part10').textContent=a.legacy?'Explicación anterior':(k+1)+' de 3 · '+['Afirmación','Evidencia','Justificación'][k];
  ['claim10','evidence10','warrant10'].forEach((id,i)=>$(id).hidden=i!==k);
- $('common5').querySelector('.pzcard').hidden=k!==2;
- $('vote10').querySelectorAll('input').forEach(el=>el.checked=el.value===a.claim);
+ $('common5').querySelector('.pzcard').hidden=k!==2&&!(rev&&a.out.length>1);
+ document.querySelectorAll('[name=claim10],[name=other10]').forEach(el=>{const ya=a.out.includes(el.value);el.disabled=ya;el.checked=!ya&&el.value===a.claim;el.parentNode.classList.toggle('out10',ya);el.parentNode.querySelector('.tried10').hidden=!ya});
  for(const id of keys10)$(id).value=a[id];
- $('revision10').hidden=!a.revise;
- $('revise10').value=a.claim;
+ ['intro10','pairs10','hint10'].forEach(id=>$(id).hidden=rev);
+ $('revision10').hidden=!rev;
+ if(rev)$('clash10').innerHTML='<b>Tus comparaciones están bien, pero tu respuesta no va con ellas.</b> '+(CLASH10[last]||'').replace(/ ÷ /g,'\u00a0÷\u00a0');
  $('statement10').textContent=a.legacy?'Explica el plano de Martín':'Elegiste el plano de '+a.claim+'.';
  $('proof10').replaceChildren();
  if(valid10(a)&&!a.legacy)names10.forEach((s,i)=>{
  const row=document.createElement('div'),v=document.createElement('span');v.textContent=line10(a,i);row.append(s,v);$('proof10').append(row)
  });
- $('moves').firstElementChild.textContent=['Comparar medidas','Comprobar evidencia','Aceptar el encargo'][k];
- $('moves').lastElementChild.textContent=a.legacy?'Atrás':['Atrás','Revisar elección','Revisar medidas'][k];
+ $('moves').firstElementChild.textContent=rev?'Comprobar mi respuesta':['Comparar medidas','Comprobar evidencia','Aceptar el encargo'][k];
+ $('moves').lastElementChild.textContent=a.legacy?'Atrás':rev?'Ver mis comparaciones':['Atrás','Revisar elección','Revisar medidas'][k];
  resetMark10();msg('tip');save();
  if(focus){stop();titlesUI[3].focus({preventScroll:true});if(smallUI.matches)$('part10').scrollIntoView({block:'start'});else window.scrollTo(0,0);cue3($('part10').textContent)}
 }
 function back10(){
  const a=state.arg10;
  if(state.stage!==3||!state.route5?.done||a.part===0||a.legacy)return go(state.stage-1);
- a.part--;a.revise=false;panel10(true)
+ if(!(a.part===1&&a.revise))a.part--;
+ a.revise=false;panel10(true)
 }
 function advance10(){
  const a=state.arg10;
  if(a.part===0){
- if(!a.claim){error('Elige la conclusión que quieres comprobar.');$('vote10').querySelector('input').focus();return false}
+ if(!a.claim||a.out.includes(a.claim)){error(a.claim?'Esa ya la probaste. Elige otra.':'Elige la conclusión que quieres comprobar.');$('vote10').querySelector('input:not(:disabled)').focus();return false}
  if(!a.first)a.first=a.claim;
  a.part=1;panel10(true);return false
  }
  if(a.part===1){
  const focusError=(id,t)=>{$(id).setAttribute('aria-invalid','true');error(t,id);save();return false};
+ if(a.revise&&a.out.includes(a.claim)){error('Elige otra respuesta y compruébala.');$('other10').querySelector('input:not(:disabled)').focus({preventScroll:true});return false}
  for(const id of keys10)if(!a[id])return focusError(id,'Completa las dos comparaciones antes de continuar.');
  const coherent=checks10(a)&&a.claim==='Sofía';
  const record=a.claim+' · Sofía '+line10(a,0)+' · Martín '+line10(a,1)+' · '+(coherent?'Coherente':'Revisar');
@@ -1596,8 +1616,8 @@ function advance10(){
  if(a[sign]!==['=','≠'][i])return focusError(sign,'Revisa el signo del plano de '+name+'. Multiplica 6 por el factor del ancho. ¿Obtienes la altura propuesta?')
  }
  if(!coherent){
- a.revise=true;$('revision10').hidden=false;$('revise10').value=a.claim;
- return focusError('revise10','Las comparaciones son correctas. Elegiste «'+a.claim+'». ¿En qué plano coinciden los dos factores?')
+ a.revise=true;if(!a.out.includes(a.claim))a.out.push(a.claim);
+ msg('tip');save();panel10(true);return false
  }
  a.verified=true;a.part=2;a.revise=false;state.plan=current=2;draw();path();panel10(true);return false
  }
@@ -2480,11 +2500,15 @@ function stop(){speech=null;syn?.cancel();$('read').setAttribute('aria-pressed',
 $('read').onclick=()=>{
  if(speech)return stop();
  if(!syn||!window.SpeechSynthesisUtterance||(!voices.length&&syn.getVoices().length))return dialog('speech','Lectura en voz alta');
- let text=[titlesUI[state.stage],...pages[state.stage].querySelectorAll('h3,p,legend,label,blockquote,#proof10')].filter(e=>e.offsetHeight&&!['recap','initial','fileMessage'].includes(e.id)&&!e.closest('#award')).map(e=>e.innerText).join('. ').replaceAll('×',' por ').replaceAll('R‑8','erre ocho').replaceAll('R-8','erre ocho');
+ let text=[titlesUI[state.stage],...pages[state.stage].querySelectorAll('h3,p,legend,label,blockquote,#proof10')].filter(e=>e.offsetHeight&&!['recap','initial','fileMessage'].includes(e.id)&&!e.closest('#award')).map(e=>e.innerText).join('. ').replaceAll('×',' por ').replace(/\s*÷\s*/g,' dividido entre ').replace(/\s*≠\s*/g,' distinto de ').replace(/\s*=\s*/g,' es igual a ').replaceAll('R‑8','erre ocho').replaceAll('R-8','erre ocho');
  if($('scanData').offsetHeight)text+=' '+$('scanData').dataset.read.replaceAll('/',' dividido entre ');
- let u=speech=new SpeechSynthesisUtterance(text);u.lang='es-CO';let v=voices.find(v=>v.voiceURI===state.voice)||voices.find(v=>v.lang==='es-CO')||voices[0];if(v){u.lang=v.lang;u.voice=v}
- u.onend=()=>{if(speech===u)stop()};u.onerror=()=>{if(speech===u)dialog('speech','Lectura en voz alta')};
- $('read').setAttribute('aria-pressed','true');$('read').title='Detener lectura';$('read').setAttribute('aria-label',$('read').title);syn.speak(u)
+ const v=voices.find(v=>v.voiceURI===state.voice)||voices.find(v=>v.lang==='es-CO')||voices[0],partes=(text.replace(/\s+/g,' ').replace(/([.!?:]) ?\./g,'$1').match(/[^.!?]+[.!?]*/g)||[text]).map(s=>s.trim()).filter(s=>/[a-zà-ü0-9]/i.test(s));
+ const di=i=>{ // una lectura larga de un tirón se corta sola en varios navegadores
+ if(i>=partes.length)return stop();
+ const u=speech=new SpeechSynthesisUtterance(partes[i]);u.lang='es-CO';if(v){u.lang=v.lang;u.voice=v}
+ u.onend=()=>{if(speech===u)di(i+1)};u.onerror=()=>{if(speech===u)dialog('speech','Lectura en voz alta')};syn.speak(u)
+ };
+ $('read').setAttribute('aria-pressed','true');$('read').title='Detener lectura';$('read').setAttribute('aria-label',$('read').title);di(0)
 };
 const FX=(()=>{
  const AC=window.AudioContext||window.webkitAudioContext,active=new Map(),prior={};

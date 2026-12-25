@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/uy2rlaX0Jg18ElgnJy/i4gLnrGelWl9318sT9S4dlQ='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g6DXqHvzSFmk7S77McBtw62WS5HNAxyg+fo9acDxa/E='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Quién saltó más lejos? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/quien-salto-mas-lejos">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -309,8 +309,12 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 @media(orientation:landscape) and (max-height:540px){
 .pzin{gap:4px 12px;padding:4px 10px 8px}
 .pzm{border-width:5px;border-radius:13px;width:min(calc(100vw - 256px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 256px),calc((100dvh - 66px)*4/3))}
-.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px}.pzt{gap:7px}
+.pzcap{flex:1 0 auto}.pzcap p{font-size:1.05rem;line-height:1.32}.pzop{min-height:44px;font-size:1rem;padding:4px 12px}.pzops{gap:6px;flex:0 0 auto}.pzt{gap:7px}
 .pzb{min-width:40px;height:40px;padding:0 6px}.pzplay{min-width:50px;height:44px}.pzpaso{display:none}.pzc{gap:5px}
+}
+@media(orientation:landscape) and (max-width:760px) and (max-height:540px){
+.pzm{width:min(calc(100vw - 304px),calc((100vh - 66px)*4/3));width:min(calc(100vw - 304px),calc((100dvh - 66px)*4/3))}
+.pzc{gap:4px;flex-wrap:nowrap}.pzc .pzb{min-width:36px;padding:0 5px;font-size:.88rem}.pzc .pzplay{min-width:46px}
 }
 /* ---------- escenas vivas ---------- */
 .ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 5.2s infinite;animation-delay:var(--d,0s)}
@@ -383,6 +387,19 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 }
 @media(orientation:landscape) and (min-width:640px) and (max-width:730px) and (max-height:520px){
  .topin{gap:4px}.top-actions{gap:3px}.top-actions .btn{min-width:38px;padding:4px}.step{min-width:33px}.path li+li::before{width:4px}
+}
+/* celulares grandes acostados: igual que los demás celulares */
+@media(orientation:landscape) and (min-width:900px) and (max-width:970px) and (max-height:520px){
+ .bsub{display:none}.top-actions{order:1}
+ .path{flex:0 1 auto;order:0;margin:0 auto}
+ .path li+li::before{width:6px}
+ .step{min-width:38px;padding:0 2px}.dot{width:28px;height:28px}
+ .slabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ .app .stage,.app.portada .stage,.app:not(.portada) .stage{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start;min-height:0;padding-top:8px}
+ .frame,.portada .frame{position:sticky;top:8px}.scene{border-radius:18px}
+ .app:not(.portada) .panel{padding:0;background:none;border:0;box-shadow:none}
+ .app:not(.portada) .panel h2{padding:0;border:0;margin:.05em 0 .35em;font-size:1.45rem}
+ .panel h1{font-size:2.05rem}
 }
 
 footer a{color:var(--cyan-a);font-weight:bold}
@@ -500,6 +517,9 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .error{margin:10px 0 0!important;color:var(--amber-a);font-weight:bold}
 
 /* afirmación, evidencia y justificación */
+#argRevisa .status{margin-top:0}#argRevisa .status b{display:block;margin-bottom:4px}
+#argRevisa .eleccion{margin-top:16px}#argBox .probada{display:block;margin-top:1px;font-size:.92rem;font-weight:400}
+#argBox .opt.off{background:#F3F5F9;border-style:dashed;color:var(--muted)}
 .cuenta{font-weight:bold;font-size:.95rem;color:#0E6877;margin:0 0 8px!important}
 .antes{color:var(--muted);font-size:.98rem}
 .evid{margin:8px 0;padding:10px 12px;border:1px solid #CBD8E4;background:#F7FAFC;border-radius:14px}
@@ -539,7 +559,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .panel .encargo .pistas{border-left:5px solid var(--amber);background:#FFF9EF;margin-top:14px}
 
 /* cierre */
-.premio{padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.premio{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .premio .small{margin:6px 0 10px}
 .premio .codigo{margin:8px 0 0;font-weight:700;overflow-wrap:anywhere}
 .premio .codigo b{letter-spacing:.05em}
@@ -561,7 +581,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .quieta{overflow:hidden}
 .salaTop,.salaBtns,#salaMando{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
 .salaTop{background:var(--navy);color:#fff;padding:9px 4vw;justify-content:space-between}
-#salaIr{font:inherit;font-weight:bold;min-height:44px;border:1px solid #A9F4FC;border-radius:10px;padding:4px 12px;color:#fff;background:var(--navy)}
+#salaIr{-webkit-appearance:none;appearance:none;font:inherit;font-weight:bold;min-height:44px;border:1px solid #A9F4FC;border-radius:10px;padding:4px 34px 4px 12px;color:#fff;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.500 1.500L6 6l4.500-4.500' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 8px}#salaIr option{color:var(--navy);background:#fff}
 #salaSale{color:var(--navy);background:#fff}#salaSale:hover{background:#DDF6F9}
 .salaTop :focus-visible{outline-color:var(--cyan)}
 .salaIn{width:min(96%,max(1120px,76vw));margin:auto;text-align:center;padding:clamp(12px,2.4vh,32px) 0;font-size:clamp(18px,1.7vw,34px);line-height:1.3}
@@ -573,7 +593,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 #salaMando input{width:min(70%,620px)}
 .salaBtns{margin:16px auto 0}
 #salaPor{background:#DDF6F9;text-align:left;border-left:6px solid var(--cyan-a);margin:14px auto 0;padding:12px 18px;border-radius:10px;max-width:max(950px,58vw)}
-@media(max-width:650px){.salaTop strong{display:none}#salaIr{padding:4px;font-size:16px}.salaBtns{gap:6px}.salaBtns .btn{padding:6px 10px;font-size:16px}#salaSigue{width:100%}#salaMando input{width:92%}}
+@media(max-width:650px){.salaTop strong{display:none}#salaIr{padding:4px 28px 4px 8px;font-size:16px;background-position:right 8px center}.salaBtns{gap:6px}.salaBtns .btn{padding:6px 10px;font-size:16px}#salaSigue{width:100%}#salaMando input{width:92%}}
 
 /* simulador de rutas */
 .rutas{width:min(94vw,900px);max-height:92vh;max-height:92dvh;padding:clamp(12px,3vw,25px);overscroll-behavior:contain}
@@ -621,6 +641,16 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
  #modal .field{font-size:.95rem}#fxVol{margin-left:6px}
  .valores button{font-size:.74rem;letter-spacing:-.01em}.valores tbody th{padding-left:4px;font-size:.93rem}
 }
+/* fracciones: apiladas en los textos y escritas en dos casillas */
+.nw{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;font-size:.8em;line-height:1.08;font-weight:700;font-variant-numeric:tabular-nums}
+.fr b{font-weight:700;padding:0 .16em}.fr b:last-child{border-top:.115em solid currentColor}
+.fr i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.casillas{display:inline-grid;justify-items:center;gap:6px;width:86px}
+.casillas input[type=text]{width:74px;min-height:46px;padding:4px;text-align:center;font-weight:700;font-size:1.4rem}
+.casillas i{display:block;width:86px;height:3.500px;border-radius:2px;background:var(--navy)}
+.casillas input:disabled{background:var(--tint)}
+.con-unidad.en-fr{grid-template-columns:auto minmax(0,1fr)}
 /* ---------- escenas del salto ---------- */
 .nube{animation:nube 46s linear infinite alternate}.nube2{animation-duration:62s;animation-direction:alternate-reverse}.nube3{animation-duration:54s}
 @keyframes nube{from{transform:translateX(-16px)}to{transform:translateX(30px)}}
@@ -666,6 +696,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .inf .detalle section{padding:12px 0}
 .inf footer{font-size:.85em;margin-top:18px;color:#45566c}
 @media(max-width:570px){.inf{font-size:16px}.inf .casos,.inf .flujo{grid-template-columns:1fr}.inf .flujo>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:7px 10px;gap:4px}.inf header h1{font-size:1.55em}}
+.inf .nw{white-space:nowrap}
+.inf .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;font-size:.8em;line-height:1.08;font-weight:bold}
+.inf .fr b{padding:0 .16em}.inf .fr b:last-child{border-top:.115em solid currentColor}
+.inf .fr i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 @media print{@page{size:A4;margin:14mm}body{background:#fff}.inf{font-size:10.5pt;color:#172950;line-height:1.3}.inf header{background:#fff;color:#1b2a5a;padding:0 0 8pt;border-bottom:2pt solid #0e7888}.inf .sobre,.inf .datos{color:#1b2a5a}.inf .cuerpo{padding:0}.inf .detalle{padding:8pt 0 0}.inf footer{margin-top:5pt;break-before:avoid}.inf h2,.inf h3,.inf b{break-after:avoid}.inf section{padding:5pt 0}.inf .dicho,.inf .flujo,.inf .casos,.inf .sigue,.inf li,.inf p{break-inside:avoid}.inf .flujo>div,.inf .casos>div{padding:6pt}.inf .dicho{margin:6pt 0}.inf p,.inf li{margin:3pt 0}.inf .sigue{padding:7pt;margin:6pt 0 0}}
 </style>
 </head>
@@ -733,7 +767,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 <div id="argBox">
 <p class="cuenta" id="argCuenta"></p>
 <div id="argA"><p class="antes" id="argAntes"></p><fieldset><legend>Después de medir, ¿quién saltó más lejos?</legend><div class="opts grid2"></div></fieldset></div>
-<div id="argB" hidden><p id="argIntro"></p><div id="argPares"></div><div id="argRevisa" hidden><label class="field" for="argCambia">¿A quién le dan la razón las medidas?</label><select id="argCambia" class="sel"></select></div><details class="fold"><summary>Ver una pista</summary><p>Cada metro tiene 100 centímetros y cada décima de metro tiene 10. La cifra de las centésimas ya cuenta centímetros.</p></details></div>
+<div id="argB" hidden><p id="argIntro"></p><div id="argPares"></div><div id="argRevisa" hidden><p class="status revisa" id="argChoca"></p><fieldset class="eleccion" id="argOtra" tabindex="-1"><legend>¿Qué respuesta sí va con tus medidas?</legend><div class="opts"></div></fieldset><button class="btn ver-pizarra" type="button" id="argPiz" data-pz="porque" hidden></button></div><details class="fold" id="argPista"><summary>Ver una pista</summary><p>Cada metro tiene 100 centímetros y cada décima de metro tiene 10. La cifra de las centésimas ya cuenta centímetros.</p></details></div>
 <div id="argC" hidden><button class="pzcard" type="button" data-pz="porque"><span class="mini"><svg viewBox="0 0 132 88" aria-hidden="true" focusable="false"><path d="M8 74H124" stroke="#C9CFDC" stroke-width="2"/><rect x="12" y="16" width="86" height="18" fill="#FFC864" stroke="#1B2A5A" stroke-width="2"/><path d="M23 16v18M34 16v18M44 16v18M55 16v18M66 16v18M77 16v18M88 16v18" stroke="#1B2A5A" stroke-width="1.6"/><rect x="12" y="46" width="43" height="18" fill="#8FE4EF" stroke="#1B2A5A" stroke-width="2"/><path d="M23 46v18M34 46v18M44 46v18" stroke="#1B2A5A" stroke-width="1.6"/><rect x="56" y="46" width="6" height="18" fill="#0E8FA3" stroke="#1B2A5A" stroke-width="1.6"/></svg><span class="play"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#1B2A5A" stroke="#fff" stroke-width="3"/><path d="M19 15l16 9-16 9z" fill="#fff"/></svg></span></span><span><span class="k">Pizarra animada</span><span class="n">¿Por qué 8 le gana a 45?</span></span></button><div class="prueba" id="argCarta"></div><fieldset id="razon" class="eleccion" tabindex="-1"><legend>¿Por qué 1,8 es mayor que 1,45?</legend><div class="opts"></div></fieldset><p class="status" id="argFin" role="status" tabindex="-1" hidden></p></div>
 </div></section>
 <section id="s4" hidden><h2>Un salto para Mía</h2>
@@ -932,8 +966,8 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function nowISO() { return new Date().toISOString(); }
   function announce(t) { $('status').textContent = ''; window.setTimeout(function () { $('status').textContent = t; }, 40); }
-  // Un número y su unidad no se separan al cambiar de línea.
-  function nb(t) { return String(t).replace(/(\d) (m|cm|kg|L|s)(?![\wáéíóúñ])/g, '$1\u00a0$2'); }
+  // Un número no se separa de su unidad, ni queda solo en el último renglón.
+  function nb(t) { return String(t).replace(/(\d) (m|cm|mm|kg|L|s|min)(?![\wáéíóúñ])/g, '$1\u00a0$2').replace(/ ([÷×]) /g, '\u00a0$1\u00a0').replace(/ (\d+(?:[,\/]\d+)?[.?!»]*)$/, '\u00a0$1'); }
   // Texto de un aviso: si queda vacío, el espacio desaparece.
   function dice(id, t, clase) { var e = $(id); e.textContent = nb(t || ''); e.hidden = !t; if (clase != null) { e.classList.toggle('bien', clase === 'bien'); e.classList.toggle('revisa', clase === 'revisa'); } if (e.getAttribute('role') === 'status') LEER.auto(e); }
   function calma() { reduced = sistemaQuieto.matches || state.pausa === true; document.body.classList.toggle('paused', state.pausa === true); }
@@ -949,11 +983,24 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   }
   // Se aceptan coma o punto y también la unidad escrita al final: «1,65», «1.65 m», «80 cm».
   function num(raw) {
-    var s = String(raw == null ? '' : raw).trim().toLowerCase().replace(/\s*(metros?|cent[ií]metros?|cent[eé]simas?|segundos?|kilos?|cm|kg|m|s)\.?$/, '').replace(/\s+/g, '').replace(',', '.');
+    var s = String(raw == null ? '' : raw).trim().toLowerCase().replace(/^(\d+)(?:\s*½|\s+1\/2|(?:\s+[a-záéíóúñ]+)?\s+y\s+medi[oa])(?:\s+[a-záéíóúñ]+)?\.?$/, '$1.5').replace(/^(?:½|1\/2|medi[oa])(?:\s+[a-záéíóúñ]+)?\.?$/, '0.5').replace(/\s*(metros?|cent[ií]metros?|mil[ií]metros?|cent[eé]simas?|segundos?|minutos?|kilos?|goles|gol|partidos?|libros?|canicas?|recreos?|fichas?|lunas?|sol(?:es)?|estrellas?|grupos?|boletas?|vasos?|jarras?|partes?|tarros?|vueltas?|litros?|tazas?|recetas?|columnas?|filas?|cuadritos?|dobleces|doblez|a[ñn]os?|veces|vez|cm|mm|kg|min|m|s)(\s+de\s+[a-záéíóúñ]+)?\.?$/, '').replace(/\s+/g, '').replace(',', '.');
     return /^(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
   }
   function decimales(raw) { var m = String(raw).trim().match(/[.,](\d+)/); return m ? m[1].length : 0; }
   function igual(a, b) { return Math.abs(a - b) < 1e-9; }
+
+  // ---------- una fracción se escribe en dos casillas, una sobre otra ----------
+  // El valor se guarda como «3/8». Si falta un número queda «3/» o «/8», y todavía no cuenta.
+  function casillas(id, nombre) { return '<span class="casillas" role="group" aria-label="' + esc(nombre) + '"><input type="text" inputmode="numeric" autocomplete="off" maxlength="5" id="' + id + '" aria-label="Número de arriba"><i aria-hidden="true"></i><input type="text" inputmode="numeric" autocomplete="off" maxlength="3" id="' + id + '_b" aria-label="Número de abajo"></span>'; }
+  function deCasillas(id) { var a = $(id).value, b = $(id + '_b').value; return a || b ? a + '/' + b : ''; }
+  function aCasillas(id, v, fijo) { var p = String(v || '').split('/'); [$(id), $(id + '_b')].forEach(function (e, i) { var t = p[i] || ''; if (e.value !== t) e.value = t; e.disabled = !!fijo; }); }
+  function atiende(id, f) { // f recibe el valor con cada cambio. También se puede escribir «3/8» de corrido
+    var a = $(id), b = $(id + '_b');
+    [a, b].forEach(function (e) { e.addEventListener('input', function () { var m = e.value.match(/^\s*(\d{1,2})\s*\/\s*(\d{0,2})/); if (e === a && m) { a.value = m[1]; b.value = m[2] || b.value; b.focus(); } else e.value = e.value.replace(/\D/g, '').slice(0, 2); f(deCasillas(id)); }); });
+    a.addEventListener('keydown', function (e) { if (e.key === '/' || e.key === 'ArrowDown' || (e.key === 'Enter' && a.value && !b.value)) { e.preventDefault(); e.stopPropagation(); b.focus(); b.select(); } });
+    b.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp' || (e.key === 'Backspace' && !b.value)) { e.preventDefault(); a.focus(); } });
+  }
+  function enfoca(id) { var a = $(id), b = $(id + '_b'); (b && a.value && !b.value ? b : a).focus(); }
 
   // ---------- fechas del calendario local ----------
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -1494,7 +1541,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     // Las voces naturales de Edge no cambian de tono: ahí cada personaje necesita otra voz.
     function flat(v) { return !!v && /microsoft.*(natural|online)/i.test(v.name || ''); }
     // Cada personaje tiene su timbre: otra voz del equipo si la hay; si no, la misma con otro tono.
-    var CAST = { sara: ['F', 1.28], elena: ['F', 1.22], leo: ['M', 1.18], bruno: ['M', 1.12], pajaro: ['F', 1.6] };
+    var CAST = { sara: ['F', 1.28], elena: ['F', 1.22], leo: ['M', 1.18], bruno: ['M', 1.12], abril: ['F', 1.25], samuel: ['M', 1.15], nico: ['M', 1.24], pajaro: ['F', 1.6] };
     function cast(who) {
       var m = main(), c = CAST[who];
       if (!c) return { v: m, p: 1 };
@@ -1554,22 +1601,43 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     }
 
     // ---------- del texto escrito al hablado ----------
-    var DN = { 2: ['medio', 'medios'], 3: ['tercio', 'tercios'], 4: ['cuarto', 'cuartos'], 5: ['quinto', 'quintos'], 6: ['sexto', 'sextos'], 7: ['séptimo', 'séptimos'], 8: ['octavo', 'octavos'], 9: ['noveno', 'novenos'], 10: ['décimo', 'décimos'], 12: ['doceavo', 'doceavos'], 15: ['quinceavo', 'quinceavos'], 100: ['centésimo', 'centésimos'], 1000: ['milésimo', 'milésimos'] };
-    function say(t) {
+    var DN = { 2: ['medio', 'medios'], 3: ['tercio', 'tercios'], 4: ['cuarto', 'cuartos'], 5: ['quinto', 'quintos'], 6: ['sexto', 'sextos'], 7: ['séptimo', 'séptimos'], 8: ['octavo', 'octavos'], 9: ['noveno', 'novenos'], 10: ['décimo', 'décimos'], 11: ['onceavo', 'onceavos'], 12: ['doceavo', 'doceavos'], 13: ['treceavo', 'treceavos'], 14: ['catorceavo', 'catorceavos'], 15: ['quinceavo', 'quinceavos'], 16: ['dieciseisavo', 'dieciseisavos'], 18: ['dieciochoavo', 'dieciochoavos'], 20: ['veinteavo', 'veinteavos'], 24: ['veinticuatroavo', 'veinticuatroavos'], 100: ['centésimo', 'centésimos'], 1000: ['milésimo', 'milésimos'] };
+    function say(t) { // las unidades no se confunden con «más» o «séptimos»: en JavaScript una vocal con tilde corta la palabra
       return String(t).replace(/\u00a0/g, ' ')
         .replace(/(\d+)\s*\/\s*(\d+)/g, function (m, a, b) { var d = DN[Number(b)]; return d ? (Number(a) === 1 ? 'un ' + d[0] : a + ' ' + d[1]) : a + ' de ' + b; })
-        .replace(/(^|[^\d])1 (tercio|cuarto|quinto|sexto|medio|octavo|noveno|décimo|vaso|cuadrito|niño|sol|gol|partido|balón|libro|amigo|punto)\b/g, '$1un $2')
-        .replace(/(^|[^\d])1 (chocolatina|luna|columna|fila|ficha|franja|parte|canica|torre)\b/g, '$1una $2')
-        .replace(/(^|[^\d,])1 m\b/g, '$1un metro').replace(/(^|[^\d,])1 cm\b/g, '$1un centímetro')
+        .replace(/(^|[^\d])1 (tercio|cuarto|quinto|sexto|séptimo|medio|octavo|noveno|décimo|doceavo|vaso|cuadrito|niño|pedazo|corte|grupo|plato|metro|sol|gol|partido|balón|libro|amigo|punto)\b/g, '$1un $2')
+        .replace(/(^|[^\d])1 (chocolatina|entera|mesa|mitad|cola|luna|columna|fila|ficha|franja|parte|canica|torre)\b/g, '$1una $2')
+        .replace(/(^|[^\d,])1 m(?![\wà-ü])/g, '$1un metro').replace(/(^|[^\d,])1 cm(?![\wà-ü])/g, '$1un centímetro')
         .replace(/(\d),0(\d*)/g, function (m, a, b) { return a + ' coma cero' + (b ? ' ' + b.split('').join(' ') : ''); }).replace(/(\d),(\d)/g, '$1 coma $2')
-        .replace(/(\d) cm\b/g, '$1 centímetros').replace(/(\d) m\b/g, '$1 metros').replace(/(\d) kg\b/g, '$1 kilos').replace(/(\d) L\b/g, '$1 litros').replace(/(\d) s\b/g, '$1 segundos')
-        .replace(/\b([A-Q])(\d)\b/g, '$1 $2').replace(/×\s*/g, ' por ').replace(/÷\s*/g, ' dividido entre ').replace(/→/g, ', ').replace(/=/g, ' igual a ').replace(/−/g, ' menos ')
+        .replace(/(^|[^\d,])1 mm(?![\wà-ü])/g, '$1un milímetro').replace(/(\d) mm(?![\wà-ü])/g, '$1 milímetros').replace(/(\d) cm(?![\wà-ü])/g, '$1 centímetros').replace(/(\d) m(?![\wà-ü])/g, '$1 metros').replace(/(\d) kg(?![\wà-ü])/g, '$1 kilos').replace(/(\d) L(?![\wà-ü])/g, '$1 litros').replace(/(\d) s(?![\wà-ü])/g, '$1 segundos')
+        .replace(/\b([A-Q])(\d)\b/g, '$1 $2').replace(/(^|[\s(¿¡])I(?=[\s.,;:?!)…]|$)/g, '$1i').replace(/×\s*/g, ' por ').replace(/÷\s*/g, ' dividido entre ').replace(/→/g, ', ').replace(/=/g, ' igual a ').replace(/−/g, ' menos ')
         .replace(/</g, ' menor que ').replace(/>/g, ' mayor que ').replace(/&/g, ' y ').replace(/[«»"]/g, '').replace(/ · /g, '. ').replace(/\bmin\b/g, 'minutos').replace(/\s+/g, ' ').trim();
     }
     return {
       pref: pref, keep: keep, able: able, stop: stop, speak: speak, say: say, hablando: function () { return !!(hold && syn && syn.speaking); },
       voices: function () { return list; }, current: main, onlist: function (f) { changed = f; },
       supported: !!(syn && Utt), tag: tag, retry: function (uri) { fails = 0; late = 0; slow = {}; if (uri) delete bad[uri]; }
+    };
+  })();
+
+  // ---------- fracciones en los textos: 3/4 se ve como en el cuaderno, un número sobre otro ----------
+  // Se vigilan los textos de la página y cada «3/4» nuevo se apila. Al copiarlo o leerlo en voz alta sigue siendo 3/4.
+  var APILA = (function () {
+    var RE = /((?:\S+\u00a0)*[¿¡(«]*)(\d{1,3})\/(\d{1,3})(?![\d\/])([.,;:?!»)…]*)/; // si viene pegada a la palabra anterior, siguen juntas
+    function html(a, b, q, c) { return '<span class="nw">' + a + '<span class="fr" role="img" aria-label="' + VOZ.say(b + '/' + q) + '"><b>' + b + '</b><i>/</i><b>' + q + '</b></span>' + c + '</span>'; }
+    function hoja(n) {
+      var t = n.nodeValue, p = n.parentNode, m, s; if (!p || !t || t.indexOf('/') < 0 || !RE.test(t) || /[a-z]\/|\/[a-z]/i.test(t)) return;
+      while ((m = RE.exec(t))) { if (m.index) p.insertBefore(document.createTextNode(t.slice(0, m.index)), n); s = document.createElement('span'); s.innerHTML = html(esc(m[1]), m[2], m[3], m[4]); p.insertBefore(s.firstChild, n); t = t.slice(m.index + m[0].length); }
+      if (t) n.nodeValue = t; else p.removeChild(n);
+    }
+    function pasa(e) { if (e.nodeType === 3) { hoja(e); return; } if (e.nodeType !== 1 || /^(svg|input|select|textarea|canvas|script|style)$/i.test(e.nodeName) || e.classList.contains('fr')) return; Array.prototype.slice.call(e.childNodes).forEach(pasa); }
+    function vigila(e) {
+      pasa(e); if (!window.MutationObserver) return;
+      new window.MutationObserver(function (L) { L.forEach(function (r) { var d = r.target.nodeType === 1 ? r.target : r.target.parentNode; if (!d || !d.closest || d.closest('svg,select,.fr')) return; if (r.type === 'characterData') hoja(r.target); else Array.prototype.slice.call(r.addedNodes).forEach(function (x) { if (x.parentNode) pasa(x); }); }); }).observe(e, { childList: true, subtree: true, characterData: true });
+    }
+    return {
+      wire: function () { if (CAP.apila) [$('tituloMovil'), $('panel'), $('modal'), $('rutas'), document.querySelector('.salaIn'), $('pizTexto'), $('pizOpts'), $('pizGuionTexto')].concat(todos('#frame > *').filter(function (e) { return e.id !== 'escena'; })).forEach(vigila); },
+      texto: function (t) { return CAP.apila ? t.replace(new RegExp(RE.source.replace('\\S+', '[^\\s<>]+'), 'g'), function (m, a, b, q, c) { return html(a, b, q, c); }) : t; } // para textos que ya son HTML, como el informe
     };
   })();
 
@@ -1580,7 +1648,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function textOf(e) {
       if (e.hasAttribute('data-lee')) return VOZ.say(e.getAttribute('data-lee'));
       var c = e.cloneNode(true);
-      todos('[aria-hidden=true],svg,button,input,textarea,select,output', c).forEach(function (x) { x.parentNode.removeChild(x); });
+      todos('[aria-hidden=true],[hidden],svg,button,input,textarea,select,output', c).forEach(function (x) { x.parentNode.removeChild(x); });
       var t = VOZ.say(c.textContent || '');
       return t && !/[.?!:…]$/.test(t) ? t + '.' : t;
     }
@@ -1775,6 +1843,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
           var e = mk('path', { d: ds[0], fill: 'none', stroke: c, 'stroke-width': o.w || 4, 'stroke-linecap': 'round', 'stroke-dasharray': o.dash }, n.g);
           pivot(n); var bb = e.getBBox(), cid = 'pzc' + (++uid), cp = mk('clipPath', { id: cid }, defs), r = mk('rect', { x: bb.x - 8, y: bb.y - 8, width: bb.width + 16, height: bb.height + 16 }, cp), hor = bb.width >= bb.height;
           e.setAttribute('clip-path', 'url(#' + cid + ')');
+          if (!instant && !reduced) r.setAttribute(hor ? 'width' : 'height', 0.1); // mientras espera su turno no se ve
           add(o.dur || clamp((bb.width + bb.height) / 900, 0.3, 1.2), function (p) { r.setAttribute(hor ? 'width' : 'height', Math.max(0.1, (hor ? bb.width + 16 : bb.height + 16) * p)); if (!instant && !reduced) penAt(hor ? bb.x + bb.width * p : bb.x + bb.width / 2, hor ? bb.y + bb.height / 2 : bb.y + bb.height * p, c); if (p >= 1) e.removeAttribute('clip-path'); });
           return n;
         }
@@ -1823,11 +1892,11 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       // Borrador: barre la zona en zigzag y lo borrado desaparece a su paso.
       wipe: function (ids, o) {
         ids = Array.isArray(ids) ? ids : [ids]; var L = ids.map(function (i) { return reg[i]; }).filter(Boolean);
-        if (!L.length) return; var b = null, c = null;
+        if (!L.length) return; var b = null, c = null, o0 = null; // lo que ya estaba escondido no reaparece
         add((o && o.dur) || 0.75, function (p) {
-          if (!b) { b = bounds(ids); c = L.map(function (n) { var q = bounds([n.id]); return (q.x + q.X) / 2; }); }
+          if (!b) { b = bounds(ids); o0 = L.map(function (n) { return n.o; }); c = L.map(function (n) { var q = bounds([n.id]); return (q.x + q.X) / 2; }); }
           var w = Math.max(1, b.X - b.x), x = b.x + w * p;
-          L.forEach(function (n, i) { n.o = clamp(1 - (x - c[i] + w * 0.12) / (w * 0.24 + 1), 0, 1); if (p >= 1) n.o = 0; put(n); });
+          L.forEach(function (n, i) { n.o = o0[i] * clamp(1 - (x - c[i] + w * 0.12) / (w * 0.24 + 1), 0, 1); if (p >= 1) n.o = 0; put(n); });
           if (!instant && !reduced) { eraG.setAttribute('opacity', p < 1 ? 1 : 0); eraG.setAttribute('transform', 'translate(' + f1(x) + ' ' + f1((b.y + b.Y) / 2 + Math.sin(p * 26) * (b.Y - b.y) * 0.42) + ')'); penS.o = 0; }
           if (p >= 1) L.forEach(function (n) { n.g.remove(); if (reg[n.id] === n) delete reg[n.id]; });
         }, { e: EASE.lin });
@@ -2063,8 +2132,8 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function coloca() {
       titulos.forEach(function (t, i) { var casa = chico() && i === state.etapa ? $('tituloMovil') : secciones[i]; if (t.parentNode !== casa) casa.insertBefore(t, casa.firstChild); });
       $('tituloMovil').hidden = !chico();
-      var d = $('mando'); // los controles van junto a lo que mueven: bajo la escena en el celular, en la tarjeta en el computador
-      if (d) { var casa = chico() ? $('mandoMovil') : $('mandoFijo'), f = document.activeElement; if (d.parentNode !== casa) { casa.appendChild(d); if (d.contains(f)) f.focus({ preventScroll: true }); } }
+      // los controles van junto a lo que mueven: bajo la escena en el celular, en la tarjeta en el computador
+      todos('.mando').forEach(function (d) { var casa = $(d.id + (chico() ? 'Movil' : 'Fijo')), f = document.activeElement; if (casa && d.parentNode !== casa) { casa.appendChild(d); if (d.contains(f)) f.focus({ preventScroll: true }); } });
     }
     function camino() {
       $('path').hidden = $('where').hidden = !state.etapa;
@@ -2105,7 +2174,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function alTitulo() { var h = titulos[state.etapa]; h.focus({ preventScroll: true }); arriba(); }
     function go(i, foco) {
       i = Math.max(0, Math.min(6, i, CAP.alcance()));
-      SFX.corta(); LEER.stop(); CAP.quieta(); limpia(); $('aparece').textContent = '';
+      SFX.corta(); LEER.stop(); CAP.quieta(); espera(); limpia(); $('aparece').textContent = '';
       state.etapa = i; if (i) { state.sigue = i; state.max = Math.max(state.max, i); }
       secciones.forEach(function (s, k) { s.hidden = k !== i; s.classList.remove('unfold'); });
       $('h1Fijo').hidden = !i; app.classList.toggle('portada', !i); app.setAttribute('data-momento', i);
@@ -2127,6 +2196,15 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       return false;
     }
     function aparece(t) { if ($('aparece').textContent !== t) $('aparece').textContent = t; }
+    // En el celular, al comprobar se ve primero lo que pasa en la escena. Si el mensaje no cabe debajo, la pantalla baja hasta él cuando termina.
+    var baja = 0;
+    function espera() { window.clearTimeout(baja); baja = 0; }
+    function logro(e, seg) {
+      espera(); e.focus({ preventScroll: true });
+      if (!chico() || reduced) { e.scrollIntoView({ block: 'nearest' }); return; }
+      var m = $('escena').getBoundingClientRect(), z = e.getBoundingClientRect(); window.scrollBy(0, m.top - 8);
+      if (z.bottom - m.top + 20 > window.innerHeight) baja = window.setTimeout(function () { baja = 0; e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, (seg || 2.4) * 1000);
+    }
 
     // ---------- preguntas de opción: se guarda todo lo que se eligió, en orden ----------
     var OPC = {
@@ -2179,6 +2257,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       // foco visible solo cuando se navega con el teclado
       document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || /^Arrow/.test(e.key)) document.body.classList.add('teclado'); }, true);
       document.addEventListener('pointerdown', function () { document.body.classList.remove('teclado'); LEER.arm(); }, true);
+      ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) { document.addEventListener(n, espera, { capture: true, passive: true }); });
       document.addEventListener('change', function (e) { if (e.target.type === 'radio') opciones(); });
       if (ancha.addEventListener) ancha.addEventListener('change', coloca); else ancha.addListener(coloca);
       if (sistemaQuieto.addEventListener) sistemaQuieto.addEventListener('change', calma);
@@ -2209,7 +2288,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     }
     return {
       wire: wire, go: go, repinta: repinta, botones: botones, escena: escena, camino: camino, opciones: opciones, titulo: titulo, alTitulo: alTitulo, arriba: arriba,
-      avisa: avisa, limpia: limpia, aparece: aparece, dialogo: dialogo, OPC: OPC, chico: chico, nombre: function (i) { return NOMBRES[i]; },
+      avisa: avisa, limpia: limpia, aparece: aparece, logro: logro, dialogo: dialogo, OPC: OPC, chico: chico, nombre: function (i) { return NOMBRES[i]; },
       zonas: function () { return (chico() ? [$('tituloMovil'), $('frame'), secciones[state.etapa]] : [secciones[state.etapa], $('frame')]).filter(function (e) { return !e.hidden; }); }
     };
   })();
@@ -2237,9 +2316,9 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       var s = paso(r), n, ok, antes = r.fallo;
       if (s === 'fin') { r.hecho = true; return { hecho: true }; }
       if (s === 'compara') { r.visto = true; return {}; }
-      n = num(txt); if (isNaN(n)) return { falta: 'Escribe un número.' };
-      ok = igual(n, dialogo(r).ok);
-      r.intentos.push({ n: r.nivel, s: s, q: dialogo(r).q, a: String(txt).trim().slice(0, 16), ok: ok, pista: !!r.pista });
+      var D = dialogo(r); n = D.lee ? D.lee(txt) : num(txt); if (isNaN(n)) return { falta: D.falta || 'Escribe un número.' }; // D.lee: respuestas que no son un número, como «K5»
+      ok = igual(n, D.ok);
+      r.intentos.push({ n: r.nivel, s: s, q: dialogo(r).q, a: (D.lee ? String(txt).toUpperCase() : String(txt)).trim().slice(0, 16), ok: ok, pista: !!r.pista });
       r.escrito = ''; r.fallo = false; r.pista = false;
       if (s === 'orienta' || s === 'prueba') { if (ok) r.fin = true; else r.nivel++; }
       else if (!ok && !antes) { r.fallo = true; r.pista = true; }
@@ -2253,18 +2332,18 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function vista(caja, r, o) {
       var s = paso(r), d = dialogo(r), id = o.id;
       caja.innerHTML = '<p id="' + id + 'Lead">' + nb(esc(d.lead)) + '</p>' + (d.q
-        ? '<form id="' + id + 'F" novalidate><label class="field" for="' + id + 'N">' + nb(esc(d.q)) + '</label><div class="con-unidad"><input type="text" inputmode="decimal" autocomplete="off" maxlength="16" id="' + id + 'N" aria-describedby="' + id + 'Lead"><b>' + d.u + '</b></div>'
+        ? '<form id="' + id + 'F" novalidate><label class="field" for="' + id + 'N">' + nb(esc(d.q)) + '</label><div class="con-unidad' + (d.fr ? ' en-fr' : '') + '">' + (d.fr ? casillas(id + 'N', d.q) : '<input type="text" ' + (d.lee ? 'inputmode="text" autocapitalize="characters" spellcheck="false"' : 'inputmode="decimal"') + ' autocomplete="off" maxlength="16" id="' + id + 'N" aria-describedby="' + id + 'Lead">') + (d.u ? '<b>' + d.u + '</b>' : '') + '</div>'
           + (r.pista ? '<div class="tiras" role="status">' + CAP.ruta.tiras(r, s) + '</div>' : '<button class="btn btn-quiet btn-small" type="button" id="' + id + 'P" style="margin-top:10px">Ver pista visual</button>')
           + '<p class="error" id="' + id + 'E" role="alert" hidden></p><button class="btn btn-primary ancho" type="submit" style="margin-top:14px">Comprobar</button></form>'
         : '<button class="btn btn-primary ancho" type="button" id="' + id + 'S">' + (s === 'compara' ? CAP.ruta.otro : CAP.ruta.sigue) + '</button>');
       if (!d.q) { $(id + 'S').addEventListener('click', function () { o.cambia(responde(r)); }); return; }
       var n = $(id + 'N'), p = $(id + 'P');
-      n.value = r.escrito || '';
-      n.addEventListener('input', function () { r.escrito = n.value; $(id + 'E').hidden = true; if (o.guarda) o.guarda(); });
+      function escribe(v) { r.escrito = v; $(id + 'E').hidden = true; if (o.guarda) o.guarda(); }
+      if (d.fr) { aCasillas(id + 'N', r.escrito); atiende(id + 'N', escribe); } else { n.value = r.escrito || ''; n.addEventListener('input', function () { escribe(n.value); }); } // d.fr: la respuesta es una fracción, en dos casillas
       if (p) p.addEventListener('click', function () { r.pista = true; r.pistas = (r.pistas || 0) + 1; SFX.hint(); o.cambia({ pista: true }); });
       $(id + 'F').addEventListener('submit', function (e) {
-        e.preventDefault(); var x = responde(r, n.value);
-        if (x.falta) { SFX.review(); $(id + 'E').textContent = x.falta; $(id + 'E').hidden = false; n.focus(); return; }
+        e.preventDefault(); var x = responde(r, d.fr ? deCasillas(id + 'N') : n.value);
+        if (x.falta) { SFX.review(); $(id + 'E').textContent = x.falta; $(id + 'E').hidden = false; enfoca(id + 'N'); return; }
         o.cambia(x);
       });
     }
@@ -2284,40 +2363,45 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   })();
 
   // ================= Afirmar, probar y justificar =================
-  // La conclusión se contrasta con medidas elegidas por el estudiante; si no concuerdan, puede cambiarla.
+  // La conclusión se contrasta con cuentas hechas por el estudiante. Si las cuentas están bien y la conclusión no,
+  // la pantalla cambia: dice por qué no van juntas, deja fuera la que ya probó y muestra las que quedan. Nadie se atasca.
   var ARG = (function () {
     var C = null;
-    function nuevo() { return { parte: 0, afirma: '', primera: '', v: {}, intentos: [], listo: false, revisar: false, razon: false }; }
+    function nuevo() { return { parte: 0, afirma: '', primera: '', v: {}, fuera: [], intentos: [], listo: false, revisar: false, razon: false }; }
+    function probada(k) { return state.arg.fuera.indexOf(k) >= 0; }
     function lista(o) { return Object.keys(o); }
     function medidas(a) { return C.filas.every(function (f) { return a.v[f.id] === f.ok; }); }
     function bien() { var a = state.arg; return a.listo && a.afirma === C.ok && medidas(a) && a.razon; }
-    function linea(f, v) { return f.signo ? f.izq + ' ' + (v || '…') + ' ' + f.der : f.izq + ' = ' + (v || '…'); }
+    function linea(f, v) { return f.signo ? f.izq + '\u00a0' + (v || '…') + '\u00a0' + f.der : f.izq + ' = ' + (v || '…'); }
     function monta() {
       C = CAP.argumento;
-      var caja = $('argA').querySelector('.opts');
-      caja.innerHTML = lista(C.op).map(function (k) { return '<label class="opt"><input type="radio" name="afirma" value="' + k + '"><span>' + C.op[k] + '</span></label>'; }).join('');
-      caja.addEventListener('change', function (e) { elige(e.target.value); });
+      [['argA', 'afirma'], ['argOtra', 'otra']].forEach(function (q) {
+        var caja = $(q[0]).querySelector('.opts');
+        caja.innerHTML = lista(C.op).map(function (k) { return '<label class="opt"><input type="radio" name="' + q[1] + '" value="' + k + '"><span>' + C.op[k] + '<small class="probada" hidden><span class="sr-only">. </span>Ya la probaste</small></span></label>'; }).join('');
+        caja.addEventListener('change', function (e) { elige(e.target.value); });
+      });
       $('argPares').innerHTML = C.filas.map(function (f) {
         var o = '<option value="">' + (f.signo ? '?' : 'Elige') + '</option>' + f.op.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
         return '<div class="evid"><div class="linea' + (f.signo ? ' signo' : '') + '"><span>' + nb(f.izq) + '</span>' + (f.signo ? '' : '<span>=</span>') + '<select id="ev_' + f.id + '" aria-label="' + f.nombre + '">' + o + '</select>' + (f.signo ? '<span>' + nb(f.der) + '</span>' : '') + '</div></div>';
       }).join('');
       C.filas.forEach(function (f) { $('ev_' + f.id).addEventListener('change', function () { var a = state.arg; a.v[f.id] = this.value; a.revisar = false; sucio(); SFX.tick(); NAV.repinta(); }); });
-      $('argCambia').innerHTML = lista(C.op).map(function (k) { return '<option value="' + k + '">' + C.op[k] + '</option>'; }).join('');
-      $('argCambia').addEventListener('change', function () { elige(this.value); });
+      $('argPiz').setAttribute('data-solo', ''); $('argPiz').textContent = 'Ver pizarra · ' + CAP.boards.porque.title;
     }
     function sucio() { var a = state.arg; a.listo = false; a.razon = false; state.termina = false; NAV.limpia(); todos('#argB [aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); }); save(); }
     function elige(k) { var a = state.arg; if (a.afirma === k) return; a.afirma = k; sucio(); SFX.tick(); NAV.repinta(); }
     function pinta() {
-      var a = state.arg, p = a.parte;
-      NAV.titulo(C.titulos[p]);
+      var a = state.arg, p = a.parte, rev = p === 1 && a.revisar;
+      NAV.titulo(rev ? 'Tus ' + (C.cosa || 'cuentas') + ' dicen otra cosa' : C.titulos[p]);
       $('argCuenta').textContent = (p + 1) + ' de 3 · ' + ['Afirmación', 'Evidencia', 'Justificación'][p];
       ['argA', 'argB', 'argC'].forEach(function (id, i) { $(id).hidden = i !== p; });
       $('argAntes').textContent = nb(C.antes());
-      todos('#argA input').forEach(function (r) { r.checked = r.value === a.afirma; });
+      todos('#argA input, #argOtra input').forEach(function (r) { var ya = probada(r.value); r.disabled = ya; r.checked = !ya && r.value === a.afirma; r.parentNode.querySelector('.probada').hidden = !ya; });
       $('argIntro').innerHTML = nb(C.intro.replace('*', '<b>' + (C.op[a.afirma] || '') + '</b>'));
       C.filas.forEach(function (f) { $('ev_' + f.id).value = a.v[f.id] || ''; });
-      $('argRevisa').hidden = !a.revisar; $('argCambia').value = a.afirma || lista(C.op)[0];
-      $('argCarta').innerHTML = '<b>' + C.carta(a.afirma) + '</b>' + C.filas.map(function (f) { return '<div><span>' + f.corto + '</span><span>' + nb(esc(linea(f, a.v[f.id]))) + '</span></div>'; }).join('');
+      ['argIntro', 'argPares', 'argPista'].forEach(function (id) { $(id).hidden = rev; });
+      $('argRevisa').hidden = !rev; $('argPiz').hidden = a.fuera.length < 2;
+      if (rev) $('argChoca').innerHTML = '<b>Tus ' + (C.cosa || 'cuentas') + ' están bien, pero tu respuesta no va con ellas.</b> ' + nb(C.choca[a.fuera[a.fuera.length - 1]]).replace(/(\d) (?=de \d)/g, '$1\u00a0').replace(/(\d de) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=(?:vaso|partido|columna|gol|ficha)(?:s|es)?(?![a-zà-ü]))/g, '$1\u00a0');
+      $('argCarta').innerHTML = '<b>' + C.carta(a.afirma) + '</b>' + C.filas.map(function (f) { return '<div><span>' + f.corto + '<span class="sr-only">: </span></span><span>' + nb(esc(linea(f, a.v[f.id]))) + '</span></div>'; }).join('');
       OPC.pinta('razon', a.razon);
       dice('argFin', a.razon ? C.cierre : '', a.razon ? 'bien' : '');
     }
@@ -2325,26 +2409,27 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     function avanza() {
       var a = state.arg;
       if (a.parte === 0) {
-        if (!a.afirma) { NAV.avisa('Elige la conclusión que quieres comprobar.'); $('argA').querySelector('input').focus(); return; }
+        if (!a.afirma || probada(a.afirma)) { NAV.avisa(a.afirma ? 'Esa ya la probaste. Elige otra.' : 'Elige la conclusión que quieres comprobar.'); $('argA').querySelector('input:not(:disabled)').focus({ preventScroll: true }); return; }
         if (!a.primera) a.primera = a.afirma;
         a.parte = 1; save(); NAV.repinta(); NAV.alTitulo(); return;
       }
       if (a.parte === 1) {
+        if (a.revisar && probada(a.afirma)) { NAV.avisa('Elige otra respuesta y compruébala.'); $('argOtra').querySelector('input:not(:disabled)').focus({ preventScroll: true }); return; }
         var i, f, falta = C.filas.filter(function (x) { return !a.v[x.id]; })[0];
-        if (falta) return falla('ev_' + falta.id, 'Completa las comparaciones antes de continuar.');
+        if (falta) return falla('ev_' + falta.id, C.incompleta || 'Completa las comparaciones antes de continuar.');
         var ok = medidas(a) && a.afirma === C.ok, reg = C.op[a.afirma] + ' · ' + C.filas.map(function (x) { return linea(x, a.v[x.id]); }).join(' · ') + ' · ' + (ok ? 'Coherente' : 'Revisar');
         if (reg !== a.intentos[a.intentos.length - 1]) a.intentos = a.intentos.concat(reg).slice(-60);
         save();
         for (i = 0; i < C.filas.length; i++) { f = C.filas[i]; if (a.v[f.id] !== f.ok) return falla('ev_' + f.id, f.p[a.v[f.id]]); }
-        if (!ok) { a.revisar = true; save(); NAV.repinta(); return falla('argCambia', C.choca.replace('*', C.op[a.afirma])); }
+        if (!ok) { a.revisar = true; if (!probada(a.afirma)) a.fuera = a.fuera.concat(a.afirma); save(); SFX.review(); NAV.limpia(); NAV.repinta(); NAV.alTitulo(); if (VOZ.pref.auto) LEER.auto($('argChoca')); return; }
         a.listo = true; a.parte = 2; a.revisar = false; save(); SFX.ok(); NAV.repinta(); NAV.alTitulo(); return;
       }
       if (a.razon) { go(4); return; }
       if (!OPC.revisa('razon')) { NAV.repinta(); return; }
-      a.razon = true; save(); SFX.ok(); if (C.alProbar) C.alProbar(); NAV.repinta(); $('argFin').focus({ preventScroll: true }); $('argFin').scrollIntoView({ block: 'nearest' });
+      a.razon = true; save(); SFX.ok(); if (C.alProbar) C.alProbar(); NAV.repinta(); NAV.logro($('argFin'));
     }
-    function atras() { var a = state.arg; if (a.parte === 0) { go(2); return; } a.parte--; a.revisar = false; save(); SFX.nav(); NAV.repinta(); NAV.alTitulo(); }
-    function botones() { var a = state.arg, p = a.parte; return [{ t: p === 2 && a.razon ? C.sigue : ['Comparar medidas', 'Comprobar evidencia', 'Comprobar mi razón'][p], f: avanza, p: true }, { t: ['Atrás', 'Revisar elección', 'Revisar medidas'][p], f: atras }]; }
+    function atras() { var a = state.arg; if (a.parte === 0) { go(2); return; } if (!(a.parte === 1 && a.revisar)) a.parte--; a.revisar = false; save(); SFX.nav(); NAV.repinta(); NAV.alTitulo(); }
+    function botones() { var a = state.arg, p = a.parte; if (p === 1 && a.revisar) return [{ t: 'Comprobar mi respuesta', f: avanza, p: true }, { t: 'Ver mis ' + (C.cosa || 'cuentas'), f: atras }]; return [{ t: p === 2 && a.razon ? C.sigue : (C.pasos || ['Comparar medidas', 'Comprobar evidencia', 'Comprobar mi razón'])[p], f: avanza, p: true }, { t: ['Atrás', 'Revisar elección', C.vuelve || 'Revisar medidas'][p], f: atras }]; }
     function sano(v) {
       var a = nuevo(); v = obj(v);
       ['afirma', 'primera'].forEach(function (k) { if (tiene(CAP.argumento.op, v[k])) a[k] = v[k]; });
@@ -2352,12 +2437,14 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       a.intentos = arr(v.intentos).filter(function (t) { return typeof t === 'string'; });
       C = CAP.argumento; a.listo = v.listo === true && a.afirma === C.ok && medidas(a);
       a.razon = a.listo && v.razon === true && OPC.bien('razon'); a.parte = a.listo && v.parte === 2 ? 2 : (v.parte >= 1 && a.afirma ? 1 : 0);
+      a.fuera = arr(v.fuera).filter(function (k, i, L) { return typeof k === 'string' && tiene(C.op, k) && k !== C.ok && L.indexOf(k) === i; }); if (v.revisar === true && !v.fuera && a.afirma && a.afirma !== C.ok && medidas(a)) a.fuera = [a.afirma]; // avance que quedó detenido aquí en la versión anterior
+      a.revisar = a.parte === 1 && v.revisar === true && medidas(a) && a.fuera.length > 0;
       return a;
     }
     function filas() {
       var a = state.arg;
-      return ['Afirmación al salir de la pista · ' + (CAP.argumento.op[a.primera] || 'Pendiente'), 'Elección actual · ' + (CAP.argumento.op[a.afirma] || 'Pendiente')]
-        .concat(a.intentos.map(function (t, i) { return 'Comprobación ' + (i + 1) + ' · ' + t; }), ['Evidencia · ' + (a.listo ? 'Medidas correctas y coherentes con la elección.' : 'Pendiente de comprobar.'), 'Justificación · ' + (state.razon ? OPC.texto('razon', state.razon) : 'Pendiente')]);
+      return [(CAP.argumento.primera || 'Afirmación al salir de la pista') + ' · ' + (CAP.argumento.op[a.primera] || 'Pendiente'), 'Elección actual · ' + (CAP.argumento.op[a.afirma] || 'Pendiente')]
+        .concat(a.intentos.map(function (t, i) { return 'Comprobación ' + (i + 1) + ' · ' + t; }), ['Evidencia · ' + (a.listo ? (CAP.argumento.lista || 'Medidas correctas') + ' y coherentes con la elección.' : 'Pendiente de comprobar.'), 'Justificación · ' + (state.razon ? OPC.texto('razon', state.razon) : 'Pendiente')]);
     }
     return { nuevo: nuevo, monta: monta, pinta: pinta, botones: botones, avanza: avanza, bien: bien, sano: sano, filas: filas };
   })();
@@ -2404,7 +2491,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       NAV.limpia();
       if (!u || u.x !== t.x || u.y !== t.y || u.pistas !== t.pistas) t.log.push({ x: t.x, y: t.y, pistas: t.pistas });
       var ok = bien(i); if (ok) { SFX.ok(); if (c.alLograr) c.alLograr(); } else SFX.review();
-      save(); NAV.repinta(); $('casoDice').focus({ preventScroll: true }); ($('apoyo4').hidden ? $('casoDice') : $('apoyo4')).scrollIntoView({ block: 'nearest' });
+      save(); NAV.repinta(); if (ok) { NAV.logro($('casoDice')); return; } $('casoDice').focus({ preventScroll: true }); ($('apoyo4').hidden ? $('casoDice') : $('apoyo4')).scrollIntoView({ block: 'nearest' });
     }
     function pasa(p) { state.trans.parte = p; SFX.nav(); go(4); }
     function botones() {
@@ -2464,9 +2551,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       $('encForma').addEventListener('submit', function (x) { x.preventDefault(); comprueba(); });
     }
     // Los campos aparecen de uno en uno, a medida que se responden.
+    function lleno(c, v) { return c.fr ? !isNaN(c.lee(v)) : !!String(v || '').trim(); } // c.fr: el campo es una fracción, en dos casillas
     function campos(q, d, animado) {
       var L = todos('#encCampos > *'), sig = 0;
-      d.campos.forEach(function (c, i) { if (String(q.v[c.k] || '').trim()) sig = i + 1; });
+      d.campos.forEach(function (c, i) { if (lleno(c, q.v[c.k])) sig = i + 1; });
       L.forEach(function (e, i) { if (muestra(e, i <= sig, animado) && animado) NAV.aparece(d.campos[i].t); });
       $('encVer').hidden = sig < L.length - 1;
     }
@@ -2490,11 +2578,13 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
             var o = document.createElement('div'); o.className = 'opts' + (c.op.length === 4 ? ' grid2' : '');
             c.op.forEach(function (x, j) { var l = document.createElement('label'), r = document.createElement('input'), sp = document.createElement('span'); l.className = 'opt'; r.type = 'radio'; r.name = 'enc' + c.k; r.value = String(j); r.checked = q.v[c.k] === String(j); sp.textContent = nb(x); r.addEventListener('change', function () { SFX.tick(); pon(r.value); NAV.opciones(); }); l.appendChild(r); l.appendChild(sp); o.appendChild(l); });
             f.appendChild(o);
+          } else if (c.fr) {
+            var g = document.createElement('div'); g.className = 'con-unidad en-fr'; g.innerHTML = casillas('enc' + c.k, c.t); t.htmlFor = 'enc' + c.k; if (c.u) { var bu = document.createElement('b'); bu.textContent = c.u; g.appendChild(bu); } f.appendChild(g);
           } else {
-            var w = document.createElement('div'), n = document.createElement('input'); w.className = c.u ? 'con-unidad' : ''; n.id = 'enc' + c.k; t.htmlFor = n.id; n.type = 'text'; n.inputMode = 'decimal'; n.maxLength = 12; n.autocomplete = 'off'; n.value = q.v[c.k] || ''; n.addEventListener('input', function () { pon(n.value); });
+            var w = document.createElement('div'), n = document.createElement('input'); w.className = c.u ? 'con-unidad' : ''; n.id = 'enc' + c.k; t.htmlFor = n.id; n.type = 'text'; n.inputMode = c.lee ? 'text' : 'decimal'; if (c.lee) { n.setAttribute('autocapitalize', 'characters'); n.spellcheck = false; } n.maxLength = 12; n.autocomplete = 'off'; n.value = q.v[c.k] || ''; n.addEventListener('input', function () { pon(n.value); });
             w.appendChild(n); if (c.u) { var b = document.createElement('b'); b.textContent = c.u; w.appendChild(b); } f.appendChild(w);
           }
-          caja.appendChild(f);
+          caja.appendChild(f); if (c.fr) { aCasillas('enc' + c.k, q.v[c.k]); atiende('enc' + c.k, pon); }
         });
       }
       campos(q, d); $('encPista').disabled = q.pistas > 1; $('encPista').textContent = q.pistas > 1 ? 'Pistas consultadas' : 'Pista ' + (q.pistas + 1) + ' de 2';
@@ -2507,14 +2597,14 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       var d = dato(q), i, c, v;
       for (i = 0; i < d.campos.length; i++) {
         c = d.campos[i]; v = String(q.v[c.k] || '').trim();
-        if (!v || (!c.op && isNaN(num(v)))) { NAV.avisa(!v ? 'Completa «' + c.t + '».' : 'Escribe un número. Puedes usar coma o punto.'); var f = c.op ? document.querySelector('#encCampos [name="enc' + c.k + '"]') : $('enc' + c.k); if (f) f.focus(); return; }
+        if (!v || (!c.op && isNaN(c.lee ? c.lee(v) : num(v)))) { NAV.avisa(!v ? 'Completa «' + c.t + '».' : c.falta || 'Escribe un número. Puedes usar coma o punto.'); var f = c.op ? document.querySelector('#encCampos [name="enc' + c.k + '"]') : $('enc' + c.k); if (f && c.fr) enfoca('enc' + c.k); else if (f) f.focus(); return; }
       }
       var mal = d.califica(q.v);
       q.log.push({ v: Object.assign({}, q.v), pistas: q.pistas, c: mal || d.prueba, ok: !mal });
       if (mal) { SFX.review(); save(); NAV.repinta(); $('encDice').scrollIntoView({ block: 'nearest' }); return; }
       q.listo = true; e.n++; e.repaso = e.n < 5; nuevoDibujo = true; LEER.stop(); save();
       if (e.n === 5) SFX.celebrate(); else SFX.ok();
-      NAV.repinta(); nuevoDibujo = false; $('encRepaso').focus({ preventScroll: true }); $('encRepaso').scrollIntoView({ block: 'nearest' }); if (e.repaso) $('encSigue').scrollIntoView({ block: 'nearest' });
+      NAV.repinta(); nuevoDibujo = false; NAV.logro($('encRepaso')); if (e.repaso && !NAV.chico()) $('encSigue').scrollIntoView({ block: 'nearest' });
     }
     function cuentas(L) { var h = L.reduce(function (a, q) { return a + q.pistas; }, 0); return L.filter(function (q) { return q.listo; }).length + ' de 5 resueltos · ' + L.filter(function (q) { return q.listo && q.log.length === 1; }).length + ' al primer intento · ' + plural(h, 'pista consultada', 'pistas consultadas') + '.'; }
     function botones() { var e = E(); return [{ t: e.n > 4 ? 'Ir al cierre' : 'Dejar la práctica e ir al cierre', f: function () { SFX.nav(); go(6); }, p: e.n > 4 }, { t: 'Atrás', f: function () { SFX.nav(); go(4); } }]; }
@@ -2554,7 +2644,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
         : (T.some(function (t) { return t.ayuda === 3; }) ? 'Se completaron los dos encargos. Conviene repetir con otros números el que requirió un ejemplo resuelto.' : (T.some(function (t) { return t.ayuda; }) ? 'Completó los dos encargos y utilizó ayudas en al menos uno.' : 'Completó los dos encargos y revisó al menos una respuesta.'))));
       return {
         estado: state.termina ? 'Cierre completado' : (state.ini || state.max ? 'En curso' : 'Sin iniciar'), quien: (state.nombre || '').trim() || 'Sin nombre', cuando: fecha(state.termina ? state.fin : state.ini, true),
-        camino: CAP.informe.camino(), razones: ARG.bien() ? 'Elección y razones coherentes' : (state.arg.intentos.length ? 'Comparaciones por revisar' : 'Comparaciones pendientes'),
+        camino: CAP.informe.camino(), razones: ARG.bien() ? 'Elección y razones coherentes' : (CAP.informe.cuentas || 'Comparaciones') + (state.arg.intentos.length ? ' por revisar' : ' pendientes'),
         ruta: r ? RUTA.NIVEL[r.nivel] + (r.hecho ? '' : ' en curso') : 'Sin ruta asignada', auto: auto, casos: T, hallazgos: CAP.informe.hallazgos(), pasos: CAP.informe.pasos(T, pr, n).slice(0, 2), escrito: CAP.informe.escrito(),
         opcional: E.length ? 'Práctica opcional · Encargos intentados · ' + E.length + '. Resueltos · ' + E.filter(function (q) { return q.listo; }).length + '.' : 'Sin intentos en la práctica opcional.', pizarras: 'Pizarras abiertas · ' + P.length + '. Llegaron al último paso · ' + vistas + '.', codigo: currentCode()
       };
@@ -2579,14 +2669,14 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       function cada(L, f) { return L.map(f).join(''); }
       function lista(L) { return '<ul>' + cada(L, function (t) { return '<li>' + esc(t) + '</li>'; }) + '</ul>'; }
       function H(n, t) { return '<h2><span>' + n + '</span>' + t + '</h2>'; }
-      return '<article class="inf"><header><div class="sobre"><strong>Didaxis Lab</strong> · ' + CAP.informe.materia + '</div><h1>' + CAP.name + '</h1><div class="quien1">' + esc(p.quien) + '</div><div class="datos">' + esc(p.estado) + (p.cuando !== '—' ? ' · ' + (state.termina ? '' : 'Inicio · ') + esc(p.cuando) : '') + (p.codigo ? ' · Código ' + p.codigo : '') + '</div></header><div class="cuerpo">'
+      return APILA.texto('<article class="inf"><header><div class="sobre"><strong>Didaxis Lab</strong> · ' + CAP.informe.materia + '</div><h1>' + CAP.name + '</h1><div class="quien1">' + esc(p.quien) + '</div><div class="datos">' + esc(p.estado) + (p.cuando !== '—' ? ' · ' + (state.termina ? '' : 'Inicio · ') + esc(p.cuando) : '') + (p.codigo ? ' · Código ' + p.codigo : '') + '</div></header><div class="cuerpo">'
         + '<section>' + H('01', 'Evolución del razonamiento') + '<div class="flujo">' + cada(p.camino, function (c) { return '<div><small>' + esc(c[0]) + '</small><strong>' + esc(nb(c[1])) + '</strong></div>'; }) + '</div><p>' + esc(p.razones) + '. Mayor apoyo en Explicar · ' + esc(p.ruta) + '.</p></section>'
         + '<section>' + H('02', 'Autonomía en la transferencia') + '<p>' + esc(p.auto) + '</p><div class="casos">' + cada(p.casos, function (t) { return '<div><b>' + esc(t.nombre) + '</b><span class="sello">' + esc(t.estado) + '</span><small>' + esc(t.meta) + '</small>' + (t.detalle ? '<small>Último intento · ' + esc(nb(t.detalle)) + '</small>' : '') + '</div>'; }) + '</div><small>Las pistas se cuentan por encargo. El registro no permite determinar si hubo ayuda externa.</small></section>'
         + '<section>' + H('03', 'Observaciones del proceso') + (p.hallazgos.length ? lista(p.hallazgos.map(nb)) : '<p>Sin incidencias identificadas en las respuestas registradas.</p>') + '<p>' + esc(p.opcional) + ' ' + esc(p.pizarras) + '</p></section>'
         + '<section class="sigue">' + H('04', 'Siguiente intervención docente') + lista(p.pasos.map(nb)) + '</section>'
-        + '<section>' + H('05', 'Argumentación para revisar') + '<p>' + esc(CAP.informe.preguntaArg) + '</p>' + cada(p.escrito, function (c) { return '<div class="dicho"><b>' + esc(c[0]) + '</b><p>' + esc(nb(c[1])) + '</p></div>'; }) + '<small>La cápsula comprueba medidas y elecciones. Pide al estudiante que explique su elección con sus propias palabras.</small></section>'
+        + '<section>' + H('05', 'Argumentación para revisar') + '<p>' + esc(CAP.informe.preguntaArg) + '</p>' + cada(p.escrito, function (c) { return '<div class="dicho"><b>' + esc(c[0]) + '</b><p>' + esc(nb(c[1])) + '</p></div>'; }) + '<small>La cápsula comprueba ' + (CAP.informe.cuentas || 'medidas').toLowerCase() + ' y elecciones. Pide al estudiante que explique su elección con sus propias palabras.</small></section>'
         + (completo ? '<div class="detalle">' + H('06', 'Registro detallado') + cada(secciones(), function (s) { return '<section><h3>' + esc(s[0]) + '</h3>' + cada(s[1], function (t) { return '<p>' + esc(nb(t)) + '</p>'; }) + '</section>'; }) + '</div>' : '')
-        + '<footer>Didaxis Lab · ' + CAP.informe.tema + ' · Informe individual</footer></div></article>';
+        + '<footer>Didaxis Lab · ' + CAP.informe.tema + ' · Informe individual</footer></div></article>');
     }
     function texto() {
       var p = perfil();
@@ -2632,7 +2722,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
         below = 280 + Math.round(sz * 1.15) + 56;
       }
       if (name) { shrink(ctx, 'completó «' + CAP.name + '»', LW, 32, 400, 22); ctx.fillText('completó «' + CAP.name + '»', LX, below); }
-      var ly = Math.max(470, below + 90), lsz = 40;
+      var ly = Math.max(470, below + 90), lsz = Math.min(40, Math.floor((620 - ly) / (o.lines.length - 1) / 1.35)); // con cuatro líneas, la letra baja un poco para no tocar las estrellas
       o.lines.forEach(function (l) { lsz = Math.min(lsz, shrink(ctx, l, LW, 40, 700, 26)); });
       ctx.font = fontAt(700, lsz);
       o.lines.forEach(function (l, i) { ctx.fillText(l, LX, ly + i * Math.round(lsz * 1.35)); });
@@ -2742,39 +2832,26 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     return { wire: wire };
   })();
 
-  // ---------- sonidos de esta cápsula ----------
-  SFX.agrega({
-    // El salto: aire al subir, arena al caer y la tribuna que aplaude
-    arena: function (c, t, o, I) { I.sand(c, t, 0.34, 0.42); I.crowd(c, t + 0.15, 1.2, 0.2); },
-    // Pasos de carrera, cada vez más seguidos
-    pasos: function (c, t, o, I) { for (var i = 0; i < 9; i++) I.wood(c, 210 - i % 2 * 30, 110, t + 0.02 + i * 0.112, 0.045, 0.1 + i * 0.006); I.brush(c, t + 1.02, 0.34, 420, 1500, 0.15); },
-    // Clavar la bandera: golpe seco y arena
-    clava: function (c, t, o, I) { I.wood(c, 330, 120, t, 0.09, 0.26); I.sand(c, t + 0.03, 0.2, 0.2); I.marimba(c, 523.25, t + 0.1, 0.28, 0.12); },
-    // La lupa se acerca: campanita de vidrio que sube
-    lupa: function (c, t, o, I) { I.brush(c, t, 0.3, 700, 2400, 0.1); [1174.66, 1567.98, 2093].forEach(function (f, i) { I.marimba(c, f, t + 0.06 + i * 0.07, 0.3, 0.06); }); },
-    // Un cero que cae en su puesto; si mueve al otro número, suena más grave
-    cero: function (c, t, mueve, I) { I.brush(c, t, 0.16, 500, 1200, 0.1); I.marimba(c, mueve ? 392 : 659.25, t + 0.2, 0.22, 0.14); I.wood(c, mueve ? 260 : 420, 170, t + 0.2, 0.06, 0.16); },
-    pito: function (c, t, o, I) { I.whistle(c, t, 0.3, 0.035); },
-    // La final: pito, tribuna y acorde
-    final: function (c, t, quieto, I) { t += quieto ? 0 : 0.2; I.whistle(c, t, 0.16, 0.035); I.whistle(c, t + 0.22, 0.34, 0.04); I.crowd(c, t + 0.1, 1.5, 0.3); [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { I.marimba(c, f, t + 0.3 + i * 0.075, 0.34 + i * 0.06, 0.18); }); },
-    // La foto de llegada: obturador y aplauso
-    foto: function (c, t, o, I) { I.wood(c, 1500, 700, t, 0.03, 0.12); I.wood(c, 900, 400, t + 0.07, 0.04, 0.12); I.crowd(c, t + 0.05, 1.5, 0.3); }
-  });
-
-  // ================= ¿Quién saltó más lejos? · figuras =================
-  var SARA = 180, LEO = 145, EVA = 160, META = 182; // en centímetros, para no arrastrar errores de coma
+  // ================= Dibujos y animaciones que comparten las cápsulas =================
   var T_AMBER = '#FFF0CF', T_CYAN = '#DDF6FA', T_NAVY = '#E4E9F5', VIOLETA = '#7C4DBC', VERDE = '#1F8A57', ROJO = '#CF4530', TINTAS = [AMBER, CYAN, '#E4573F', '#34A56F', '#8F62CC'];
-  function mt(cm) { return fmtNum(cm / 100, 2); }                                      // 180 → 1,8 · 145 → 1,45
-  function mt2(cm) { return Math.floor(cm / 100) + ',' + ('0' + cm % 100).slice(-2); }  // 180 → 1,80
 
-  // ---------- atletas de cuerpo entero: la cara de siempre sobre un cuerpo que salta ----------
-  var LOOKS = {
-    sara: { skin: '#B07A55', shirt: AMBER, hair: 'curls', clip: AMBER },
-    leo: { skin: '#E3B58D', shirt: CYAN, hair: 'swoop' },
-    eva: { skin: '#C68E62', shirt: '#8F62CC', hair: 'pony' },
-    nico: { skin: '#D9A47A', shirt: '#34A56F', hair: 'short2' },
-    mia: { skin: '#F1C7A0', shirt: '#E4573F', hair: 'pig', ties: AMBER }
-  };
+  // toma: animación de una sola vez. Se deja anotada antes de dibujar y el siguiente dibujo la consume.
+  var toma = null;
+  function usa(n) { var t = toma && toma.n === n && !reduced ? toma : null; if (t) toma = null; return t; }
+  // Animaciones cuadro a cuadro: solo una a la vez, y al cortarla la escena queda como debe quedar.
+  var ANIMA = (function () {
+    var raf = 0, fin = null;
+    function corta() { if (raf) window.cancelAnimationFrame(raf); raf = 0; var f = fin; fin = null; if (f) f(); }
+    function corre(dur, cuadro, alFinal) {
+      corta(); fin = alFinal || null; var t0 = 0;
+      raf = window.requestAnimationFrame(function paso(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1000 / dur); cuadro(p * dur, p); if (p < 1) raf = window.requestAnimationFrame(paso); else { raf = 0; corta(); } });
+    }
+    return { corta: corta, corre: corre, activa: function () { return !!raf; } };
+  })();
+  function brillos(cx, cy, r) { var s = '', i; if (reduced) return ''; for (i = 0; i < 10; i++) s += '<path class="brillo" style="animation-delay:' + (i % 5) * 0.06 + 's" transform="translate(' + (cx + Math.cos(i * Math.PI / 5) * r).toFixed(0) + ' ' + (cy + Math.sin(i * Math.PI / 5) * r * 0.72).toFixed(0) + ')" d="M0 -10Q2 -2 9 0Q2 2 0 10Q-2 2 -9 0Q-2 -2 0 -10Z" fill="#F59E0B" stroke="#fff" stroke-width="1.4"/>'; return s; }
+  function estatico(html) { return html.replace(/ class="brillo"/g, ''); }
+
+  // ---------- personajes de cuerpo entero: la cara de siempre sobre un cuerpo que se mueve ----------
   // Cada pose da hombros y brazos (curvas), piernas (cadera, rodilla y pie) y altura del piso, medidos desde el centro de la cara.
   var POSE = {
     pie: { f: 124, t: [0, 0], a: [[-15, 38, -25, 47, -28, 58, -26, 70], [15, 38, 25, 47, 28, 58, 26, 70]], l: [[-9, 76, -10, 97, -10, 118], [9, 76, 10, 97, 10, 118]] },
@@ -2806,6 +2883,8 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     }
     arm(P.a[0]); leg(P.l[0]); leg(P.l[1]);
     s.push({ t: 'p', d: 'M-16 36C-16 30 -9 28 0 28C9 28 16 30 16 36L' + (17 + hx) + ' ' + (74 + hy) + 'C' + (8 + hx) + ' ' + (79 + hy) + ' ' + (-8 + hx) + ' ' + (79 + hy) + ' ' + (-17 + hx) + ' ' + (74 + hy) + 'Z', f: L.shirt, s: NAVY, sw: 2.4 }, { t: 'p', d: 'M-7 29.5L0 38L7 29.5', s: '#FFFFFF', sw: 2.8 });
+    if (L.rayas) s.push({ t: 'p', d: 'M-10 38L' + (-10 + hx) + ' ' + (73 + hy) + 'M0 45L' + hx + ' ' + (75 + hy) + 'M10 38L' + (10 + hx) + ' ' + (73 + hy), s: L.rayas, sw: 3.6, o: 0.9 });
+    if (L.insignia) s = s.concat(L.insignia(hx / 2, 53 + hy / 2)); // escudo en el pecho
     arm(P.a[1]);
     s.push({ t: 'r', x: -5.5, y: 19, w: 11, h: 12, rx: 4, f: L.skin });
     return s.concat(kidShapes(L, mood || 'smile', false).filter(function (q) { return !q.body; }));
@@ -2817,7 +2896,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     return '<g' + (cls ? ' class="' + cls + '"' : '') + '><rect x="' + (cx - w / 2).toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + (sz + 13) + '" rx="' + (sz + 13) / 2 + '" fill="' + color + '"' + (tinta ? ' stroke="' + tinta + '" stroke-width="2.4"' : '') + '/>' + label(cx.toFixed(1), y + sz + 4, text, tinta || '#fff', sz) + '</g>';
   }
 
-  // ---------- el patio, el foso de arena y la cinta ----------
+  // ---------- paisaje ----------
   function nubeS(x, y, k, i) { return '<path class="nube nube' + i + '" d="M' + (x - 22 * k) + ' ' + y + 'c' + (-12 * k) + ' 0 ' + (-12 * k) + ' ' + (-14 * k) + ' ' + k + ' ' + (-14 * k) + 'c' + (3 * k) + ' ' + (-13 * k) + ' ' + (24 * k) + ' ' + (-15 * k) + ' ' + (29 * k) + ' ' + (-3 * k) + 'c' + (14 * k) + ' ' + (-6 * k) + ' ' + (26 * k) + ' ' + (14 * k) + ' ' + (13 * k) + ' ' + (17 * k) + 'Z" fill="#fff" opacity=".9"/>'; }
   function arbolS(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><rect x="-4" y="-26" width="8" height="28" rx="2" fill="#B98D57"/><circle cx="0" cy="-42" r="19" fill="#8CCBA4"/><circle cx="-14" cy="-33" r="12" fill="#97D3AE"/><circle cx="14" cy="-34" r="13" fill="#82C29B"/></g>'; }
   // Banderines de fiesta colgados de lado a lado.
@@ -2827,6 +2906,96 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     for (i = 0; i < n; i++) { var a = i / n + 0.012, b = (i + 1) / n - 0.012, x = a * 480, z = b * 480; s += '<path d="M' + x.toFixed(1) + ' ' + py(a).toFixed(1) + 'L' + z.toFixed(1) + ' ' + py(b).toFixed(1) + 'L' + ((x + z) / 2).toFixed(1) + ' ' + (py((a + b) / 2) + 15).toFixed(1) + 'Z" fill="' + C[i % 5] + '"/>'; }
     return '<g opacity=".92">' + s + '<path d="M0 ' + y + 'Q240 ' + (y + cae * 2) + ' 480 ' + y + '" fill="none" stroke="' + NAVY + '" stroke-width="1.8"/></g>';
   }
+  function medalla(x, y, k, txt, cls, d) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><g' + (cls ? ' class="' + cls + '" style="--dy:-70px;--d:' + (d || 0) + 's"' : '') + '><path d="M-13 -34L-3 -12M13 -34L3 -12" stroke="' + ROJO + '" stroke-width="9"/><path d="M-13 -34L-3 -12M13 -34L3 -12" stroke="#fff" stroke-width="2.4" opacity=".7"/><circle r="17" fill="#FFC24D" stroke="' + NAVY + '" stroke-width="2.6"/><circle r="12" fill="none" stroke="#B9770A" stroke-width="1.8"/>' + label(0, 7.5, txt || '1', NAVY, 21) + '</g></g>'; }
+
+  // Caras para tarjetas y retratos.
+  var CARAS = {
+    t1: { skin: '#C68E62', shirt: '#C9D2EA', hair: 'pig' }, t2: { skin: '#F1C7A0', shirt: '#C9D2EA', hair: 'short' }, t3: { skin: '#8D5A3B', shirt: '#C9D2EA', hair: 'pony' },
+    t4: { skin: '#E3B58D', shirt: '#C9D2EA', hair: 'wave' }, t5: { skin: '#6E4329', shirt: '#C9D2EA', hair: 'short2' }, t6: { skin: '#D9A47A', shirt: '#C9D2EA', hair: 'bun' }, t7: { skin: '#B07A55', shirt: '#C9D2EA', hair: 'curls' }
+  };
+  function cara(x, y, sc, L, md) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' + svgOf(kidShapes(L, md, false).filter(function (q) { return !q.body; })) + '</g>'; }
+  function tz(t) { return '<tspan fill="' + AMBER_A + '">' + t + '</tspan>'; } // cero agregado, en ámbar
+  function may(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function lista3(L) { return L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1]; }
+
+  // ---------- tiras de la pista visual ----------
+  function bloques(T, L, largo) { // una fila de bloques que suman; los que faltan para igualar quedan vacíos
+    var s = L.reduce(function (a, b) { return a + b; }, 0);
+    return '<div class="tira">' + (T ? '<b>' + T + '</b>' : '<b></b>') + '<div>' + L.map(function (n) { return '<span style="flex-grow:' + n + '">' + n + '</span>'; }).join('') + (largo > s ? '<span class="vacio" style="flex-grow:' + (largo - s) + '"></span>' : '') + '</div></div>';
+  }
+  function diez(n) { return Array.apply(null, { length: n }).map(function () { return 10; }); }
+
+  // ================= Piezas de pizarra que comparten las cápsulas =================
+  function tituloP(T, t, s) { T.write('t', 46, 76, t, { s: s || 54, v: 1.15 }); T.draw('tu', T.K.under(48, 48 + T.width(t, s || 54), 98), { c: 'amber', w: 6 }); }
+  // Varios movimientos a la vez, cada uno un poco después del anterior.
+  function tanda(T, n, paso, f) { T.par.apply(null, Array.apply(null, { length: n }).map(function (q, i) { return function () { T.wait(i * paso); f(i); }; })); }
+
+  // ---------- atletas de cuerpo entero: el punto de apoyo es el piso, para correr y saltar sin hundirse ----------
+  function atletaP(who, ps) {
+    var s = cuerpo(LOOKS[who], ps, 'smile'), h; s.pop(); h = svgOf(s);
+    ['smile', 'big', 'oh', 'flat', 'frown'].forEach(function (m) { var q = kidShapes(LOOKS[who], m, false); h += '<g class="kc" data-m="' + m + '" display="none">' + svgOf([q[q.length - 1]]) + '</g>'; });
+    return '<g transform="translate(0 ' + -POSE[ps].f + ')"><g class="vivo">' + h + '</g></g>';
+  }
+  function posa(n, ps, md) { // cambia de pose en el acto
+    if (!n) return; if (md) n.md = md; if (n.ps !== ps) { n.ps = ps; n.g.innerHTML = atletaP(n.who, ps); }
+    Array.prototype.forEach.call(n.g.querySelectorAll('.kc'), function (e) { e.setAttribute('display', e.getAttribute('data-m') === n.md ? 'inline' : 'none'); });
+  }
+  function figura(T, id, who, x, y, k, ps, md) { var n = T.art(id, atletaP(who, ps), { x: x, y: y, k: k, how: 'none' }); n.look = LOOKS[who]; n.who = who; n.ps = ps; n.o = 0; T.place(n); posa(n, ps, md || 'smile'); return n; }
+  function gesto(T, id, ps, md) { T.tween(0.01, function (p) { if (p >= 1) posa(T.el(id), ps, md); }); T.bg(function () { T.pulse(id, 1.06); }); }
+  function corre(T, id, x1, dur) {
+    var F = ['corre1', 'paso1', 'corre2', 'paso2'], x0 = null, y0;
+    T.tween(dur, function (p) { var n = T.el(id); if (!n) return; if (x0 == null) { x0 = n.x; y0 = n.y; n.o = 1; } var z = p * dur / 0.09, j = Math.floor(z); n.x = x0 + (x1 - x0) * p; n.y = p < 1 ? y0 - Math.abs(Math.cos(Math.PI * z / 2)) * 9 : y0; posa(n, F[j % 4], 'smile'); T.place(n); }, 'lin');
+  }
+  // Aparece en su puesto, a festejar.
+  function festeja(T, id, x, y, k) { T.tween(0.34, function (p) { var n = T.el(id); if (!n) return; n.x = x; n.y = y; n.k = k * p; n.o = Math.min(1, p * 3); posa(n, 'gana', 'big'); T.place(n); }, 'back'); }
+
+  // ---------- botones que se pueden dejar oprimidos ----------
+  // Un toque hace un paso; si se sostiene, repite. f devuelve false cuando ya no se puede seguir.
+  function sostiene(b, f) {
+    var espera = 0, va = 0, larga = false;
+    function suelta() { window.clearTimeout(espera); window.clearInterval(va); espera = va = 0; ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { window.removeEventListener(n, suelta); }); }
+    b.addEventListener('pointerdown', function (e) {
+      if (e.button || b.disabled) return; suelta(); larga = false;
+      espera = window.setTimeout(function () { larga = true; va = window.setInterval(function () { if (b.disabled || f() === false) suelta(); }, 130); }, 420);
+      ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { window.addEventListener(n, suelta); });
+    });
+    b.addEventListener('contextmenu', function (e) { if (larga) e.preventDefault(); });
+    b.addEventListener('click', function () { if (larga) { larga = false; return; } f(); });
+  }
+
+  // ---------- sonidos de esta cápsula ----------
+  SFX.agrega({
+    // El salto: aire al subir, arena al caer y la tribuna que aplaude
+    arena: function (c, t, o, I) { I.sand(c, t, 0.34, 0.42); I.crowd(c, t + 0.15, 1.2, 0.2); },
+    // Pasos de carrera, cada vez más seguidos
+    pasos: function (c, t, o, I) { for (var i = 0; i < 9; i++) I.wood(c, 210 - i % 2 * 30, 110, t + 0.02 + i * 0.112, 0.045, 0.1 + i * 0.006); I.brush(c, t + 1.02, 0.34, 420, 1500, 0.15); },
+    // Clavar la bandera: golpe seco y arena
+    clava: function (c, t, o, I) { I.wood(c, 330, 120, t, 0.09, 0.26); I.sand(c, t + 0.03, 0.2, 0.2); I.marimba(c, 523.25, t + 0.1, 0.28, 0.12); },
+    // La lupa se acerca: campanita de vidrio que sube
+    lupa: function (c, t, o, I) { I.brush(c, t, 0.3, 700, 2400, 0.1); [1174.66, 1567.98, 2093].forEach(function (f, i) { I.marimba(c, f, t + 0.06 + i * 0.07, 0.3, 0.06); }); },
+    // Un cero que cae en su puesto; si mueve al otro número, suena más grave
+    cero: function (c, t, mueve, I) { I.brush(c, t, 0.16, 500, 1200, 0.1); I.marimba(c, mueve ? 392 : 659.25, t + 0.2, 0.22, 0.14); I.wood(c, mueve ? 260 : 420, 170, t + 0.2, 0.06, 0.16); },
+    pito: function (c, t, o, I) { I.whistle(c, t, 0.3, 0.035); },
+    // La final: pito, tribuna y acorde
+    final: function (c, t, quieto, I) { t += quieto ? 0 : 0.2; I.whistle(c, t, 0.16, 0.035); I.whistle(c, t + 0.22, 0.34, 0.04); I.crowd(c, t + 0.1, 1.5, 0.3); [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { I.marimba(c, f, t + 0.3 + i * 0.075, 0.34 + i * 0.06, 0.18); }); },
+    // La foto de llegada: obturador y aplauso
+    foto: function (c, t, o, I) { I.wood(c, 1500, 700, t, 0.03, 0.12); I.wood(c, 900, 400, t + 0.07, 0.04, 0.12); I.crowd(c, t + 0.05, 1.5, 0.3); }
+  });
+
+  // ================= ¿Quién saltó más lejos? · figuras =================
+  var SARA = 180, LEO = 145, EVA = 160, META = 182; // en centímetros, para no arrastrar errores de coma
+  function mt(cm) { return fmtNum(cm / 100, 2); }                                      // 180 → 1,8 · 145 → 1,45
+  function mt2(cm) { return Math.floor(cm / 100) + ',' + ('0' + cm % 100).slice(-2); }  // 180 → 1,80
+
+  // ---------- atletas de cuerpo entero: la cara de siempre sobre un cuerpo que salta ----------
+  var LOOKS = {
+    sara: { skin: '#B07A55', shirt: AMBER, hair: 'curls', clip: AMBER },
+    leo: { skin: '#E3B58D', shirt: CYAN, hair: 'swoop' },
+    eva: { skin: '#C68E62', shirt: '#8F62CC', hair: 'pony' },
+    nico: { skin: '#D9A47A', shirt: '#34A56F', hair: 'short2' },
+    mia: { skin: '#F1C7A0', shirt: '#E4573F', hair: 'pig', ties: AMBER }
+  };
+  // ---------- el patio, el foso de arena y la cinta ----------
   function patio(h, y, o) {
     o = o || {};
     var s = '<rect width="480" height="' + h + '" fill="#D6ECF7"/>' + nubeS(70, 48, 0.8, 1) + nubeS(300, 40, 0.6, 2) + nubeS(430, 62, 0.72, 3);
@@ -2855,15 +3024,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     return '<g' + (cls ? ' class="' + cls + '"' : '') + '><path d="M' + x + ' ' + y + 'V' + t + '" stroke="' + NAVY + '" stroke-width="4.4" stroke-linecap="round"/><path class="tela" d="M' + x + ' ' + (t + 1) + 'c' + 14 * k + ' -6 ' + 28 * k + ' 6 ' + 52 * k + ' 0v28c' + -24 * k + ' 6 ' + -38 * k + ' -6 ' + -52 * k + ' 0Z" fill="' + color + '" stroke="' + NAVY + '" stroke-width="2.4" stroke-linejoin="round"/>' + label(x + 26 * k, t + 22, txt, tinta, 19) + '<circle cx="' + x + '" cy="' + t + '" r="4" fill="' + NAVY + '"/>' + (alza && !fija ? '<path d="M' + (x - 7) + ' ' + (y - 3) + 'h14l-7 11Z" fill="' + NAVY + '"/>' : '') + '</g>';
   }
   function llave(x1, x2, y) { var m = (x1 + x2) / 2; return '<path d="M' + x1 + ' ' + y + 'c0 11 ' + (m - x1) * 0.98 + ' 2 ' + (m - x1) + ' 15c0 -13 ' + (x2 - m) + ' -4 ' + (x2 - m) + ' -15" fill="none" stroke="' + NAVY + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'; }
-  function medalla(x, y, k, txt, cls, d) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><g' + (cls ? ' class="' + cls + '" style="--dy:-70px;--d:' + (d || 0) + 's"' : '') + '><path d="M-13 -34L-3 -12M13 -34L3 -12" stroke="' + ROJO + '" stroke-width="9"/><path d="M-13 -34L-3 -12M13 -34L3 -12" stroke="#fff" stroke-width="2.4" opacity=".7"/><circle r="17" fill="#FFC24D" stroke="' + NAVY + '" stroke-width="2.6"/><circle r="12" fill="none" stroke="#B9770A" stroke-width="1.8"/>' + label(0, 7.5, txt || '1', NAVY, 21) + '</g></g>'; }
-
-  // Caras para tarjetas y retratos.
-  var CARAS = {
-    t1: { skin: '#C68E62', shirt: '#C9D2EA', hair: 'pig' }, t2: { skin: '#F1C7A0', shirt: '#C9D2EA', hair: 'short' }, t3: { skin: '#8D5A3B', shirt: '#C9D2EA', hair: 'pony' },
-    t4: { skin: '#E3B58D', shirt: '#C9D2EA', hair: 'wave' }, t5: { skin: '#6E4329', shirt: '#C9D2EA', hair: 'short2' }, t6: { skin: '#D9A47A', shirt: '#C9D2EA', hair: 'bun' }, t7: { skin: '#B07A55', shirt: '#C9D2EA', hair: 'curls' }
-  };
-  function cara(x, y, sc, L, md) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + sc + ')">' + svgOf(kidShapes(L, md, false).filter(function (q) { return !q.body; })) + '</g>'; }
-  function tz(t) { return '<tspan fill="' + AMBER_A + '">' + t + '</tspan>'; } // cero agregado, en ámbar
   function ficha(x, y, n, tono, cls, css) { return '<g' + (cls ? ' class="' + cls + '"' : '') + (css ? ' style="' + css + '"' : '') + '><rect x="' + (x - 32) + '" y="' + y + '" width="64" height="70" rx="12" fill="' + (tono || '#fff') + '" stroke="' + NAVY + '" stroke-width="3"/>' + label(x, y + 53, n, NAVY, 50) + '</g>'; }
   // Los corredores de los retos también saltan de cuerpo entero.
   Object.keys(CARAS).forEach(function (k, i) { LOOKS[k] = { skin: CARAS[k].skin, hair: CARAS[k].hair, shirt: ['#E4573F', '#2F7FD1', '#8F62CC', '#34A56F', '#F2B632', '#D9588B', '#0E9DB3'][i], ties: AMBER }; });
@@ -2891,22 +3051,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   }
 
   // ================= ¿Quién saltó más lejos? · escenas =================
-  // toma: animación de una sola vez. Se deja anotada antes de dibujar y el siguiente dibujo la consume.
-  var toma = null;
-  function usa(n) { var t = toma && toma.n === n && !reduced ? toma : null; if (t) toma = null; return t; }
-  // Animaciones cuadro a cuadro: solo una a la vez, y al cortarla la escena queda como debe quedar.
-  var ANIMA = (function () {
-    var raf = 0, fin = null;
-    function corta() { if (raf) window.cancelAnimationFrame(raf); raf = 0; var f = fin; fin = null; if (f) f(); }
-    function corre(dur, cuadro, alFinal) {
-      corta(); fin = alFinal || null; var t0 = 0;
-      raf = window.requestAnimationFrame(function paso(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1000 / dur); cuadro(p * dur, p); if (p < 1) raf = window.requestAnimationFrame(paso); else { raf = 0; corta(); } });
-    }
-    return { corta: corta, corre: corre, activa: function () { return !!raf; } };
-  })();
-  function brillos(cx, cy, r) { var s = '', i; if (reduced) return ''; for (i = 0; i < 10; i++) s += '<path class="brillo" style="animation-delay:' + (i % 5) * 0.06 + 's" transform="translate(' + (cx + Math.cos(i * Math.PI / 5) * r).toFixed(0) + ' ' + (cy + Math.sin(i * Math.PI / 5) * r * 0.72).toFixed(0) + ')" d="M0 -10Q2 -2 9 0Q2 2 0 10Q-2 2 -9 0Q-2 -2 0 -10Z" fill="#F59E0B" stroke="#fff" stroke-width="1.4"/>'; return s; }
-  function estatico(html) { return html.replace(/ class="brillo"/g, ''); }
-
   // ---------- portada y predicción: el tablero, la arena rastrillada y los dos atletas ----------
   var DICE = { leo: 'Leo', sara: 'Sara', empate: 'Empataron', nose: 'Aún no sé' };
   function portada() {
@@ -3199,7 +3343,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   var FRUTA = [['la piña', 'P'], ['el melón', 'M'], ['la guanábana', 'G'], ['el coco', 'C']], BOTE = [['la azul', 'A', '#2F7FD1'], ['la roja', 'R', '#CF4530'], ['la verde', 'V', '#1F8A57'], ['la morada', 'M', '#7C4DBC']];
   var TINTE = [VERDE, VIOLETA, ROJO, CYAN_T];
   var UNI = { salto: 'm', fruta: 'kg', botella: 'L', carrera: 's' };
-  function may(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function nu(v, e) { return fmtNum(v / (e || 100), e === 1000 ? 3 : 2); }                                       // como se escribe: 1,8
   function lleno(v, e) { e = e || 100; return Math.floor(v / e) + ',' + (String(e) + v % e).slice(e === 1000 ? -3 : -2); } // con todas sus cifras: 1,80
   function cola(v, e) { return v % (e || 100); }
@@ -3209,7 +3352,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     var n = p.length - 1, con = /^[IÍ]/.test(p[n]) ? ' e ' : ' y '; // «Ana e Iván»
     return may(n === 1 ? p[0] + con + p[1] : p[0] + '; ' + p[1] + ',' + con + p[2]) + '.';
   }
-  function lista3(L) { return L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1]; }
 
   function tarjeta(d, j, x, w, h, on, gris) {
     var i = d.w[j], n = nu(d.v[j], d.e), u = UNI[d.c], cx = x + w / 2, s = '<rect x="' + x + '" y="8" width="' + w + '" height="' + h + '" rx="16" fill="#fff" stroke="' + (on ? OK : NAVY) + '" stroke-width="' + (on ? 5 : 2.4) + '"/>', f = d.c === 'fruta' ? 1 : (d.c === 'botella' ? 2 : 0);
@@ -3322,11 +3464,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   }
 
   // ---------- ruta de ayuda ----------
-  function bloques(T, L, largo) { // una fila de bloques que suman; los que faltan para igualar quedan vacíos
-    var s = L.reduce(function (a, b) { return a + b; }, 0);
-    return '<div class="tira">' + (T ? '<b>' + T + '</b>' : '<b></b>') + '<div>' + L.map(function (n) { return '<span style="flex-grow:' + n + '">' + n + '</span>'; }).join('') + (largo > s ? '<span class="vacio" style="flex-grow:' + (largo - s) + '"></span>' : '') + '</div></div>';
-  }
-  function diez(n) { return Array.apply(null, { length: n }).map(function () { return 10; }); }
   CAP.ruta = {
     otro: 'Probar con otros dos saltos', sigue: 'Sacar mi conclusión', figura: rutaFigura,
     nivel: function (v, m) { return v === SARA && m === 'decimas' ? 0 : (m !== 'decimas' && cuadra(v, m) ? 2 : 1); },
@@ -3379,7 +3516,11 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       { id: 'b', corto: 'Leo', nombre: '1,45 metros, el salto de Leo, en centímetros', izq: '1,45 m', op: ['45 cm', '145 cm', '1.450 cm'], ok: '145 cm', p: { '45 cm': '45 cm es lo que Leo pasó de 1 metro. Falta contar el metro.', '1.450 cm': '1 metro son 100 cm. ¿Cuánto es 100 más 45?' } },
       { id: 'c', corto: 'Comparación', signo: true, nombre: 'Signo entre 1,8 metros y 1,45 metros', izq: '1,8 m', der: '1,45 m', op: ['<', '=', '>'], ok: '>', p: { '<': 'Compara 180 cm con 145 cm. La parte abierta del signo mira al mayor.', '=': '180 cm y 145 cm no son iguales. ¿Cuál es mayor?' } }
     ],
-    choca: 'Las medidas son correctas. Elegiste «*». ¿Cuál de los dos saltos mide más centímetros?',
+    cosa: 'medidas', choca: {
+      leo: 'Leo saltó 145 cm y Sara, 180. ¿Quién llegó más lejos?',
+      empate: 'Si empataran, los dos saltos medirían lo mismo. Tú encontraste 180 cm y 145 cm.',
+      nose: 'Sí se puede saber: ya tienes los dos saltos en centímetros, 180 y 145.'
+    },
     carta: function () { return 'Elegiste a Sara.'; },
     cierre: '¡Eso es! El 8 y el 45 no contaban lo mismo: uno cuenta décimas y el otro, centésimas. 1,8 es lo mismo que 1,80.',
     sigue: 'Ir a la final', alProbar: function () { toma = { n: 'parte' }; }
@@ -3976,26 +4117,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   })();
 
   // ================= ¿Quién saltó más lejos? · once pizarras =================
-  function tituloS(T, t, s) { T.write('t', 46, 76, t, { s: s || 54, v: 1.15 }); T.draw('tu', T.K.under(48, 48 + T.width(t, s || 54), 98), { c: 'amber', w: 6 }); }
-  // Varios movimientos a la vez, cada uno un poco después del anterior.
-  function tanda(T, n, paso, f) { T.par.apply(null, Array.apply(null, { length: n }).map(function (q, i) { return function () { T.wait(i * paso); f(i); }; })); }
 
-  // ---------- atletas de cuerpo entero: el punto de apoyo es el piso, para correr y saltar sin hundirse ----------
-  function atletaP(who, ps) {
-    var s = cuerpo(LOOKS[who], ps, 'smile'), h; s.pop(); h = svgOf(s);
-    ['smile', 'big', 'oh', 'flat', 'frown'].forEach(function (m) { var q = kidShapes(LOOKS[who], m, false); h += '<g class="kc" data-m="' + m + '" display="none">' + svgOf([q[q.length - 1]]) + '</g>'; });
-    return '<g transform="translate(0 ' + -POSE[ps].f + ')"><g class="vivo">' + h + '</g></g>';
-  }
-  function posa(n, ps, md) { // cambia de pose en el acto
-    if (!n) return; if (md) n.md = md; if (n.ps !== ps) { n.ps = ps; n.g.innerHTML = atletaP(n.who, ps); }
-    Array.prototype.forEach.call(n.g.querySelectorAll('.kc'), function (e) { e.setAttribute('display', e.getAttribute('data-m') === n.md ? 'inline' : 'none'); });
-  }
-  function figura(T, id, who, x, y, k, ps, md) { var n = T.art(id, atletaP(who, ps), { x: x, y: y, k: k, how: 'none' }); n.look = LOOKS[who]; n.who = who; n.ps = ps; n.o = 0; T.place(n); posa(n, ps, md || 'smile'); return n; }
-  function gesto(T, id, ps, md) { T.tween(0.01, function (p) { if (p >= 1) posa(T.el(id), ps, md); }); T.bg(function () { T.pulse(id, 1.06); }); }
-  function corre(T, id, x1, dur) {
-    var F = ['corre1', 'paso1', 'corre2', 'paso2'], x0 = null, y0;
-    T.tween(dur, function (p) { var n = T.el(id); if (!n) return; if (x0 == null) { x0 = n.x; y0 = n.y; n.o = 1; } var z = p * dur / 0.09, j = Math.floor(z); n.x = x0 + (x1 - x0) * p; n.y = p < 1 ? y0 - Math.abs(Math.cos(Math.PI * z / 2)) * 9 : y0; posa(n, F[j % 4], 'smile'); T.place(n); }, 'lin');
-  }
   function vuela(T, id, x1, alto, dur) {
     var x0 = null, y0;
     T.tween(dur, function (p) { var n = T.el(id); if (!n) return; if (x0 == null) { x0 = n.x; y0 = n.y; } n.x = x0 + (x1 - x0) * p; n.y = y0 - 4 * alto * p * (1 - p); posa(n, p < 0.72 ? 'vuelo' : 'cae', 'big'); T.place(n); }, 'lin');
@@ -4011,8 +4133,6 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     T.wait(0.3);
     T.tween(0.6, function (p) { n.k = 1 + 0.16 * p; n.o = 1 - p; T.place(n); if (p >= 1) n.g.setAttribute('display', 'none'); });
   }
-  // Vuelve a su puesto detrás del foso, a festejar.
-  function festeja(T, id, x, y, k) { T.tween(0.34, function (p) { var n = T.el(id); if (!n) return; n.x = x; n.y = y; n.k = k * p; n.o = Math.min(1, p * 3); posa(n, 'gana', 'big'); T.place(n); }, 'back'); }
   function turno(T, id, who, nube) { figura(T, id, who, -90, 636, 1.5, 'corre1'); T.front(id); corre(T, id, 322, 0.95); vuela(T, id, 632, 96, 0.62); polvareda(T, nube, 640, 654, id); }
   // El rastrillo pasa de lado a lado: borra las marcas y deja surcos.
   function rastrilla(T) {
@@ -4121,7 +4241,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       title: '¿Por qué 8 le gana a 45?', cta: { t: 'Volver a mi explicación' },
       steps: [
         { t: [function (T) {
-          tituloS(T, '¿Por qué 8 le gana a 45?');
+          tituloP(T, '¿Por qué 8 le gana a 45?');
           T.kid('sara', LOOKS.sara, { x: 92, y: 172, k: 1.06 }); T.write('ns', 92, 296, '1,8', { s: 60, a: 'm' });
           T.kid('leo', LOOKS.leo, { x: 92, y: 392, k: 1.06 }); T.write('nl', 92, 516, '1,45', { s: 60, a: 'm' });
         }, 'Los dos pasaron de un metro. ', function (T) { barraP(T, 'sara'); barraP(T, 'leo'); }, 'Miremos el tramo que va de uno a dos metros.'] },
@@ -4146,7 +4266,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     truco: {
       title: 'El truco del cero', cta: { t: 'Ir a los encargos' },
       steps: [
-        { t: [function (T) { tituloS(T, 'El truco del cero'); }, '¿Cuál es mayor: ', function (T) { cifraP(T, 'a0', 0, 270, '1', { dx: 100 }); cifraP(T, 'a1', 1, 270, ',', { dx: 100 }); cifraP(T, 'a2', 2, 270, '6', { dx: 100 }); }, '[1,6|uno coma seis] ', function (T) { cifraP(T, 'b0', 0, 390, '1'); cifraP(T, 'b1', 1, 390, ','); cifraP(T, 'b2', 2, 390, '5'); cifraP(T, 'b3', 3, 390, '2'); }, 'o [1,52|uno coma cincuenta y dos]?'] },
+        { t: [function (T) { tituloP(T, 'El truco del cero'); }, '¿Cuál es mayor: ', function (T) { cifraP(T, 'a0', 0, 270, '1', { dx: 100 }); cifraP(T, 'a1', 1, 270, ',', { dx: 100 }); cifraP(T, 'a2', 2, 270, '6', { dx: 100 }); }, '[1,6|uno coma seis] ', function (T) { cifraP(T, 'b0', 0, 390, '1'); cifraP(T, 'b1', 1, 390, ','); cifraP(T, 'b2', 2, 390, '5'); cifraP(T, 'b3', 3, 390, '2'); }, 'o [1,52|uno coma cincuenta y dos]?'] },
         { t: ['Uno: ', function (T) { T.to(['a0', 'a1', 'a2'], { dx: -100 }, { dur: 0.7 }); }, 'coma debajo de coma.', function (T) { T.draw('eje', T.K.line(CX[1], 176, CX[1], 416), { c: 'gray', dash: '10 11', w: 4 }); anota(T, 0, 'coma con coma'); }] },
         { t: ['Dos: si a un decimal le falta una cifra, ponle un cero al final. ', function (T) { T.art('a3', LETRA.lay('0', 0, 0, 118, 'middle', T.rnd).map(function (d) { return { t: 'p', d: d, s: AMBER_A, sw: 10.8 }; }), { x: CX[3], y: 270, how: 'drop', dur: 0.6 }); }, 'Su valor no cambia.', function (T) { anota(T, 1, 'ceros al final'); }] },
         { t: ['Tres: compara de izquierda a derecha. ', function (T) { anota(T, 2, 'izquierda a derecha'); columna(T, 'k0', 0, 'gray'); }, 'Metros: empatan. ', function (T) { T.write('e0', CX[0], 466, '=', { s: 60, a: 'm', c: 'gray' }); columna(T, 'k2', 2, 'ok'); }, 'Décimas: seis le gana a cinco.', function (T) { T.write('e2', CX[2], 468, '>', { s: 60, a: 'm', c: 'ok' }); T.pulse('a2', 1.2); }] },
@@ -4163,7 +4283,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     largo: {
       title: 'Más cifras no es más',
       steps: [
-        { w: 'leo', t: [function (T) { tituloS(T, 'Más cifras no es más'); T.kid('leo', LOOKS.leo, { x: 108, y: 240, k: 1.7 }); }, 'Cuarenta y cinco es más que ocho. ', function (T) { T.write('a', 300, 290, '45 > 8', { s: 120, v: 1.2 }); }, '¡Eso lo sabe todo el mundo!'] },
+        { w: 'leo', t: [function (T) { tituloP(T, 'Más cifras no es más'); T.kid('leo', LOOKS.leo, { x: 108, y: 240, k: 1.7 }); }, 'Cuarenta y cinco es más que ocho. ', function (T) { T.write('a', 300, 290, '45 > 8', { s: 120, v: 1.2 }); }, '¡Eso lo sabe todo el mundo!'] },
         { t: ['Con números enteros, sí. ', function (T) { T.to('leo', { x: 74, y: 640, k: 1 }, { dur: 0.4 }); T.wipe('a', { dur: 0.4 }); puestos3(T); }, 'Pero aquí cada cifra va en un puesto distinto.'] },
         { t: ['En los metros empatan. ', function (T) { T.draw('k0', T.K.oval(330, 352, 52, 118), { c: 'gray', w: 5 }); }, 'En las décimas, ', function (T) { T.draw('k1', T.K.oval(540, 352, 52, 118), { c: 'ok', w: 7 }); }, 'ocho le gana a cuatro. ', function (T) { T.pulse('s1', 1.3); }, 'Ahí se decide.'] },
         { w: 'leo', t: [function (T) { T.mood('leo', 'oh'); T.pulse('l2', 1.3); }, '¿Y mi cinco no cuenta?'] },
@@ -4178,7 +4298,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     corto: {
       title: 'Menos cifras tampoco',
       steps: [
-        { w: 'sara', t: [function (T) { tituloS(T, 'Menos cifras tampoco'); T.kid('sara', LOOKS.sara, { x: 108, y: 230, k: 1.6 }); }, 'Yo gané con menos cifras. ', function (T) { T.write('a', 300, 262, '1,8 > 1,45', { s: 96, v: 1.3 }); }, '¿Siempre gana el número más corto?'] },
+        { w: 'sara', t: [function (T) { tituloP(T, 'Menos cifras tampoco'); T.kid('sara', LOOKS.sara, { x: 108, y: 230, k: 1.6 }); }, 'Yo gané con menos cifras. ', function (T) { T.write('a', 300, 262, '1,8 > 1,45', { s: 96, v: 1.3 }); }, '¿Siempre gana el número más corto?'] },
         { t: ['Probemos con otros dos saltos. ', function (T) { T.to('sara', { x: 70, y: 654, k: 0.92 }, { dur: 0.4 }); T.wipe('a', { dur: 0.4 }); metroP(T, 440); }, '[1,2|Uno coma dos] ', function (T) { flagP(T, 'fa', 120, 440, '1,2', '#B79BE0'); }, 'pasa veinte centímetros de un metro.', function (T) { T.draw('b1', T.K.brace(MX(100), MX(120), 508, 1), { c: 'gray', w: 4 }); T.write('b1t', (MX(100) + MX(120)) / 2, 566, '20', { s: 44, a: 'm', c: '#7C4DBC' }); }] },
         { t: ['[1,35|Uno coma treinta y cinco] ', function (T) { flagP(T, 'fb', 135, 440, '1,35', '#8FD3AE', 0, 204); }, 'pasa treinta y cinco. ', function (T) { T.draw('b2', T.K.brace(MX(100), MX(135), 584, 1), { c: 'gray', w: 4 }); T.write('b2t', MX(122), 646, '35', { s: 44, a: 'm', c: '#1F8A57' }); }, 'Esta vez gana el que tiene más cifras.', function (T) { T.pulse('fb', 1.15); }] },
         { t: ['Entonces, ¿sirve contar cifras?'], q: { o: [
@@ -4192,7 +4312,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     puesto: {
       title: '¿Qué cuenta el 8?',
       steps: [
-        { t: [function (T) { tituloS(T, '¿Qué cuenta el 8?'); T.write('n', 250, 250, '1,8 m', { s: 150, v: 1.2 }); }, 'Uno coma ocho metros. ', function (T) { T.draw('f1', T.K.arrow(276, 276, 214, 344, 0), { c: 'gray', w: 5 }); T.write('u', 196, 388, 'metro', { s: 44, a: 'm', c: 'gray', v: 1.6 }); }, 'El uno cuenta metros completos. ', function (T) { T.draw('f2', T.K.arrow(404, 276, 446, 340, 0), { c: 'amber', w: 6 }); T.write('d', 468, 388, 'décimas', { s: 50, a: 'm', c: 'amber', v: 1.6 }); }, 'El ocho va pegado a la coma: cuenta décimas.'] },
+        { t: [function (T) { tituloP(T, '¿Qué cuenta el 8?'); T.write('n', 250, 250, '1,8 m', { s: 150, v: 1.2 }); }, 'Uno coma ocho metros. ', function (T) { T.draw('f1', T.K.arrow(276, 276, 214, 344, 0), { c: 'gray', w: 5 }); T.write('u', 196, 388, 'metro', { s: 44, a: 'm', c: 'gray', v: 1.6 }); }, 'El uno cuenta metros completos. ', function (T) { T.draw('f2', T.K.arrow(404, 276, 446, 340, 0), { c: 'amber', w: 6 }); T.write('d', 468, 388, 'décimas', { s: 50, a: 'm', c: 'amber', v: 1.6 }); }, 'El ocho va pegado a la coma: cuenta décimas.'] },
         { t: ['Una décima sale de partir un metro ', function (T) { T.draw('b', T.K.rect(100, 470, 760, 84), { w: 5, max: 0.7 }); }, 'en diez partes iguales.', function (T) { var d = []; for (var i = 1; i < 10; i++) d.push(T.K.line(100 + i * 76, 472, 100 + i * 76, 552)); T.draw('p', d, { w: 4, max: 0.9 }); }] },
         { t: ['En cada parte ', function (T) { T.art('z', diezRayas(100, 470, 76, 84), { how: 'fade' }); T.draw('zb', T.K.brace(100, 176, 566, 1), { c: 'gray', w: 4 }); T.write('zt', 138, 630, '10 cm', { s: 44, a: 'm', c: 'cyan' }); }, 'caben diez centímetros.'] },
         { t: ['Entonces, ¿cuántos centímetros son ocho décimas?'], q: { o: [
@@ -4206,7 +4326,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     cero: {
       title: 'El cero que se mueve',
       steps: [
-        { t: [function (T) { tituloS(T, 'El cero que se mueve'); ranuras(T); }, 'Este es el salto de Sara: ', function (T) { fichaP(T, 'c1', 0, '1'); T.write('coma', 402, 292, ',', { s: 120 }); fichaP(T, 'c8', 1, '8'); }, '[1,8|uno coma ocho]. ', function (T) { metroP(T, 604); flagP(T, 'fl', 180, 604, '', '#FFC864'); }, 'Un metro y ocho décimas.'] },
+        { t: [function (T) { tituloP(T, 'El cero que se mueve'); ranuras(T); }, 'Este es el salto de Sara: ', function (T) { fichaP(T, 'c1', 0, '1'); T.write('coma', 402, 292, ',', { s: 120 }); fichaP(T, 'c8', 1, '8'); }, '[1,8|uno coma ocho]. ', function (T) { metroP(T, 604); flagP(T, 'fl', 180, 604, '', '#FFC864'); }, 'Un metro y ocho décimas.'] },
         { t: ['Ponemos un cero al final. ', function (T) { fichaP(T, 'c0', 2, '0', '#FFE3A8'); }, 'Son ocho décimas y cero centésimas. ', function (T) { T.pulse('fl', 1.14); }, 'La bandera no se mueve.'] },
         { t: ['¿Y si el cero va pegado a la coma?'], q: { o: [
           { t: 'No cambia nada', r: 'Al final no cambiaba. Pero ahí le quita el puesto al ocho.' },
@@ -4220,7 +4340,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     entre: {
       title: 'Entre dos rayas',
       steps: [
-        { t: [function (T) { tituloS(T, 'Entre dos rayas'); T.draw('t0', T.K.rect(90, 150, 780, 92), { w: 5, max: 0.7 }); }, '[1,6|Uno coma seis] ', function (T) { T.draw('r1', T.K.line(380, 152, 380, 204), { w: 7 }); T.write('n1', 380, 300, '1,6', { s: 54, a: 'm' }); }, 'y [1,7|uno coma siete] ', function (T) { T.draw('r2', T.K.line(580, 152, 580, 204), { w: 7 }); T.write('n2', 580, 300, '1,7', { s: 54, a: 'm' }); }, 'parecen vecinos. ¿Cabe un salto en el medio?'] },
+        { t: [function (T) { tituloP(T, 'Entre dos rayas'); T.draw('t0', T.K.rect(90, 150, 780, 92), { w: 5, max: 0.7 }); }, '[1,6|Uno coma seis] ', function (T) { T.draw('r1', T.K.line(380, 152, 380, 204), { w: 7 }); T.write('n1', 380, 300, '1,6', { s: 54, a: 'm' }); }, 'y [1,7|uno coma siete] ', function (T) { T.draw('r2', T.K.line(580, 152, 580, 204), { w: 7 }); T.write('n2', 580, 300, '1,7', { s: 54, a: 'm' }); }, 'parecen vecinos. ¿Cabe un salto en el medio?'] },
         { t: ['Acerquemos la lupa. ', function (T) { T.art('lu', '<path d="M380 246H580L892 420H68Z" fill="' + CYAN + '" fill-opacity=".22"/><rect x="68" y="420" width="824" height="150" rx="22" fill="#fff" stroke="' + CYAN_A + '" stroke-width="6"/>', { how: 'fade' }); var d = [], i; for (i = 0; i <= 10; i++) d.push(T.K.line(100 + i * 76, 424, 100 + i * 76, i % 10 ? 470 : 492)); T.draw('ra', d, { w: 5, max: 1.2 }); }, 'Cada raya nueva es una centésima.'] },
         { t: ['[1,61|Uno coma sesenta y uno], [1,62|uno coma sesenta y dos]… ', function (T) { T.write('e0', 104, 546, '1,60', { s: 36, a: 'm', v: 2 }); tanda(T, 9, 0.16, function (i) { T.write('e' + (i + 1), 176 + i * 76, 520, '1,6' + (i + 1), { s: 30, a: 'm', c: 'cyan', v: 4 }); }); T.write('e10', 856, 546, '1,70', { s: 36, a: 'm', v: 2 }); }, 'hasta [1,69|uno coma sesenta y nueve]. ¡Caben nueve!'], gap: 0.7 },
         { t: ['¿Cuál de estos saltos queda entre los dos?'], q: { o: [
@@ -4234,7 +4354,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     ventaja: {
       title: '¿Por cuántos centímetros?',
       steps: [
-        { t: [function (T) { tituloS(T, '¿Por cuántos centímetros?'); T.kid('sara', LOOKS.sara, { x: 100, y: 190, k: 1.15 }); T.write('s', 190, 214, '1,8', { s: 92, v: 1.6 }); T.kid('leo', LOOKS.leo, { x: 100, y: 342, k: 1.15 }); T.write('l', 190, 366, '1,45', { s: 92, v: 1.6 }); }, 'Sara saltó [1,8|uno coma ocho]. Leo, [1,45|uno coma cuarenta y cinco]. ¿Cuánto le sacó?'] },
+        { t: [function (T) { tituloP(T, '¿Por cuántos centímetros?'); T.kid('sara', LOOKS.sara, { x: 100, y: 190, k: 1.15 }); T.write('s', 190, 214, '1,8', { s: 92, v: 1.6 }); T.kid('leo', LOOKS.leo, { x: 100, y: 342, k: 1.15 }); T.write('l', 190, 366, '1,45', { s: 92, v: 1.6 }); }, 'Sara saltó [1,8|uno coma ocho]. Leo, [1,45|uno coma cuarenta y cinco]. ¿Cuánto le sacó?'] },
         { w: 'leo', t: ['Fácil: cuarenta y cinco menos ocho, ', function (T) { T.write('m', 500, 290, '45 − 8 = 37', { s: 76, v: 1.6 }); }, 'treinta y siete.'] },
         { t: ['Cuidado: ', function (T) { T.draw('x', T.K.line(496, 264, 890, 264), { c: 'err', w: 8 }); T.mood('leo', 'oh'); }, 'ahí se mezclaron décimas con centésimas. ', function (T) { T.wipe(['m', 'x'], { dur: 0.4 }); var w = T.width('1,8', 92); T.write('c', 190 + w + 8, 214, '0', { s: 92, c: 'amber' }); }, 'Primero, los dos con dos cifras.'] },
         { t: ['¿Cuánto hay de cuarenta y cinco a ochenta?', function (T) { T.draw('li', T.K.line(140, 560, 850, 560), { w: 6 }); T.draw('p1', T.K.line(200, 538, 200, 582), { w: 6 }); T.write('q1', 200, 640, '45', { s: 54, a: 'm', c: 'cyan' }); T.draw('p2', T.K.line(760, 538, 760, 582), { w: 6 }); T.write('q2', 760, 640, '80', { s: 54, a: 'm', c: 'amber' }); }], q: { o: [
@@ -4248,7 +4368,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     carrera: {
       title: 'Gana el que tarda menos',
       steps: [
-        { t: [function (T) { tituloS(T, 'Gana el que tarda menos'); pistaP(T); figura(T, 'luz', 'luz', 110, 512, 0.98, 'listo'); figura(T, 'ivan', 'ivan', 110, 680, 0.98, 'listo'); T.show(['luz', 'ivan'], 0.3); }, 'En el salto gana el número mayor. ¿Y en una carrera?'] },
+        { t: [function (T) { tituloP(T, 'Gana el que tarda menos'); pistaP(T); figura(T, 'luz', 'luz', 110, 512, 0.98, 'listo'); figura(T, 'ivan', 'ivan', 110, 680, 0.98, 'listo'); T.show(['luz', 'ivan'], 0.3); }, 'En el salto gana el número mayor. ¿Y en una carrera?'] },
         { t: ['El reloj cuenta cuánto tardas. ', function (T) { relojP(T, 'r1', 190, 178, 'Luz: 9,4 s', '#FFE3A8'); relojP(T, 'r2', 610, 178, 'Iván: 9,27 s', '#CFF1F6'); }, 'Si tardas menos, llegas antes.'] },
         { t: ['Con dos cifras: ', function (T) { T.write('a', 300, 304, '9,40', { s: 72, a: 'm', c: 'amber' }); }, '[9,40|nueve coma cuarenta] ', function (T) { T.write('b', 744, 304, '9,27', { s: 72, a: 'm', c: 'cyan' }); }, 'y [9,27|nueve coma veintisiete]. ¿Quién llega primero?'], q: { o: [
           { t: 'Luz, con 9,4 s', r: 'Cuarenta centésimas es más tiempo que veintisiete. Luz tardó más.' },
@@ -4260,7 +4380,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     siempre: {
       title: 'Siempre cabe otro',
       steps: [
-        { t: [function (T) { tituloS(T, 'Siempre cabe otro'); regleta(T, 'a', 178, '1,6', '1,7'); }, 'Entre [1,6|uno coma seis] y [1,7|uno coma siete] cupo ', function (T) { T.draw('m5', T.K.line(480, 150, 480, 202), { c: 'amber', w: 7 }); T.write('m5t', 480, 134, '1,65', { s: 44, a: 'm', c: 'amber' }); }, '[1,65|uno coma sesenta y cinco].'] },
+        { t: [function (T) { tituloP(T, 'Siempre cabe otro'); regleta(T, 'a', 178, '1,6', '1,7'); }, 'Entre [1,6|uno coma seis] y [1,7|uno coma siete] cupo ', function (T) { T.draw('m5', T.K.line(480, 150, 480, 202), { c: 'amber', w: 7 }); T.write('m5t', 480, 134, '1,65', { s: 44, a: 'm', c: 'amber' }); }, '[1,65|uno coma sesenta y cinco].'] },
         { t: ['¿Y entre [1,6|uno coma seis] y [1,61|uno coma sesenta y uno]? ', function (T) { zoomP(T, 'z1', 204, 116, 192, 330); }, 'Otra lupa: ', function (T) { regleta(T, 'b', 372, '1,60', '1,61'); }, 'cada centésima se parte en diez milésimas.'] },
         { t: ['¿Cuál cabe ahí?'], q: { o: [
           { t: '1,65', r: 'Ese está más adelante: pasó cinco centésimas de uno coma seis.' },
@@ -4298,7 +4418,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
   (function () {
     var raw = null; state = CAP.nuevo();
     try { raw = window.localStorage.getItem(CAP.key); } catch (e) { $('temp').hidden = false; }
-    NAV.wire(); CAP.monta(); INFORME.wire(); SALA.wire(); SIMULA.wire();
+    NAV.wire(); CAP.monta(); INFORME.wire(); SALA.wire(); SIMULA.wire(); APILA.wire();
     if (raw) {
       try { state = CAP.recupera(JSON.parse(raw)); }
       catch (e) { state = CAP.nuevo(); $('temp').textContent = 'No se pudo recuperar el avance anterior. Puedes iniciar un recorrido nuevo.'; $('temp').hidden = false; }
