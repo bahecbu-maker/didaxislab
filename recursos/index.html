@@ -311,7 +311,15 @@
   .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:13px 22px;display:flex;
     align-items:center;justify-content:space-between;gap:16px;}
   .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:0 0 auto;}
-  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;}
+  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;transform-origin:center;
+    transition:transform .52s cubic-bezier(.22,1,.36,1);}
+  .topbar .brand .logo-mark{animation:logoSpinIntro 1.4s cubic-bezier(.22,1,.36,1) .18s 1;}
+  .topbar .brand:hover .logo-mark{transform:rotate(90deg);}
+  @keyframes logoSpinIntro{
+    0%{transform:rotate(0deg) scale(1);}
+    38%{transform:rotate(235deg) scale(1.08);}
+    100%{transform:rotate(360deg) scale(1);}
+  }
   .brand .name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy);}
   .nav{display:flex;align-items:center;gap:22px;}
   .nav a{font-size:14.5px;font-weight:600;color:var(--muted);
@@ -394,7 +402,7 @@
   @keyframes pvWaveDrift{from{stroke-dashoffset:0;}to{stroke-dashoffset:-28;}}
   .pv-halo{transform-box:fill-box;transform-origin:center;animation:pvHaloPulse 1.9s ease-in-out infinite;}
   .pv-ripple{animation:pvWaveDrift 2.6s linear infinite;}
-  @media (prefers-reduced-motion:reduce){.pv-halo,.pv-ripple{animation:none !important;}}
+  @media (prefers-reduced-motion:reduce){.pv-halo,.pv-ripple,.topbar .brand .logo-mark{animation:none !important;}}
 
   .card-body{display:flex;flex-direction:column;flex:1 1 auto;padding:22px 24px 24px;}
   .card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -1517,7 +1525,7 @@
       </span>
       <div class="bridge-text">
         <h2>¿Y si empiezan con una pregunta?</h2>
-        <p>Cápsulas de unos 10 minutos para 4.º a 6.º que terminan en un laboratorio: la chocolatina y el jugo llevan a Fracciones Vivas; el sorteo, a Azar y Probabilidad.</p>
+        <p>Doce cápsulas de 20 a 25 minutos para 4.º a 11.º que parten de una afirmación intuitiva y conectan directamente con los laboratorios de Didaxis Lab.</p>
       </div>
       <span class="bridge-go">Ver las cápsulas →</span>
     </a>
@@ -1559,31 +1567,30 @@
           <a href="/recursos/fracciones-vivas/">Fracciones Vivas</a>
           <a href="/recursos/area-vs-perimetro/">Área vs Perímetro</a>
           <a href="/recursos/poliedros-redes-3d/">Poliedros y Redes 3D</a>
-          <a href="/recursos/pitagoras/">Pitágoras Interactivo</a>
-          <a href="/recursos/funcion-cuadratica/">Función Cuadrática</a>
-          <a href="/recursos/circulo-ondas/">Círculo Unitario y Ondas</a>
-          <a href="/recursos/azar-probabilidad/">Azar y Probabilidad</a>
-          <a href="/recursos/fabrica-de-cuadrados/">Fábrica de Cuadrados</a>
-          <a href="/recursos/escala-semejanza-tales/">Escala, Semejanza y Tales</a>
           <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
           <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
           <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
+          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 12 laboratorios →</a>
         </div>
         <div class="foot-col">
           <h4>Juegos</h4>
           <a href="/juegos/rumbo-cartesiano.html">Rumbo Cartesiano</a>
-          <a href="/juegos/guardianes-del-claro.html">Guardianes del Claro</a>
           <a href="/juegos/el-ultimo-pliegue.html">El último pliegue</a>
-          <a href="/juegos/senda-del-arquero.html">La senda del arquero</a>
-          <a href="/juegos/guardianes-del-cero.html">Guardianes del Cero</a>
-          <a href="/juegos/mision-numero-secreto.html">Misión Número Secreto</a>
+          <a href="/juegos/aetheria.html">Aetheria: funciones 3D</a>
+          <a href="/juegos/vigia.html">Vigía</a>
+          <a href="/juegos/astral-math.html">Astral Math</a>
+          <a href="/juegos/museo-matematicas.html">Museo de Historia</a>
+          <a href="/juegos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 10 juegos →</a>
         </div>
         <div class="foot-col">
           <h4>Cápsulas</h4>
-          <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico?</a>
           <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
-          <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo?</a>
+          <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca…?</a>
           <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
+          <a href="/capsulas/quien-deformo-al-robot.html">¿Quién deformó al robot?</a>
+          <a href="/capsulas/sube-lo-mismo-en-cada-parada.html">¿Sube lo mismo en cada parada?</a>
+          <a href="/capsulas/quien-iba-mas-rapido.html">¿Quién iba más rápido?</a>
+          <a href="/capsulas/" style="font-weight:700;color:var(--cyan-deep)">Ver las 12 cápsulas →</a>
         </div>
         <div class="foot-col">
           <h4>Proyecto</h4>
