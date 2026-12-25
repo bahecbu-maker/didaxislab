@@ -285,7 +285,15 @@
   .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:13px 22px;display:flex;
     align-items:center;justify-content:space-between;gap:16px;}
   .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:0 0 auto;}
-  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;}
+  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;transform-origin:center;
+    transition:transform .52s cubic-bezier(.22,1,.36,1);}
+  .topbar .brand .logo-mark{animation:logoSpinIntro 1.4s cubic-bezier(.22,1,.36,1) .18s 1;}
+  .topbar .brand:hover .logo-mark{transform:rotate(90deg);}
+  @keyframes logoSpinIntro{
+    0%{transform:rotate(0deg) scale(1);}
+    38%{transform:rotate(235deg) scale(1.08);}
+    100%{transform:rotate(360deg) scale(1);}
+  }
   .brand .name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy);}
   .nav{display:flex;align-items:center;gap:22px;}
   .nav a{font-size:14.5px;font-weight:600;color:var(--muted);
@@ -394,7 +402,7 @@
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan-deep);background:var(--cyan-soft);}
   .btn-ghost svg{width:15px;height:15px;flex:0 0 auto;}
 
-  /* ── Puente a las cápsulas ── */
+  /* ── Puentes a laboratorios y cápsulas ── */
   .bridge{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px;
     background:linear-gradient(135deg,#15234A,#1B2A5A);border-radius:var(--radius);
     padding:26px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;}
@@ -408,6 +416,14 @@
   .bridge-go{flex:0 0 auto;color:#fff;font-weight:700;font-size:15px;background:rgba(255,255,255,.12);
     border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:10px;white-space:nowrap;}
   .bridge:hover .bridge-go{background:rgba(11,192,216,.25);border-color:#0BC0D8;}
+
+  .bridge + .bridge{margin-top:14px;}
+  .bridge-light{background:var(--panel);border:1px solid var(--line);}
+  .bridge-light .bridge-ico{background:var(--cyan-soft);color:var(--cyan-deep);}
+  .bridge-light .bridge-text h2{color:var(--navy);}
+  .bridge-light .bridge-text p{color:var(--muted);}
+  .bridge-light .bridge-go{color:var(--navy);background:var(--panel);border-color:var(--line);}
+  .bridge-light:hover .bridge-go{background:var(--cyan-soft);border-color:var(--cyan);color:var(--navy);}
 
   /* ── Ventana con el código de incrustado ── */
   #dlg-incrustar{position:fixed;margin:auto;width:min(560px,92vw);border:1px solid var(--line);
@@ -489,7 +505,9 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
-    .game:hover,.btn:hover{transform:none;}
+    *{transition:none!important;}
+    .topbar .brand .logo-mark{animation:none!important;}
+    .game:hover,.btn:hover,.bridge:hover{transform:none;}
   }
 </style>
 </head>
@@ -1007,13 +1025,27 @@
 
   </div>
 
-  <a class="bridge" href="/capsulas/">
+  <a class="bridge" href="/recursos/">
+    <span class="bridge-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+        <line x1="4" y1="12" x2="20" y2="12"/><circle cx="16" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+        <line x1="4" y1="17" x2="20" y2="17"/><circle cx="11" cy="17" r="2.2" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <div class="bridge-text">
+      <h2>¿Y si antes exploran en un simulador?</h2>
+      <p>Doce laboratorios interactivos de 3.º a 11.º para manipular fracciones, áreas, poliedros, funciones, datos y velocidad, con retos tipo Saber 11 y guía docente.</p>
+    </div>
+    <span class="bridge-go">Ver los laboratorios →</span>
+  </a>
+  <a class="bridge bridge-light" href="/capsulas/">
     <span class="bridge-ico" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h8A2.5 2.5 0 0 1 16 5.5v4A2.5 2.5 0 0 1 13.5 12H8l-3.5 3v-3.2A2.5 2.5 0 0 1 3 9.5z"/><path d="M19 8.5h.5A1.5 1.5 0 0 1 21 10v4.5a1.5 1.5 0 0 1-1.5 1.5H19v3l-3.5-3h-4.5a1.5 1.5 0 0 1-1.5-1.5V15"/></svg>
     </span>
     <div class="bridge-text">
-      <h2>¿Y para cuarto, quinto y sexto?</h2>
-      <p>Cápsulas de unos 10 minutos: alguien dice algo que suena lógico y el estudiante lo pone a prueba, sin internet y con un diploma al final.</p>
+      <h2>¿Y si empiezan con una pregunta?</h2>
+      <p>Doce cápsulas de 20 a 25 minutos para 4.º a 11.º: alguien dice algo que suena lógico y el estudiante lo pone a prueba sin internet, con informe y diploma.</p>
     </div>
     <span class="bridge-go">Ver las cápsulas →</span>
   </a>
@@ -1081,34 +1113,35 @@
         <a href="/recursos/fracciones-vivas/">Fracciones Vivas</a>
         <a href="/recursos/area-vs-perimetro/">Área vs Perímetro</a>
         <a href="/recursos/poliedros-redes-3d/">Poliedros y Redes 3D</a>
-        <a href="/recursos/pitagoras/">Pitágoras Interactivo</a>
-        <a href="/recursos/funcion-cuadratica/">Función Cuadrática</a>
-        <a href="/recursos/circulo-ondas/">Círculo Unitario y Ondas</a>
-        <a href="/recursos/azar-probabilidad/">Azar y Probabilidad</a>
+        <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
+        <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
+        <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
+        <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 12 laboratorios →</a>
       </div>
       <div class="foot-col">
         <h4>Juegos</h4>
         <a href="/juegos/rumbo-cartesiano.html">Rumbo Cartesiano</a>
-        <a href="/juegos/guardianes-del-claro.html">Guardianes del Claro</a>
         <a href="/juegos/el-ultimo-pliegue.html">El último pliegue</a>
-        <a href="/juegos/senda-del-arquero.html">La senda del arquero</a>
-        <a href="/juegos/guardianes-del-cero.html">Guardianes del Cero</a>
-        <a href="/juegos/mision-numero-secreto.html">Misión Número Secreto</a>
-        <a href="/juegos/aetheria.html">Aetheria: el corazón de las funciones</a>
+        <a href="/juegos/aetheria.html">Aetheria: funciones 3D</a>
         <a href="/juegos/vigia.html">Vigía</a>
         <a href="/juegos/astral-math.html">Astral Math</a>
-        <a href="/juegos/museo-matematicas.html">Museo de Historia de las Matemáticas</a>
+        <a href="/juegos/museo-matematicas.html">Museo de Historia</a>
+        <a href="/juegos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 10 juegos →</a>
       </div>
       <div class="foot-col">
         <h4>Cápsulas</h4>
-        <a href="/capsulas/donde-cae-el-pico.html">¿Dónde cae el pico?</a>
         <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
-        <a href="/capsulas/es-justo-el-sorteo.html">¿Es justo el sorteo?</a>
+        <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca…?</a>
         <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
+        <a href="/capsulas/quien-deformo-al-robot.html">¿Quién deformó al robot?</a>
+        <a href="/capsulas/sube-lo-mismo-en-cada-parada.html">¿Sube lo mismo en cada parada?</a>
+        <a href="/capsulas/quien-iba-mas-rapido.html">¿Quién iba más rápido?</a>
+        <a href="/capsulas/" style="font-weight:700;color:var(--cyan-deep)">Ver las 12 cápsulas →</a>
       </div>
       <div class="foot-col">
         <h4>Proyecto</h4>
         <a href="/autor/">El autor</a>
+        <a href="/#rutas">Rutas para clase</a>
         <a href="/#por-que">Por qué Didaxis Lab</a>
         <a href="/#fundamentacion">Fundamentación</a>
         <a href="/#incrustar">Llévalo a tu plataforma</a>
