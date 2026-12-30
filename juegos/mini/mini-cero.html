@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
@@ -381,7 +381,7 @@ function dibujar(){
 /* ── Bucle ─────────────────────────────────────────────────────────── */
 let previo = performance.now();
 function bucle(ahora){
-  const dt = Math.min(.05, (ahora-previo)/1000); previo = ahora;
+  const dt = Math.max(0, Math.min(.05, (ahora-previo)/1000)); previo = ahora;
   actualizar(dt); dibujar();
   requestAnimationFrame(bucle);
 }

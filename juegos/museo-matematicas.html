@@ -1,10 +1,30 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#041321">
-<title>Museo de Historia de las Matemáticas — Didaxis Lab · 4.0 beta 20</title>
+<meta name="description" content="Museo virtual 3D de tres pisos con 16 figuras históricas, 16 laboratorios interactivos y 16 talleres desde Pitágoras hasta Maryam Mirzakhani, con bitácora y constancia descargable al encender las 16 gemas del Gran Astrolabio.">
+<title>Museo de Historia de las Matemáticas — Didaxis Lab</title>
+<meta name="author" content="Héctor Enrique Banquez Buendía">
+<link rel="canonical" href="https://didaxislab.com/juegos/museo-matematicas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Museo de Historia de las Matemáticas — Didaxis Lab">
+<meta property="og:description" content="Recorre tres pisos, de Pitágoras a Maryam Mirzakhani, y resuelve 16 retos para encender el Gran Astrolabio.">
+<meta property="og:url" content="https://didaxislab.com/juegos/museo-matematicas">
+<meta property="og:image" content="https://didaxislab.com/og/og-museo-matematicas.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un astrolabio dorado en el centro de la rotonda del museo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Museo de Historia de las Matemáticas — Didaxis Lab">
+<meta name="twitter:description" content="Recorre tres pisos, de Pitágoras a Maryam Mirzakhani, y resuelve 16 retos para encender el Gran Astrolabio.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-museo-matematicas.jpg">
+<meta name="twitter:image:alt" content="Un astrolabio dorado en el centro de la rotonda del museo.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "LearningResource"], "@id": "https://didaxislab.com/juegos/museo-matematicas#juego", "name": "Museo de Historia de las Matemáticas", "description": "Museo virtual 3D de tres pisos con 16 figuras históricas, 16 laboratorios interactivos y 16 talleres desde Pitágoras hasta Maryam Mirzakhani, con bitácora y constancia descargable al encender las 16 gemas del Gran Astrolabio.", "url": "https://didaxislab.com/juegos/museo-matematicas", "image": "https://didaxislab.com/og/og-museo-matematicas.jpg", "inLanguage": "es-CO", "learningResourceType": "Juego educativo", "interactivityType": "active", "educationalLevel": "Grados 7.º a 11.º", "gamePlatform": "Navegador web", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "@id": "https://didaxislab.com/#autor", "name": "Héctor Enrique Banquez Buendía", "url": "https://didaxislab.com/autor/"}}</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1269,7 +1289,8 @@ body.modal-open #museum-toast{display:none!important}
     <div><header><h2 id="how17">Cómo jugar</h2><button id="close17" aria-label="Cerrar guía">×</button></header>
       <p>Acércate a un retrato, abre su laboratorio y prueba el simulador. Cada reto superado enciende una gema. Cuando reúnas las 16, busca al Gran Escriba en el atrio para recibir tu constancia.</p>
       <div id="intro-keys"></div>
-      <p>Si un visitante te saluda, puedes pedirle una pista. En Ajustes puedes ocultar a los visitantes o activar la cámara estable.</p>
+      <p>Los 16 retratos son ilustraciones. De Pitágoras, Euclides, Arquímedes, Hipatia, Al-Juarismi y Fibonacci no se conserva ninguna imagen hecha en su época.</p>
+        <p>Si un visitante te saluda, puedes pedirle una pista. En Ajustes puedes ocultar a los visitantes o activar la cámara estable.</p>
       <button id="ready17">Volver a la portada</button>
     </div>
   </section>
@@ -5758,7 +5779,7 @@ body.modal-open #museum-toast{display:none!important}
             <div class="sim-ctrls" id="sim-ctrls"></div>
           </section>
           <aside class="side11">
-            <div class="story11"><img alt="Retrato de ${label}" src="${ex.oilSrc}"><div><div class="mini11">${ex.era}</div><h1>${label}</h1><small>${ex.formula}</small></div></div>
+            <div class="story11"><img alt="Ilustración de ${label}" src="${ex.oilSrc}"><div><div class="mini11">${ex.era}</div><h1>${label}</h1><small>${ex.formula}</small></div></div>
             <nav class="nav11" aria-label="Secciones de la estación">
               <button data-go11="plot" aria-controls="lab-plot">Explorar</button>
               <button data-go11="guide" aria-controls="lab-guide">Guía</button>
@@ -5778,6 +5799,10 @@ body.modal-open #museum-toast{display:none!important}
       const el=id=>card.querySelector('#'+id),nav=[...card.querySelectorAll('[data-go11]')],expand=el('expand11');
       const paper=card.querySelector('.paper11'),stage=card.querySelector('.experiment11');
       const cv=el('sim-cv'),ctx=cv.getContext('2d'),ctrls=el('sim-ctrls'),read=el('sim-read');
+      // Decimales con coma y signo menos tipográfico, como se escriben en Colombia
+      for(const k of ['fillText','strokeText']){const pinta=ctx[k].bind(ctx);ctx[k]=(t,...r)=>pinta(A.esCO(t),...r);}
+      const html=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+      Object.defineProperty(read,'innerHTML',{configurable:true,get(){return html.get.call(read)},set(v){html.set.call(read,String(v).replace(/(<[^>]*>|&[a-z#0-9]+;)|([^<&]+)/gi,(m,marca,texto)=>marca||A.esCO(texto)))}});
       const solved=()=>A.state.solved.has(ex.id);
       const sync=()=>{
         nav[2].textContent=solved()?'Reto ✓':'Reto';
@@ -5856,8 +5881,15 @@ body.modal-open #museum-toast{display:none!important}
       }
     });
 
+    // Escribe los números de las lecturas con coma decimal, «;» entre coordenadas y «−»
+    A.esCO = t => String(t)
+      .replace(/\(([−-]?)(\d+)\.(\d+), ([−-]?)(\d+)\.(\d+)\)/g,(m,s1,a,b,s2,c,d)=>`(${s1?'−':''}${a},${b}; ${s2?'−':''}${c},${d})`)
+      .replace(/(\d)\.(?=\d)/g,'$1,')
+      .replace(/(^|[\s(=≈<>|×·:,;[])-(?=\d)/g,'$1−');
+
     // Auxiliar de sliders limpios
-    const addSlider = (parent, label, min, max, step, val, fmt, onChg) => {
+    const addSlider = (parent, label, min, max, step, val, formato, onChg) => {
+      const fmt = v => A.esCO(formato(v));
       const row = document.createElement('div'); row.className = 'sim-row';
       row.innerHTML = `<span>${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"><strong>${fmt(val)}</strong>`;
       const inp = row.querySelector('input'), out = row.querySelector('strong');
@@ -6010,7 +6042,7 @@ body.modal-open #museum-toast{display:none!important}
     A.sims.hipatia = {
       desc: 'Al cortar un doble cono con un plano en distintas inclinaciones surgen las cuatro grandes curvas clásicas estudiadas por Apolonio y comentadas por Hipatia en Alejandría.',
       guide: 'Cambia la inclinación α del plano respecto a la horizontal (el cono forma 55°): en 0° obtienes un círculo; bajo 55°, una elipse; en 55°, una parábola; y al superarlo, una hipérbola de dos ramas.',
-      quote: '«Defiende tu derecho a pensar, porque incluso pensar de manera errónea es mejor que no pensar.» — Atribuida a Hipatia',
+      quote: 'Hija del filósofo Teón, llegó más lejos en las ciencias que los demás filósofos de su tiempo. — Resumen de Sócrates Escolástico, Historia eclesiástica, VII, 15 (siglo V)',
       mount(ctx, W, H, ctrls, read) {
         let deg = 24, h = 0.48;
         const beta = 35 * Math.PI / 180, slopeDeg = 55;
@@ -6087,10 +6119,10 @@ body.modal-open #museum-toast{display:none!important}
         let b = 10, c = 39, prog = 0, auto = true;
         const sB = addSlider(ctrls, 'Coeficiente b', 2, 12, 1, b, v => v.toFixed(0), v => b = v);
         const sC = addSlider(ctrls, 'Constante c', 4, 60, 1, c, v => v.toFixed(0), v => c = v);
-        const sP = addSlider(ctrls, 'Proceso', 0, 1, 0.01, 0, v => Math.round(v*100)+'%', v => { auto = false; prog = v; bAuto.textContent='Animar demostración';bAuto.classList.remove('active'); });
+        const sP = addSlider(ctrls, 'Proceso', 0, 1, 0.01, 0, v => Math.round(v*100)+'%', v => { auto = false; prog = v; bAn.textContent='Animar'; bAn.classList.remove('active'); });
         const btns = document.createElement('div'); btns.className = 'sim-btns';
         const bCl = document.createElement('button'); bCl.textContent = 'Ejemplo clásico (b=10, c=39)';
-        bCl.onclick = () => { b = 10; c = 39; sB.set(10); sC.set(39); prog = 0; auto = true; };
+        bCl.onclick = () => { b = 10; c = 39; sB.set(10); sC.set(39); prog = 0; auto = true; bAn.textContent = 'Pausar'; bAn.classList.add('active'); };
         const bAn = document.createElement('button'); bAn.textContent = 'Pausar'; bAn.className = 'active';
         bAn.onclick = () => { auto = !auto; bAn.textContent = auto ? 'Pausar' : 'Animar'; bAn.classList.toggle('active', auto); };
         btns.append(bCl, bAn); ctrls.appendChild(btns);
@@ -6163,7 +6195,8 @@ body.modal-open #museum-toast{display:none!important}
 
   // === [ANCLA FASE 7: SIMULADORES INTERACTIVOS — PISO 2 Y FINALE] ===
   (() => {
-    const addSlider = (parent, label, min, max, step, val, fmt, onChg) => {
+    const addSlider = (parent, label, min, max, step, val, formato, onChg) => {
+      const fmt = v => A.esCO(formato(v));
       const row = document.createElement('div'); row.className = 'sim-row';
       row.innerHTML = `<span>${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}"><strong>${fmt(val)}</strong>`;
       const inp = row.querySelector('input'), out = row.querySelector('strong');
@@ -6266,7 +6299,7 @@ body.modal-open #museum-toast{display:none!important}
     A.sims.newton = {
       desc: 'El cálculo infinitesimal conecta dos ideas opuestas: la derivada mide el cambio instantáneo como límite de rectas secantes, y la integral acumula el área exacta sumando rectángulos cada vez más finos.',
       guide: 'Reduce el paso Δx hacia 0 para ver cómo la secante (azul) se funde con la tangente (dorada), y aumenta n para afinar los rectángulos bajo f(x) entre −2 y x₀.',
-      quote: '«Si he visto más lejos es porque estoy sentado sobre los hombros de gigantes.» — Isaac Newton (1675)',
+      quote: '«Si he visto más lejos, es porque me puse de pie sobre hombros de gigantes.» — Isaac Newton (1675)',
       mount(ctx, W, H, ctrls, read) {
         const f = x => 0.18 * x * x * x - 0.75 * x + 1.65;
         const df = x => 0.54 * x * x - 0.75;
@@ -6404,7 +6437,7 @@ body.modal-open #museum-toast{display:none!important}
             }
             const signI = sn >= 0 ? '+' : '−';
             read.innerHTML = `e<sup>i·${(th/Math.PI).toFixed(2)}π</sup> = <b style="color:#7ec8e8">${cs.toFixed(3)}</b> ${signI} <b style="color:#f09468">${Math.abs(sn).toFixed(3)}i</b><br>`
-              + (isId ? '<b style="color:#ffe59c">★ Identidad de Euler alcanzada: e^(iπ) + 1 = 0</b>' : `Módulo |e<sup>iθ</sup>| = <b>1.000</b> &nbsp;·&nbsp; Ángulo = <b>${Math.round(th * 180 / Math.PI)}°</b>`);
+              + (isId ? '<b style="color:#ffe59c">★ Identidad de Euler alcanzada: e^(iπ) + 1 = 0</b>' : `Módulo |e<sup>iθ</sup>| = <b>1,000</b> &nbsp;·&nbsp; Ángulo = <b>${Math.round(th * 180 / Math.PI)}°</b>`);
           }
         };
       }
@@ -6659,7 +6692,7 @@ body.modal-open #museum-toast{display:none!important}
     // =========================================================================
     A.sims.fibonacci = {
       desc: 'En el <em>Liber Abaci</em> (1202), Fibonacci introdujo la sucesión recurrente donde cada número suma los dos anteriores. Sus cocientes convergen a la razón áurea <strong>φ = (1+√5)/2</strong>, clave en el empaquetamiento óptimo de semillas en la naturaleza.',
-      guide: 'Alterna entre la <b>Espiral de cuadrados</b> y la <b>Filotaxis de girasol</b>. En filotaxis, desplaza el ángulo apenas 0.5° fuera de 137.508° y verás romperse al instante las espirales de Fibonacci.',
+      guide: 'Alterna entre la <b>Espiral de cuadrados</b> y la <b>Filotaxis de girasol</b>. En filotaxis, desplaza el ángulo apenas 0,5° fuera de 137,508° y verás romperse al instante las espirales de Fibonacci.',
       quote: '«Estos son los nueve signos de los indios: 9, 8, 7, 6, 5, 4, 3, 2, 1. Con ellos y el signo 0 puede escribirse cualquier número.» — Liber Abaci (1202)',
       mount(ctx, W, H, ctrls, read) {
         const PHI = (1 + Math.sqrt(5)) / 2;
@@ -6686,7 +6719,7 @@ body.modal-open #museum-toast{display:none!important}
             addSlider(dynBox, 'Semillas (N)', 40, 360, 10, nSeeds, v => `${v}`, v => nSeeds = v);
             const sAng = addSlider(dynBox, 'Ángulo θ', 130.0, 145.0, 0.1, +angDeg.toFixed(1), v => `${v.toFixed(1)}°`, v => angDeg = v);
             const pRow = document.createElement('div'); pRow.className = 'sim-btns';
-            [['Ángulo áureo (137.51°)', GOLD_ANG], ['137.0°', 137.0], ['135.0°', 135.0], ['140.0°', 140.0]].forEach(([lbl, val]) => {
+            [['Ángulo áureo (137,51°)', GOLD_ANG], ['137°', 137.0], ['135°', 135.0], ['140°', 140.0]].forEach(([lbl, val]) => {
               const bt = document.createElement('button'); bt.textContent = lbl;
               bt.onclick = () => { angDeg = val; sAng.set(+val.toFixed(1)); };
               pRow.appendChild(bt);
@@ -7054,7 +7087,7 @@ body.modal-open #museum-toast{display:none!important}
     // =========================================================================
     A.sims.gauss = {
       desc: 'Al analizar errores de observación astronómica (1809), Gauss dedujo la ley de distribución normal. Su campana describe cómo se agrupan las sumas de innumerables perturbaciones independientes alrededor de la media <strong>μ</strong>.',
-      guide: 'Desplaza <b>μ</b>, <b>σ</b> y el ancho <b>±kσ</b> para comprobar la regla <b>68 % – 95 % – 99.7 %</b>. Pulsa <b>Simular muestra</b> para ver datos aleatorios acumularse bajo la campana teórica.',
+      guide: 'Desplaza <b>μ</b>, <b>σ</b> y el ancho <b>±kσ</b> para comprobar la regla <b>68 % – 95 % – 99,7 %</b>. Pulsa <b>Simular muestra</b> para ver datos aleatorios acumularse bajo la campana teórica.',
       quote: '«La matemática es la reina de las ciencias y la aritmética es la reina de las matemáticas.» — C. F. Gauss',
       mount(ctx, W, H, ctrls, read) {
         let mu = 0.0, sig = 1.0, kSig = 1.0;
@@ -7065,7 +7098,7 @@ body.modal-open #museum-toast{display:none!important}
         const sK   = addSlider(ctrls, 'Intervalo ±kσ',   0.5,  3.0, 0.1,  kSig, v => `±${v.toFixed(1)}σ`, v => kSig = v);
 
         const btns = document.createElement('div'); btns.className = 'sim-btns';
-        [['±1σ (68.3%)', 1.0], ['±2σ (95.4%)', 2.0], ['±3σ (99.7%)', 3.0]].forEach(([lbl, kv]) => {
+        [['±1σ (68,3 %)', 1.0], ['±2σ (95,4 %)', 2.0], ['±3σ (99,7 %)', 3.0]].forEach(([lbl, kv]) => {
           const bt = document.createElement('button'); bt.textContent = lbl;
           bt.onclick = () => { kSig = kv; sK.set(kv); };
           btns.appendChild(bt);
@@ -7226,7 +7259,7 @@ body.modal-open #museum-toast{display:none!important}
             const row = document.createElement('div'); row.className = 'sim-btns';
             const bSym = document.createElement('button'); bSym.textContent = 'Restaurar simetría (ε=0)';
             bSym.onclick = () => { eps = 0; sEps.set(0); resetOrbit(); };
-            const bBrk = document.createElement('button'); bBrk.textContent = 'Romper simetría (ε=0.35)';
+            const bBrk = document.createElement('button'); bBrk.textContent = 'Romper simetría (ε = 0,35)';
             bBrk.onclick = () => { eps = 0.35; sEps.set(0.35); resetOrbit(); };
             row.appendChild(bSym); row.appendChild(bBrk);
             dynBox.appendChild(row);
@@ -7611,7 +7644,7 @@ body.modal-open #museum-toast{display:none!important}
               });
 
               read.innerHTML = `π<sub>Ram</sub>(${kTerms}) = <b>${piEst.toFixed(15)}</b><br>`
-                + `Error |π<sub>Ram</sub> − π| = <b>${err === 0 ? 'indistinguible de cero a esta precisión' : err.toExponential(2)}</b> &nbsp;·&nbsp; ≈ 8 cifras por término.`;
+                + `Error |π<sub>Ram</sub> − π| = <b>${err === 0 ? 'indistinguible de cero a esta precisión' : err.toExponential(2).replace(/e([+-])(\d+)$/,(m,s,n)=>` × 10<sup>${s==='-'?'−':''}${n}</sup>`)}</b> &nbsp;·&nbsp; ≈ 8 cifras por término.`;
             }
           }
         };
@@ -8440,7 +8473,7 @@ body.modal-open #museum-toast{display:none!important}
           'c = 6, y las áreas cumplen a² + b² = 9 + 25 = 34'
         ],
         ans: 0,
-        hint: 'Coloca Cateto a = 3.0 y Cateto b = 4.0 y compara a² + b² con c² en la lectura.',
+        hint: 'Coloca Cateto a = 3,0 y Cateto b = 4,0 y compara a² + b² con c² en la lectura.',
         okMsg: 'Exacto: la terna pitagórica (3, 4, 5) conserva el área total 9 + 16 = 25.'
       },
       euclides: {
@@ -8457,12 +8490,12 @@ body.modal-open #museum-toast{display:none!important}
       arquimedes: {
         q: 'Aumenta los lados n del polígono de 6 hasta 96. ¿Cómo se comportan el polígono inscrito y el circunscrito respecto a π?',
         opts: [
-          'Ambos superan siempre a 3.5 cuando n crece',
+          'Ambos superan siempre a 3,5 cuando n crece',
           'Solo el inscrito se acerca a π; el circunscrito se aleja',
           'El inscrito crece y el circunscrito decrece, encerrando a π cada vez más cerca'
         ],
         ans: 2,
-        hint: 'Mueve «Lados (n)» hacia 96 y observa cómo la cota inferior sube y la superior baja hacia 3.14159…',
+        hint: 'Mueve «Lados (n)» hacia 96 y observa cómo la cota inferior sube y la superior baja hacia 3,14159…',
         okMsg: 'Exacto: el método de exhaución atrapa a π entre dos sucesiones monótonas convergentes.'
       },
       hipatia: {
@@ -8488,14 +8521,14 @@ body.modal-open #museum-toast{display:none!important}
         okMsg: 'Exacto: x² + 10x + 25 = 64 ⇒ (x + 5)² = 8² ⇒ la raíz positiva es x = 3.'
       },
       fibonacci: {
-        q: 'En el modo «Filotaxis (Girasol)», compara «Ángulo áureo (137.51°)» frente a «135.0°». ¿Qué sucede al alejarse del ángulo áureo?',
+        q: 'En el modo «Filotaxis (Girasol)», compara «Ángulo áureo (137,51°)» frente a «135°». ¿Qué sucede al alejarse del ángulo áureo?',
         opts: [
           'Las semillas se compactan mejor y desaparecen los huecos',
           'La distribución queda idéntica y solo rota más rápido',
           'Se rompen las espirales uniformes y aparecen radios con huecos'
         ],
         ans: 2,
-        hint: 'Cambia a «Filotaxis (Girasol)» y alterna entre «Ángulo áureo (137.51°)» y «135.0°».',
+        hint: 'Cambia a «Filotaxis (Girasol)» y alterna entre «Ángulo áureo (137,51°)» y «135°».',
         okMsg: 'Correcto: con 135° los puntos se alinean en ocho direcciones. Con el ángulo áureo se distribuyen de manera más uniforme.'
       },
       descartes: {
@@ -8545,13 +8578,13 @@ body.modal-open #museum-toast{display:none!important}
       gauss: {
         q: 'Usa los botones ±1σ, ±2σ y ±3σ en la distribución normal. ¿Qué porcentaje del área queda comprendido en el intervalo μ ± 2σ?',
         opts: [
-          'Exactamente el 50.0 % del área total',
-          'Aproximadamente el 95.4 % del área total',
-          'Menos del 68.3 % del área total'
+          'Exactamente el 50 % del área total',
+          'Aproximadamente el 95,4 % del área total',
+          'Menos del 68,3 % del área total'
         ],
         ans: 1,
-        hint: 'Pulsa «±2σ (95.4%)» y lee el porcentaje exacto bajo el área sombreada.',
-        okMsg: 'Exacto: la regla empírica 68.3 % – 95.4 % – 99.7 % no depende de μ ni de σ.'
+        hint: 'Pulsa «±2σ (95,4 %)» y lee el porcentaje exacto bajo el área sombreada.',
+        okMsg: 'Exacto: la regla empírica 68,3 % – 95,4 % – 99,7 % no depende de μ ni de σ.'
       },
       lovelace: {
         q: 'Avanza por la ejecución del Algoritmo N.º 1 en la Máquina Analítica. ¿Qué sucesión matemática calcula mediante ciclos y columnas de memoria?',
@@ -8565,14 +8598,14 @@ body.modal-open #museum-toast{display:none!important}
         okMsg: 'Correcto: en 1843 Ada Lovelace diseñó un algoritmo para calcular números de Bernoulli con la Máquina Analítica.'
       },
       noether: {
-        q: 'En «Teorema: Simetría ⇔ L», compara ε = 0 frente a «Romper simetría (ε=0.35)». ¿Qué ocurre con el momento angular L(t)?',
+        q: 'En «Teorema: Simetría ⇔ L», compara ε = 0 frente a «Romper simetría (ε = 0,35)». ¿Qué ocurre con el momento angular L(t)?',
         opts: [
           'Con ε = 0 es una línea constante; al romper la simetría rotacional, L(t) oscila y deja de conservarse',
           'L(t) permanece exactamente constante sin importar cuánto aumente ε',
           'Con ε = 0 el planeta se detiene y L(t) cae a cero'
         ],
         ans: 0,
-        hint: 'Pulsa «Romper simetría (ε=0.35)» y observa la curva en el osciloscopio derecho de L(t).',
+        hint: 'Pulsa «Romper simetría (ε = 0,35)» y observa la curva en el osciloscopio derecho de L(t).',
         okMsg: 'Exacto: el teorema de Noether vincula cada simetría continua con una ley de conservación.'
       },
       ramanujan: {
@@ -9083,7 +9116,7 @@ body.modal-open #museum-toast{display:none!important}
             <canvas id="cert-cv" width="1600" height="1130"></canvas>
             <div class="cert-meta-bar">
               <span>Vista previa · 16 retos superados</span>
-              <span>Didaxis Lab · Edición 4.0 · Beta 20</span>
+              <span>Didaxis Lab · Edición 4.1</span>
             </div>
           </div>
         </div>

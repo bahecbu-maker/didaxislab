@@ -1,9 +1,29 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>ASTRAL MATH 3.0 — Cabina Táctica & Hangar Orbital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="Shooter espacial 3D en 4 sectores con jefes de 3 fases, modo infinito y motor adaptativo de refuerzo para dominar enteros, jerarquía, racionales e irracionales, primos, plano complejo, factorización y funciones.">
+<title>Astral Math · Cabina táctica — Didaxis Lab</title>
+<meta name="author" content="Héctor Enrique Banquez Buendía">
+<link rel="canonical" href="https://didaxislab.com/juegos/astral-math">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Astral Math · Cabina táctica — Didaxis Lab">
+<meta property="og:description" content="Resuelve cada oleada y libera cuatro sectores: operaciones, números reales, complejos y funciones.">
+<meta property="og:url" content="https://didaxislab.com/juegos/astral-math">
+<meta property="og:image" content="https://didaxislab.com/og/og-astral-math.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una nave azul frente a tres planetas y un agujero negro.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Astral Math · Cabina táctica — Didaxis Lab">
+<meta name="twitter:description" content="Resuelve cada oleada y libera cuatro sectores: operaciones, números reales, complejos y funciones.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-astral-math.jpg">
+<meta name="twitter:image:alt" content="Una nave azul frente a tres planetas y un agujero negro.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "LearningResource"], "@id": "https://didaxislab.com/juegos/astral-math#juego", "name": "Astral Math", "description": "Shooter espacial 3D en 4 sectores con jefes de 3 fases, modo infinito y motor adaptativo de refuerzo para dominar enteros, jerarquía, racionales e irracionales, primos, plano complejo, factorización y funciones.", "url": "https://didaxislab.com/juegos/astral-math", "image": "https://didaxislab.com/og/og-astral-math.jpg", "inLanguage": "es-CO", "learningResourceType": "Juego educativo", "interactivityType": "active", "educationalLevel": "Grados 8.º a 11.º", "gamePlatform": "Navegador web", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "author": {"@type": "Person", "@id": "https://didaxislab.com/#autor", "name": "Héctor Enrique Banquez Buendía", "url": "https://didaxislab.com/autor/"}}</script>
 <style>
 :root {
 --bg-deep: #020510;
@@ -1850,7 +1870,7 @@ body.show24>div:not(#viewport){visibility:hidden!important}
 <h2 id="dest28" aria-live="polite"></h2>
 <p id="goal28"></p>
 </div>
-<button id="preview28" aria-label="Inspeccionar nave nodriza" title="Inspeccionar nave"><span id="vessel28"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+<button id="preview28" title="Inspeccionar nave"><span id="vessel28"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
 <div class="launch28">
 <div id="best28"></div>
 <div class="eyebrow28">DIFICULTAD</div>
@@ -2705,7 +2725,7 @@ const IRRATIONAL_POOL = [
 { tokens: [T.sqrt('7')], reason: '√7 es irracional.', missReason: '√7 es irracional.' },
 { tokens: [T.sqrt('10')], reason: '√10 no es raíz exacta → es irracional.', missReason: '√10 es irracional.' },
 { tokens: [T.txt('π')], reason: 'π es irracional; no es cociente exacto de enteros.', missReason: 'π es irracional.' },
-{ tokens: [T.txt('e')], reason: 'e ≈ 2.71828… es irracional.', missReason: 'e es irracional.' },
+{ tokens: [T.txt('e')], reason: 'e ≈ 2,71828… es irracional.', missReason: 'e es irracional.' },
 { tokens: [T.frac('π', '2')], reason: 'π/2 sigue siendo irracional.', missReason: 'π/2 es irracional.' },
 { tokens: [T.txt('1 + '), T.sqrt('2')], reason: 'Racional + irracional siempre da irracional.', missReason: '1 + √2 es irracional.' }
 ];
@@ -2714,10 +2734,10 @@ const RATIONAL_DISGUISED_POOL = [
 { tokens: [T.sqrt('16')], reason: '√16 = 4 ∈ ℚ (es racional).', missReason: '√16 = 4 es racional.' },
 { tokens: [T.sqrt('25')], reason: '√25 = 5 ∈ ℚ (es racional).', missReason: '√25 = 5 es racional.' },
 { tokens: [T.frac('22', '7')], reason: '22/7 es cociente de enteros → es racional (solo aproxima a π).', missReason: '22/7 es racional.' },
-{ tokens: [T.txt('0.'), T.bar('3')], reason: '0.3̅ = 1/3; todo decimal periódico es racional.', missReason: '0.3̅ = 1/3 es racional.' },
-{ tokens: [T.txt('0.'), T.bar('6')], reason: '0.6̅ = 2/3; los decimales periódicos son racionales.', missReason: '0.6̅ = 2/3 es racional.' },
+{ tokens: [T.txt('0,'), T.bar('3')], reason: '0,3̅ = 1/3; todo decimal periódico es racional.', missReason: '0,3̅ = 1/3 es racional.' },
+{ tokens: [T.txt('0,'), T.bar('6')], reason: '0,6̅ = 2/3; los decimales periódicos son racionales.', missReason: '0,6̅ = 2/3 es racional.' },
 { tokens: [T.txt('('), T.sqrt('2'), T.pow(')', '2')], reason: '(√2)² = 2 ∈ ℚ, al elevar al cuadrado desaparece la raíz.', missReason: '(√2)² = 2 es racional.' },
-{ tokens: [T.txt('3.14')], reason: '3.14 = 314/100 es un decimal finito → es racional, no π.', missReason: '3.14 es racional.' },
+{ tokens: [T.txt('3,14')], reason: '3,14 = 314/100 es un decimal finito → es racional, no π.', missReason: '3,14 es racional.' },
 { tokens: [T.frac('−5', '4')], reason: '−5/4 es cociente de enteros → es racional.', missReason: '−5/4 es racional.' }
 ];
 const PRIME_POOL = [
@@ -3069,7 +3089,7 @@ IRRATIONAL_POOL.push(
 { tokens: [T.txt('2π')], reason: 'Un entero no nulo por π sigue siendo irracional.', missReason: '2π es irracional.' }
 );
 RATIONAL_DISGUISED_POOL.push(
-{ tokens: [T.txt('0.'), T.bar('9')], reason: '0.9̅ = 1 ∈ ℚ (decimal periódico equivalente a la unidad).', missReason: '0.9̅ = 1 es racional.' },
+{ tokens: [T.txt('0,'), T.bar('9')], reason: '0,9̅ = 1 ∈ ℚ (decimal periódico equivalente a la unidad).', missReason: '0,9̅ = 1 es racional.' },
 { tokens: [T.frac('√8', '√2')], reason: '√8 / √2 = √4 = 2 ∈ ℚ, se simplifica a un entero.', missReason: '√8/√2 = 2 es racional.' },
 { tokens: [T.sqrt('36')], reason: '√36 = 6 ∈ ℚ (cuadrado perfecto).', missReason: '√36 = 6 es racional.' }
 );
@@ -3091,10 +3111,10 @@ const DIV36_POOL = [
 { tokens: [T.txt('18')], missReason: '18 divide a 36 (36÷18 = 2).' }
 ];
 const NOT_DIV36_TRAPS = [
-{ tokens: [T.txt('8')], reason: '36 ÷ 8 = 4.5 (no es división exacta).' },
+{ tokens: [T.txt('8')], reason: '36 ÷ 8 = 4,5 (no es división exacta).' },
 { tokens: [T.txt('14')], reason: '14 no divide exactamente a 36.' },
 { tokens: [T.txt('16')], reason: '16·2 = 32, no divide a 36.' },
-{ tokens: [T.txt('24')], reason: '24 no divide a 36 (36÷24 = 1.5).' }
+{ tokens: [T.txt('24')], reason: '24 no divide a 36 (36÷24 = 1,5).' }
 ];
 const UNDEF_AT_0_VALID = [
 { tokens: [T.frac('5', 'x')], missReason: '5/x divide entre cero en x = 0.' },
@@ -5075,7 +5095,7 @@ const dashPct = player.dashCooldown <= 0 ? 100 : Math.round((1 - player.dashCool
 const dashClamp = clamp(dashPct, 0, 100);
 abDashFill.style.width = `${dashClamp}%`;
 if (abDashRing) abDashRing.style.strokeDashoffset = `${RING_CIRC * (1 - dashClamp / 100)}`;
-abDashSt.textContent = player.dashTimer > 0 ? 'ACTIVO' : (player.dashCooldown <= 0 ? 'LISTO' : `${player.dashCooldown.toFixed(1)}s`);
+abDashSt.textContent = player.dashTimer > 0 ? 'ACTIVO' : (player.dashCooldown <= 0 ? 'LISTO' : `${player.dashCooldown.toFixed(1).replace('.',',')} s`);
 const isCooling = player.dashCooldown > 0 && player.dashTimer <= 0;
 if (dashWasCooling && !isCooling && state.phase === 'playing') {
 abDashBtn.classList.remove('just-ready');

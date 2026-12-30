@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
@@ -912,7 +912,7 @@ let activo = true, raf = 0, previo = performance.now();
 
 function bucle(ahora){
   if(!activo){ raf = 0; return; }
-  const dt = Math.min(0.05, (ahora - previo) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (ahora - previo) / 1000));
   previo = ahora;
   actualizar(dt);
   dibujar();

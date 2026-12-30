@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -767,7 +767,7 @@
 
     <!-- Navegación PC -->
     <div class="nav-center">
-      <div class="world-tabs" id="worldTabs" role="tablist" aria-label="Mundos"></div>
+      <div class="world-tabs" id="worldTabs" role="group" aria-label="Mundos"></div>
       <nav class="mission-strip" id="missionStrip" aria-label="Misiones del mundo actual"></nav>
     </div>
 
@@ -803,7 +803,7 @@
         <div class="hud-card hud-metrics">
           <div class="metric">
             <span class="lbl">Casco</span>
-            <div class="hearts" id="hudHearts" aria-label="Vidas restantes"></div>
+            <div class="hearts" id="hudHearts" role="img" aria-label="Vidas restantes"></div>
           </div>
           <div class="metric">
             <span class="lbl">Puntos</span>
@@ -1880,6 +1880,8 @@
       b.className = 'w-tab' + (w.id === curW ? ' active' : '');
       b.textContent = w.short;
       b.title = w.name;
+        b.setAttribute('aria-label', w.short + ', ' + w.name);
+        if (w.id === curW) b.setAttribute('aria-current', 'true');
       b.addEventListener('click', () => {
         SFX.tap();
         const firstIdx = LEVELS.findIndex(l => l.worldId === w.id);
