@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -225,6 +225,10 @@
   .f-in:focus{outline:none;border-color:var(--cyan);background:#fff;
     box-shadow:0 0 0 3px rgba(11,192,216,.16);}
   textarea.f-in{resize:vertical;min-height:112px;line-height:1.5;}
+  .f-acepto{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:14.5px;line-height:1.45;}
+  .f-acepto input{flex:0 0 auto;width:22px;height:22px;margin:0;accent-color:var(--navy);}
+  .f-acepto a,.f-otra a{color:var(--cyan-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+  .f-otra{margin-top:14px;font-size:14px;color:var(--muted);}
   .f-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
 
   .f-estado{margin-top:14px;padding:10px 13px;border-radius:10px;font-size:13.5px;font-weight:600;
@@ -245,7 +249,7 @@
   .foot-brand .name{font-weight:800;font-size:17px;color:var(--navy);}
   .foot-brand small{color:var(--muted);font-size:13px;line-height:1.5;}
   .foot-links{display:flex;gap:44px;flex-wrap:wrap;}
-  .foot-col h4{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  .foot-col h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);margin-bottom:10px;}
   .foot-col a{display:block;font-size:14px;color:var(--ink);margin-bottom:7px;}
   .foot-col a:hover{color:var(--cyan-deep);}
@@ -292,6 +296,7 @@
     *{transition:none!important;}
     .btn:hover{transform:none;}
   }
+  .foot-bottom a{color:var(--cyan-deep,#0E7888);font-weight:600;} .foot-bottom a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -318,6 +323,8 @@
       </nav>
     </div>
   </header>
+
+<main id="principal">
 
   <!-- ================= PORTADA ================= -->
   <section class="intro">
@@ -650,17 +657,25 @@
         <textarea class="f-in" id="c-mensaje" name="mensaje" rows="4" maxlength="4000" required placeholder="Cuéntame en qué te puedo ayudar o cómo resultó el recurso en clase…"></textarea>
       </div>
 
+      <div class="f-acepto">
+        <input type="checkbox" id="c-acepto" name="acepto" required>
+        <label for="c-acepto">Autorizo el uso de mis datos para responder este mensaje. <a href="/privacidad/" target="_blank" rel="noopener">Cómo se usan</a></label>
+      </div>
+
       <div class="f-estado" id="c-estado" role="status" aria-live="polite" hidden></div>
 
       <div class="dlg-acciones">
         <button type="submit" id="c-enviar" class="btn">Enviar mensaje</button>
         <button type="button" id="c-cerrar" class="btn btn-sec">Cerrar</button>
       </div>
+      <p class="f-otra">¿El envío falla? Escríbeme por <a href="https://www.linkedin.com/in/hectorbanquez" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </form>
   </dialog>
 
   <!-- ================= FOOTER UNIFICADO ================= -->
-  <footer>
+  </main>
+
+<footer>
     <div class="foot-inner">
       <div class="foot-brand">
         <div class="row">
@@ -676,7 +691,7 @@
       </div>
       <div class="foot-links">
         <div class="foot-col">
-          <h4>Recursos</h4>
+          <h3>Recursos</h3>
           <a href="/recursos/fracciones-vivas/">Fracciones Vivas</a>
           <a href="/recursos/area-vs-perimetro/">Área vs Perímetro</a>
           <a href="/recursos/poliedros-redes-3d/">Poliedros y Redes 3D</a>
@@ -686,7 +701,7 @@
           <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 12 laboratorios →</a>
         </div>
         <div class="foot-col">
-          <h4>Juegos</h4>
+          <h3>Juegos</h3>
           <a href="/juegos/rumbo-cartesiano.html">Rumbo Cartesiano</a>
           <a href="/juegos/el-ultimo-pliegue.html">El último pliegue</a>
           <a href="/juegos/aetheria.html">Aetheria: funciones 3D</a>
@@ -696,7 +711,7 @@
           <a href="/juegos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 10 juegos →</a>
         </div>
         <div class="foot-col">
-          <h4>Cápsulas</h4>
+          <h3>Cápsulas</h3>
           <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
           <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca…?</a>
           <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
@@ -706,7 +721,7 @@
           <a href="/capsulas/" style="font-weight:700;color:var(--cyan-deep)">Ver las 12 cápsulas →</a>
         </div>
         <div class="foot-col">
-          <h4>Proyecto</h4>
+          <h3>Proyecto</h3>
           <a href="/autor/">El autor</a>
           <a href="/#rutas">Rutas para clase</a>
           <a href="/#por-que">Por qué Didaxis Lab</a>
@@ -719,7 +734,7 @@
     <div class="foot-bottom">
       <div>
         <span>© 2026 Didaxis Lab · Héctor Banquez</span>
-        <span>Contenido bajo licencia CC BY 4.0</span>
+        <span><a href="/privacidad/">Privacidad</a> · <a href="/creditos/">Créditos</a> · CC BY 4.0</span>
       </div>
     </div>
   </footer>
@@ -784,6 +799,13 @@
       form.correo.focus();
       return;
     }
+    if (!form.acepto.checked) {
+      mostrarEstado("Marca la casilla para autorizar el uso de tus datos. Sin eso no puedo responderte.", "err");
+      form.acepto.focus();
+      return;
+    }
+    // Queda constancia de la autorización junto con el mensaje
+    datos.mensaje += "\n\n[Autorizó el uso de sus datos para recibir respuesta: " + new Date().toLocaleString("es-CO") + "]";
 
     btnEnviar.disabled = true;
     btnEnviar.textContent = "Enviando…";
@@ -803,10 +825,10 @@
         form.reset();
         mostrarEstado("Mensaje enviado. Gracias por escribir, te responderé pronto al correo indicado.", "ok");
       } else {
-        mostrarEstado((json && json.error) || "No se pudo enviar el mensaje. Inténtalo de nuevo.", "err");
+        mostrarEstado((json && json.error) || "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por LinkedIn.", "err");
       }
     } catch (err) {
-      mostrarEstado("No hubo conexión con el servicio de envío. Verifica tu red e inténtalo de nuevo.", "err");
+      mostrarEstado("No hubo conexión con el servicio de envío. Tu mensaje sigue aquí: revisa la red e inténtalo de nuevo, o escríbeme por LinkedIn.", "err");
     } finally {
       btnEnviar.disabled = false;
       btnEnviar.textContent = "Enviar mensaje";
