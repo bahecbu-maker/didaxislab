@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
   <meta name="keywords" content="ecuaciones lineales, equivalencia de ecuaciones, conjunto solución, operaciones reversibles, contraejemplo, signo igual, cancelación de x, pensamiento variacional, simulador, recurso interactivo, Saber 11, ICFES, DBA, matemáticas, octavo grado, Colombia">
 
   <!-- Citación académica (Google Scholar / Zotero · sin DOI) -->
-  <meta name="citation_title" content="¿Vale el paso? (v1.0 RC1)">
+  <meta name="citation_title" content="¿Vale el paso? (v1.0, en pilotaje)">
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
   <meta name="citation_publication_date" content="2026/12">
   <meta name="citation_public_url" content="https://didaxislab.com/recursos/vale-el-paso/">
@@ -58,8 +58,8 @@
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "creativeWorkStatus": "Published",
     "datePublished": "2026-12-05",
-    "dateModified": "2026-12-14",
-    "version": "1.0 RC1",
+    "dateModified": "2026-12-29",
+    "version": "1.0 (en pilotaje)",
     "author": {
       "@type": "Person",
       "@id": "https://didaxislab.com/#autor",
@@ -282,7 +282,7 @@
         <span class="chip topic">Pensamiento variacional</span>
         <span class="chip">Grado 8.°</span>
         <span class="chip">55 min</span>
-        <span class="chip status-ok">Versión 1.0 RC1</span>
+        <span class="chip status-ok">Versión 1.0, en pilotaje</span>
       </div>
       <h1 class="resource-title">¿Vale el paso?</h1>
       <p class="resource-lead">El estudiante compara ecuaciones lineales antes y después de una transformación algebraica para decidir si el conjunto solución se conserva, se amplía o pierde soluciones. Distingue un valor que separa dos ecuaciones de una operación inversa que garantiza la equivalencia para todo <em>x</em>, y repara procedimientos defectuosos paso a paso.</p>
@@ -415,7 +415,7 @@
       </div>
       <p id="shareDesc">Comparte este enlace por WhatsApp, Classroom o Moodle: tus estudiantes abrirán <b>solo el simulador</b>, sin esta página ni la ficha curricular.</p>
       <div class="code-row">
-        <code class="share-code-box" id="shareCodeBox">https://didaxislab.com/recursos/vale-el-paso/simulador.html</code>
+        <code class="share-code-box" id="shareCodeBox" tabindex="0" role="group" aria-label="Enlace o código para compartir">https://didaxislab.com/recursos/vale-el-paso/simulador</code>
         <button class="btn-copy" id="copyShareBtn" type="button">Copiar enlace</button>
       </div>
     </section>
@@ -426,7 +426,7 @@
         <div class="meta-item"><span class="meta-k">Autor</span><span class="meta-v">Héctor Enrique Banquez Buendía</span></div>
         <div class="meta-item"><span class="meta-k">ORCID</span><span class="meta-v"><a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">0009-0007-6705-0407</a></span></div>
         <div class="meta-item"><span class="meta-k">Licencia</span><span class="meta-v"><a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a></span></div>
-        <div class="meta-item"><span class="meta-k">Versión</span><span class="meta-v">v1.0 RC1 · Diciembre de 2026</span></div>
+        <div class="meta-item"><span class="meta-k">Versión</span><span class="meta-v">v1.0, en pilotaje · Diciembre de 2026</span></div>
       </div>
       <div class="cite">
         <div class="cite-head">
@@ -436,7 +436,7 @@
             <button class="cite-copy" id="citeBtn" type="button">Copiar cita</button>
           </div>
         </div>
-        <p class="cite-text" id="citeText">Banquez Buendía, H. E. (2026). <i>¿Vale el paso?</i> (Versión 1.0 RC1) [Simulación interactiva]. Didaxis Lab. https://didaxislab.com/recursos/vale-el-paso/</p>
+        <p class="cite-text" id="citeText">Banquez Buendía, H. E. (2026). <i>¿Vale el paso?</i> (Versión 1.0, en pilotaje) [Simulación interactiva]. Didaxis Lab. https://didaxislab.com/recursos/vale-el-paso/</p>
       </div>
     </section>
 
@@ -450,11 +450,11 @@
 <script>
   /* ====================== METADATOS DE CITACIÓN · EDITAR POR RECURSO ====================== */
   var RESOURCE_RIS_META = {
-    title: "¿Vale el paso? (v. 1.0 RC1)",
+    title: "¿Vale el paso? (v. 1.0, en pilotaje)",
     url: "https://didaxislab.com/recursos/vale-el-paso/",
-    version: "1.0 RC1",
-    date: "2026/12/05",
-    filename: "didaxislab-vale-el-paso-v1.ris",
+    version: "1.0 (en pilotaje)",
+    date: "2026/12/29",
+    filename: "didaxislab.ris",
     keywords: ["Ecuaciones lineales", "Equivalencia de ecuaciones", "Conjunto solución", "Argumentación matemática", "Didaxis Lab"]
   };
 
@@ -469,10 +469,10 @@
     var baseUrl = (location.protocol === 'http:' || location.protocol === 'https:')
       ? window.location.href.split('?')[0].split('#')[0].replace(/[^\/]*$/, '')
       : 'https://didaxislab.com/recursos/vale-el-paso/';
-    var studentUrl = baseUrl + 'simulador.html';
+    var studentUrl = baseUrl + 'simulador';
     var iframeCode = '<iframe src="' + studentUrl + '" width="100%" height="740" '
                    + 'style="border:1px solid #e6e9ef;border-radius:14px" '
-                   + 'loading="lazy" allowfullscreen></iframe>';
+                   + 'loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>';
 
     var mode = 'link'; // 'link' | 'embed'
 

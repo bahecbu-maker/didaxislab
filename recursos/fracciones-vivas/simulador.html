@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,13 +9,31 @@
        decían haberlo retirado. Sin esta meta, el contrato depende de que nadie
        se equivoque al publicar. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
-  <title>Fracciones Vivas — Didaxis Lab</title>
+  <meta name="description" content="Explora una misma fracción como círculo, barra, conjunto y punto en la recta numérica.">
+<title>Fracciones Vivas — Didaxis Lab</title>
   <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
        Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
-  <meta name="citation_title" content="Fracciones Vivas (v2.2)" />
+  <meta name="citation_title" content="Fracciones Vivas (v2.3)" />
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique" />
   <meta name="citation_publication_date" content="2026/12" />
-  <style>
+<link rel="canonical" href="https://didaxislab.com/recursos/fracciones-vivas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Fracciones Vivas · Didaxis Lab">
+<meta property="og:description" content="Explora una misma fracción como círculo, barra, conjunto y punto en la recta numérica.">
+<meta property="og:url" content="https://didaxislab.com/recursos/fracciones-vivas/">
+<meta property="og:image" content="https://didaxislab.com/og/og-fracciones-vivas.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fracciones Vivas. Tres cuartos de un círculo coloreados y el mismo valor señalado en la recta numérica.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fracciones Vivas · Didaxis Lab">
+<meta name="twitter:description" content="Explora una misma fracción como círculo, barra, conjunto y punto en la recta numérica.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-fracciones-vivas.png">
+<meta name="twitter:image:alt" content="Fracciones Vivas. Tres cuartos de un círculo coloreados y el mismo valor señalado en la recta numérica.">
+<style>
     /* ============================================================
        VARIABLES & RESET
     ============================================================ */
@@ -62,13 +80,13 @@
     .sig-help { font-size:11px; color:var(--text2); opacity:.8; margin-bottom:8px; }
     .sig-accordion { display:flex; flex-direction:column; gap:6px; }
     .sig-block { border:1px solid var(--border); border-radius:var(--radius-card); background:var(--white); overflow:hidden; }
-    .sig-block[data-locked="true"] { opacity:.55; pointer-events:none; position:relative; }
+    .sig-block[data-locked="true"] { opacity:.85; pointer-events:none; position:relative; }
     .sig-block[data-locked="true"]::after {
       content: attr(data-lock-msg);
       position:absolute; right:8px; top:8px; font-size:10px;
       background:var(--blue); color:var(--white); padding:2px 7px; border-radius:10px; font-weight:700;
     }
-    .sig-block[data-locked-progress="true"] { opacity:.7; }
+    .sig-block[data-locked-progress="true"] { opacity:.92; }
     .sig-block[data-locked-progress="true"] .sig-body { display:none; }
     .sig-summary { list-style:none; cursor:pointer; padding:10px 12px; display:flex; align-items:center; gap:8px; min-height:44px; font-weight:700; color:var(--blue); }
     .sig-summary::-webkit-details-marker { display:none; }
@@ -79,7 +97,7 @@
     }
     .sig-block[open] > .sig-summary::before { transform: rotate(90deg); }
     .sig-name { flex:1; }
-    .sig-badge { font-size:10px; font-weight:700; color:var(--cyan-dk); background:rgba(11,192,216,.12); padding:2px 8px; border-radius:10px; }
+    .sig-badge { font-size:11px; font-weight:700; color:#0B5C69; background:rgba(11,192,216,.12); padding:2px 8px; border-radius:10px; }
     .sig-body { padding:0 12px 12px; font-size:13px; line-height:1.5; color:var(--text2); }
     .sig-body p { margin-bottom:8px; }
     .sig-body em { color:var(--blue); font-style:normal; font-weight:700; }
@@ -161,11 +179,11 @@
     .bank-card > summary { list-style:none; cursor:pointer; }
     .bank-card > summary::-webkit-details-marker { display:none; }
     .bank-card.locked { background:var(--bg); }
-    .bank-card.locked .bank-head { cursor:default; opacity:.8; }
+    .bank-card.locked .bank-head { cursor:default;  }
     .bank-head { display:flex; align-items:center; gap:8px; padding:8px 10px; min-height:44px; }
     .bank-num { width:24px; height:24px; border-radius:50%; background:var(--cyan-dk); color:var(--white); font-weight:800; font-size:11px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .bank-card[data-done="true"] .bank-num { background:var(--ok-fill); }
-    .bank-card.locked .bank-num { background:#8A93A6; }
+    .bank-card.locked .bank-num { background:#626B7E; }
     .bank-title-row { flex:1; min-width:0; }
     .bank-title-row > .t { display:block; font-size:13px; font-weight:700; color:var(--blue); line-height:1.3; }
     .bank-meta { display:block; font-size:10px; color:var(--text2); opacity:.85; margin-top:1px; }
@@ -676,7 +694,7 @@
     /* Texto contextual a la derecha del chip (lo que el grado habilita) */
     #context-bar .ctx-hint {
       color: var(--text2);
-      opacity: .7;
+      opacity: .86;
       font-size: 11px;
       flex: 1;
       min-width: 0;
@@ -699,7 +717,7 @@
       font-weight: 600;
       cursor: pointer;
       min-height: 28px;
-      opacity: .7;
+      opacity: .88;
       transition: opacity .15s, border-color .15s;
       flex-shrink: 0;
     }
@@ -820,7 +838,7 @@
       gap: 2px;
     }
     .grade-btn .gb-num { font-size: 22px; font-weight: 900; line-height: 1; }
-    .grade-btn .gb-sub { font-size: 10px; opacity: .65; font-weight: 600; }
+    .grade-btn .gb-sub { font-size: 11px; opacity: .85; font-weight: 600; }
     .grade-btn:hover { border-color: var(--cyan-dk); background: #F0FAFB; }
     .grade-btn[aria-checked="true"] {
       background: var(--blue);
@@ -854,12 +872,12 @@
     ============================================================ */
     .locked {
       position: relative;
-      opacity: .55;
       filter: saturate(.55);
       pointer-events: none;
     }
     .locked > * { user-select: none; }
     /* Cinta de candado para tarjetas de reto */
+    .challenge-card.locked .challenge-body, .locked:not(.challenge-card):not(.bank-card) { opacity: .72; }
     .challenge-card.locked .challenge-card-header {
       background: #6B7280;   /* gris medio: AA con blanco */
     }
@@ -1111,7 +1129,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 10px;
-      color: #aaa;
+      color: #5f6b79;
       margin-top: 2px;
     }
 
@@ -2154,9 +2172,8 @@
           aria-haspopup="dialog" aria-expanded="false"
           aria-controls="grade-sheet-overlay"
           onclick="openGradeSheet()"
-          aria-label="Grado del curso"
           title="Elegir el grado del curso">
-    <span class="chip-grade-num" id="grade-chip-num">4°</span>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Grado del curso: </span><span class="chip-grade-num" id="grade-chip-num">4°</span>
     <svg class="chip-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <polyline points="6 9 12 15 18 9"/>
     </svg>
@@ -2169,8 +2186,7 @@
        Queda solo el del panel. -->
 
   <button id="ctx-teacher-toggle" type="button" onclick="teacherOpen()"
-          aria-haspopup="dialog" aria-label="Abrir el panel docente (Alt+D)"
-          title="Panel para docentes (Alt+D)">
+          aria-haspopup="dialog" title="Panel para docentes (Alt+D)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <path d="M3 9l9-5 9 5-9 5-9-5z"/>
       <path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/>
@@ -3037,7 +3053,7 @@
       </div>
       <pre class="trace-output" id="trace-preview"></pre>
       <div class="trace-actions">
-        <button type="button" class="btn-secondary" onclick="traceCopy()">Copiar como texto</button>
+        <button type="button" class="btn-secondary" id="trace-copy" onclick="traceCopy()">Copiar como texto</button>
         <button type="button" class="btn-primary" onclick="traceDownload()">Descargar archivo (.txt)</button>
       </div>
     </div>
@@ -3057,7 +3073,7 @@
 <footer class="identity-footer" role="contentinfo">
   <span>
     <a href="https://didaxislab.com/recursos/fracciones-vivas/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a>
-    · Fracciones Vivas v2.1 · Héctor Banquez Buendía ·
+    · Fracciones Vivas v2.3 · Héctor Banquez Buendía ·
     <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </span>
 </footer>
@@ -3593,7 +3609,7 @@ function drawNumberLine() {
       id:'nl-dot1', cy:lineY, r:10, fill:CYAN, stroke:BLUE,
       'stroke-width':2, 'class':'nl-dot' + (interactive?' nl-dot-drag':''),
       tabindex: interactive ? '0' : '-1',
-      'aria-label': interactive ? 'Punto arrastrable en la recta numérica' : 'Posición de la fracción 1'
+      role: 'img', 'aria-label': interactive ? 'Punto arrastrable en la recta numérica' : 'Posición de la fracción 1'
     });
     dotsLayer.appendChild(dot1);
   }
@@ -3624,7 +3640,7 @@ function drawNumberLine() {
         'stroke-width':2,
         'class':'nl-dot' + (interactive?' nl-dot-drag':''),
         tabindex: interactive ? '0' : '-1',
-        'aria-label': interactive ? 'Punto arrastrable de la fracción 2 en la recta numérica' : 'Posición de la fracción 2'
+        role: 'img', 'aria-label': interactive ? 'Punto arrastrable de la fracción 2 en la recta numérica' : 'Posición de la fracción 2'
       });
       dotsLayer.appendChild(dot2);
     }
@@ -3983,15 +3999,16 @@ function _renderImmediate() {
 function onDen1(v){
   state.den1=v;
   const cfg = getGradeCfg(state.grade);
-  /* v2.0b: en grados que admiten impropias el numerador NO se trunca al denominador. */
-  if (!cfg.allowImproper && state.num1>v) state.num1=v;
+  /* Tope del numerador: el denominador, o el doble en los grados con impropias.
+     Sin ese tope, 24/12 pasaba a 24/5 y el control marcaba 10/10. */
+  state.num1 = Math.min(state.num1, cfg.allowImproper ? v*2 : v);
   render();
 }
 function onNum1(v){ state.num1=v; render(); }
 function onDen2(v){
   state.den2=v;
   const cfg = getGradeCfg(state.grade);
-  if (!cfg.allowImproper && state.num2>v) state.num2=v;
+  state.num2 = Math.min(state.num2, cfg.allowImproper ? v*2 : v);
   render();
 }
 function onNum2(v){ state.num2=v; render(); }
@@ -4803,13 +4820,13 @@ const DIAGNOSE = [
     const inp = document.getElementById('ch-input-3').value;
     const p = parseFrac(inp);
     if (!p) return {
-      diag: 'Tu respuesta no tiene el formato a/b con números enteros (por ejemplo 1/2).',
+      diag: 'Tu respuesta no tiene el formato a/b con números enteros (por ejemplo 7/9).',
       proc: 'Escribe el resultado como dos enteros separados por barra, sin espacios.',
       conc: 'Una fracción se escribe siempre como numerador/denominador con el denominador distinto de cero.'
     };
     const val = p.n / p.d;
     if (Math.abs(val - 0.5) > 0.0001) return {
-      diag: `${p.n}/${p.d} vale ${toDecimal(p.n,p.d)}, pero 1/3 + 1/6 = 0,5.`,
+      diag: `${p.n}/${p.d} vale ${toDecimal(p.n,p.d)}, y 1/3 + 1/6 no da ese valor.`,
       proc: 'Lleva ambas fracciones a denominador común 6: 1/3 = 2/6 y 1/6 ya está en 6.',
       conc: 'Para sumar fracciones necesitamos el mismo denominador: solo así las "partes" tienen el mismo tamaño.'
     };
@@ -5392,14 +5409,14 @@ function toggleTeacherMode() {
    v1.1A — ONBOARDING INTERACTIVO (máx. 4 pasos, opcional)
 ────────────────────────────────────────────────────────────── */
 /* v2.0a — Onboarding ahora tiene una primera pregunta de tipo "grade":
-   "Soy docente de grado ___". El paso especial se identifica con kind:'grade'
+   el grado de quien entra. El paso especial se identifica con kind:'grade'
    y se renderiza con botones de grado en lugar de texto pasivo. */
 const OB_STEPS = [
   {
     kind: 'grade',
     icon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/><line x1="21" y1="9" x2="21" y2="14"/></svg>',
-    title: 'Soy docente de grado…',
-    body:  'El simulador adapta su densidad y los retos al grado del curso. Elige uno para empezar (podrás cambiarlo luego desde el chip “Grado” en la barra superior).'
+    title: '¿En qué grado estás?',
+    body:  'El simulador ajusta sus herramientas y sus retos a tu grado. Si eres docente, elige el de tu curso. Puedes cambiarlo cuando quieras en «Grado», en la barra superior.'
   },
   {
     icon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>',
@@ -5414,12 +5431,12 @@ const OB_STEPS = [
   {
     icon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>',
     title: 'Retos guiados',
-    body:  'A la derecha encontrarás retos progresivos. Aparecerán los retos correspondientes al grado elegido; los más avanzados se desbloquean al completar los anteriores.'
+    body:  'A la derecha encontrarás retos progresivos. Aparecen los que corresponden al grado elegido y puedes empezar por el que quieras.'
   },
   {
     icon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6h-6z"/><path d="M14 14h6v6h-6z"/></svg>',
     title: 'Explora con libertad',
-    body:  'Las representaciones disponibles dependen del grado. Si necesitas mostrar contenido fuera del grado, activa el “Modo docente” en la barra de contexto.'
+    body:  'Las representaciones disponibles dependen del grado. Si quieres ver otras, cambia de grado en la barra superior.'
   }
 ];
 let obIndex = 0;
@@ -5774,7 +5791,7 @@ function printSheet() {
     </div>
 
     <div class="ps-footer">
-      <span>Didaxis Lab — Simulador Fracciones Vivas v2.2</span>
+      <span>Didaxis Lab — Simulador Fracciones Vivas v2.3</span>
       <span>Grado ${GRADE_LABELS[state.grade]} · ${(getGradeCfg(state.grade).dbas || []).join(' · ')} (DBA v2, MEN 2016)</span>
     </div>
   `;
@@ -6994,7 +7011,8 @@ function generateCompletionCode(initials) {
   const g = state.grade;
   const hechos = Math.min(CODE_MAX_RETOS, retosResueltosDelGrado(g));
   const valor = (g - 3) * (CODE_MAX_RETOS + 1) + hechos;
-  const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
+  const hoyLocal = new Date();   /* fecha del calendario local: con Date.now() el código saltaba al día siguiente después de las 7 p. m. en Colombia */
+  const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
   const pay = codeB36((CODE_RESOURCE_ID * 256 + valor) * 10000 + days, 5);
   return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay), grado: g, hechos: hechos };
 }
@@ -7056,7 +7074,7 @@ function buildTraceText() {
   const gp = ensureGradeProgress(g);
   const alias = (document.getElementById('trace-alias') || {}).value || '';
   const L = [];
-  L.push('DIDAXIS LAB — FRACCIONES VIVAS v2.2');
+  L.push('DIDAXIS LAB — FRACCIONES VIVAS v2.3');
   L.push('Traza local de trabajo · Generada en el dispositivo del estudiante');
   L.push('Fecha: ' + new Date().toLocaleString('es-CO'));
   L.push('Estudiante: ' + (alias.trim() || 'Sin identificar'));
@@ -7100,7 +7118,7 @@ function buildTraceText() {
   L.push('4. ARGUMENTACIÓN ESCRITA');
   L.push('   ' + ((gp.arguments && gp.arguments.general || '').trim() || 'Pendiente.'));
   L.push('');
-  L.push('Didaxis Lab · Fracciones Vivas v2.1 · Héctor Banquez Buendía · CC BY 4.0');
+  L.push('Didaxis Lab · Fracciones Vivas v2.3 · Héctor Banquez Buendía · CC BY 4.0');
   L.push('https://didaxislab.com/recursos/fracciones-vivas/');
   return L.join('\n');
 }
@@ -7125,13 +7143,47 @@ function traceClose() {
   ov.hidden = true;
   if (_traceOpener && _traceOpener.focus) _traceOpener.focus();
 }
-function traceCopy() {
-  const txt = buildTraceText();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt)
-      .then(() => announce('Traza copiada al portapapeles.'))
-      .catch(() => {});
+/* Copiar un texto y decir siempre qué pasó. Dentro de Moodle o de Google Sites
+   el navegador puede negar el portapapeles: entonces se intenta la vía antigua
+   y, si tampoco se puede, el texto queda seleccionado para copiarlo a mano. */
+function copiarTexto(txt, boton, vista) {
+  const normal = boton.dataset.normal || (boton.dataset.normal = boton.textContent.trim());
+  let voz = boton.nextElementSibling;
+  if (!voz || !voz.hasAttribute('data-voz-copia')) {
+    voz = document.createElement('span');
+    voz.setAttribute('role', 'status'); voz.setAttribute('data-voz-copia', '');
+    voz.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+    boton.after(voz);
   }
+  const di = function(t, ms) {
+    boton.textContent = t; voz.textContent = t;
+    clearTimeout(boton._vuelve);
+    boton._vuelve = setTimeout(function() { boton.textContent = normal; voz.textContent = ''; }, ms);
+  };
+  const aMano = function() {
+    let ok = false;
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.readOnly = true; ta.setAttribute('aria-hidden', 'true');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+    boton.parentNode.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    boton.focus({ preventScroll: true });
+    if (ok) { di('Copiado al portapapeles', 2200); return; }
+    if (vista) {
+      const rango = document.createRange(), sel = window.getSelection();
+      rango.selectNodeContents(vista); sel.removeAllRanges(); sel.addRange(rango);
+    }
+    di('Quedó seleccionado: cópialo', 6000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() { di('Copiado al portapapeles', 2200); }, aMano);
+  } else { aMano(); }
+}
+
+function traceCopy() {
+  copiarTexto(buildTraceText(), document.getElementById('trace-copy'), document.getElementById('trace-preview'));
 }
 function traceDownload() {
   const blob = new Blob([buildTraceText()], { type: 'text/plain;charset=utf-8' });
@@ -7188,7 +7240,7 @@ function teacherTab(id) {
   if (id === 'cla') renderGuidedStage();
 }
 document.addEventListener('keydown', (e) => {
-  if (e.altKey && (e.key === 'd' || e.key === 'D')) {
+  if (e.altKey && (e.code === 'KeyD' || e.key === 'd' || e.key === 'D')) {
     e.preventDefault();
     const ov = document.getElementById('teacher-overlay');
     if (ov && ov.hidden) teacherOpen(); else teacherClose();
@@ -7334,8 +7386,7 @@ if (_hadUrlState) {
 }
 
 /* Lanza onboarding automático sólo la primera vez. v2.0a: el primer
-   paso pide elegir el grado, así que cumple a la vez la función de
-   "Soy docente de grado ___" exigida por el spec. */
+   paso pide elegir el grado, sea estudiante o docente. */
 (function maybeOpenOnboarding(){
   let seen = false;
   try { seen = localStorage.getItem('fv_onboarded') === '1'; } catch(e) {}

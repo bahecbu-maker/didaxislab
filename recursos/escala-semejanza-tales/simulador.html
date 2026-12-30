@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,28 @@
   <meta name="description" content="Laboratorio interactivo de escala, semejanza y teorema de Tales: tesela figuras ampliadas, contrasta multiplicar frente a sumar y pon a prueba el paralelismo. Didaxis Lab.">
   <meta name="author" content="Héctor Enrique Banquez Buendía">
   <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
-  <meta name="citation_title" content="Laboratorio Interactivo: Escala, Semejanza y Tales (v1.1)">
+  <meta name="citation_title" content="Laboratorio Interactivo: Escala, Semejanza y Tales (v1.2)">
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
   <meta name="citation_publication_date" content="2026/12">
   <title>Escala, Semejanza y Tales — Didaxis Lab</title>
-  <style>
+<link rel="canonical" href="https://didaxislab.com/recursos/escala-semejanza-tales/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Escala, Semejanza y Tales · Laboratorio interactivo — Didaxis Lab">
+<meta property="og:description" content="Si duplicas todos los lados de una figura, ¿qué le ocurre a su área? Tesela copias, compara multiplicar frente a sumar y pon a prueba el teorema de Tales.">
+<meta property="og:url" content="https://didaxislab.com/recursos/escala-semejanza-tales/">
+<meta property="og:image" content="https://didaxislab.com/og/og-escala-semejanza-tales.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didaxis Lab — Laboratorio interactivo Escala, Semejanza y Tales">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Escala, Semejanza y Tales · Laboratorio interactivo — Didaxis Lab">
+<meta name="twitter:description" content="Si duplicas todos los lados de una figura, ¿qué le ocurre a su área? Tesela copias, compara multiplicar frente a sumar y pon a prueba el teorema de Tales.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-escala-semejanza-tales.png">
+<meta name="twitter:image:alt" content="Didaxis Lab — Laboratorio interactivo Escala, Semejanza y Tales">
+<style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /* PALETA CANÓNICA DIDAXIS LAB (ANEXO A, MARCO DE CALIDAD v2.1) */
@@ -774,7 +791,7 @@
   <!-- ===== BARRA DE MARCA Y UTILITARIOS (ANEXO B) ===== -->
   <header class="lab-header">
     <div class="brand-group">
-      <a class="brand-link" href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">
+      <a class="brand-link" href="https://didaxislab.com" target="_blank" rel="noopener noreferrer">
         <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo Didaxis Lab">
           <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
           <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
@@ -1006,7 +1023,7 @@
         </div>
 
         <div class="stage-wrap st1-only" id="stageWrap">
-          <svg id="scaleSvg" viewBox="0 0 500 320" role="img"
+          <svg id="scaleSvg" viewBox="0 0 500 320" role="group"
                aria-label="Plano con la figura original, la figura transformada, la teselación de copias y la diagonal de referencia">
             <defs>
               <clipPath id="transformedClip">
@@ -1369,7 +1386,7 @@
 
   <!-- ===== PIE DE IDENTIDAD ÚNICO (SIN DOI) ===== -->
   <footer class="identity-footer" role="contentinfo">
-    <a href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Escala, Semejanza y Tales v1.1 ·
+    <a href="https://didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Escala, Semejanza y Tales v1.2 ·
     Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
 
@@ -1555,7 +1572,7 @@
   // ===================== CONSTANTES Y FORMATO COLOMBIANO =====================
   const RESOURCE_ID = 12;
   const RESOURCE_NAME = 'Escala, Semejanza y Tales';
-  const RESOURCE_VERSION = '1.1';
+  const RESOURCE_VERSION = '1.2';
   const PROGRESS_KEY = 'didaxis_escala_tales_v1_progress';
   const CODE_A36 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const CODE_EPOCH = Date.UTC(2024, 0, 1);
@@ -2588,6 +2605,45 @@
     recordTrace('CSV', 'Exportación CSV (Estación ' + state.station + ')');
   }
 
+  /* Copiar un texto y decir siempre qué pasó. Dentro de Moodle o de Google Sites
+     el navegador puede negar el portapapeles: entonces se intenta la vía antigua
+     y, si tampoco se puede, el texto queda seleccionado para copiarlo a mano. */
+  function copiarTexto(txt, boton, vista) {
+    const normal = boton.dataset.normal || (boton.dataset.normal = boton.textContent.trim());
+    let voz = boton.nextElementSibling;
+    if (!voz || !voz.hasAttribute('data-voz-copia')) {
+      voz = document.createElement('span');
+      voz.setAttribute('role', 'status'); voz.setAttribute('data-voz-copia', '');
+      voz.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      boton.after(voz);
+    }
+    const di = function(t, ms) {
+      boton.textContent = t; voz.textContent = t;
+      clearTimeout(boton._vuelve);
+      boton._vuelve = setTimeout(function() { boton.textContent = normal; voz.textContent = ''; }, ms);
+    };
+    const aMano = function() {
+      let ok = false;
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.readOnly = true; ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      boton.parentNode.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      boton.focus({ preventScroll: true });
+      if (ok) { di('Copiado al portapapeles', 2200); return; }
+      if (vista) {
+        const rango = document.createRange(), sel = window.getSelection();
+        rango.selectNodeContents(vista); sel.removeAllRanges(); sel.addRange(rango);
+      }
+      di('Quedó seleccionado: cópialo', 6000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { di('Copiado al portapapeles', 2200); }, aMano);
+    } else { aMano(); }
+  }
+
   function buildFullTraceText() {
     const cfg = getGradeCfg(), G = computeGeom(), T = computeTales();
     const lines = [
@@ -2806,7 +2862,7 @@
 
   // Atajos globales y flechas en tablists ARIA
   document.addEventListener('keydown', function(ev) {
-    if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+    if (ev.altKey && (ev.code === 'KeyD' || ev.key === 'd' || ev.key === 'D')) {
       ev.preventDefault();
       const ov = document.getElementById('teacherOverlay');
       if (ov && ov.hidden) openTeacher(); else closeTeacher();
@@ -2899,11 +2955,7 @@
     } else if (act === 'trace-open') openTraceModal();
     else if (act === 'trace-close') closeTraceModal();
     else if (act === 'trace-copy') {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(buildFullTraceText()).then(function() {
-          el.textContent = 'Copiado'; window.setTimeout(function() { el.textContent = 'Copiar texto'; }, 1600);
-        });
-      }
+      copiarTexto(buildFullTraceText(), el, document.getElementById('tracePreviewPre'));
     } else if (act === 'trace-download') {
       const blob = new Blob([buildFullTraceText()], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +9,28 @@
  y la citación viven en la página del recurso. -->
   <meta name="author" content="Héctor Enrique Banquez Buendía">
   <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
-  <meta name="citation_title" content="Laboratorio Interactivo: Función Cuadrática y Parábola (v2.1)">
+  <meta name="citation_title" content="Laboratorio Interactivo: Función Cuadrática y Parábola (v2.2)">
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
   <meta name="citation_publication_date" content="2026/12">
   <title>Función Cuadrática y Parábola — Didaxis Lab</title>
-  <style>
+<link rel="canonical" href="https://didaxislab.com/recursos/funcion-cuadratica/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Función Cuadrática y Parábola · Laboratorio interactivo — Didaxis Lab">
+<meta property="og:description" content="Arrastra el vértice, mueve a, b y c y descubre por qué el vértice no se mueve en línea recta cuando varía b.">
+<meta property="og:url" content="https://didaxislab.com/recursos/funcion-cuadratica/">
+<meta property="og:image" content="https://didaxislab.com/og/og-funcion-cuadratica.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didaxis Lab — Laboratorio de la Función Cuadrática y Parábola">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Función Cuadrática y Parábola · Laboratorio interactivo — Didaxis Lab">
+<meta name="twitter:description" content="Arrastra el vértice, mueve a, b y c y descubre por qué el vértice no se mueve en línea recta cuando varía b.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-funcion-cuadratica.png">
+<meta name="twitter:image:alt" content="Didaxis Lab — Laboratorio de la Función Cuadrática y Parábola">
+<style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /**/
@@ -1397,7 +1414,7 @@
   <!-- =====: ENCABEZADO CANÓNICO UNIFICADO DE DIDAXIS LAB =====-->
   <header class="lab-header">
     <div class="brand-group">
-      <a class="brand-link" href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">
+      <a class="brand-link" href="https://didaxislab.com" target="_blank" rel="noopener noreferrer">
         <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo Didaxis Lab">
           <line x1="22" y1="22" x2="78" y2="78" stroke="#0B2A4A" stroke-width="12" stroke-linecap="round"/>
           <line x1="78" y1="22" x2="22" y2="78" stroke="#0B2A4A" stroke-width="12" stroke-linecap="round"/>
@@ -1523,7 +1540,7 @@
         </div>
 
         <!-- LIENZO ÚNICO DE LA PARÁBOLA Y DEL MOVIMIENTO PARABÓLICO -->
-        <div class="canvas-stage-wrap" id="canvasStageWrap" tabindex="0" role="img" aria-label="Plano cartesiano interactivo de la función cuadrática">
+        <div class="canvas-stage-wrap" id="canvasStageWrap" tabindex="0" role="group" aria-label="Plano cartesiano interactivo de la función cuadrática">
           <canvas id="quadCanvas"></canvas>
 
           <div class="canvas-badge-top tabular-nums" id="locusBadgeOverlay">
@@ -1533,7 +1550,7 @@
           <div class="canvas-zoom-Overlay">
             <button type="button" class="btn-zoom-canvas" id="btnZoomIn" aria-label="Acercar gráfica" title="Acercar (+)">+</button>
             <button type="button" class="btn-zoom-canvas" id="btnZoomOut" aria-label="Alejar gráfica" title="Alejar (−)">−</button>
-            <button type="button" class="btn-zoom-canvas" id="btnZoomHome" aria-label="Restaurar vista centrada" title="Centrar ejes" style="font-size:13px;">1:1</button>
+            <button type="button" class="btn-zoom-canvas" id="btnZoomHome" aria-label="1:1, restaurar la vista centrada" title="Centrar ejes" style="font-size:13px;">1:1</button>
           </div>
 
           <div class="canvas-alert-bottom" id="canvasAlertBanner" role="status"></div>
@@ -1637,17 +1654,17 @@
               <div class="duval-list">
                 <div class="duval-row">
                   <span class="duval-tag">1. General</span>
-                  <span class="duval-expr tabular-nums" id="regGeneralExpr">f(x) = 1,00x² + 0,00x + 0,00</span>
+                  <span class="duval-expr tabular-nums" id="regGeneralExpr" tabindex="0" role="group" aria-label="Forma general">f(x) = 1,00x² + 0,00x + 0,00</span>
                   <button type="button" class="btn" data-ring="general" style="min-height:32px;padding:2px 8px;" title="Resaltar el corte Y en la gráfica">↷ Corte Y</button>
                 </div>
                 <div class="duval-row">
                   <span class="duval-tag">2. Canónica</span>
-                  <span class="duval-expr tabular-nums" id="regCanonicaExpr">f(x) = 1,00(x − 0,00)² + 0,00</span>
+                  <span class="duval-expr tabular-nums" id="regCanonicaExpr" tabindex="0" role="group" aria-label="Forma canónica">f(x) = 1,00(x − 0,00)² + 0,00</span>
                   <button type="button" class="btn" data-ring="canonica" style="min-height:32px;padding:2px 8px;" title="Resaltar el vértice en la gráfica">↷ Vértice</button>
                 </div>
                 <div class="duval-row">
                   <span class="duval-tag">3. Factorizada</span>
-                  <span class="duval-expr tabular-nums" id="regFactorExpr">f(x) = 1,00(x − 0,00)²</span>
+                  <span class="duval-expr tabular-nums" id="regFactorExpr" tabindex="0" role="group" aria-label="Forma factorizada">f(x) = 1,00(x − 0,00)²</span>
                   <button type="button" class="btn" data-ring="factorizada" id="btnRingRoots" style="min-height:32px;padding:2px 8px;" title="Resaltar las raíces en la gráfica">↷ Raíces</button>
                 </div>
               </div>
@@ -1932,7 +1949,7 @@
               <label style="font-size:var(--fs-small);font-weight:700;">f(0) = <input type="number" id="r3Y" class="num-field tabular-nums" step="0.1" style="width:74px;" placeholder="Valor"></label>
             </div>
             <div class="reto-inputs-row">
-              <input type="text" id="r3Sustit" class="text-field" style="flex:1;font-size:var(--fs-label);" placeholder="Sustitución: ej. 1·0² + 0·0 + 5 = 5">
+              <input type="text" id="r3Sustit" class="text-field" style="flex:1;font-size:var(--fs-label);" placeholder="Sustitución, término por término">
               <button type="button" class="btn btn-cyan" id="btnCheckR3">Comprobar</button>
             </div>
             <div class="status-box" id="fbBox3" role="status"></div>
@@ -1969,7 +1986,7 @@
               Un proyectil sale de (0; 0), sube hasta <strong>9 m</strong> y cae a los <strong>6 m</strong>. ¿Cuánto vale <strong>a</strong>? Actívalo con «Contexto Físico».
             </p>
             <div class="reto-inputs-row">
-              <label style="font-size:var(--fs-label);font-weight:700;">Coeficiente a = <input type="number" id="r5A" class="num-field tabular-nums" step="0.1" style="width:90px;" placeholder="Ej. -1"></label>
+              <label style="font-size:var(--fs-label);font-weight:700;">Coeficiente a = <input type="number" id="r5A" class="num-field tabular-nums" step="0.1" style="width:90px;" placeholder="Valor"></label>
               <button type="button" class="btn btn-cyan" id="btnCheckR5" style="flex:1;">Comprobar</button>
             </div>
             <div class="status-box" id="fbBox5" role="status"></div>
@@ -2033,7 +2050,7 @@
 
   <!-- ===== ATRIBUCIÓN MÍNIMA (CC BY VIAJA CON EL ARCHIVO). SIN DOI: LLEVA A LA GUÍA DOCENTE. =====-->
   <footer class="identity-footer" role="contentinfo">
-    <a href="https://didaxislab.com/recursos/funcion-cuadratica/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Función Cuadrática y Parábola v2.1 ·
+    <a href="https://didaxislab.com/recursos/funcion-cuadratica/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Función Cuadrática y Parábola v2.2 ·
     Héctor Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
 
@@ -2069,7 +2086,7 @@
         <section role="tabpanel" id="tpanel-res" aria-labelledby="ttab-res">
           <h3>Ficha del recurso</h3>
           <p><strong>Función Cuadrática y Parábola</strong> · Simulador de un solo archivo, sin conexión. Grados 9.º a 11.º. Duración sugerida: 60–90 min.</p>
-          <p><strong>Alineación DBA (v2):</strong> 9.º — DBA 2 · 10.º — DBA 7 · 11.º — DBA 2.</p>
+          <p><strong>Alineación DBA (v2):</strong> 9.º — DBA 2 (soluciones de ecuaciones y relaciones algebraicas) · 10.º — DBA 7 (variación con tablas, gráficas y expresiones) · 11.º — DBA 7 (modelos funcionales para analizar situaciones).</p>
           <p><strong>Competencias Saber 11:</strong> Interpretación y representación (retos 1 y 3) · Formulación y ejecución (retos 2 y 4) · Argumentación (reto 5 y la conclusión escrita). Cada error abre un andamiaje de tres niveles —pista, otra vía, paso a paso— y al terminar el motor genera refuerzo según los conceptos fallados.</p>
           <p><strong>Ruta sugerida (60 min):</strong> predicción escrita sobre el recorrido del vértice (10) → arrastre del vértice y de (0; c), con las tres formas algebraicas (15) → misiones de construcción inversa (10) → contexto físico del proyectil (10) → retos y conclusión escrita (15).</p>
           <p><strong>Sobre el parámetro a:</strong> con los deslizadores en forma general (<em>a</em>, <em>b</em>, <em>c</em>) y <em>b</em> ≠ 0, mover <em>a</em> también desplaza el vértice, porque <em>h</em> = −<em>b</em>/(2<em>a</em>) depende de <em>a</em>. La parábola pivota en (0; <em>c</em>), donde su pendiente sigue siendo <em>b</em>, y el vértice recorre la recta <em>y</em> = <em>c</em> + (<em>b</em>/2)<em>x</em>; el simulador lo dibuja mientras se mueve <em>a</em>. Con «Forma canónica» (<em>a</em>, <em>h</em>, <em>k</em>), <em>a</em> solo abre o cierra la parábola alrededor de un vértice fijo. Contrastar las dos es una buena pregunta de aula: ¿qué significa «mover un solo parámetro»?</p>
@@ -2376,7 +2393,7 @@
  // A partir de aquí sí se puede escribir: ya sabemos qué había.
       progressReady = true;
       if (!habia) {
-        recordTrace('APERTURA', 'Laboratorio Función Cuadrática y Parábola (v2.1) iniciado.');
+        recordTrace('APERTURA', 'Laboratorio Función Cuadrática y Parábola (v2.2) iniciado.');
       } else {
         saveSession();
       }
@@ -3576,7 +3593,7 @@
         const hasOp = /[+=·*x²^]/.test(sust);
         const hasFiveOrC = (/5/.test(sust) || /c/i.test(sust));
         if (sust.length < 4 || !hasZero || !hasOp || !hasFiveOrC) {
-          return { incomplete: true, msg: 'Escribe la sustitución completa evaluando en x = 0 (por ejemplo: 1·0² + 0·0 + 5 = 5).' };
+          return { incomplete: true, msg: 'Escribe la sustitución completa evaluando en x = 0 (con otra función se vería así: 2·0² − 3·0 + 1 = 1).' };
         }
         return { ok: Math.abs(yV - 5) <= 0.05, choice: 'f(0)=' + yV + ' (' + sust + ')' };
       },
@@ -3877,6 +3894,45 @@
     } catch (_) {}
   }
 
+  /* Copiar un texto y decir siempre qué pasó. Dentro de Moodle o de Google Sites
+     el navegador puede negar el portapapeles: entonces se intenta la vía antigua
+     y, si tampoco se puede, el texto queda seleccionado para copiarlo a mano. */
+  function copiarTexto(txt, boton, vista) {
+    const normal = boton.dataset.normal || (boton.dataset.normal = boton.textContent.trim());
+    let voz = boton.nextElementSibling;
+    if (!voz || !voz.hasAttribute('data-voz-copia')) {
+      voz = document.createElement('span');
+      voz.setAttribute('role', 'status'); voz.setAttribute('data-voz-copia', '');
+      voz.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      boton.after(voz);
+    }
+    const di = function(t, ms) {
+      boton.textContent = t; voz.textContent = t;
+      clearTimeout(boton._vuelve);
+      boton._vuelve = setTimeout(function() { boton.textContent = normal; voz.textContent = ''; }, ms);
+    };
+    const aMano = function() {
+      let ok = false;
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.readOnly = true; ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      boton.parentNode.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      boton.focus({ preventScroll: true });
+      if (ok) { di('Copiado al portapapeles', 2200); return; }
+      if (vista) {
+        const rango = document.createRange(), sel = window.getSelection();
+        rango.selectNodeContents(vista); sel.removeAllRanges(); sel.addRange(rango);
+      }
+      di('Quedó seleccionado: cópialo', 6000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { di('Copiado al portapapeles', 2200); }, aMano);
+    } else { aMano(); }
+  }
+
   function buildFullTextDescription() {
     const M = computeMathState();
     const eq = 'f(x) = ' + fmtDec(M.a, 2) + 'x² ' + fmtSigned(M.b, 2) + 'x ' + fmtSigned(M.c, 2);
@@ -3957,7 +4013,7 @@
     const lines = [];
     lines.push('======================================================================');
     lines.push('DIDAXIS LAB — TRAZA DE TRABAJO');
-    lines.push('Recurso: Función Cuadrática y Parábola (v2.1) · Banquez Buendía, H. E. · CC BY 4.0');
+    lines.push('Recurso: Función Cuadrática y Parábola (v2.2) · Banquez Buendía, H. E. · CC BY 4.0');
     lines.push('Exportada: ' + new Date().toLocaleString('es-CO'));
     lines.push('Estudiante / Equipo: ' + alias);
     lines.push('======================================================================');
@@ -4271,7 +4327,7 @@
 
  // Alt+D abre y cierra el panel docente; Escape lo cierra.
     document.addEventListener('keydown', function(ev) {
-      if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+      if (ev.altKey && (ev.code === 'KeyD' || ev.key === 'd' || ev.key === 'D')) {
         ev.preventDefault();
         const ov = document.getElementById('teacherOverlay');
         if (ov && ov.hidden) teacherOpen(); else teacherClose();
@@ -4496,14 +4552,7 @@
       modalProgress.classList.remove('open');
     });
     document.getElementById('btnCopyTextDesc').addEventListener('click', function() {
-      const txt = buildFullTextDescription();
-      const b = this;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          b.textContent = '¡Copiada!';
-          setTimeout(function() { b.textContent = 'Copiar descripción'; }, 1800);
-        });
-      }
+      copiarTexto(buildFullTextDescription(), this, document.getElementById('fullTextDescParagraph'));
     });
 
  // Momento 1: Registro de Anticipación POE
@@ -4608,14 +4657,7 @@
     });
     document.getElementById('btnPrintTrace').addEventListener('click', function() { window.print(); });
     document.getElementById('btnCopyTrace').addEventListener('click', function() {
-      const txt = buildFullTraceText();
-      const b = this;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function() {
-          b.textContent = 'Copiado al portapapeles';
-          setTimeout(function() { b.textContent = 'Copiar como texto'; }, 1800);
-        });
-      }
+      copiarTexto(buildFullTraceText(), this, document.getElementById('tracePreviewPre'));
     });
     document.getElementById('btnDownloadTrace').addEventListener('click', function() {
       const txt = buildFullTraceText();
@@ -4633,7 +4675,7 @@
       const preText = buildFullTraceText().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const repHtml = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Informe Función Cuadrática — Didaxis Lab</title>' +
         '<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#0B2A4A;}pre{background:#EEF2F6;padding:14px;border-radius:8px;white-space:pre-wrap;font-size:13px;border:1px solid #7A879B;}</style></head>' +
-        '<body><h1>Traza — Función Cuadrática v2.1 · Didaxis Lab</h1><pre>' + preText + '</pre></body></html>';
+        '<body><h1>Traza — Función Cuadrática v2.2 · Didaxis Lab</h1><pre>' + preText + '</pre></body></html>';
       const blob = new Blob([repHtml], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');

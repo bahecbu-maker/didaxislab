@@ -1,82 +1,5 @@
 <!DOCTYPE html>
-<!-- Didaxis Lab · Laboratorio Área vs Perímetro · v2.1 -->
-<!-- ============================================================
-     NOVEDADES v2.1 (auditoría de retos y de la media 9.°–11.°)
-       1. B2 y C3 aceptan las dos formas de trabajar: guardar los dos
-          casos, o guardar el primero y verificar con el segundo en
-          pantalla. Antes, guardar el segundo caso hacía fallar el reto.
-       2. B3 y C1 aceptan el rectángulo correcto aunque no se haya marcado
-          «Fijar perímetro», y explican por qué otro rectángulo de la
-          misma área (p. ej. 5 × 20 = 100 u², perímetro 50) no sirve.
-       3. Modo C rediseñado: C1 vértice de A(x) (precisión 0,1), C2
-          ecuación cuadrática x(12 − x) = 32, C3 semejanza (lados ×3,
-          perímetro ×3, área ×9). El rectángulo áureo pasa a casos
-          sugeridos. El desarrollo analítico muestra vértice, completación
-          del cuadrado, dominio y derivada (con criterio de la segunda).
-       4. La comparación predicción/resultado compara lo que se predijo:
-          antes, «3 y 4» se medía contra el área (3 u² frente a 12 u²) y
-          un acierto salía como error del 75 %.
-       5. El progreso se guarda por nivel: cambiar de nivel ya no borra
-          los retos superados en el otro.
-       6. DBA corregidos según el documento oficial (MEN, v2).
-       7. «Deslizadores» en lugar de «sliders»; coma decimal en tabla,
-          avisos y retos; la razón A/P lleva su unidad (u).
-     ============================================================ -->
-<!-- Base: v1.7 -->
-<!-- ============================================================
-     NOVEDADES v1.7 (responsive para incrustación / embed)
-       1. Se corrige el desbordamiento horizontal que recortaba los
-          botones del encabezado (y ocultaba el de pantalla completa)
-          en contenedores medianos (~1:1 y ~4:3). Causa: el centro y los
-          paneles no podían encogerse por debajo de su contenido
-          (min-width:auto de los ítems de grid). Se añade min-width:0 a
-          .center, .panel y .chart-box para que la columna 1fr se ajuste.
-       2. Encabezado a prueba de recortes: el nombre se encoge (con
-          puntos suspensivos) y las acciones se mantienen en una sola
-          línea sin encogerse. El subtítulo se oculta en contenedores
-          medianos/estrechos para dejar espacio a los botones.
-       3. Resultados en tablet: pasan a un grid de 3 columnas iguales
-          (minmax(0,1fr)) que siempre caben, sin scroll horizontal.
-       4. Botón de pantalla completa con manejo de errores por si el
-          embed (iframe) no tiene permiso de fullscreen.
-     ============================================================ -->
-<!-- Base: v1.6 -->
-<!-- ============================================================
-     NOVEDADES v1.6
-       1. Se retira el texto del área ("A = … u²") dibujado dentro del
-          rectángulo: la información ya aparece en la tarjeta de
-          resultados junto a la gráfica (sin duplicar).
-       2. El selector de Nivel sale del header y pasa al panel izquierdo,
-          justo encima de los Controles. En móvil se coloca sobre la
-          gráfica (con su etiqueta visible), no dentro del bottom sheet.
-       3. Desbloqueo progresivo de retos: "Siguiente reto" permanece
-          bloqueado (🔒) hasta superar el reto actual. Se muestra el
-          progreso "X de N" y un aviso de desbloqueo al acertar. Al
-          completar los tres, el botón permite repasarlos.
-       4. Predicciones: los placeholders dejan de revelar la respuesta
-          (p. ej. "Ej.: 3 y 4" para área 12). Ahora describen solo el
-          formato esperado ("ancho y alto", "un valor en u²", etc.).
-     ============================================================ -->
-<!-- Base: v1.5 -->
-<!-- ============================================================
-     NOVEDADES v1.5
-       1. Reubicación de escritorio/tablet: los resultados (Área,
-          Perímetro y Razón A/P) se muestran ahora JUNTO a la gráfica
-          (contenedor .canvas-side-results dentro de .canvas-area). El
-          panel derecho pasa a alojar los Retos y, debajo, la Pista del
-          reto. El panel izquierdo queda solo con los Controles.
-          · Escritorio: resultados en columna a la derecha del canvas.
-          · Tablet (≤1100px): resultados en fila bajo el canvas.
-          · Móvil (≤767px): resultados ocultos; se usa la barra sticky.
-       2. Fix móvil: los bottom sheets (Controles / Retos / Casos)
-          mostraban el título dos veces (encabezado del sheet + h3
-          interno movido). Se oculta el h3 repetido dentro del sheet
-          (.mobile-sheet .sheet-body > h3 …). El título reaparece al
-          volver al layout de escritorio.
-       3. Se elimina la telemetría externa de Cloudflare (beacon.min.js)
-          para preservar la arquitectura 100% offline y sin CDN.
-     ============================================================ -->
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -86,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; manifest-src data:;" />
 <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
      Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
-<meta name="citation_title" content="Laboratorio Interactivo: Área vs Perímetro (v2.1)" />
+<meta name="citation_title" content="Laboratorio Interactivo: Área vs Perímetro (v2.2)" />
 <meta name="citation_author" content="Banquez Buendía, Héctor Enrique" />
 <meta name="citation_publication_date" content="2026/12" />
 <title>Laboratorio Interactivo: Área vs Perímetro — Didaxis Lab</title>
@@ -104,21 +27,29 @@
 <meta name="format-detection" content="telephone=no" />
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Didaxis Lab" />
-<meta property="og:title" content="Laboratorio Interactivo: Área vs Perímetro" />
-<meta property="og:description" content="Simulador educativo autocontenido para explorar la relación entre área y perímetro de rectángulos. Predicción, justificación, retos y diagnóstico pedagógico." />
-<meta property="og:locale" content="es_CO" />
-<meta property="og:url" content="https://didaxislab.com/" />
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Didaxis Lab · Área vs Perímetro" />
-<meta name="twitter:description" content="Simulador educativo interactivo. Predice, manipula y descubre patrones geométricos." />
 
 <!-- Manifest embebido mediante Data URL (Cambio 6.2). No requiere archivo externo.
      El Service Worker será implementado en la versión 2.0. -->
 <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Didaxis%20Lab%20%C2%B7%20Laboratorio%20Interactivo%3A%20%C3%81rea%20vs%20Per%C3%ADmetro%22%2C%22short_name%22%3A%22Didaxis%20Lab%22%2C%22description%22%3A%22Simulador%20educativo%20interactivo%20de%20%C3%A1rea%20y%20per%C3%ADmetro%20para%203.%C2%B0%20a%2011.%C2%B0%20grado.%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22any%22%2C%22background_color%22%3A%22%23f4f6fa%22%2C%22theme_color%22%3A%22%231B2A5A%22%2C%22lang%22%3A%22es-CO%22%2C%22dir%22%3A%22ltr%22%2C%22categories%22%3A%5B%22education%22%2C%22productivity%22%5D%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520192%2520192%2522%253E%253Crect%2520width%253D%2522192%2522%2520height%253D%2522192%2522%2520rx%253D%252232%2522%2520fill%253D%2522%25231f4e79%2522%252F%253E%253Crect%2520x%253D%252240%2522%2520y%253D%252260%2522%2520width%253D%2522112%2522%2520height%253D%252272%2522%2520rx%253D%25226%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523f39c12%2522%2520stroke-width%253D%25226%2522%252F%253E%253Ctext%2520x%253D%252296%2522%2520y%253D%2522104%2522%2520text-anchor%253D%2522middle%2522%2520font-family%253D%2522Verdana%2522%2520font-size%253D%252230%2522%2520fill%253D%2522%2523fff%2522%2520font-weight%253D%2522bold%2522%253EA%2520vs%2520P%253C%252Ftext%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D' />
+<link rel="canonical" href="https://didaxislab.com/recursos/area-vs-perimetro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Área vs Perímetro · Laboratorio de la medida — Didaxis Lab">
+<meta property="og:description" content="Fija el contorno en 40 unidades, deforma el rectángulo y mira caer el área. Más perímetro no es más área.">
+<meta property="og:url" content="https://didaxislab.com/recursos/area-vs-perimetro/">
+<meta property="og:image" content="https://didaxislab.com/og/og-area-vs-perimetro.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didaxis Lab — Área vs Perímetro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Área vs Perímetro · Laboratorio de la medida — Didaxis Lab">
+<meta name="twitter:description" content="Fija el contorno en 40 unidades, deforma el rectángulo y mira caer el área. Más perímetro no es más área.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-area-vs-perimetro.png">
+<meta name="twitter:image:alt" content="Didaxis Lab — Área vs Perímetro">
 <style>
   :root{
     /* ===== Colores base ===== */
@@ -1294,8 +1225,8 @@
       font-variant-numeric:tabular-nums;
       display:block;
     }
-    .m-result.area  .m-value{color:var(--area);}
-    .m-result.perim .m-value{color:var(--perim);}
+    .m-result.area .m-value{color:#9a4b00;}
+    .m-result.perim .m-value{color:#0A6B49;}
 
     .mobile-fab-bar{
       display:flex;
@@ -2050,7 +1981,7 @@
       <div>Didaxis Lab <small>Laboratorio Interactivo: Área vs Perímetro</small></div>
     </a>
     <div class="header-actions">
-      <button class="btn-header btn-header-docente" id="btn-docente-header" data-tip="Abrir modo docente (Ctrl+Shift+D)" aria-label="Abrir modo docente">
+      <button class="btn-header btn-header-docente" id="btn-docente-header" data-tip="Abrir modo docente (Alt+D)" aria-label="Abrir modo docente">
         Modo docente
       </button>
       <button class="btn-header btn-header-icon" id="btn-onboarding" data-tip="Volver a ver el tutorial inicial" aria-label="Abrir tutorial inicial">
@@ -2089,6 +2020,7 @@
           <option value="C">C · Media (9°–11°)</option>
         </select>
       </div>
+      <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Simulador</h2>
       <h3>🎛 Controles <span class="modo-badge hidden" id="modo-badge" aria-hidden="true" style="display:none;"></span></h3>
 
       <div class="control">
@@ -2331,7 +2263,7 @@
   <footer>
     <span>
       <a href="https://didaxislab.com/recursos/area-vs-perimetro/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a>
-      · Área vs Perímetro v2.0 · Héctor Banquez Buendía ·
+      · Área vs Perímetro v2.2 · Héctor Banquez Buendía ·
       <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
       <button class="btn-reset-progreso" id="btn-reset-progreso" aria-label="Reiniciar mi progreso" title="Reiniciar mi progreso">↺ Reiniciar mi progreso</button>
     </span>
@@ -2476,7 +2408,7 @@
 <div class="docente-overlay" id="docente-overlay" role="dialog" aria-modal="true" aria-labelledby="docente-title" aria-hidden="true">
   <div class="docente-panel">
     <div class="docente-header">
-      <h2 id="docente-title">👨‍🏫 Modo docente <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:normal">· Ctrl+Shift+D</span></h2>
+      <h2 id="docente-title">👨‍🏫 Modo docente <span style="font-size:var(--fs-sm);color:var(--muted);font-weight:normal">· Alt+D</span></h2>
       <button class="docente-close" id="docente-close" aria-label="Cerrar modo docente">✕</button>
     </div>
     <div class="docente-tabs" role="tablist" aria-label="Secciones del modo docente">
@@ -2565,7 +2497,7 @@
   <div class="caja-respuesta"></div>
   <h2>5. Dibuja dos rectángulos con área 12 u² pero perímetros distintos.</h2>
   <div class="caja-respuesta" style="min-height:45mm"></div>
-  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.1 · Ficha 1/3</span></div>
+  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.2 · Ficha 1/3</span></div>
 </article>
 
 <article class="ficha-print ficha-reg" aria-hidden="true">
@@ -2602,7 +2534,7 @@
   <div class="caja-respuesta" style="min-height:35mm"></div>
   <h2>Conjetura final</h2>
   <div class="caja-respuesta" style="min-height:25mm"></div>
-  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.1 · Ficha 2/3</span></div>
+  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.2 · Ficha 2/3</span></div>
 </article>
 
 <article class="ficha-print ficha-ticket" aria-hidden="true">
@@ -2620,7 +2552,7 @@
   <div class="caja-respuesta" style="min-height:35mm"></div>
   <h2>4. Una pregunta que aún me queda:</h2>
   <div class="caja-respuesta"></div>
-  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.1 · Ficha 3/3</span></div>
+  <div class="ficha-footer"><span>Didaxis Lab · Laboratorio Área vs Perímetro</span><span>v2.2 · Ficha 3/3</span></div>
 </article>
 
 <!-- ===== Cambio 4.3 · Diálogo genérico de confirmación ===== -->
@@ -3079,7 +3011,7 @@ const Evidencia = (function(){
     }
 
     L.push('-'.repeat(56));
-    L.push('Didaxis Lab · Área vs Perímetro v2.1 · Héctor Banquez Buendía · CC BY 4.0');
+    L.push('Didaxis Lab · Área vs Perímetro v2.2 · Héctor Banquez Buendía · CC BY 4.0');
     return L.join('\n');
   }
 
@@ -5441,9 +5373,11 @@ const Teacher = (function(){
     /* Compatibilidad: si aún existiera el botón en footer, también se enlaza */
     const btnDocenteFooter = document.getElementById('btn-docente-footer');
     if (btnDocenteFooter) btnDocenteFooter.addEventListener('click', abrir);
-    /* Atajo global Ctrl+Shift+D */
+    /* Atajo global Alt+D, el mismo de los demás laboratorios. En Mac, Option+D
+       escribe «∂», por eso se mira la tecla física. Ctrl+Shift+D sigue valiendo. */
     window.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+      const conAlt = e.altKey && !e.ctrlKey && !e.metaKey, conCtrl = e.ctrlKey && e.shiftKey && !e.altKey;
+      if ((conAlt || conCtrl) && (e.code === 'KeyD' || e.key === 'D' || e.key === 'd')) {
         e.preventDefault();
         toggle();
       }
@@ -6588,3 +6522,80 @@ window.addEventListener('load', App.init);
 </script>
 </body>
 </html>
+<!-- Didaxis Lab · Laboratorio Área vs Perímetro · v2.1 -->
+<!-- ============================================================
+     NOVEDADES v2.1 (auditoría de retos y de la media 9.°–11.°)
+       1. B2 y C3 aceptan las dos formas de trabajar: guardar los dos
+          casos, o guardar el primero y verificar con el segundo en
+          pantalla. Antes, guardar el segundo caso hacía fallar el reto.
+       2. B3 y C1 aceptan el rectángulo correcto aunque no se haya marcado
+          «Fijar perímetro», y explican por qué otro rectángulo de la
+          misma área (p. ej. 5 × 20 = 100 u², perímetro 50) no sirve.
+       3. Modo C rediseñado: C1 vértice de A(x) (precisión 0,1), C2
+          ecuación cuadrática x(12 − x) = 32, C3 semejanza (lados ×3,
+          perímetro ×3, área ×9). El rectángulo áureo pasa a casos
+          sugeridos. El desarrollo analítico muestra vértice, completación
+          del cuadrado, dominio y derivada (con criterio de la segunda).
+       4. La comparación predicción/resultado compara lo que se predijo:
+          antes, «3 y 4» se medía contra el área (3 u² frente a 12 u²) y
+          un acierto salía como error del 75 %.
+       5. El progreso se guarda por nivel: cambiar de nivel ya no borra
+          los retos superados en el otro.
+       6. DBA corregidos según el documento oficial (MEN, v2).
+       7. «Deslizadores» en lugar de «sliders»; coma decimal en tabla,
+          avisos y retos; la razón A/P lleva su unidad (u).
+     ============================================================ -->
+<!-- Base: v1.7 -->
+<!-- ============================================================
+     NOVEDADES v1.7 (responsive para incrustación / embed)
+       1. Se corrige el desbordamiento horizontal que recortaba los
+          botones del encabezado (y ocultaba el de pantalla completa)
+          en contenedores medianos (~1:1 y ~4:3). Causa: el centro y los
+          paneles no podían encogerse por debajo de su contenido
+          (min-width:auto de los ítems de grid). Se añade min-width:0 a
+          .center, .panel y .chart-box para que la columna 1fr se ajuste.
+       2. Encabezado a prueba de recortes: el nombre se encoge (con
+          puntos suspensivos) y las acciones se mantienen en una sola
+          línea sin encogerse. El subtítulo se oculta en contenedores
+          medianos/estrechos para dejar espacio a los botones.
+       3. Resultados en tablet: pasan a un grid de 3 columnas iguales
+          (minmax(0,1fr)) que siempre caben, sin scroll horizontal.
+       4. Botón de pantalla completa con manejo de errores por si el
+          embed (iframe) no tiene permiso de fullscreen.
+     ============================================================ -->
+<!-- Base: v1.6 -->
+<!-- ============================================================
+     NOVEDADES v1.6
+       1. Se retira el texto del área ("A = … u²") dibujado dentro del
+          rectángulo: la información ya aparece en la tarjeta de
+          resultados junto a la gráfica (sin duplicar).
+       2. El selector de Nivel sale del header y pasa al panel izquierdo,
+          justo encima de los Controles. En móvil se coloca sobre la
+          gráfica (con su etiqueta visible), no dentro del bottom sheet.
+       3. Desbloqueo progresivo de retos: "Siguiente reto" permanece
+          bloqueado (🔒) hasta superar el reto actual. Se muestra el
+          progreso "X de N" y un aviso de desbloqueo al acertar. Al
+          completar los tres, el botón permite repasarlos.
+       4. Predicciones: los placeholders dejan de revelar la respuesta
+          (p. ej. "Ej.: 3 y 4" para área 12). Ahora describen solo el
+          formato esperado ("ancho y alto", "un valor en u²", etc.).
+     ============================================================ -->
+<!-- Base: v1.5 -->
+<!-- ============================================================
+     NOVEDADES v1.5
+       1. Reubicación de escritorio/tablet: los resultados (Área,
+          Perímetro y Razón A/P) se muestran ahora JUNTO a la gráfica
+          (contenedor .canvas-side-results dentro de .canvas-area). El
+          panel derecho pasa a alojar los Retos y, debajo, la Pista del
+          reto. El panel izquierdo queda solo con los Controles.
+          · Escritorio: resultados en columna a la derecha del canvas.
+          · Tablet (≤1100px): resultados en fila bajo el canvas.
+          · Móvil (≤767px): resultados ocultos; se usa la barra sticky.
+       2. Fix móvil: los bottom sheets (Controles / Retos / Casos)
+          mostraban el título dos veces (encabezado del sheet + h3
+          interno movido). Se oculta el h3 repetido dentro del sheet
+          (.mobile-sheet .sheet-body > h3 …). El título reaparece al
+          volver al layout de escritorio.
+       3. Se elimina la telemetría externa de Cloudflare (beacon.min.js)
+          para preservar la arquitectura 100% offline y sin CDN.
+     ============================================================ -->

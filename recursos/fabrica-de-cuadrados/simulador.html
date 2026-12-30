@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,28 @@
   <meta name="description" content="Laboratorio interactivo de primaria para armar cuadrados con baldosas, descubrir cuántas piezas suman cada borde, encontrar el lado a partir de un montón y apilar cubos. Didaxis Lab.">
   <meta name="author" content="Héctor Enrique Banquez Buendía">
   <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
-  <meta name="citation_title" content="Laboratorio Interactivo: Fábrica de Cuadrados (v1.1)">
+  <meta name="citation_title" content="Laboratorio Interactivo: Fábrica de Cuadrados (v1.2)">
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
   <meta name="citation_publication_date" content="2026/12">
   <title>Fábrica de Cuadrados — Didaxis Lab</title>
-  <style>
+<link rel="canonical" href="https://didaxislab.com/recursos/fabrica-de-cuadrados/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Fábrica de Cuadrados · Laboratorio interactivo — Didaxis Lab">
+<meta property="og:description" content="¿Por qué con 9 o 16 baldosas puedes armar un cuadrado exacto, pero con 12 siempre sobran o faltan? Arma cuadrados por capas en L y descúbrelo.">
+<meta property="og:url" content="https://didaxislab.com/recursos/fabrica-de-cuadrados/">
+<meta property="og:image" content="https://didaxislab.com/og/og-fabrica-de-cuadrados.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didaxis Lab — Laboratorio interactivo Fábrica de Cuadrados">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fábrica de Cuadrados · Laboratorio interactivo — Didaxis Lab">
+<meta name="twitter:description" content="¿Por qué con 9 o 16 baldosas puedes armar un cuadrado exacto, pero con 12 siempre sobran o faltan? Arma cuadrados por capas en L y descúbrelo.">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-fabrica-de-cuadrados.png">
+<meta name="twitter:image:alt" content="Didaxis Lab — Laboratorio interactivo Fábrica de Cuadrados">
+<style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     /* PALETA CANÓNICA DIDAXIS LAB (ANEXO A, MARCO DE CALIDAD v2.1) */
@@ -737,7 +754,7 @@
   <!-- ===== BARRA DE MARCA Y UTILITARIOS (ANEXO B) ===== -->
   <header class="lab-header">
     <div class="brand-group">
-      <a class="brand-link" href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">
+      <a class="brand-link" href="https://didaxislab.com" target="_blank" rel="noopener noreferrer">
         <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Logo Didaxis Lab">
           <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
           <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
@@ -850,7 +867,7 @@
         <!-- ===== ESTACIÓN 1: ARMAR CUADRADOS POR CAPAS EN L ===== -->
         <div class="st1-only" id="station1Block">
           <div class="stage-wrap" id="matWrap">
-            <svg id="matSvg" viewBox="0 0 460 396" role="img"
+            <svg id="matSvg" viewBox="0 0 460 396" role="group"
                  aria-label="Tapete de 10 por 10 baldosas. Toca una baldosa o arrastra la bolita naranja para cambiar el tamaño del cuadrado">
               <g id="svgRulers"></g>
               <g id="svgTilesPool"></g>
@@ -869,11 +886,11 @@
           <div class="stage-alert" id="stageLimitAlert" role="status" aria-live="polite"></div>
 
           <div class="big-controls-row">
-            <button type="button" class="btn btn-big" id="btnShrink" data-action="step-side" data-delta="-1" aria-label="Hacer el cuadrado 1 baldosa más pequeño">
+            <button type="button" class="btn btn-big" id="btnShrink" data-action="step-side" data-delta="-1" aria-label="− Quitar borde: el cuadrado queda 1 baldosa más pequeño">
               − Quitar borde
             </button>
             <span class="side-pill tabular-nums" id="sidePillReadout">Lado: 3</span>
-            <button type="button" class="btn btn-big btn-cyan" id="btnGrow" data-action="step-side" data-delta="1" aria-label="Hacer el cuadrado 1 baldosa más grande">
+            <button type="button" class="btn btn-big btn-cyan" id="btnGrow" data-action="step-side" data-delta="1" aria-label="+ Poner borde: el cuadrado queda 1 baldosa más grande">
               + Poner borde
             </button>
           </div>
@@ -1271,7 +1288,7 @@
 
   <!-- ===== PIE DE IDENTIDAD ÚNICO (SIN DOI) ===== -->
   <footer class="identity-footer" role="contentinfo">
-    <a href="https://www.didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Fábrica de Cuadrados v1.1 ·
+    <a href="https://didaxislab.com" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Fábrica de Cuadrados v1.2 ·
     Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
 
@@ -1470,7 +1487,7 @@
   // ===================== CONSTANTES Y CONFIGURACIÓN DE GRADOS =====================
   const RESOURCE_ID = 13;
   const RESOURCE_NAME = 'Fábrica de Cuadrados';
-  const RESOURCE_VERSION = '1.1';
+  const RESOURCE_VERSION = '1.2';
   const LEGACY_KEY = 'didaxis_fabrica_cuadrados_v1_progress';
   const PROGRESS_KEY = 'didaxis_fabrica_cuadrados_v2_grados';
   const perfiles = Object.create(null);
@@ -2354,6 +2371,45 @@
   }
 
   // ===================== TRAZA, PANEL DOCENTE Y MÓVIL =====================
+  /* Copiar un texto y decir siempre qué pasó. Dentro de Moodle o de Google Sites
+     el navegador puede negar el portapapeles: entonces se intenta la vía antigua
+     y, si tampoco se puede, el texto queda seleccionado para copiarlo a mano. */
+  function copiarTexto(txt, boton, vista) {
+    const normal = boton.dataset.normal || (boton.dataset.normal = boton.textContent.trim());
+    let voz = boton.nextElementSibling;
+    if (!voz || !voz.hasAttribute('data-voz-copia')) {
+      voz = document.createElement('span');
+      voz.setAttribute('role', 'status'); voz.setAttribute('data-voz-copia', '');
+      voz.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      boton.after(voz);
+    }
+    const di = function(t, ms) {
+      boton.textContent = t; voz.textContent = t;
+      clearTimeout(boton._vuelve);
+      boton._vuelve = setTimeout(function() { boton.textContent = normal; voz.textContent = ''; }, ms);
+    };
+    const aMano = function() {
+      let ok = false;
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.readOnly = true; ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      boton.parentNode.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      boton.focus({ preventScroll: true });
+      if (ok) { di('Copiado al portapapeles', 2200); return; }
+      if (vista) {
+        const rango = document.createRange(), sel = window.getSelection();
+        rango.selectNodeContents(vista); sel.removeAllRanges(); sel.addRange(rango);
+      }
+      di('Quedó seleccionado: cópialo', 6000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { di('Copiado al portapapeles', 2200); }, aMano);
+    } else { aMano(); }
+  }
+
   function buildFullTraceText() {
     const cfg = getGradeCfg();
     const lines = [
@@ -2531,7 +2587,7 @@
   document.getElementById('modalTrace').addEventListener('click', function(ev) { if (ev.target === this) closeTraceModal(); });
 
   document.addEventListener('keydown', function(ev) {
-    if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+    if (ev.altKey && (ev.code === 'KeyD' || ev.key === 'd' || ev.key === 'D')) {
       ev.preventDefault();
       const ov = document.getElementById('teacherOverlay');
       if (ov && ov.hidden) openTeacher(); else closeTeacher();
@@ -2634,11 +2690,7 @@
     } else if (act === 'trace-open') openTraceModal();
     else if (act === 'trace-close') closeTraceModal();
     else if (act === 'trace-copy') {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(buildFullTraceText()).then(function() {
-          el.textContent = 'Copiado'; window.setTimeout(function() { el.textContent = 'Copiar texto'; }, 1600);
-        });
-      }
+      copiarTexto(buildFullTraceText(), el, document.getElementById('tracePreviewPre'));
     } else if (act === 'trace-download') {
       const blob = new Blob([buildFullTraceText()], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -2754,6 +2806,5 @@
   renderAll();
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9b965d229a61478b8e46ac2775756257","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

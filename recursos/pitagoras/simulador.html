@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Contrato offline: ninguna petición de red sale de este archivo. Es lo que
        impide que un CDN o una plataforma de publicación le inyecte telemetría. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;" />
-  <title>Pitágoras Interactivo — Didaxis Lab</title>
+  <meta name="description" content="Deforma un triángulo rectángulo y descubre, por equivalencia entre áreas, por qué a² + b² = c².">
+<title>Pitágoras Interactivo — Didaxis Lab</title>
   <!-- Citación: sirven a Zotero y a Scholar y no cuestan una palabra en pantalla.
        Sin DOI ni enlace a Zenodo: ese registro contiene la guía docente. -->
-  <meta name="citation_title" content="Pitágoras Interactivo (v2.0)" />
+  <meta name="citation_title" content="Pitágoras Interactivo (v2.2)" />
   <meta name="citation_author" content="Banquez Buendía, Héctor Enrique" />
   <meta name="citation_publication_date" content="2026/12" />
   <!--
@@ -141,7 +142,24 @@
       reduced-motion).
     ============================================================
   -->
-  <style>
+<link rel="canonical" href="https://didaxislab.com/recursos/pitagoras/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Pitágoras Interactivo · Laboratorio del teorema — Didaxis Lab">
+<meta property="og:description" content="Deforma un triángulo rectángulo y descubre, por equivalencia entre áreas, por qué a² + b² = c².">
+<meta property="og:url" content="https://didaxislab.com/recursos/pitagoras/">
+<meta property="og:image" content="https://didaxislab.com/og/og-pitagoras.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Didaxis Lab — Pitágoras Interactivo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pitágoras Interactivo · Laboratorio del teorema — Didaxis Lab">
+<meta name="twitter:description" content="Deforma un triángulo rectángulo y descubre, por equivalencia entre áreas, por qué a² + b² = c².">
+<meta name="twitter:image" content="https://didaxislab.com/og/og-pitagoras.png">
+<meta name="twitter:image:alt" content="Didaxis Lab — Pitágoras Interactivo">
+<style>
     /* ============================================================ */
     /* RESET Y BASE                                                  */
     /* ============================================================ */
@@ -153,9 +171,9 @@
       --white:    #FFFFFF;
       --blue:     #1B2A5A;        /* Navy Didaxis                          */
       --cyan:     #0BC0D8;        /* Cian marca — SOLO relleno/acento      */
-      --cyan-dk:  #067D8E;        /* Cian accesible — con texto (WCAG AA)  */
+      --cyan-dk:  #05707F;        /* Cian accesible — con texto (WCAG AA)  */
       --amber:    #F59E0B;
-      --gray:     #6B7280;
+      --gray:      #5A6473;
       --gray-lt:  #9CA3AF;
       --red:      #DC2626;
       --grid:     #E5E7EB;
@@ -1735,6 +1753,9 @@
     .print-sheet { display: none; }
 
     @media print {
+      /* La página mide el 100 % de la ventana y recorta lo que sobra: al imprimir,
+         eso dejaba el taller en una sola hoja y se perdían los últimos ejercicios. */
+      html, body { height: auto !important; overflow: visible !important; }
       /* Solo la ficha activa; todo lo demás fuera */
       body.printing > *:not(.print-sheet) { display: none !important; }
       body.printing .print-sheet { display: none !important; }
@@ -2611,7 +2632,7 @@
         <!-- ===== Menú 1: TRIÁNGULO ===== -->
         <div class="tb-menu" id="menuTriangulo">
           <button type="button" class="tb-btn" id="tbBtnTriangulo"
-                  aria-haspopup="menu"
+                  aria-haspopup="true"
                   aria-expanded="false"
                   aria-controls="tbPanelTriangulo">
             <span class="tb-btn-label">
@@ -2620,24 +2641,24 @@
             </span>
             <span class="tb-caret" aria-hidden="true"></span>
           </button>
-          <div class="tb-panel" id="tbPanelTriangulo" role="menu"
+          <div class="tb-panel" id="tbPanelTriangulo" role="group"
                aria-labelledby="tbBtnTriangulo">
             <div class="tb-section">
               <div class="tb-section-title">Ternas enteras</div>
-              <button class="btn" role="menuitem" data-action="preset" data-a="3" data-b="4" data-preset-key="3-4"
+              <button class="btn" data-action="preset" data-a="3" data-b="4" data-preset-key="3-4"
                       aria-label="Preset triángulo 3-4-5">Triángulo 3-4-5</button>
-              <button class="btn" role="menuitem" data-action="preset" data-a="5" data-b="12" data-preset-key="5-12"
+              <button class="btn" data-action="preset" data-a="5" data-b="12" data-preset-key="5-12"
                       aria-label="Preset triángulo 5-12-13">Triángulo 5-12-13</button>
-              <button class="btn" role="menuitem" data-action="isosceles" data-preset-key="iso"
+              <button class="btn" data-action="isosceles" data-preset-key="iso"
                       aria-label="Triángulo isósceles rectángulo">Isósceles rectángulo</button>
             </div>
             <div class="tb-section">
               <div class="tb-section-title">Con lados irracionales</div>
-              <button class="btn" role="menuitem" data-action="preset" data-a="1" data-b="1" data-preset-key="1-1"
+              <button class="btn" data-action="preset" data-a="1" data-b="1" data-preset-key="1-1"
                       aria-label="Preset triángulo 1-1-raíz de 2">1-1-√2</button>
-              <button class="btn" role="menuitem" data-action="preset" data-a="1" data-b="2" data-preset-key="1-2"
+              <button class="btn" data-action="preset" data-a="1" data-b="2" data-preset-key="1-2"
                       aria-label="Preset triángulo 1-2-raíz de 5">1-2-√5</button>
-              <button class="btn" role="menuitem" data-action="preset" data-a="2.5" data-b="6" data-preset-key="2.5-6"
+              <button class="btn" data-action="preset" data-a="2.5" data-b="6" data-preset-key="2.5-6"
                       aria-label="Preset triángulo 2,5-6-6,5 decimal">2,5-6-6,5</button>
             </div>
           </div>
@@ -2646,7 +2667,7 @@
         <!-- ===== Menú 2: VISUALIZACIÓN ===== -->
         <div class="tb-menu" id="menuVisualizacion">
           <button type="button" class="tb-btn" id="tbBtnVisualizacion"
-                  aria-haspopup="menu"
+                  aria-haspopup="true"
                   aria-expanded="false"
                   aria-controls="tbPanelVisualizacion">
             <span class="tb-btn-label">
@@ -2655,7 +2676,7 @@
             </span>
             <span class="tb-caret" aria-hidden="true"></span>
           </button>
-          <div class="tb-panel" id="tbPanelVisualizacion" role="menu"
+          <div class="tb-panel" id="tbPanelVisualizacion" role="group"
                aria-labelledby="tbBtnVisualizacion">
             <div class="tb-section">
               <div class="tb-section-title">Tipo de demostración</div>
@@ -2671,7 +2692,7 @@
               </div>
             </div>
             <div class="tb-section">
-              <button class="btn btn-demo" id="btnDemo" role="menuitem" data-action="toggle-demo"
+              <button class="btn btn-demo" id="btnDemo" data-action="toggle-demo"
                       data-tooltip="Fija temporalmente el triángulo en 3-4-5"
                       aria-label="Reproducir Demostración Visual">
                 <svg class="icon icon-sm" id="btnDemoIcon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
@@ -2684,7 +2705,7 @@
         <!-- ===== Menú 3: HERRAMIENTAS ===== -->
         <div class="tb-menu tb-align-end" id="menuHerramientas">
           <button type="button" class="tb-btn" id="tbBtnHerramientas"
-                  aria-haspopup="menu"
+                  aria-haspopup="true"
                   aria-expanded="false"
                   aria-controls="tbPanelHerramientas">
             <span class="tb-btn-label">
@@ -2693,11 +2714,11 @@
             </span>
             <span class="tb-caret" aria-hidden="true"></span>
           </button>
-          <div class="tb-panel" id="tbPanelHerramientas" role="menu"
+          <div class="tb-panel" id="tbPanelHerramientas" role="group"
                aria-labelledby="tbBtnHerramientas">
             <div class="tb-section">
               <div class="tb-section-title">Vista</div>
-              <button class="btn btn-toggle" id="btnToggleFormula" role="menuitem"
+              <button class="btn btn-toggle" id="btnToggleFormula"
                       data-action="toggle-formula"
                       aria-pressed="false"
                       aria-controls="formulaBar"
@@ -2706,7 +2727,7 @@
                       title="Se habilita después de que escribas y reveles tu conjetura.">
                 Ocultar fórmula
               </button>
-              <button class="btn btn-toggle" id="btnToggleCoords" role="menuitem"
+              <button class="btn btn-toggle" id="btnToggleCoords"
                       data-action="toggle-coords"
                       aria-pressed="false"
                       aria-label="Mostrar u ocultar las coordenadas de los vértices">
@@ -2724,9 +2745,9 @@
                 <span class="rot-value" id="rotValue" aria-hidden="true">0°</span>
               </div>
               <div class="tb-orient-row">
-                <button class="btn btn-orient" data-action="orient-hyp" role="menuitem"
+                <button class="btn btn-orient" data-action="orient-hyp"
                         aria-label="Colocar la hipotenusa en horizontal">Hipotenusa horizontal</button>
-                <button class="btn btn-orient" data-action="orient-flip" role="menuitem"
+                <button class="btn btn-orient" data-action="orient-flip"
                         aria-label="Poner el triángulo boca abajo">Boca abajo</button>
               </div>
             </div>
@@ -2965,7 +2986,7 @@
     <aside class="challenges-panel" aria-label="Panel de retos de Pitágoras">
       <div class="challenges-header">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>
-        <span>Retos</span>
+        <h2 style="font:inherit;color:inherit;letter-spacing:inherit;margin:0">Retos</h2>
       </div>
 
       <!-- Reto 1 — activo por defecto -->
@@ -3095,9 +3116,9 @@
 
           <!-- ═══ Etapa B · el otro cateto en forma exacta ═══ -->
           <div class="sub-stage" id="stage4b" hidden>
-            <p class="challenge-text"><strong>Paso 2 de 3.</strong> En tu triángulo, el cateto menor midió <strong>a = <span id="sub4aVal">?</span></strong>. ¿Cuánto mide el <strong>otro cateto</strong>? Puedes responder en forma exacta (<em>a·√3</em>, escribiendo por ejemplo <code>a√3</code>) o con el valor decimal.</p>
+            <p class="challenge-text"><strong>Paso 2 de 3.</strong> En tu triángulo, el cateto menor midió <strong>a = <span id="sub4aVal">?</span></strong>. ¿Cuánto mide el <strong>otro cateto</strong>? Puedes responder en forma exacta (con la letra a y una raíz, como <code>2a√5</code>) o con el valor decimal.</p>
             <div class="challenge-input-row">
-              <input type="text" inputmode="text" placeholder="a√3 o el decimal…" id="ans4b"
+              <input type="text" inputmode="text" placeholder="Forma exacta o decimal" id="ans4b"
                      aria-label="Paso 2: longitud del otro cateto (forma exacta o decimal)" />
               <button class="btn-check" data-action="check-sub4b" aria-label="Comprobar paso 2">
                 <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
@@ -3109,7 +3130,7 @@
 
           <!-- ═══ Etapa C · la razón y su nombre: cos 30° ═══ -->
           <div class="sub-stage" id="stage4c" hidden>
-            <p class="challenge-text"><strong>Paso 3 de 3.</strong> Calcula la <strong>razón</strong> entre ese cateto y la hipotenusa (cateto ÷ hipotenusa). Responde con decimales o con la forma exacta, p. ej. <em>√3/2</em>.</p>
+            <p class="challenge-text"><strong>Paso 3 de 3.</strong> Calcula la <strong>razón</strong> entre ese cateto y la hipotenusa (cateto ÷ hipotenusa). Responde con decimales o con la forma exacta: una raíz sobre un número, como <em>√2/3</em>.</p>
             <!-- Mini-figura: el puente a la trigonometría (DBA 10.º) -->
             <svg class="minifig-trig" viewBox="0 0 240 132" role="img"
                  aria-label="Triángulo rectángulo con el ángulo de 30 grados marcado entre la hipotenusa y el cateto mayor; la razón cateto sobre hipotenusa es el coseno de 30 grados">
@@ -3122,7 +3143,7 @@
               <text x="12" y="14" font-size="12.5" font-weight="700" fill="#1B2A5A">x / c  =  cos 30°</text>
             </svg>
             <div class="challenge-input-row">
-              <input type="text" inputmode="text" placeholder="0,87 o √3/2…" id="ans4" aria-label="Respuesta reto 4, paso 3 (decimal o forma exacta)" />
+              <input type="text" inputmode="text" placeholder="Forma exacta o decimal" id="ans4" aria-label="Respuesta reto 4, paso 3 (decimal o forma exacta)" />
               <button class="btn-check" data-action="check" data-num="4" aria-label="Comprobar paso 3">
                 <svg class="icon icon-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 Comprobar
@@ -3377,7 +3398,7 @@
   </main>
 
   <footer class="identity-footer" role="contentinfo">
-    <a href="https://didaxislab.com/recursos/pitagoras/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Pitágoras Interactivo v2.1 ·
+    <a href="https://didaxislab.com/recursos/pitagoras/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · Pitágoras Interactivo v2.2 ·
     Héctor Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
 
@@ -5864,7 +5885,7 @@
     8: {
       L1: 'Pulsa «Ver P y Q en el simulador». La distancia entre dos puntos «cierra» un triángulo rectángulo cuyos catetos son las DIFERENCIAS de coordenadas (cuenta los cuadritos).',
       L2: 'Δx = 4 − 1 y Δy = 7 − 2. Construye un triángulo con esos catetos: su hipotenusa es la distancia PQ. Luego aplica c² = a² + b².',
-      L3: 'Casi todo el camino: Δx = 3 y Δy = 5, así que d² = 9 + 25 = 34 y d = √34. Te falta el decimal: está entre 5 (√25) y 6 (√36); usa la calculadora o escribe √34.'
+      L3: 'Casi todo el camino: Δx = 3 y Δy = 5, así que d² = 9 + 25. Suma y saca la raíz cuadrada: queda entre 5 (√25) y 6 (√36). Puedes dejarla como raíz o escribir sus decimales.'
     }
   };
 
@@ -5991,7 +6012,7 @@
         return recordErrStat('deltas_mal', 'Usaste las coordenadas de un punto como catetos. Los catetos son las <strong>diferencias</strong>: Δx = 4 − 1 y Δy = 7 − 2.');
       }
       if (withinTol(value, 6, { relTol: 0, absTol: 0.05 }) || withinTol(value, 5, { relTol: 0, absTol: 0.05 })) {
-        return '√34 no es un número entero: está entre √25 = 5 y √36 = 6. Escríbelo con al menos un decimal o como <code>√34</code>.';
+        return 'Ya estás cerca, pero esa distancia no es un número entero. Escríbela con al menos un decimal, o como una raíz.';
       }
     }
 
@@ -6530,7 +6551,7 @@
     if (!isFinite(value) || isNaN(value)) {
       fb.className = 'challenge-feedback show fail';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>'
-                   + '<span class="msg">Escribe un número (con coma o punto decimal). También valen raíces como <code>√34</code>' + (num === 4 ? ' o la forma <code>√3/2</code>' : '') + '.</span>';
+                   + '<span class="msg">Escribe un número (con coma o punto decimal). También valen raíces como <code>√50</code>' + (num === 4 ? ' o una raíz sobre un número, como <code>√2/3</code>' : '') + '.</span>';
       return;
     }
 
@@ -6766,16 +6787,21 @@
     }
   }
 
-  // Parser del paso 4b: acepta "a√3" simbólico (con la letra a) o el decimal a·√3.
+  // Parser del paso 4b: acepta una forma exacta con la letra a o el decimal.
   function parseSub4b(raw, a0) {
     let s = String(raw).trim().toLowerCase()
       .replace(/\s+/g, '').replace(/[·*()]/g, '')
       .replace(/sqrt/g, '√').replace(/ra[ií]z/g, '√').replace(/root/g, '√')
       .replace(',', '.');
     if (!s) return NaN;
-    if (s === 'a√3' || s === '√3a') return a0 * Math.sqrt(3);   // forma exacta simbólica
-    const m = s.match(/^(\d+(?:\.\d+)?)√3$|^√3(\d+(?:\.\d+)?)$/);
-    if (m) { const k = parseFloat(m[1] || m[2]); if (isFinite(k)) return k * Math.sqrt(3); }
+    // Forma exacta general: coeficiente, letra a, raíz y divisor, todos opcionales
+    // («a√3», «√3a», «2a√5», «6√3», «a√3/2»). Antes solo se entendía a√3, así que
+    // el mensaje de formato tenía que mostrar la respuesta.
+    const g = s.match(/^(\d+(?:\.\d+)?)?(a)?√(\d+(?:\.\d+)?)(a)?(?:\/(\d+(?:\.\d+)?))?$/);
+    if (g && !(g[2] && g[4])) {
+      const v = (g[1] ? parseFloat(g[1]) : 1) * (g[2] || g[4] ? a0 : 1) * Math.sqrt(parseFloat(g[3])) / (g[5] ? parseFloat(g[5]) : 1);
+      return isFinite(v) ? v : NaN;
+    }
     // "2a", "a2", "1.5a": múltiplos simbólicos de a (así "2a" — la hipotenusa —
     // se evalúa como 2·a y dispara el diagnóstico dirigido, no el genérico)
     const ka = s.match(/^(\d+(?:\.\d+)?)a$|^a(\d+(?:\.\d+)?)$/);
@@ -6795,7 +6821,7 @@
     if (!isFinite(v)) {
       fb.className = 'challenge-feedback show fail';
       fb.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>'
-                   + '<span class="msg">Escribe el decimal o la forma exacta <code>a√3</code>.</span>';
+                   + '<span class="msg">Escribe el valor decimal o la forma exacta, con la letra a y una raíz (como <code>2a√5</code>).</span>';
       return;
     }
     // v2.1: tolerancia estrecha. El paso 1 acepta un dibujo APROXIMADO
@@ -6818,7 +6844,7 @@
     if (b0 && Math.abs(v - b0) <= 0.011) {
       msg = recordErrStat('medida_por_calculo', 'Ese número es la <strong>medida de tu dibujo</strong> (≈ ' + fmtNum(b0, 2) + '). Tu construcción es aproximada; el teorema da el valor exacto: x² = (2a)² − a² = 3a², x = a·√3. Escríbelo así o con dos decimales.');
     } else if (Math.abs(v - target) <= 0.08) {
-      msg = 'Muy cerca. Escribe el resultado con <strong>dos decimales</strong> o en forma exacta (<code>a√3</code>) para distinguir el cálculo de la medición.';
+      msg = 'Muy cerca. Escribe el resultado con <strong>dos decimales</strong> o en forma exacta para distinguir el cálculo de la medición.';
     } else if (Math.abs(v - a0 * 2) <= Math.max(0.02, a0 * 0.04)) {
       msg = recordErrStat('confusion_lado', 'Eso es la hipotenusa (2a). El OTRO cateto sale de x² = c² − a² = 3a².');
     } else if (Math.abs(v - 3 * a0 * a0) <= Math.max(0.5, 3 * a0 * a0 * 0.02)) {
@@ -7594,7 +7620,7 @@
   });
   // Atajo documentado: Alt+D
   document.addEventListener('keydown', e => {
-    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'd' || e.key === 'D')) {
+    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.code === 'KeyD' || e.key === 'd' || e.key === 'D')) {
       const ov = document.getElementById('teacherOverlay');
       if (ov && ov.hidden) teacherOpen(); else teacherClose();
       e.preventDefault();
@@ -7680,7 +7706,8 @@
     if (!ini) return { ok: false, err: 'Escribe entre 1 y 3 letras.' };
     let mask = 0;
     for (let i = 1; i <= TOTAL_CHALLENGES; i++) if (progressState.done[i]) mask |= (1 << (i - 1));
-    const days = Math.max(0, Math.min(9999, Math.floor((Date.now() - CODE_EPOCH) / 86400000)));
+    const hoyLocal = new Date();   // la fecha del calendario local: con Date.now() el código saltaba al día siguiente después de las 7 p. m. en Colombia
+    const days = Math.max(0, Math.min(9999, Math.floor((Date.UTC(hoyLocal.getFullYear(), hoyLocal.getMonth(), hoyLocal.getDate()) - CODE_EPOCH) / 86400000)));
     const pay = codeB36((CODE_RESOURCE_ID * 256 + mask) * 10000 + days, 5);
     return { ok: true, code: ini + '-' + pay + '-' + codeChecksum(ini + pay) };
   }
@@ -7713,7 +7740,7 @@
   function buildTraceText() {
     const alias = (document.getElementById('traceAlias') || {}).value || '';
     const L = [];
-    L.push('DIDAXIS LAB — PITÁGORAS INTERACTIVO v2.1');
+    L.push('DIDAXIS LAB — PITÁGORAS INTERACTIVO v2.2');
     L.push('Traza local de trabajo · Generada en el dispositivo del estudiante');
     L.push('Fecha: ' + new Date().toLocaleString('es-CO'));
     L.push('Estudiante: ' + (alias.trim() || 'Sin identificar'));
@@ -7753,7 +7780,7 @@
       L.push('   - ' + (ERR_LABELS[k] || k) + ': ' + progressState.errStats[k]);
     });
     L.push('');
-    L.push('Didaxis Lab · Pitágoras Interactivo v2.0 · Héctor Banquez Buendía · CC BY 4.0');
+    L.push('Didaxis Lab · Pitágoras Interactivo v2.2 · Héctor Banquez Buendía · CC BY 4.0');
     L.push('https://didaxislab.com/recursos/pitagoras/');
     return L.join('\n');
   }
@@ -7782,12 +7809,47 @@
     if (traceOpenerEl && traceOpenerEl.focus) traceOpenerEl.focus();
   }
 
-  function traceCopy() {
-    const txt = buildTraceText();
-    const done = () => announce('Traza copiada al portapapeles.');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(done).catch(() => {});
+  /* Copiar un texto y decir siempre qué pasó. Dentro de Moodle o de Google Sites
+     el navegador puede negar el portapapeles: entonces se intenta la vía antigua
+     y, si tampoco se puede, el texto queda seleccionado para copiarlo a mano. */
+  function copiarTexto(txt, boton, vista) {
+    const normal = boton.dataset.normal || (boton.dataset.normal = boton.textContent.trim());
+    let voz = boton.nextElementSibling;
+    if (!voz || !voz.hasAttribute('data-voz-copia')) {
+      voz = document.createElement('span');
+      voz.setAttribute('role', 'status'); voz.setAttribute('data-voz-copia', '');
+      voz.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      boton.after(voz);
     }
+    const di = function(t, ms) {
+      boton.textContent = t; voz.textContent = t;
+      clearTimeout(boton._vuelve);
+      boton._vuelve = setTimeout(function() { boton.textContent = normal; voz.textContent = ''; }, ms);
+    };
+    const aMano = function() {
+      let ok = false;
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.readOnly = true; ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      boton.parentNode.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      boton.focus({ preventScroll: true });
+      if (ok) { di('Copiado al portapapeles', 2200); return; }
+      if (vista) {
+        const rango = document.createRange(), sel = window.getSelection();
+        rango.selectNodeContents(vista); sel.removeAllRanges(); sel.addRange(rango);
+      }
+      di('Quedó seleccionado: cópialo', 6000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { di('Copiado al portapapeles', 2200); }, aMano);
+    } else { aMano(); }
+  }
+
+  function traceCopy() {
+    copiarTexto(buildTraceText(), document.querySelector('[data-action="trace-copy"]'), document.getElementById('tracePreview'));
   }
 
   function traceDownload() {
@@ -7973,7 +8035,7 @@
 
     function focusablesIn(panel) {
       return Array.from(panel.querySelectorAll(
-        'button:not([disabled]), [role="menuitem"]:not([disabled]), [role="radio"]:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        'button:not([disabled]), [role="radio"]:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
       )).filter(el => el.offsetParent !== null);
     }
 
