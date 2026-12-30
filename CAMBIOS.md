@@ -1,0 +1,43 @@
+# Cambios
+
+## 30 de diciembre de 2026
+
+### Cápsulas
+
+- **¿Quién iba más rápido? 1.1.** Cápsula nueva sobre la misma historia. Ahora el estudiante marca dónde irá Daniela, corre la carrera por tramos, acorta los tramos con una lupa hasta hallar la velocidad en un instante, argumenta y diseña su propio empate. Trae once pizarras narradas, cinco encargos con tres niveles, informe de aprendizaje, proyección para la clase y lectura en voz alta. El avance de la versión anterior no pasa a esta.
+- **¿Queda al mismo precio? 1.1.1.** Los ejemplos de las casillas ya no muestran la respuesta.
+
+### Laboratorios
+
+Los doce tienen guía docente nueva y atajo Alt + D para el modo docente en Windows y Mac. Los botones de copiar avisan cuando el navegador no deja copiar.
+
+| Laboratorio | Versión | Cambios propios |
+| --- | --- | --- |
+| Área vs Perímetro | 2.2 | DBA corregidos y contraste en el celular. La guía coincide con los retos B2, B3, C1, C2 y C3 |
+| Pitágoras Interactivo | 2.2 | Taller impreso completo, reto 4 sin la respuesta a la vista y códigos con la fecha de Colombia |
+| Fracciones Vivas | 2.3 | El numerador se ajusta al cambiar el denominador, la bienvenida pregunta quién entra y los códigos llevan la fecha de Colombia |
+| Función Cuadrática | 2.2 | DBA corregidos y retos 3 y 5 sin la respuesta a la vista |
+| Círculo Unitario y Ondas | 2.1 | DBA y competencias corregidos. La marea ahora es la de Buenaventura |
+| Azar y Probabilidad | 2.1 | Competencias corregidas en el panel docente |
+| Poliedros y Redes 3D | 1.1 | Pestañas en un solo renglón |
+| Fábrica de Cuadrados | 1.2 | Sin el contador que quedó guardado en el archivo |
+| Escala, Semejanza y Tales | 1.2 | El plano y sus controles se pueden usar con lector de pantalla |
+| El Peso de los Datos | 1.2 | El plano y sus controles se pueden usar con lector de pantalla. La guía usa notas hasta 5,0 |
+| Un instante de velocidad | 1.2 | Códigos propios, que ya no se confunden con los de El Peso de los Datos. Los códigos anteriores se siguen aceptando con un aviso |
+| ¿Vale el paso? | 1.0, en pilotaje | Las claves pasaron a la guía docente |
+
+### Juegos
+
+- **Guardianes del Cero.** Las preguntas de división ya salen: desde la oleada 24 en nivel medio y desde la 16 en difícil.
+- **Museo de Historia de las Matemáticas, edición 4.1.** Avisa que los retratos son ilustraciones recreadas, cuenta el origen de la frase de Hipatia y usa coma decimal.
+- **Rumbo Cartesiano, Astral Math, Misión Número Secreto y Guardianes del Claro.** Mejoras para teclado, lector de pantalla y zoom.
+
+### Todo el sitio
+
+- Páginas nuevas: privacidad, créditos y la que aparece cuando una dirección no existe.
+- El formulario de contacto pide autorización para usar los datos.
+- El marco de calidad de las cápsulas se puede leer desde la portada.
+- La dirección del PDF viejo de fundamentación ahora lleva a la versión vigente en Zenodo.
+- Las páginas públicas tienen imagen, título y descripción para compartir, y el mapa del sitio está completo.
+- Hay un solo código para incrustar cada recurso, con permiso para copiar.
+- Las citas usan el DOI general de Zenodo, que siempre abre la última versión.

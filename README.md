@@ -1,1 +1,44 @@
-# didaxislab
+# Didaxis Lab
+
+Recursos interactivos y gratuitos de matemáticas para la escuela colombiana: doce laboratorios, diez juegos y doce cápsulas de aprendizaje. Son de Héctor Enrique Banquez Buendía y están publicados en <https://didaxislab.com>.
+
+## Cómo se publica
+
+Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni compilar nada.
+
+- Cada laboratorio, juego y cápsula es un solo archivo HTML. Los estilos, los dibujos, las tipografías y el programa van adentro, y por eso también abre descargado y sin internet.
+- Las direcciones van sin `.html`: el archivo `juegos/vigia.html` se abre en `/juegos/vigia`.
+- `404.html` es la página que aparece cuando una dirección no existe.
+- `_redirects` manda las direcciones viejas a su lugar nuevo.
+
+## Qué hay en cada carpeta
+
+| Carpeta o archivo | Contenido |
+| --- | --- |
+| `index.html` | Portada, con las rutas por grado, los códigos para incrustar y las citas |
+| `recursos/` | Directorio y una carpeta por laboratorio: `index.html` es la ficha, `simulador.html` el laboratorio y `guia-docente.pdf` la guía |
+| `juegos/` | Directorio y un archivo por juego. En `mini/` están las vistas previas del directorio |
+| `capsulas/` | Directorio, un archivo por cápsula y su imagen para compartir (`-og.png`) |
+| `fundamentacion/` | Marco de calidad de las cápsulas |
+| `autor/`, `privacidad/` y `creditos/` | Páginas del proyecto |
+| `og/` e `img/` | Imágenes para compartir y fotografías |
+| `sitemap.xml` y `robots.txt` | Lo que leen los buscadores |
+| `CAMBIOS.md` | Qué cambió en cada versión |
+
+## Antes de publicar un cambio
+
+1. **Edita esta copia.** No guardes la página desde el navegador para editarla: Cloudflare le agrega su contador al servirla, y ese código se queda en el archivo.
+2. **Cambia la versión en todas partes el mismo día.** El número va en el simulador (etiquetas `citation_`, pie de página y archivos que descarga), la ficha, la guía docente, la portada, el directorio y Zenodo.
+3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas y los simuladores de Un instante de velocidad y ¿Vale el paso? solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
+4. **Revisa la imagen para compartir.** Mide 1200 × 630 píxeles y su nombre está en la etiqueta `og:image`.
+5. **Anota la página y la fecha en `sitemap.xml`.** Los simuladores no van ahí, porque su dirección oficial es la ficha.
+6. **Cuida lo que guarda el navegador.** El avance de cada cápsula queda en una clave como `didaxis.capsulas.carrera.1.1`. El directorio de cápsulas la lee para mostrar por dónde va el estudiante. Si la cambias en una cápsula, cámbiala también en `capsulas/index.html`.
+7. **Escribe el cambio en `CAMBIOS.md`.**
+
+## Incrustar un recurso
+
+La portada da el código listo para Moodle y Google Sites. También está en cada ficha de laboratorio y en el directorio de cápsulas. El marco de los laboratorios lleva `allow="clipboard-write"`: sin ese permiso, sus botones de copiar no funcionan dentro de otra página.
+
+## Licencia y citas
+
+El contenido se comparte con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Las tipografías, los programas de otros autores y las imágenes tienen sus propios créditos en <https://didaxislab.com/creditos/>. Cada ficha trae la cita en APA y el DOI cuando el recurso está en Zenodo.
