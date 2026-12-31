@@ -1,5 +1,18 @@
 # Cambios
 
+## 30 de diciembre de 2026, segunda publicación
+
+### Portada
+
+- **Los juegos son una mano de diez cartas.** Cada carta lleva el arte de su juego y pone en la mesa una jugada con tres respuestas. La escena muestra qué pasa con cada una y el texto explica por qué. La carta ganada queda con una estrella.
+- Se puede jugar con el ratón, con el dedo o con el teclado. Con «reducir movimiento» activado, el resultado aparece sin animación. Sin JavaScript, cada carta abre su juego.
+- El arte sale de los propios juegos y está en `img/juegos/`.
+
+### Contacto
+
+- **Correo hbanquez@didaxislab.com** en la página del autor, debajo del formulario y en la página de privacidad, que ahora dice quién responde por los datos y a qué correo se escribe.
+- El pie de las páginas del proyecto tiene el enlace «Escribir al autor».
+
 ## 30 de diciembre de 2026
 
 ### Cápsulas

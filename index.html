@@ -1059,63 +1059,108 @@
   .card-open{font-size:14.5px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:5px;}
   .card:hover .card-open{color:var(--cyan-deep);}
 
-  /* ---------- Juegos ---------- */
+  /* ---------- Juegos: una mano de diez cartas ---------- */
   .games-wrap{padding:10px 0 18px;}
-  .games-band{position:relative;overflow:hidden;border-radius:var(--radius);
-    background:linear-gradient(135deg,#15234A 0%,#1B2A5A 52%,#122048 100%);
-    display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:center;
-    padding:38px 8px 38px 38px;box-shadow:var(--shadow-lg);}
-  .games-band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background-image:linear-gradient(rgba(11,192,216,.07) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(11,192,216,.07) 1px,transparent 1px);
-    background-size:30px 30px;
-    -webkit-mask-image:radial-gradient(ellipse at 30% 50%,#000 10%,transparent 72%);
-            mask-image:radial-gradient(ellipse at 30% 50%,#000 10%,transparent 72%);}
-  .games-copy{position:relative;z-index:2;max-width:52ch;}
+  .games-band{position:relative;overflow:hidden;border-radius:var(--radius);color:#fff;
+    background:radial-gradient(760px 480px at 31% 40%,rgba(70,104,196,.42),rgba(70,104,196,0) 72%),linear-gradient(150deg,#172656 0%,#0F1C3F 100%);
+    padding:36px 36px 24px;box-shadow:var(--shadow-lg);}
   .games-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
-    letter-spacing:.1em;text-transform:uppercase;color:#8FD9E8;margin-bottom:12px;}
+    letter-spacing:.1em;text-transform:uppercase;color:#8FD9E8;margin-bottom:10px;}
   .games-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);}
-  .games-band h2{color:#fff;font-size:clamp(24px,3.4vw,33px);line-height:1.14;font-weight:800;}
-  .games-band > .games-copy > p{margin-top:12px;color:rgba(223,233,247,.80);font-size:15.5px;}
-  .games-topics{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
-  .games-topics li{font-size:12.5px;font-weight:600;color:#DDF4F9;
-    background:rgba(11,192,216,.16);border:1px solid rgba(11,192,216,.34);
-    padding:5px 12px;border-radius:999px;}
-  .games-btn{display:inline-flex;align-items:center;gap:9px;margin-top:24px;
-    background:var(--cyan);color:#08243C;font-weight:800;font-size:15.5px;
-    padding:13px 22px;border-radius:11px;transition:.18s;}
-  .games-btn:hover{background:#3ED6E8;color:#08243C;transform:translateY(-2px);}
-  .games-btn svg{width:16px;height:16px;}
-  .games-note{margin-top:14px;font-size:12.5px;color:rgba(200,215,235,.80);}
+  .mz-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-bottom:24px;}
+  .mz-cab > div{flex:1 1 460px;}
+  .mz-cab h2{color:#fff;text-wrap:balance;font-size:clamp(24px,3.4vw,33px);line-height:1.14;font-weight:800;}
+  .mz-cab p{margin-top:9px;color:#C9D6F4;font-size:16px;text-wrap:pretty;}
+  .games-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;
+    border:1.5px solid rgba(255,255,255,.5);color:#fff;font-weight:750;font-size:15.5px;padding:10px 20px;border-radius:11px;transition:background .18s,border-color .18s;}
+  .games-btn:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff;}
+  .games-btn svg,.mz-ir svg{width:16px;height:16px;flex:0 0 auto;}
 
-  .games-fan{position:relative;z-index:1;height:270px;min-width:0;}
-  .fan-card{position:absolute;top:52%;left:4%;width:72%;aspect-ratio:16/9;
-    border-radius:13px;overflow:hidden;display:block;
-    border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 34px rgba(4,10,26,.54);
-    transition:transform .38s cubic-bezier(.22,1,.36,1);}
-  .fan-card svg{width:100%;height:100%;display:block;}
-  .fan-1{transform:translateY(-47%) rotate(-5.5deg);z-index:4;}
-  .fan-2{transform:translate(9%,-53%) rotate(2deg);z-index:3;}
-  .fan-3{transform:translate(17%,-59%) rotate(9.5deg);z-index:2;}
-  .fan-4{transform:translate(24%,-65%) rotate(16.5deg);z-index:1;}
-  .games-band:hover .fan-1{transform:translate(-3%,-43%) rotate(-8.5deg);}
-  .games-band:hover .fan-2{transform:translate(9%,-53%) rotate(1.5deg);}
-  .games-band:hover .fan-3{transform:translate(19%,-61%) rotate(11deg);}
-  .games-band:hover .fan-4{transform:translate(28%,-68%) rotate(19.5deg);}
+  .mz-mesa{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:30px;align-items:center;}
+  .mz-escena{padding:7px;border-radius:18px;background:#fff;box-shadow:0 20px 44px rgba(3,8,24,.55);}
+  .mz-lienzo{position:relative;display:block;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#0B1430;}
+  .mz-lienzo img,.mz-lienzo svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .mz-lienzo img{object-fit:cover;}
+  .mz-lienzo svg{font-variant-numeric:lining-nums;user-select:none;-webkit-user-select:none;}
 
+  .mz-panel{min-width:0;}
+  .mz-tema{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:#C9D6F4;}
+  .mz-tema .mz-palo{width:16px;height:16px;color:#fff;}
+  .mz-nombre{color:#fff;font-size:26px;line-height:1.16;font-weight:800;margin:5px 0 11px;}
+  .mz-q{font-size:17px;line-height:1.5;color:#EAF0FD;text-wrap:pretty;}
+  .mz-q sup{line-height:0;font-size:.72em;}
+  .mz-rz{white-space:nowrap;} .mz-rz > span{border-top:1.6px solid currentColor;padding:0 1px;}
+  .mz-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 12px;}
+  .mz-ops button{position:relative;min-height:52px;padding:6px 4px;border:0;border-radius:11px;background:#fff;color:var(--navy);
+    font-family:inherit;font-size:16.5px;font-weight:800;line-height:1.15;cursor:pointer;box-shadow:0 4px 0 #93A8DE;transition:transform .12s,box-shadow .12s,background .2s;}
+  .mz-ops button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #93A8DE;}
+  .mz-ops button:active,.mz-ops .va{transform:translateY(3px);box-shadow:0 1px 0 #93A8DE;}
+  .mz-ops .va{background:#D7F5FA;}
+  .mz-ops .mal{background:#31407A;color:#FFD0C6;box-shadow:inset 0 0 0 1.6px #FF9A8B;}
+  .mz-ops .bien{background:#D6FBE8;color:#064E36;box-shadow:0 4px 0 #35B57E;}
+  .mz-marca{position:absolute;right:-6px;top:-7px;width:22px;height:22px;padding:4px;border-radius:50%;background:#B4232B;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+  .mz-ops .bien .mz-marca{background:#0B7A4F;}
+  .mz-r{min-height:4.6em;font-size:15.5px;line-height:1.5;color:#EAF0FD;text-wrap:pretty;}
+  .mz-r.no{color:#FFD0C6;} .mz-r.si{color:#A9F5CF;font-weight:650;}
+  .mz-pie{display:flex;flex-wrap:wrap;gap:10px;}
+  .mz-pie > *{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:9px 17px;border-radius:11px;
+    font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.5);transition:background .18s,border-color .18s,color .18s;}
+  .mz-pie > *:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff;}
+  .mz-ir{flex:4 1 auto;} .mz-otra{flex:1 1 auto;}
+  .mz-panel.gano .mz-ir{background:var(--cyan);border-color:var(--cyan);color:#08243C;font-weight:800;}
+  .mz-panel.gano .mz-ir:hover{background:#3ED6E8;border-color:#3ED6E8;}
+  .mz-solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .mz:not(.viva) .mz-ops,.mz:not(.viva) .mz-r,.mz:not(.viva) .mz-otra{display:none;}
+  .mz:not(.viva) .mz-pie{margin-top:18px;}
+
+  .mz-mano{list-style:none;display:flex;justify-content:center;margin:34px 0 0;padding:0 0 36px;}
+  .mz-mano li{--d:calc(var(--i) - 4.5);--r:calc(var(--d)*1.7deg);--y:calc(var(--d)*var(--d)*1.05px);position:relative;flex:0 0 min(110px,calc(10% + 11.7px));margin-left:-13px;
+    transform:translateY(var(--y)) rotate(var(--r));transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.9,.25,1);}
+  .mz-mano li:first-child{margin-left:0;}
+  .mz-carta{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 36px;aspect-ratio:5/7;padding:4px 4px 0;border-radius:11px;background:#fff;color:var(--navy);box-shadow:0 8px 18px rgba(3,8,24,.5);}
+  .mz-carta img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px 7px 3px 3px;}
+  .mz-idx{position:absolute;left:4px;top:4px;display:grid;justify-items:center;gap:3px;padding:3px 7px 5px 3px;border-radius:6px 0 9px 0;background:#fff;font-size:14px;font-weight:800;line-height:1;}
+  .mz-palo{width:14px;height:14px;display:block;}
+  .p-geo .mz-idx{color:#0E7888;} .p-fun .mz-idx{color:#B45309;} .p-num .mz-idx{color:#6D28D9;} .p-his .mz-idx{color:#B4232B;}
+  .mz-nom{display:grid;place-items:center;padding:0 9px 0 0;font-size:12px;font-weight:800;line-height:1.13;text-align:center;text-wrap:balance;}
+  .mz-mano li:last-child .mz-nom{padding-right:0;}
+  .mz-mano .en-mesa .mz-carta{background:transparent;box-shadow:none;outline:2px dashed #7FA0E6;outline-offset:-2px;}
+  .mz-mano .en-mesa img{visibility:hidden;}
+  .mz-mano .en-mesa .mz-idx{background:transparent;} .mz-mano .en-mesa .mz-idx,.mz-mano .en-mesa .mz-nom{color:transparent;}
+  .mz-mano .ganada::after{content:"";position:absolute;left:calc(50% - 14px);top:-12px;width:28px;height:28px;border-radius:50%;background:#FFC93C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235A3A00' d='M12 4.6l2.2 4.7 5.1.6-3.8 3.5 1 5.1L12 16l-4.5 2.5 1-5.1-3.8-3.5 5.1-.6z'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 6px rgba(3,8,24,.5);}
+  .mz-vuela{position:absolute;z-index:20;pointer-events:none;} .mz-vuela .mz-carta{height:100%;aspect-ratio:auto;}
+  .mz-nota{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:14px;line-height:1.5;color:#C9D6F4;}
+  .mz-nota > p:last-child{flex:1 0 100%;}
+  .mz-palos{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;} .mz-palos li{display:flex;align-items:center;gap:7px;color:#fff;}
+  .mz-palos .mz-palo{color:#8FD9E8;}
+  .mz-nota b{color:#FFD66B;font-weight:700;}
+  .games-band :focus-visible{outline:3px solid #7CF0FF;outline-offset:3px;border-radius:11px;}
+  @media (hover:hover){.mz-mano li:hover{transform:translateY(calc(var(--y) - 16px)) rotate(calc(var(--r)*.3)) scale(1.07);z-index:5;}}
+  .mz-mano li:focus-within{transform:translateY(calc(var(--y) - 16px)) rotate(calc(var(--r)*.3)) scale(1.07);z-index:6;}
+  @media (min-width:901px) and (prefers-reduced-motion:no-preference){
+    .mz-mano.por-repartir:not(.repartida) li{transform:translate(calc(var(--d)*-88px),26px) rotate(calc(var(--d)*.8deg));}
+    .mz-mano.repartida li{animation:mzReparte .62s cubic-bezier(.2,.9,.25,1) calc(var(--i)*48ms) backwards;}
+  }
+  @keyframes mzReparte{from{transform:translate(calc(var(--d)*-88px),26px) rotate(calc(var(--d)*.8deg));}}
   @media (max-width:900px){
-    .games-band{grid-template-columns:1fr;padding:32px 24px 26px;gap:6px;}
-    .games-copy{max-width:none;}
-    .games-fan{height:224px;margin-top:16px;}
-    .fan-card{width:60%;left:2%;}
+    .games-band{padding:30px 24px 20px;}
+    .mz-mesa{grid-template-columns:minmax(0,1fr);gap:20px;}
+    .mz-r{min-height:3em;}
+    .mz-mano{justify-content:flex-start;gap:9px;margin:22px -24px 0;padding:12px 24px 14px;overflow-x:auto;scroll-padding:0 24px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#5B74BE transparent;}
+    .mz-mano li,.mz-mano li:hover,.mz-mano li:focus-within{flex:0 0 106px;margin-left:0;transform:none;}
+    .mz-nom{padding-right:0;} .mz-mano .en-mesa .mz-idx,.mz-mano .en-mesa .mz-nom{color:#C9D6F4;}
   }
   @media (max-width:560px){
-    .games-fan{height:184px;}
-    .fan-card{width:68%;}
-    .games-btn{width:100%;justify-content:center;}
+    .games-band{padding:26px 16px 18px;}
+    .games-band{display:flex;flex-direction:column;} .mz-cab{display:contents;} .mz-cab > div{flex:none;margin-bottom:18px;} .mz-cab .games-btn{order:2;margin-top:16px;}
+    .mz-escena{padding:5px;border-radius:15px;} .mz-lienzo{border-radius:11px;}
+    .mz-mano{margin:18px -16px 0;padding:12px 16px 14px;scroll-padding:0 16px;}
+    .mz-r{min-height:4.6em;} .mz-nota{display:grid;}
   }
+  @media (prefers-reduced-motion:reduce){.mz-mano li,.mz-ops button,.mz-pie > *{transition:none;}}
 
-  /* ---------- Cápsulas ---------- */
+  
+/* ---------- Cápsulas ---------- */
   .caps-wrap{padding:8px 0 18px;}
   .caps-band{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);
     background-color:#F4F6FA;
@@ -1851,227 +1896,74 @@
   <!-- ================= JUEGOS ================= -->
   <section id="juegos" class="games-wrap">
     <div class="wrap" style="padding-top:10px;padding-bottom:10px;">
-      <div class="games-band">
+      <!-- Una mano de diez cartas: cada una pone en la mesa una jugada de su juego. Sin JavaScript, cada carta abre el juego. -->
+      <div class="games-band mz" id="mesa" data-inicial="pliegue">
 
-        <div class="games-copy">
-          <span class="games-eyebrow">Juegos matemáticos</span>
-          <h2>La operación no va encima del juego. Es el juego.</h2>
-          <p>Para navegar entre arrecifes hay que trazar coordenadas; para reactivar islas flotantes,
-             modelar funciones; para apuntar en la oscuridad, descifrar claves geométricas; para encender
-             el Gran Astrolabio, experimentar con dieciséis hitos de la historia matemática.</p>
-          <ul class="games-topics">
-            <li>Plano cartesiano y geometría 3D</li>
-            <li>Funciones y modelación</li>
-            <li>Enteros y complejos</li>
-            <li>Deducción y argumentación</li>
-            <li>Historia de las matemáticas</li>
-          </ul>
-          <a class="games-btn" href="/juegos/">
-            Ver los 10 juegos
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <p class="games-note">Diez títulos · Cuatro mundos 3D · Descargables en un HTML · Funcionan sin conexión</p>
+        <div class="mz-cab">
+          <div>
+            <span class="games-eyebrow">Juegos matemáticos</span>
+            <h2>La operación no va encima del juego. Es el juego.</h2>
+            <p>Cada carta trae una jugada de su juego. Elige una y juégala aquí mismo.</p>
+          </div>
+          <a class="games-btn" href="/juegos/">Ver los 10 juegos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
 
-        <!-- Abanico ilustrado en SVG con cuatro escenas alusivas a los juegos -->
-        <div class="games-fan" aria-hidden="true">
-          <!-- Tarjeta 4 (fondo): Museo de Historia de las Matemáticas -->
-          <span class="fan-card fan-4"><svg viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="gMusBg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFFBEB"/><stop offset=".48" stop-color="#FCD34D"/><stop offset="1" stop-color="#C2410C"/>
-              </linearGradient>
-              <radialGradient id="gMusGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FEF08A" stop-opacity=".55"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="180" fill="url(#gMusBg)"/>
-            <rect y="142" width="320" height="38" fill="#7C2D12"/>
-            <line x1="0" y1="142" x2="320" y2="142" stroke="#FDE68A" stroke-width="2.4"/>
-            <g fill="#FFFBEB" fill-opacity=".55" stroke="#9A3412" stroke-opacity=".35" stroke-width="1.4">
-              <path d="M12 142 V64 A26 26 0 0 1 64 64 V142 Z"/>
-              <path d="M78 142 V56 A26 26 0 0 1 130 56 V142 Z"/>
-              <path d="M190 142 V56 A26 26 0 0 1 242 56 V142 Z"/>
-              <path d="M256 142 V64 A26 26 0 0 1 308 64 V142 Z"/>
-            </g>
-            <rect x="24" y="74" width="28" height="36" rx="3" fill="#0E7888" stroke="#78350F" stroke-width="2.2"/>
-            <rect x="90" y="66" width="28" height="36" rx="3" fill="#7C3AED" stroke="#78350F" stroke-width="2.2"/>
-            <rect x="202" y="66" width="28" height="36" rx="3" fill="#059669" stroke="#78350F" stroke-width="2.2"/>
-            <rect x="268" y="74" width="28" height="36" rx="3" fill="#DC2626" stroke="#78350F" stroke-width="2.2"/>
-            <circle cx="160" cy="88" r="62" fill="url(#gMusGlow)"/>
-            <g transform="translate(160,88)" fill="none">
-              <circle r="48" stroke="#78350F" stroke-width="5.5"/>
-              <circle r="48" stroke="#FBBF24" stroke-width="2.6"/>
-              <ellipse rx="48" ry="20" stroke="#B45309" stroke-width="2.4" transform="rotate(-26)"/>
-              <ellipse rx="48" ry="20" stroke="#0E7888" stroke-width="2.4" transform="rotate(26)"/>
-              <circle r="17" stroke="#9A3412" stroke-width="2.2"/>
-              <circle r="7" fill="#FEF08A" stroke="#9A3412" stroke-width="1.8"/>
-              <circle cx="-48" cy="0" r="5.2" fill="#06B6D4" stroke="#FFFFFF" stroke-width="1.5"/>
-              <circle cx="48" cy="0" r="5.2" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5"/>
-              <circle cx="0" cy="-48" r="5.2" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
-              <circle cx="0" cy="48" r="5.2" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5"/>
-              <circle cx="-34" cy="-34" r="3.8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/>
-              <circle cx="34" cy="-34" r="3.8" fill="#EC4899" stroke="#FFFFFF" stroke-width="1.2"/>
-            </g>
-          </svg></span>
+        <div class="mz-mesa">
+          <div class="mz-escena" role="img" aria-label="Un zorro de papel frente a un farol apagado. A la izquierda, tres plantillas de seis cuadrados. A: cuatro en fila y dos aletas del mismo lado. B: cinco en fila y una aleta. C: una escalera de tres pasos.">
+            <div class="mz-lienzo">
+              <img src="/img/juegos/mesa-pliegue.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+              <svg viewBox="0 0 480 320" aria-hidden="true"><g><defs><radialGradient id="mzLuz"><stop offset="0" stop-color="#FFF3B8"></stop><stop offset=".22" stop-color="#FFC85A" stop-opacity=".78"></stop><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"></stop></radialGradient><radialGradient id="mzSom"><stop offset="0" stop-color="#050B14" stop-opacity=".96"></stop><stop offset=".5" stop-color="#050B14" stop-opacity=".78"></stop><stop offset="1" stop-color="#050B14" stop-opacity="0"></stop></radialGradient></defs></g><g><rect width="480" height="320" fill="#04101C" opacity="0.5"></rect><g opacity="1"><ellipse cx="414" cy="146" rx="60" ry="66" fill="url(#mzSom)"></ellipse></g><g opacity="1"><rect x="10" y="12" width="124" height="96" rx="13" fill="#071426" fill-opacity="0.7" stroke="#fff" stroke-opacity="0.26" stroke-width="1.4"></rect><text x="26" y="34" font-size="19" font-weight="800" text-anchor="middle" fill="#FFD9A0">A</text><rect x="58" y="62" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="38" y="62" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="78" y="62" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="98" y="62" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="58" y="42" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="78" y="42" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect></g><g opacity="1"><rect x="10" y="112" width="124" height="96" rx="13" fill="#071426" fill-opacity="0.7" stroke="#fff" stroke-opacity="0.26" stroke-width="1.4"></rect><text x="26" y="134" font-size="19" font-weight="800" text-anchor="middle" fill="#FFD9A0">B</text><rect x="68.5" y="162" width="19" height="19" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="49.5" y="162" width="19" height="19" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="30.5" y="162" width="19" height="19" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="87.5" y="162" width="19" height="19" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="106.5" y="162" width="19" height="19" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="68.5" y="143" width="19" height="19" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect></g><g opacity="1"><rect x="10" y="212" width="124" height="96" rx="13" fill="#071426" fill-opacity="0.7" stroke="#fff" stroke-opacity="0.26" stroke-width="1.4"></rect><text x="26" y="234" font-size="19" font-weight="800" text-anchor="middle" fill="#FFD9A0">C</text><rect x="58" y="253" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="58" y="233" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="38" y="233" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="78" y="253" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="78" y="273" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect><rect x="98" y="273" width="20" height="20" fill="#FFE9C4" stroke="#8A3A10" stroke-width="1.8" stroke-linejoin="round"></rect></g></g><g class="mz-figs"></g><g><g opacity=".95"><path d="M236.1 75.6L269 65.1L269 96.6L236.1 107.1Z" fill="#cba46e" stroke="#5B2106" stroke-width="1.5" stroke-linejoin="round"></path><path d="M236.1 107.1L269 96.6L287.9 115L255 125.5Z" fill="#fae9c8" stroke="#5B2106" stroke-width="1.5" stroke-linejoin="round"></path><path d="M269 96.6L269 65.1L287.9 83.4L287.9 115Z" fill="#e0c396" stroke="#5B2106" stroke-width="1.5" stroke-linejoin="round"></path><path d="M255 93.9L236.1 75.6L236.1 107.1L255 125.5Z" fill="#cb642b" stroke="#5B2106" stroke-width="1.5" stroke-linejoin="round"></path><path d="M287.9 83.4L269 65.1L236.1 75.6L255 93.9Z" fill="#f79147" stroke="#5B2106" stroke-width="1.5" stroke-linejoin="round"></path><path d="M287.9 115L287.9 83.4L255 93.9L255 125.5Z" fill="#a94014" stroke="#5B2106" stroke-width="1.5" stroke-linejoin="round"></path></g><g transform="translate(262 26) scale(1)" opacity="1"><rect x="-87.2" y="-14" width="174.4" height="28.1" rx="9.4" fill="#0B1430" fill-opacity="0.88"></rect><text x="0" y="6.4" font-size="18" font-weight="800" text-anchor="middle" fill="#FFE3A0">se busca un cubo</text></g></g></svg>
+            </div>
+          </div>
+          <div class="mz-panel">
+            <p class="mz-tema"><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 15.4 14.6H.6z"/></svg><span>Geometría, 6.º a 9.º</span></p>
+            <h3 class="mz-nombre">El último pliegue</h3>
+            <p class="mz-q" id="mzQ">El zorro necesita un cubo de papel para encender el farol. ¿Cuál plantilla se dobla y cierra?</p>
+            <div class="mz-ops" role="group" aria-labelledby="mzQ"></div>
+            <p class="mz-r" role="status"></p>
+            <div class="mz-pie">
+              <a class="mz-ir" href="/juegos/el-ultimo-pliegue"><span>Abrir el juego<span class="mz-solo"> El último pliegue</span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <button type="button" class="mz-otra">Otra carta</button>
+            </div>
+          </div>
+        </div>
 
-          <!-- Tarjeta 3: Astral Math -->
-          <span class="fan-card fan-3"><svg viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="gAstBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1E1B4B"/><stop offset=".45" stop-color="#6D28D9"/><stop offset="1" stop-color="#EC4899"/>
-              </linearGradient>
-              <radialGradient id="gAstNeb" cx="75%" cy="28%" r="58%">
-                <stop offset="0" stop-color="#F9A8D4" stop-opacity=".75"/><stop offset=".5" stop-color="#A855F7" stop-opacity=".35"/><stop offset="1" stop-color="#1E1B4B" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="gAstPl" cx="35%" cy="35%" r="65%">
-                <stop offset="0" stop-color="#FDE047"/><stop offset=".6" stop-color="#F97316"/><stop offset="1" stop-color="#9A3412"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="180" fill="url(#gAstBg)"/>
-            <rect width="320" height="180" fill="url(#gAstNeb)"/>
-            <g fill="#FFFFFF">
-              <circle cx="28" cy="24" r="1.6"/><circle cx="118" cy="18" r="1.8"/><circle cx="188" cy="26" r="1.4"/>
-              <circle cx="272" cy="22" r="2"/><circle cx="298" cy="70" r="1.5"/><circle cx="24" cy="108" r="1.4"/>
-              <path d="M148 34 L150 28 L152 34 L158 36 L152 38 L150 44 L148 38 L142 36 Z" fill="#FEF08A"/>
-            </g>
-            <g transform="translate(64,50)">
-              <circle r="21" fill="url(#gAstPl)"/>
-              <ellipse rx="38" ry="8.5" fill="none" stroke="#FEF08A" stroke-width="3.2" transform="rotate(-18)"/>
-              <ellipse rx="31" ry="6.5" fill="none" stroke="#22D3EE" stroke-width="1.4" transform="rotate(-18)"/>
-            </g>
-            <g fill="none" stroke="#67E8F9" stroke-opacity=".35" stroke-width="1.2">
-              <polygon points="114,68 206,68 310,174 10,174"/>
-              <line x1="160" y1="68" x2="160" y2="174"/>
-              <line x1="88" y1="96" x2="232" y2="96"/>
-              <line x1="56" y1="130" x2="264" y2="130"/>
-            </g>
-            <g transform="translate(236,64)">
-              <polygon points="0,-20 20,-6 13,18 -13,18 -20,-6" fill="#0F172A" stroke="#22D3EE" stroke-width="2.2"/>
-              <polygon points="0,-10 10,-3 6,9 -6,9 -10,-3" fill="#22D3EE" opacity=".7"/>
-            </g>
-            <g transform="translate(284,116)">
-              <polygon points="0,-12 12,0 0,12 -12,0" fill="#F43F5E" stroke="#FDE047" stroke-width="1.8"/>
-            </g>
-            <line x1="126" y1="130" x2="218" y2="74" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/>
-            <line x1="126" y1="130" x2="218" y2="74" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-            <g transform="translate(110,138) rotate(-28)">
-              <ellipse cx="-22" cy="0" rx="11" ry="5.5" fill="#FACC15" opacity=".9"/>
-              <ellipse cx="-19" cy="0" rx="6" ry="3" fill="#FFFFFF"/>
-              <polygon points="28,0 -14,-15 -6,0 -14,15" fill="#F8FAFC" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round"/>
-              <polygon points="12,0 -5,-5.5 -2,0 -5,5.5" fill="#F43F5E"/>
-            </g>
-          </svg></span>
-
-          <!-- Tarjeta 2: La senda del arquero -->
-          <span class="fan-card fan-2"><svg viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="gArqSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#312E81"/><stop offset=".38" stop-color="#BE185D"/><stop offset=".72" stop-color="#F97316"/><stop offset="1" stop-color="#FDE047"/>
-              </linearGradient>
-              <radialGradient id="gArqSun" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#FFFBEB"/><stop offset=".55" stop-color="#FDE047" stop-opacity=".65"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="180" fill="url(#gArqSky)"/>
-            <circle cx="238" cy="94" r="44" fill="url(#gArqSun)"/>
-            <circle cx="238" cy="94" r="22" fill="#FEF3C7"/>
-            <path d="M0 132 L46 96 L96 122 L156 88 L216 118 L278 94 L320 112 L320 180 L0 180 Z" fill="#6D28D9" opacity=".52"/>
-            <path d="M0 144 L62 114 L122 134 L196 108 L266 132 L320 118 L320 180 L0 180 Z" fill="#3B1D5E" opacity=".78"/>
-            <rect y="144" width="320" height="36" fill="#1E1B4B"/>
-            <g fill="#4338CA" stroke="#1E1B4B" stroke-width="1.2">
-              <rect x="116" y="88" width="22" height="56"/>
-              <rect x="112" y="80" width="8" height="10"/><rect x="123" y="80" width="8" height="10"/><rect x="134" y="80" width="8" height="10"/>
-            </g>
-            <ellipse cx="164" cy="54" rx="10" ry="26" fill="none" stroke="#67E8F9" stroke-width="6" opacity=".32"/>
-            <ellipse cx="164" cy="54" rx="10" ry="26" fill="none" stroke="#22D3EE" stroke-width="3.2"/>
-            <path d="M40 132 Q164 -24 274 140" fill="none" stroke="#FEF08A" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
-            <g transform="translate(198,66) rotate(24)">
-              <line x1="-18" y1="0" x2="14" y2="0" stroke="#FEF08A" stroke-width="2.6" stroke-linecap="round"/>
-              <polygon points="18,0 10,-4.5 10,4.5" fill="#FFFFFF"/>
-              <path d="M-18 0 L-23 -4 M-18 0 L-23 4" stroke="#F43F5E" stroke-width="2.2" stroke-linecap="round"/>
-            </g>
-            <ellipse cx="274" cy="144" rx="18" ry="6" fill="#FFFFFF" stroke="#EF4444" stroke-width="3"/>
-            <ellipse cx="274" cy="144" rx="8" ry="2.6" fill="#EF4444"/>
-            <line x1="274" y1="144" x2="274" y2="112" stroke="#FEF3C7" stroke-width="2.2"/>
-            <polygon points="274,112 296,118 274,124" fill="#EF4444"/>
-            <g fill="#0F172A">
-              <circle cx="34" cy="122" r="5.5"/>
-              <path d="M27 146 L32 128 L39 128 L44 146 Z"/>
-              <path d="M42 116 Q56 128 42 140" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
-              <line x1="42" y1="116" x2="42" y2="140" stroke="#FEF3C7" stroke-width="1.2"/>
-            </g>
-          </svg></span>
-
-          <!-- Tarjeta 1 (frente): Aetheria -->
-          <span class="fan-card fan-1"><svg viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="gAetSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#0284C7"/><stop offset=".48" stop-color="#38BDF8"/><stop offset="1" stop-color="#CFFAFE"/>
-              </linearGradient>
-              <radialGradient id="gAetSun" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#FFFBEB"/><stop offset=".45" stop-color="#FDE047" stop-opacity=".55"/><stop offset="1" stop-color="#FDE047" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="gAetCry" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#E0F2FE"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#0369A1"/>
-              </linearGradient>
-            </defs>
-            <rect width="320" height="180" fill="url(#gAetSky)"/>
-            <circle cx="56" cy="36" r="42" fill="url(#gAetSun)"/>
-            <circle cx="56" cy="36" r="14" fill="#FEF9C3"/>
-            <g fill="#FFFFFF" opacity=".9">
-              <path d="M84 48 H150 A12 12 0 0 0 144 26 A16 16 0 0 0 114 24 A13 13 0 0 0 84 48 Z"/>
-              <path d="M224 44 H296 A10 10 0 0 0 290 25 A15 15 0 0 0 260 22 A12 12 0 0 0 224 44 Z" opacity=".82"/>
-            </g>
-            <path d="M0 180 L0 142 L58 112 L116 144 L178 120 L246 146 L320 118 L320 180 Z" fill="#7DD3FC" opacity=".48"/>
-            <path d="M12 134 C66 42, 120 42, 166 86 C210 128, 256 38, 310 66"
-                  fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-opacity=".5" stroke-linecap="round"/>
-            <path d="M12 134 C66 42, 120 42, 166 86 C210 128, 256 38, 310 66"
-                  fill="none" stroke="#F97316" stroke-width="3.6" stroke-linecap="round"/>
-            <path d="M12 134 C66 42, 120 42, 166 86 C210 128, 256 38, 310 66"
-                  fill="none" stroke="#FDE047" stroke-width="1.4" stroke-dasharray="6 8" stroke-linecap="round"/>
-            <g transform="translate(274,80)">
-              <polygon points="-28,0 28,0 13,20 -11,22" fill="#B45309"/>
-              <polygon points="0,0 28,0 13,20 -2,21" fill="#78350F" opacity=".55"/>
-              <ellipse cx="0" cy="0" rx="28" ry="7" fill="#10B981"/>
-              <polygon points="-8,-4 -2,-20 4,-4" fill="#047857"/>
-              <polygon points="4,-3 9,-16 14,-3" fill="#059669"/>
-            </g>
-            <g transform="translate(64,126)">
-              <polygon points="-42,0 42,0 22,32 -18,36" fill="#C2410C"/>
-              <polygon points="2,0 42,0 22,32 -2,34" fill="#9A3412"/>
-              <ellipse cx="0" cy="0" rx="42" ry="10" fill="#10B981"/>
-              <ellipse cx="-8" cy="-2" rx="28" ry="5.5" fill="#34D399"/>
-              <polygon points="-24,-4 -16,-24 -8,-4" fill="#047857"/>
-              <polygon points="-12,-3 -5,-19 2,-3" fill="#059669"/>
-              <rect x="8" y="-14" width="16" height="12" rx="1.5" fill="#FFFBEB"/>
-              <polygon points="5,-14 16,-23 27,-14" fill="#EF4444"/>
-              <rect x="13" y="-9" width="5" height="7" fill="#1E3A8A"/>
-            </g>
-            <g transform="translate(178,108)">
-              <polygon points="-58,0 58,0 28,44 -26,48" fill="#C2410C"/>
-              <polygon points="4,0 58,0 28,44 0,46" fill="#9A3412"/>
-              <polygon points="-58,0 -20,20 -26,48" fill="#EA580C" opacity=".45"/>
-              <path d="M14 7 C20 26, 17 48, 20 74" fill="none" stroke="#E0F2FE" stroke-width="7.5" stroke-linecap="round"/>
-              <path d="M14 7 C20 26, 17 48, 20 74" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
-              <ellipse cx="0" cy="0" rx="58" ry="13.5" fill="#059669"/>
-              <ellipse cx="-10" cy="-3" rx="38" ry="7" fill="#34D399"/>
-              <polygon points="-40,-5 -32,-26 -24,-5" fill="#065F46"/>
-              <polygon points="28,-4 35,-22 42,-4" fill="#065F46"/>
-              <circle cx="0" cy="-30" r="28" fill="#FEF08A" opacity=".42"/>
-              <circle cx="0" cy="-30" r="18" fill="#67E8F9" opacity=".35"/>
-              <polygon points="0,-54 16,-30 0,-8 -16,-30" fill="url(#gAetCry)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-              <polygon points="0,-54 0,-8 -16,-30" fill="#A5F3FC" opacity=".65"/>
-              <polygon points="0,-54 16,-30 0,-28" fill="#FFFFFF" opacity=".4"/>
-              <circle cx="-18" cy="-44" r="2.5" fill="#FEF08A"/>
-              <circle cx="20" cy="-18" r="2" fill="#FFFFFF"/>
-            </g>
-            <g fill="none" stroke="#1E3A5F" stroke-width="1.6" stroke-linecap="round" opacity=".65">
-              <path d="M126 68 Q131 63 136 68 Q141 63 146 68"/>
-              <path d="M214 50 Q218 46 222 50 Q226 46 230 50"/>
-            </g>
-          </svg></span>
+        <ul class="mz-mano" id="mano" aria-label="Cartas de los diez juegos">
+          <li class="p-geo" style="--i:0"><a class="mz-carta" href="/juegos/el-ultimo-pliegue" data-c="pliegue" data-n="El último pliegue" data-t="Geometría" data-g="6.º a 9.º">
+            <img src="/img/juegos/carta-pliegue.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>6.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 15.4 14.6H.6z"/></svg></span><span class="mz-nom">El último pliegue</span></a></li>
+          <li class="p-geo" style="--i:1"><a class="mz-carta" href="/juegos/rumbo-cartesiano" data-c="rumbo" data-n="Rumbo Cartesiano" data-t="Geometría" data-g="6.º a 9.º">
+            <img src="/img/juegos/carta-rumbo.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>6.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 15.4 14.6H.6z"/></svg></span><span class="mz-nom">Rumbo Cartesiano</span></a></li>
+          <li class="p-geo" style="--i:2"><a class="mz-carta" href="/juegos/vigia" data-c="vigia" data-n="Vigía" data-t="Geometría" data-g="6.º a 9.º">
+            <img src="/img/juegos/carta-vigia.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>6.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 15.4 14.6H.6z"/></svg></span><span class="mz-nom">Vigía</span></a></li>
+          <li class="p-fun" style="--i:3"><a class="mz-carta" href="/juegos/senda-del-arquero" data-c="arquero" data-n="La senda del arquero" data-t="Funciones" data-g="8.º y 9.º">
+            <img src="/img/juegos/carta-arquero.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>8.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 14.4C3.6 4.6 5.6 1.8 8 1.8s4.4 2.8 6 12.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="mz-nom">La senda del arquero</span></a></li>
+          <li class="p-fun" style="--i:4"><a class="mz-carta" href="/juegos/guardianes-del-claro" data-c="claro" data-n="Guardianes del Claro" data-t="Funciones" data-g="9.º a 11.º">
+            <img src="/img/juegos/carta-claro.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>9.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 14.4C3.6 4.6 5.6 1.8 8 1.8s4.4 2.8 6 12.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="mz-nom">Guardianes del Claro</span></a></li>
+          <li class="p-fun" style="--i:5"><a class="mz-carta" href="/juegos/aetheria" data-c="aetheria" data-n="Aetheria" data-t="Funciones" data-g="9.º a 11.º">
+            <img src="/img/juegos/carta-aetheria.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>9.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 14.4C3.6 4.6 5.6 1.8 8 1.8s4.4 2.8 6 12.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span class="mz-nom">Aetheria</span></a></li>
+          <li class="p-num" style="--i:6"><a class="mz-carta" href="/juegos/mision-numero-secreto" data-c="secreto" data-n="Misión Número Secreto" data-t="Números y lógica" data-g="5.º a 8.º">
+            <img src="/img/juegos/carta-secreto.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>5.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.7 1.6 4.4 14.4M11.6 1.6 10.3 14.4M1.6 5.4H15M1 10.6h13.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="mz-nom">Misión Número Secreto</span></a></li>
+          <li class="p-num" style="--i:7"><a class="mz-carta" href="/juegos/guardianes-del-cero" data-c="cero" data-n="Guardianes del Cero" data-t="Números y lógica" data-g="desde 7.º">
+            <img src="/img/juegos/carta-cero.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>7.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.7 1.6 4.4 14.4M11.6 1.6 10.3 14.4M1.6 5.4H15M1 10.6h13.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="mz-nom">Guardianes del Cero</span></a></li>
+          <li class="p-num" style="--i:8"><a class="mz-carta" href="/juegos/astral-math" data-c="astral" data-n="Astral Math" data-t="Números y lógica" data-g="8.º a 11.º">
+            <img src="/img/juegos/carta-astral.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>8.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.7 1.6 4.4 14.4M11.6 1.6 10.3 14.4M1.6 5.4H15M1 10.6h13.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="mz-nom">Astral Math</span></a></li>
+          <li class="p-his" style="--i:9"><a class="mz-carta" href="/juegos/museo-matematicas" data-c="museo" data-n="Museo de Historia de las Matemáticas" data-t="Historia y cultura" data-g="7.º a 11.º" data-b="Entrar al museo">
+            <img src="/img/juegos/carta-museo.webp" width="300" height="320" alt="" loading="lazy" decoding="async">
+            <span class="mz-idx"><span><span class="mz-solo">Desde </span>7.º<span class="mz-solo">, </span></span><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.4 1h11.2v2.4c0 2-1.6 3.2-3.6 4.6 2 1.4 3.6 2.6 3.6 4.6V15H2.4v-2.4C2.4 10.6 4 9.4 6 8 4 6.6 2.4 5.4 2.4 3.4z"/></svg></span><span class="mz-nom">Museo de Historia</span></a></li>
+        </ul>
+        <div class="mz-nota">
+          <p><b id="mzCuenta" role="status">Tienes diez cartas en la mano.</b></p>
+          <ul class="mz-palos" aria-label="Qué significa cada símbolo"><li><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.4 15.4 14.6H.6z"/></svg>Geometría</li><li><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 14.4C3.6 4.6 5.6 1.8 8 1.8s4.4 2.8 6 12.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Funciones</li><li><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.7 1.6 4.4 14.4M11.6 1.6 10.3 14.4M1.6 5.4H15M1 10.6h13.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Números y lógica</li><li><svg class="mz-palo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.4 1h11.2v2.4c0 2-1.6 3.2-3.6 4.6 2 1.4 3.6 2.6 3.6 4.6V15H2.4v-2.4C2.4 10.6 4 9.4 6 8 4 6.6 2.4 5.4 2.4 3.4z"/></svg>Historia y cultura</li></ul>
+          <p>El número es el grado desde el que se juega. Los juegos se abren en el navegador o se descargan para usarlos sin internet.</p>
         </div>
 
       </div>
@@ -2507,6 +2399,7 @@
           <a href="#fundamentacion">Fundamentación</a>
           <a href="#incrustar">Llévalo a tu plataforma</a>
           <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
+          <a href="/autor/#escribir">Escribir al autor</a>
         </div>
       </div>
     </div>
@@ -3281,6 +3174,566 @@
 
 })();
 </script>
+<script id="juegos-mesa">
+/* ===== Juegos: una mano de diez cartas. Cada carta pone en la mesa una jugada de su juego ===== */
+(function () {
+  "use strict";
+  var mesa = document.getElementById("mesa"), mano = document.getElementById("mano");
+  if (!mesa || !mano || !window.requestAnimationFrame) return;
 
+  var quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function arte(q) { return "/img/juegos/" + q + ".webp"; }
+  var PI = Math.PI, sen = Math.sin, cos = Math.cos;
+
+  /* ---------- utilidades de dibujo ---------- */
+  function L(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function tramo(u, a, b) { return L((u - a) / (b - a), 0, 1); }
+  function sv(k) { return k * k * (3 - 2 * k); }
+  function paso(u, a, b) { return sv(tramo(u, a, b)); }
+  function mez(a, b, k) { return a + (b - a) * k; }
+  function n(v) { return Math.round(v * 10) / 10; }
+  function azar(q) { q = sen(q * 12.9898) * 43758.5453; return q - Math.floor(q); }
+  function color(a, b, k) {
+    var o = "#", i, x, y;
+    for (i = 1; i < 6; i += 2) { x = parseInt(a.substr(i, 2), 16); y = parseInt(b.substr(i, 2), 16); o += ("0" + Math.round(mez(x, y, k)).toString(16)).slice(-2); }
+    return o;
+  }
+  function txt(x, y, s, z, c, mas) {
+    return '<text x="' + n(x) + '" y="' + n(y) + '" font-size="' + z + '" font-weight="800" text-anchor="middle" fill="' + (c || "#fff") + '"' + (mas ? " " + mas : "") + ">" + s + "</text>";
+  }
+  /* placa: rótulo legible sobre cualquier fondo */
+  function placa(x, y, s, o) {
+    o = o || {};
+    var z = o.z || 18, w = o.w || (s.replace(/<[^>]+>/g, "").length * z * 0.55 + 16), h = o.h || z * 1.56, a = o.a == null ? 1 : o.a;
+    if (a <= 0.01) return "";
+    x = L(x, w / 2 + 5, 475 - w / 2);
+    return '<g transform="translate(' + n(x) + " " + n(y) + ") scale(" + n(o.k == null ? 1 : o.k) + ')" opacity="' + n(a) + '"><rect x="' + n(-w / 2) + '" y="' + n(-h / 2) + '" width="' + n(w) + '" height="' + n(h) + '" rx="' + n(o.r || h / 3) + '" fill="' + (o.f || "#0B1430") + '" fill-opacity="' + (o.fo || 0.88) + '"' + (o.b ? ' stroke="' + o.b + '" stroke-width="' + (o.g || 1.8) + '"' : "") + "/>" + txt(0, z * 0.355, s, z, o.c) + "</g>";
+  }
+  function chispas(x, y, u, c) {
+    if (!(u > 0 && u < 1)) return "";
+    var s = "", k = 1 - (1 - u) * (1 - u), i, a, r, l;
+    for (i = 0; i < 12; i++) {
+      a = i * PI / 6 + 0.2; r = 14 + 46 * k * (i % 2 ? 1 : 0.7); l = 14 * (1 - k);
+      s += '<path d="M' + n(x + r * cos(a)) + " " + n(y + r * sen(a)) + "l" + n(l * cos(a)) + " " + n(l * sen(a)) + '"/>';
+    }
+    return '<g stroke="' + (c || "#FFE9A8") + '" stroke-width="3.4" stroke-linecap="round" opacity="' + n(1 - u * u) + '">' + s + "</g>";
+  }
+  function circ(x, y, r, f, mas) { return '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="' + n(Math.max(0, r)) + '" fill="' + f + '"' + (mas ? " " + mas : "") + "/>"; }
+  function linea(a, b, c, d, col, g, mas) { return '<path d="M' + n(a) + " " + n(b) + "L" + n(c) + " " + n(d) + '" stroke="' + col + '" stroke-width="' + g + '" stroke-linecap="round" fill="none"' + (mas ? " " + mas : "") + "/>"; }
+  function raiz(x, y, s, z, c) { /* √ con su barra, centrada en x */
+    var w = s.length * z * 0.58, a = z * 0.62, t = w + a, i = x - t / 2;
+    return '<path d="M' + n(i) + " " + n(y - z * 0.3) + "l" + n(a * 0.3) + " " + n(-z * 0.1) + "l" + n(a * 0.32) + " " + n(z * 0.44) + "L" + n(i + a) + " " + n(y - z * 0.94) + "H" + n(i + t + 1) + '" fill="none" stroke="' + c + '" stroke-width="' + n(z * 0.1) + '" stroke-linejoin="round" stroke-linecap="round"/>' + txt(i + a + w / 2 + 0.5, y, s, z, c);
+  }
+
+  /* ---------- plantillas del cubo: se pliegan de verdad, en tres dimensiones ---------- */
+  var REDES = [
+    { c: [[1, 1], [0, 1], [2, 1], [3, 1], [1, 0], [2, 0]], p: [-1, 0, 0, 2, 0, 2], mal: 5 },
+    { c: [[2, 1], [1, 1], [0, 1], [3, 1], [4, 1], [2, 0]], p: [-1, 0, 1, 0, 3, 0], mal: 4 },
+    { c: [[1, 1], [1, 0], [0, 0], [2, 1], [2, 2], [3, 2]], p: [-1, 0, 1, 0, 3, 4], mal: -1 }
+  ];
+  function red(i, x, y, e, c, b) {
+    var q = REDES[i].c, X = 0, Y = 0, s = "";
+    q.forEach(function (v) { X = Math.max(X, v[0] + 1); Y = Math.max(Y, v[1] + 1); });
+    q.forEach(function (v) { s += '<rect x="' + n(x + (v[0] - X / 2) * e) + '" y="' + n(y + (v[1] - Y / 2) * e) + '" width="' + e + '" height="' + e + '" fill="' + c + '" stroke="' + b + '" stroke-width="1.8" stroke-linejoin="round"/>'; });
+    return s;
+  }
+  function pliega(i, k, x, y, e, luz) {
+    var N = REDES[i], th = k * PI / 2, v = sv(L(k * 1.9, 0, 1)), fi = -0.52 * v, ta = 0.98 * v, X = 0, Y = 0;
+    N.c.forEach(function (q) { X = Math.max(X, q[0] + 1); Y = Math.max(Y, q[1] + 1); });
+    var b = N.c[0], cx = mez(X / 2, b[0] + 0.5, v), cy = mez(Y / 2, b[1] + 0.5, v), cz = 0.5 * v;
+    function gira(j, q) {
+      while (N.p[j] >= 0) {
+        var a = N.c[N.p[j]], c = N.c[j], dx = c[0] - a[0], dy = c[1] - a[1], h, r;
+        if (dx) { h = dx > 0 ? c[0] : a[0]; r = (q[0] - h) * dx; q = [h + dx * (r * cos(th) - q[2] * sen(th)), q[1], r * sen(th) + q[2] * cos(th)]; }
+        else { h = dy > 0 ? c[1] : a[1]; r = (q[1] - h) * dy; q = [q[0], h + dy * (r * cos(th) - q[2] * sen(th)), r * sen(th) + q[2] * cos(th)]; }
+        j = N.p[j];
+      }
+      return q;
+    }
+    function ve(q) {
+      var a = q[0] - cx, c = q[1] - cy, z = q[2] - cz, u = a * cos(fi) - c * sen(fi), w = a * sen(fi) + c * cos(fi);
+      return [x + e * u, y + e * (w * cos(ta) - z * sen(ta)), w * sen(ta) + z * cos(ta)];
+    }
+    var C = N.c.map(function (c, j) {
+      var P = [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (d) { return ve(gira(j, [c[0] + d[0], c[1] + d[1], 0])); });
+      var ar = 0, d = 0, m; for (m = 0; m < 4; m++) { var q = P[(m + 1) % 4]; ar += P[m][0] * q[1] - q[0] * P[m][1]; d += P[m][2]; }
+      var ax = P[1][0] - P[0][0], ay = P[1][1] - P[0][1], az = (P[1][2] - P[0][2]) * e, bx = P[3][0] - P[0][0], by = P[3][1] - P[0][1], bz = (P[3][2] - P[0][2]) * e;
+      var nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, nn = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      var l = Math.abs((nx * -0.35 + ny * -0.62 + nz * 0.7) / nn), dentro = ar > 0;
+      var f = dentro ? color("#C9A26B", "#FFF1D2", l) : color("#A63D12", "#FF9A4D", l);
+      if (j === N.mal && k > 0.9) f = color(f, "#E11D48", tramo(k, 0.9, 1) * 0.8);
+      if (luz) f = color(f, "#FFE58A", luz);
+      return { d: d, s: '<path d="M' + P.map(function (q) { return n(q[0]) + " " + n(q[1]); }).join("L") + 'Z" fill="' + f + '" stroke="' + (luz ? "#FFF6CF" : "#5B2106") + '" stroke-width="1.5" stroke-linejoin="round"/>' };
+    });
+    C.sort(function (a, c) { return a.d - c.d; });
+    var s = C.map(function (c) { return c.s; }).join("");
+    if (N.mal >= 0 && k > 0.97) { /* la cara que falta, al frente */
+      var h = [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]].map(function (d) { var q = ve([b[0] + d[0], b[1] + d[1], d[2]]); return n(q[0]) + " " + n(q[1]); });
+      s += '<path d="M' + h.join("L") + 'Z" fill="#E11D48" fill-opacity=".16" stroke="#FF8FA6" stroke-width="2.6" stroke-dasharray="6 5" stroke-linejoin="round"/>';
+    }
+    return s;
+  }
+
+  var MURCI = "M0 5C-5 -8 -14 -13 -25 -8C-20 -6 -18 -1 -18 4C-13 1 -9 2 -7 6C-5 4 -2 5 0 9C2 5 5 4 7 6C9 2 13 1 18 4C18 -1 20 -6 25 -8C14 -13 5 -8 0 5Z";
+  function murci(x, y, t, i, e) {
+    var f = 0.42 + 0.58 * Math.abs(sen(t * 7.5 + i * 1.7));
+    return '<g transform="translate(' + n(x + 4 * sen(t * 1.3 + i * 2.1)) + " " + n(y + 5 * cos(t * 1.7 + i)) + ") scale(" + n(e) + ')"><path transform="scale(1 ' + n(f) + ')" d="' + MURCI + '" fill="#1B0F33" stroke="#C9B8FF" stroke-width="1.4" stroke-linejoin="round"/><path d="M-5 -4L-5.5 -12L-1 -7H1L5.5 -12L5 -4Q0 8 -5 -4Z" fill="#1B0F33" stroke="#C9B8FF" stroke-width="1.2"/><circle cx="-2.2" cy="-3" r="1.5" fill="#FFB020"/><circle cx="2.2" cy="-3" r="1.5" fill="#FFB020"/></g>';
+  }
+  /* plaza de Vigía: la misma perspectiva con que se tomó el fondo */
+  function plaza(x, y) { var w = 0.7284 * y + 13.4287; return [(1.7367 * x / w * 0.5 + 0.5) * 480, (0.5 - (1.7848 * y - 1.0709) / w * 0.5) * 320]; }
+
+  /* ---------- las diez jugadas ----------
+     fijo: dibujo que no cambia · fig: figuras sueltas [archivo, ancho, alto]
+     pinta(t, op, u, F): t corre siempre; u son los segundos desde que se eligió la opción op */
+  var J = {
+    rumbo: {
+      d: [1.9, 2.1, 1.9],
+      fijo: (function () {
+        var s = "", i;
+        for (i = -5; i < 6; i++) s += txt(248 + 40 * i, 301, i < 0 ? "−" + -i : i, 18, "#D6F6F7");
+        for (i = -3; i < 4; i++) s += txt(30, 158 - 40 * i + 6.4, i < 0 ? "−" + -i : i, 18, "#D6F6F7");
+        return s + placa(434, 78, "muelle", { c: "#FFE3A0" });
+      })(),
+      fig: { lancha: ["fig-lancha", 180, 83] },
+      pinta: function (t, op, u, F) {
+        var A = [208, 238], Q = [[328, 38], [368, 78], [128, 78]], R = [[398, 38], [402, 118], [128, 124]], a = "", b = "", p = 0.5 + 0.5 * sen(t * 3);
+        a += circ(368, 78, 22 + 6 * p, "none", 'stroke="#FFD66B" stroke-width="2.6" opacity="' + n(1 - 0.75 * p) + '"');
+        if (op < 0) { F.pon("lancha", A[0], A[1] + 1.8 * sen(t * 1.7), 0.32, -42 + 3 * sen(t * 1.1)); return [a, ""]; }
+        var q = Q[op], dx = q[0] - A[0], dy = q[1] - A[1], l = Math.sqrt(dx * dx + dy * dy), fin = (l - 34) / l, k = paso(u, 0.1, 1.7) * fin, x = A[0] + dx * k, y = A[1] + dy * k, ok = op === 1;
+        var g = ok ? 0 : (1 - tramo(u, 1.7, 2.3)) * (u > 1.7 ? 1 : 0) * 4 * sen(u * 55);
+        a += linea(A[0], A[1], q[0], q[1], "#fff", 2.4, 'stroke-dasharray="2 8" opacity=".7"') + linea(A[0], A[1], x, y, "#FFD66B", 3.4);
+        a += circ(A[0], A[1], 5, "#FFD66B") + circ(q[0], q[1], 7, "none", 'stroke="#fff" stroke-width="2.6"');
+        F.pon("lancha", x + g, y, 0.32, Math.atan2(dy, dx) * 180 / PI);
+        b += placa(R[op][0], R[op][1], ["(2, 3)", "(3, 2)", "(−3, 2)"][op], { z: 18, b: ok ? "#5EE6A8" : "#FF9A8B", a: tramo(u, 0, 0.25) });
+        if (ok) b += chispas(368, 78, tramo(u, 1.7, 2.7)) + circ(368, 78, 26 + 30 * tramo(u, 1.7, 2.4), "none", 'stroke="#5EE6A8" stroke-width="4" opacity="' + n(u > 1.7 ? 1 - tramo(u, 1.7, 2.4) : 0) + '"');
+        else b += chispas(x + dx / l * 26, y + dy / l * 26, tramo(u, 1.7, 2.4), "#FFB4A6");
+        return [a, b];
+      }
+    },
+
+    claro: {
+      d: [3.9, 3.9, 3.9],
+      fijo: '<rect x="14" y="12" width="452" height="62" rx="14" fill="#0B1430" fill-opacity=".82"/><path d="M127 20V66M240 20V66M353 20V66" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>' + [0, 1, 2, 3].map(function (i) { return txt(70.5 + 113 * i, 35, "noche " + i, 18, "#AFC0EA"); }).join(""),
+      pinta: function (t, op, u) {
+        var P = [[[240, 150]], [[176, 142], [304, 142]], [[120, 128], [360, 128], [196, 196], [290, 196]], [[84, 122], [396, 124], [184, 116], [292, 116], [122, 188], [356, 192], [210, 204], [286, 246]]];
+        var a = "", b = "", i, nv = op < 0 ? 1 : u < 0.9 ? 1 : u < 1.8 ? 2 : 3, k = op < 0 ? 1 : paso(u, nv === 2 ? 0.9 : 1.8, nv === 2 ? 1.6 : 2.6), m = Math.pow(2, nv);
+        if (nv === 1) k = 1;
+        for (i = 0; i < 4; i++) a += txt(70.5 + 113 * i, 63, i <= nv ? Math.pow(2, i) : "?", 25, i <= nv ? "#FFD66B" : "#7F8FBE");
+        var def = [6, 9, 8][op], X = [];
+        for (i = 0; i < m; i++) {
+          var h = m / 2, o = i < h ? i : i - h, A = nv > 1 ? P[nv - 1][o] : P[1][i], B = P[nv][i];
+          X.push([mez(A[0], B[0], k), mez(A[1], B[1], k)]);
+        }
+        if (op >= 0 && u > 2.6) {
+          for (i = 0; i < Math.max(8, def); i++) {
+            var c = tramo(u, 2.6 + i * 0.09, 2.95 + i * 0.09), q = X[i] || [58, 254], tiene = i < def, sobra = i > 7;
+            if (c <= 0) continue;
+            a += circ(q[0], q[1], mez(46, 25, sv(c)), tiene ? "#5EE6A8" : "#FF6B57", 'fill-opacity="' + (tiene ? (sobra ? 0.06 : 0.2) : 0.3) + '" stroke="' + (sobra ? "#FFD66B" : tiene ? "#8BF3C4" : "#FF9A8B") + '" stroke-width="3" opacity="' + n(c) + '"' + (tiene && !sobra ? "" : ' stroke-dasharray="6 6"'));
+          }
+        }
+        X.forEach(function (q, j) { b += murci(q[0], q[1], t, j, 0.92); });
+        if (op >= 0) b += placa(240, 300, "defensas: " + def + ", murciélagos: 8", { b: op === 2 ? "#5EE6A8" : "#FF9A8B", a: tramo(u, 3.5, 3.8) });
+        if (op === 2) b += chispas(240, 170, tramo(u, 3.6, 4.6), "#8BF3C4");
+        return [a, b];
+      }
+    },
+
+    pliegue: {
+      d: [2.7, 2.7, 3.9],
+      zonas: [[10, 12, 124, 96], [10, 112, 124, 96], [10, 212, 124, 96]],
+      fijo: '<defs><radialGradient id="mzLuz"><stop offset="0" stop-color="#FFF3B8"/><stop offset=".22" stop-color="#FFC85A" stop-opacity=".78"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/></radialGradient><radialGradient id="mzSom"><stop offset="0" stop-color="#050B14" stop-opacity=".96"/><stop offset=".5" stop-color="#050B14" stop-opacity=".78"/><stop offset="1" stop-color="#050B14" stop-opacity="0"/></radialGradient></defs>',
+      pinta: function (t, op, u, F, V) {
+        var a = "", b = "", ok = op === 2, on = ok ? paso(u, 3.2, 3.9) : 0, i, vib = 1 + 0.05 * sen(t * 5) * on;
+        a += '<rect width="480" height="320" fill="#04101C" opacity="' + n(0.46 * (1 - on)) + '"/>';
+        a += '<g opacity="' + n(1 - on) + '"><ellipse cx="414" cy="146" rx="60" ry="66" fill="url(#mzSom)"/></g>';
+        if (on) a += '<circle cx="414" cy="146" r="' + n(210 * vib) + '" fill="url(#mzLuz)" opacity="' + n(0.92 * on) + '" style="mix-blend-mode:screen"/>';
+        for (i = 0; i < 3; i++) {
+          var y = 60 + 100 * i, e = i === op, mal = V[i] && i !== 2 && !e, x = 78;
+          a += '<g opacity="' + (mal ? 0.62 : 1) + '"><rect x="10" y="' + (y - 48) + '" width="124" height="96" rx="13" fill="#071426" fill-opacity="' + (e ? 0.92 : 0.7) + '" stroke="' + (e ? (ok ? "#5EE6A8" : "#FF9A8B") : "#fff") + '" stroke-opacity="' + (e ? 1 : 0.26) + '" stroke-width="' + (e ? 2.6 : 1.4) + '"/>' + txt(26, y - 26, "ABC".charAt(i), 19, "#FFD9A0") + red(i, x, y + (i === 2 ? 3 : 2), i === 1 ? 19 : 20, "#FFE9C4", "#8A3A10") + "</g>";
+        }
+        if (op < 0) { /* un cubito de papel cerrado ronda el farol apagado: es lo que hay que lograr */
+          b += '<g opacity=".95">' + pliega(2, 1, 262, 92 + 4 * sen(t * 1.6), 38) + "</g>" + placa(262, 26, "se busca un cubo", { c: "#FFE3A0" });
+          return [a, b];
+        }
+        var k = u > 90 ? 1 : paso(u, 0.25, 2.3), px = 262, py = 92, es = 38, vu = ok ? paso(u, 2.6, 3.4) : 0;
+        px = mez(px, 414, vu); py = mez(py, 148, vu) - 46 * sen(PI * vu); es = mez(es, 13, vu);
+        if (on < 1) b += '<g opacity="' + n(1 - on) + '">' + pliega(op, k, px, py, es, ok ? tramo(u, 2.2, 2.7) * 0.75 : 0) + "</g>";
+        if (ok) b += chispas(414, 146, tramo(u, 3.3, 4.3));
+        else b += placa(290, 26, ["frente abierto, tapa doble", "la quinta tapa a la primera"][op], { b: "#FF9A8B", a: tramo(u, 2.4, 2.7) });
+        return [a, b];
+      }
+    },
+
+    arquero: {
+      d: [1.8, 1.9, 1.5],
+      fijo: [4, 8, 12, 16].map(function (i) { return txt(45 + 20.65 * i, 288, i + (i === 16 ? " m" : ""), 19, "#D7E0FA"); }).join(""),
+      pinta: function (t, op, u, F, V) {
+        function X(m) { return 45 + 20.65 * m; } function Y(m) { return 265 - 20.65 * m; }
+        var H = [8, 16, 4], a = "", b = "", i;
+        function curva(h, hasta, col, op2) {
+          var s = "", m; for (m = 0; m <= hasta + 0.001; m += 0.5) s += (m ? "L" : "M") + n(X(m)) + " " + n(Y(7 - 7 / (h * h) * (m - h) * (m - h)));
+          return '<path d="' + s + '" fill="none" stroke="' + col + '" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 9" opacity="' + op2 + '"/>';
+        }
+        for (i = 0; i < 3; i++) if (V[i] && i !== op) a += curva(H[i], Math.min(21, 2 * H[i]), "#fff", 0.34);
+        if (op < 0) {
+          var q = 0.5 + 0.5 * sen(t * 2.4);
+          a += '<path d="M' + n(X(0)) + " " + n(Y(0)) + "Q" + n(X(4)) + " " + n(Y(8.5)) + " " + n(X(8)) + " " + n(Y(7.6)) + '" fill="none" stroke="#FFF3D0" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" opacity=".55"/>' + txt(X(9.2), Y(6.8), "?", 34, "#FFF3D0", 'opacity="' + n(0.6 + 0.4 * q) + '"');
+          a += circ(375.4, 265, 22 + 7 * q, "none", 'stroke="#fff" stroke-width="2.6" opacity="' + n(0.9 - 0.7 * q) + '"');
+          return [a, ""];
+        }
+        var h = H[op], tope = Math.min(21.4, 2 * h), dur = op === 1 ? 1.5 : op === 0 ? 1.5 : 1.1, m = tope * tramo(u, 0.05, dur), y = 7 - 7 / (h * h) * (m - h) * (m - h), pe = -14 / (h * h) * (m - h), ang = -Math.atan(pe) * 180 / PI, ok = op === 0, fin = tramo(u, dur, dur + 0.25);
+        a += linea(X(h), Y(0), X(h), Y(7), "#fff", 2.2, 'stroke-dasharray="5 6" opacity=".8"') + circ(X(h), Y(7), 6.5, "#fff", 'stroke="#C2410C" stroke-width="2.6"');
+        a += placa(X(h), Y(7) - 21, "a los " + h + " m", {});
+        a += curva(h, Math.floor(m * 2) / 2, "#FFF3D0", 1);
+        if (ok || op === 2) {
+          a += '<g opacity="' + n(fin) + '" stroke="#FFD66B" stroke-width="3" fill="none"><path d="M' + n(X(0) + 3) + " 300v8H" + n(X(h) - 3) + "v-8M" + n(X(h) + 3) + " 300v8H" + n(X(2 * h) - 3) + 'v-8"/></g>' + (fin > 0 ? '<g opacity="' + n(fin) + '">' + placa(X(h / 2), 305, h + " m", { z: 17, c: "#FFD66B", fo: 1 }) + placa(X(1.5 * h), 305, h + " m", { z: 17, c: "#FFD66B", fo: 1 }) + "</g>" : "");
+        }
+        if (m < 21.3) b += '<g transform="translate(' + n(X(m)) + " " + n(Y(Math.max(y, 0.05))) + ") rotate(" + n(ang + (fin ? 3 * sen(u * 40) * (1 - tramo(u, dur, dur + 0.5)) : 0)) + ')"><path d="M-40 0H-6" stroke="#4A2208" stroke-width="4.4" stroke-linecap="round"/><path d="M-40 0H-6" stroke="#FFE9B8" stroke-width="2.4" stroke-linecap="round"/><path d="M2 0L-11 -6L-8 0L-11 6Z" fill="#fff" stroke="#4A2208" stroke-width="1"/><path d="M-42 -6L-32 0L-42 6L-37 0Z" fill="#E0504A"/></g>';
+        if (ok) b += chispas(375.4, 262, tramo(u, dur, dur + 1)) + circ(375.4, 265, 20 + 34 * fin, "none", 'stroke="#fff" stroke-width="4" opacity="' + n(fin ? 1 - tramo(u, dur, dur + 0.6) : 0) + '"');
+        if (op === 1) b += placa(420, 170, "cae a los 32 m", { b: "#FF9A8B", a: tramo(u, 1.3, 1.6) });
+        if (op === 2) b += placa(X(8), 238, "cayó aquí", { b: "#FF9A8B", a: fin });
+        return [a, b];
+      }
+    },
+
+    cero: {
+      d: [3, 2.9, 3.6],
+      fig: { inv: ["fig-invasor", 163, 200], t10: ["fig-torre-10", 127, 300], t5: ["fig-torre-5", 195, 300], t2: ["fig-torre-2", 173, 300], t5b: ["fig-torre-5", 195, 300] },
+      pinta: function (t, op, u, F) {
+        var T = [["t10", "t2", 10, 2], ["t10", "t5", 10, 5], ["t5", "t5b", 5, 5]], X1 = 158, X2 = 304, a = "", b = "", E = { t10: 0.6, t5: 0.55, t2: 0.56, t5b: 0.55 }, v = -12, x = 84, alfa = 1, i;
+        ["t10", "t5", "t2", "t5b"].forEach(function (k) { F.pon(k, 0, 0, 0.1, 0, 0); });
+        if (op < 0) {
+          [X1, X2].forEach(function (q, j) { a += '<g opacity="' + n(0.62 + 0.3 * sen(t * 2.4 + j)) + '"><ellipse cx="' + q + '" cy="190" rx="40" ry="13" fill="#4CC9F0" fill-opacity=".14" stroke="#8FE3FA" stroke-width="2.4" stroke-dasharray="7 7"/></g>' + txt(q, 168, "+ ?", 30, "#BDEFFC"); });
+        } else {
+          var q = T[op], y1 = paso(u, 0, 0.35), y2 = paso(u, 0.18, 0.53), c1 = u > 1.35, c2 = u > 2.45;
+          F.pon(q[0], X1, 206 - 150 * E[q[0]], E[q[0]] * mez(0.6, 1, y1), 0, y1); F.pon(q[1], X2, 206 - 150 * E[q[1]], E[q[1]] * mez(0.6, 1, y2), 0, y2);
+          v = -12 + (c1 ? q[2] : 0) + (c2 ? q[3] : 0); x = mez(84, 306, tramo(u, 0.4, 2.5));
+          if (op === 2) x = mez(x, 408, paso(u, 2.6, 3.3));
+          [[1.05, 1.35, X1, 84, q[2]], [2.15, 2.45, X2, 84, q[3]]].forEach(function (z, j) {
+            var k = tramo(u, z[0], z[1]), xx = mez(84, 306, tramo(z[1], 0.4, 2.5)), col = q[j] === "t10" ? "#FF4FA3" : q[j] === "t2" ? "#B56BFF" : "#FFC02E";
+            if (k > 0 && k < 1) b += circ(mez(z[2], xx, k), mez(z[3], 226, k), 8, col, 'stroke="#fff" stroke-width="2.4"');
+            if (u > z[1]) b += '<g opacity="' + n(1 - tramo(u, z[1] + 0.5, z[1] + 1)) + '">' + (u < z[1] + 1 ? txt(xx + 4, 184 - 26 * tramo(u, z[1], z[1] + 1), "+" + z[4], 26, "#fff", 'stroke="' + col + '" stroke-width="5" paint-order="stroke"') : "") + "</g>";
+          });
+          if (op === 0) alfa = 1 - tramo(u, 2.6, 3);
+          if (op === 2 && u > 3.2) a += circ(434, 235, 40, "#FF3355", 'opacity="' + n(0.55 - 0.25 * tramo(u, 3.3, 4.3)) + '"') + circ(434, 235, 40 + 40 * tramo(u, 3.2, 4), "none", 'stroke="#FF8296" stroke-width="4" opacity="' + n(1 - tramo(u, 3.3, 4)) + '"');
+        }
+        var fl = 3 * sen(t * 2.6);
+        F.pon("inv", x, 232 + fl, 0.42, 0, alfa);
+        var cv = v < 0 ? "#fff" : v ? "#FFD66B" : "#5EE6A8", sv2 = v < 0 ? "−" + -v : v ? "+" + v : "0";
+        b += placa(x, 231 + fl, sv2, { z: 27, c: cv, h: 36, fo: 0.78, k: op >= 0 ? 1 + 0.28 * (1 - tramo(Math.min(Math.abs(u - 1.35), Math.abs(u - 2.45)), 0, 0.3)) : 1 });
+        if (op === 0) b += chispas(306, 231, tramo(u, 2.6, 3.6), "#8BF3C4") + circ(306, 231, 24 + 34 * tramo(u, 2.6, 3.2), "none", 'stroke="#5EE6A8" stroke-width="4" opacity="' + n(u > 2.6 ? 1 - tramo(u, 2.6, 3.2) : 0) + '"');
+        if (op === 1) b += placa(306, 278, "se pasó por 3", { b: "#FFD66B", a: tramo(u, 2.6, 2.9) });
+        if (op === 2) b += placa(388, 278, "le faltaron 2", { b: "#FF9A8B", a: tramo(u, 3.3, 3.6) });
+        return [a, b];
+      }
+    },
+
+    secreto: {
+      d: [1.7, 1.7, 2.9],
+      zonas: [[24, 20, 150, 210], [180, 8, 120, 160], [312, 20, 146, 210]],
+      fig: { kiro: ["fig-kiro", 296, 300], branor: ["fig-branor", 227, 300], nexo: ["fig-nexo", 110, 300] },
+      pinta: function (t, op, u, F, V) {
+        var N = ["branor", "kiro", "nexo"], D = [1, 0, 2], A = "", b = "", pos = { kiro: [98, 152, 0.47], branor: [240, 108, 0.4], nexo: [384, 146, 0.49] }, num = { kiro: "27", branor: "51", nexo: "29" }, nom = { kiro: "Kiro", branor: "Branor", nexo: "Nexo" }, ord = ["kiro", "branor", "nexo"];
+        var el = op < 0 ? "" : ord[op], ok = op === 2, cae = ok ? paso(u, 1.5, 2.6) : 0;
+        if (ok) A += '<ellipse cx="240" cy="189" rx="' + n(70 + 134 * tramo(u, 1.5, 2.7)) + '" ry="' + n(23 + 44 * tramo(u, 1.5, 2.7)) + '" fill="#5EE6A8" fill-opacity="' + n(0.22 * tramo(u, 1.5, 2.4)) + '" stroke="#8BF3C4" stroke-width="3" opacity="' + n(tramo(u, 1.5, 1.8)) + '"/>';
+        N.forEach(function (k, i) {
+          var p = pos[k], yo = k === el, sal = ok && k !== "nexo" ? Math.abs(sen(t * 5 + i)) * 12 * tramo(u, 2.6, 2.9) * (u > 90 ? 0 : 1) : 0, dy = 2.2 * sen(t * 1.6 + i * 2), g = yo && !ok ? 5 * sen(u * 16) * (1 - tramo(u, 0.8, 1.7)) * (u > 0.7 ? 1 : 0) : 0;
+          var x = p[0], y = p[1] + dy - sal, e = p[2], a = 1;
+          if (k === "nexo" && cae) { x = mez(x, 240, cae); y = mez(y, 189, cae) - 70 * sen(PI * cae) * (1 - cae); e = e * (1 - 0.92 * cae); g = 560 * cae; a = 1 - tramo(cae, 0.86, 1); }
+          else if (yo && ok) g = 5 * sen(u * 34) * tramo(u, 0.6, 0.9);
+          F.pon(k, x, y, e, g, a);
+          var py = k === "branor" ? 30 : 58, tried = V[ord.indexOf(k)] && k !== "nexo";
+          if (!(k === "nexo" && cae > 0.05)) b += placa(p[0], py + dy, num[k], { z: 25, w: 62, h: 36, r: 9, b: yo ? (ok ? "#FF5C8A" : "#5EE6A8") : tried ? "#5EE6A8" : "#59D9F2", g: 2.6, fo: 0.92, c: tried || (yo && !ok && u > 1) ? "#8BF3C4" : "#fff" });
+          b += placa(p[0], k === "branor" ? 176 : 236, nom[k], { z: 18, a: k === "nexo" ? 1 - cae : 1 });
+        });
+        if (op >= 0 && u < 1.5) {
+          var q = pos[el], m = paso(u, 0, 0.5), r = mez(74, 44, m), x = mez(240, q[0], m), y = mez(189, q[1], m);
+          b += '<g transform="translate(' + n(x) + " " + n(y) + ") rotate(" + n(90 * m) + ')" fill="none" stroke="' + (ok ? "#FF5C8A" : "#FFD66B") + '" stroke-width="3.4" stroke-linecap="round"><circle r="' + n(r) + '" stroke-dasharray="' + n(r * 1.1) + " " + n(r * 0.47) + '"/><path d="M0 ' + n(-r - 9) + "V" + n(-r + 9) + "M0 " + n(r - 9) + "V" + n(r + 9) + "M" + n(-r - 9) + " 0H" + n(-r + 9) + "M" + n(r - 9) + " 0H" + n(r + 9) + '"/></g>';
+        }
+        if (op >= 0) b += placa(240, 288, ["27 = 3 · 9", "51 = 3 · 17", "29 = 3 · 9 + 2"][op], { z: 24, b: ok ? "#FF5C8A" : "#5EE6A8", a: tramo(u, 0.9, 1.2) });
+        if (ok) b += chispas(240, 185, tramo(u, 2.5, 3.5), "#8BF3C4");
+        return [A, b];
+      }
+    },
+
+    aetheria: {
+      d: [2.9, 2, 2.2],
+      fijo: '<g stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"><path d="M28 286H250M28 286V96"/></g><g stroke="#FFE3A0" stroke-width="2.4" stroke-dasharray="4 6" stroke-linecap="round"><path d="M202 286V199"/></g>' + placa(118, 304, "6 m", { c: "#FFE3A0" }) + placa(229, 246, "3 m", { c: "#FFE3A0" }),
+      pinta: function (t, op, u) {
+        var a = "", b = "", i, Ox = 28, Oy = 286, E = 29, p = 0.5 + 0.5 * sen(t * 2.8), M = [0.5, 2, 1], ok = op === 0, cruza = ok ? tramo(u, 1.5, 2.6) : 0, da = ok ? tramo(u, 2.1, 2.5) : 0;
+        var aro = '<g transform="translate(202 199) rotate(-26.6)">';
+        a += aro + '<ellipse rx="10" ry="27" fill="#FFD66B" fill-opacity="' + n(0.12 + 0.12 * p + 0.3 * da) + '"/><path d="M0 -27A10 27 0 0 1 0 27" fill="none" stroke="#C98A1B" stroke-width="6"/></g>';
+        if (op < 0) a += linea(Ox, Oy, Ox + 40, Oy - 20, "#fff", 3, 'stroke-dasharray="2 9" opacity="' + n(0.35 + 0.5 * p) + '"') + txt(92, 262, "?", 30, "#fff", 'opacity="' + n(0.5 + 0.5 * p) + '"');
+        else {
+          var m = M[op], tope = [7, 5, 7.4][op], X = tope * paso(u, 0.1, 1.5), l = Math.sqrt(1 + m * m), an = -Math.atan(m) * 180 / PI, largo = X * E * l, s = "";
+          for (i = 4; i < largo; i += 9.6) s += '<rect x="' + n(i) + '" y="-5.6" width="7" height="11.2" rx="1.6" fill="' + (i % 19.2 < 9 ? "#C98A4B" : "#B57638") + '" stroke="#5A3413" stroke-width="1"/>';
+          b += '<g transform="translate(' + Ox + " " + Oy + ") rotate(" + n(an) + ')">' + s + '<path d="M0 -8H' + n(largo) + "M0 8H" + n(largo) + '" stroke="#FFE3A0" stroke-width="2.6" stroke-linecap="round"/></g>';
+          var tr = [[2, 1], [1, 2], [1, 1]][op], ax = [2.7, 1.1, 1.6][op], x1 = Ox + E * ax, y1 = Oy - E * ax * m, x2 = x1 + E * tr[0], y2 = y1 - E * tr[1], vis = tramo(u, 1.5, 1.8);
+          b += '<g opacity="' + n(vis) + '"><path d="M' + n(x1) + " " + n(y1) + "H" + n(x2) + "V" + n(y2) + '" fill="none" stroke="#7CF0FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>' + placa((x1 + x2) / 2, y1 + 15, "" + tr[0], { c: "#7CF0FF" }) + placa(x2 + 15, (y1 + y2) / 2, "" + tr[1], { c: "#7CF0FF" }) + "</g>";
+          if (op === 2) b += circ(202, 112, 7, "#FF9A8B", 'stroke="#fff" stroke-width="2.4" opacity="' + n(vis) + '"') + linea(202, 112, 202, 170, "#FF9A8B", 2.6, 'stroke-dasharray="4 6" opacity="' + n(vis) + '"') + placa(116, 100, "aquí va por 6 m", { b: "#FF9A8B", a: vis });
+          if (op === 1) b += placa(206, 60, "sube 2 por cada 1", { b: "#FF9A8B", a: vis });
+          if (ok && cruza > 0) { var d = Math.min(7.1, 7.1 * cruza), gx = Ox + E * d, gy = Oy - E * d * 0.5 - 13 - 2 * Math.abs(sen(u * 11)) * (cruza < 1 ? 1 : 0); b += circ(gx, gy, 15, "#7CF0FF", 'opacity=".28"') + '<path d="M' + n(gx) + " " + n(gy - 11) + "L" + n(gx + 7) + " " + n(gy) + "L" + n(gx) + " " + n(gy + 11) + "L" + n(gx - 7) + " " + n(gy) + 'Z" fill="#DFFBFF" stroke="#0BA5C4" stroke-width="2" stroke-linejoin="round"/>'; }
+        }
+        b += aro + '<path d="M0 -27A10 27 0 0 0 0 27" fill="none" stroke="#FFD66B" stroke-width="6"/><path d="M0 -27A10 27 0 0 0 0 27" fill="none" stroke="#FFF6D0" stroke-width="1.8"/></g>';
+        if (ok) b += chispas(202, 199, tramo(u, 2.1, 3)) + chispas(234, 172, tramo(u, 2.6, 3.6), "#7CF0FF");
+        b += circ(Ox, Oy, 7, "#fff", 'stroke="#5A3413" stroke-width="2.6"');
+        return [a, b];
+      }
+    },
+
+    vigia: {
+      d: [1.6, 2.4, 1.6],
+      fijo: '<defs><linearGradient id="mzHaz" gradientUnits="userSpaceOnUse" x1="225" y1="156" x2="225" y2="20"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFD66B" stop-opacity=".25"/></linearGradient></defs>' + placa(118, 52, "pozo (−4, 3)", { b: "#59D9F2" }) + placa(396, 30, "fuente (6, 5)", { b: "#59D9F2" }),
+      fig: { buho: ["fig-buho", 304, 330] },
+      pinta: function (t, op, u, F) {
+        var a = "", b = "", C = [225, 156], Q = [[2, 8], [1, 4], [5, 1]], ok = op === 1;
+        F.pon("buho", 52, 268 + 1.6 * sen(t * 1.4), 0.33, 1.5 * sen(t * 0.8));
+        function haz(p, r, o) {
+          var dx = p[0] - C[0], dy = p[1] - C[1], l = Math.sqrt(dx * dx + dy * dy) || 1, ux = -dy / l * r, uy = dx / l * r * 0.62;
+          return '<path d="M' + n(C[0]) + " " + n(C[1]) + "L" + n(p[0] + ux) + " " + n(p[1] + uy) + "L" + n(p[0] - ux) + " " + n(p[1] - uy) + 'Z" fill="#FFE08A" fill-opacity="' + n(o) + '"/><ellipse cx="' + n(p[0]) + '" cy="' + n(p[1]) + '" rx="' + n(r) + '" ry="' + n(r * 0.5) + '" fill="#FFF0B8" fill-opacity="' + n(Math.min(1, o * 1.5)) + '"/>';
+        }
+        if (op < 0) { var w = t * 0.55; a += haz(plaza(5.2 * cos(w), 3.4 + 3.2 * sen(w)), 22, 0.26); return [a, b]; }
+        var q = Q[op], k = paso(u, 0, 0.7), d = [mez(3, q[0], k), mez(1, q[1], k)], p = plaza(d[0], d[1]);
+        a += haz(p, 27, 0.5);
+        var P1 = plaza(-4, 3), P2 = plaza(6, 5), PM = plaza(1, 4);
+        if (ok) {
+          var s = tramo(u, 1.5, 1.9);
+          if (s > 0) a += '<g opacity="' + n(s) + '">' + linea(P1[0], P1[1], P2[0], P2[1], "#7CF0FF", 3.2, 'stroke-dasharray="7 7"') + circ(P1[0], P1[1], 6, "#7CF0FF") + circ(P2[0], P2[1], 6, "#7CF0FF") + "</g>";
+          var e = tramo(u, 0.5, 0.9) * (1 - tramo(u, 1.5, 2.3)), y0 = PM[1] - 30 * tramo(u, 1.5, 2.3), sh = 1.6 * sen(u * 50) * tramo(u, 0.9, 1.4);
+          if (e > 0) b += '<g transform="translate(' + n(PM[0] + sh) + " " + n(y0) + ')" opacity="' + n(e) + '"><path d="M-19 2C-23 -20 -18 -44 0 -47C18 -44 23 -20 19 2C14 -3 10 5 5 0C2 6 -3 6 -6 0C-10 5 -14 -3 -19 2Z" fill="#0A0716" stroke="#8F6BFF" stroke-width="2.4"/><path d="M-11 -29L-3 -25L-10 -22ZM11 -29L3 -25L10 -22Z" fill="#FF4D5E"/></g>';
+          b += chispas(PM[0], PM[1] - 18, tramo(u, 1.6, 2.6), "#C9B8FF") + circ(PM[0], PM[1], 7, "#FFD66B", 'stroke="#fff" stroke-width="2.6" opacity="' + n(s) + '"');
+          b += placa(PM[0], PM[1] + 28, "(1, 4)", { z: 18, b: "#5EE6A8", a: tramo(u, 0.6, 0.9) });
+        } else {
+          b += placa(p[0], p[1] + (op ? 32 : 30), ["(2, 8)", "(5, 1)"][op ? 1 : 0], { z: 18, b: "#FF9A8B", a: tramo(u, 0.6, 0.9) });
+          b += placa(p[0], p[1] + 60, "aquí no hay nadie", { a: tramo(u, 1.1, 1.4) });
+        }
+        return [a, b];
+      }
+    },
+
+    astral: {
+      d: [1.4, 1.5, 1.4],
+      zonas: [[92, 48, 100, 108], [190, 48, 100, 108], [288, 48, 100, 108]],
+      fijo: '<g><rect x="136" y="10" width="208" height="38" rx="12" fill="#061129" fill-opacity=".9" stroke="#59D9F2" stroke-width="1.8"/>' + txt(174, 35, "vale", 18, "#AFC0EA") + raiz(231, 36.5, "25", 22, "#fff") + txt(268, 35, "−", 24, "#fff") + raiz(303, 36.5, "9", 22, "#fff") + "</g>",
+      fig: { d0: ["fig-dron", 200, 118], d1: ["fig-dron", 200, 118], d2: ["fig-dron", 200, 118] },
+      pinta: function (t, op, u, F, V) {
+        var a = "", b = "", X = [142, 240, 338], i, ok = op === 1, N = [240, 240];
+        for (i = 0; i < 3; i++) {
+          var y = 128 + 4 * sen(t * 1.7 + i * 2), x = X[i], yo = i === op, cae = yo && ok ? tramo(u, 0.55, 0.95) : 0, g = yo && !ok ? 7 * sen(u * 38) * (1 - tramo(u, 0.6, 1.1)) * (u > 0.5 ? 1 : 0) : 0;
+          F.pon("d" + i, x + g, y, 0.42 * (1 + 0.5 * cae), 5 * sen(t * 1.3 + i), 1 - cae);
+          if (yo && u < 0.75) { var k = tramo(u, 0.08, 0.5), j = tramo(u, 0.3, 0.75); a += linea(mez(N[0], x, j), mez(N[1], y + 10, j), mez(N[0], x, k), mez(N[1], y + 10, k), "#3DF2C4", 11, 'opacity=".35"') + linea(mez(N[0], x, j), mez(N[1], y + 10, j), mez(N[0], x, k), mez(N[1], y + 10, k), "#E9FFF8", 4.4); }
+          if (yo && !ok) { var es = tramo(u, 0.5, 0.65) * (1 - 0.72 * tramo(u, 0.7, 1.5)); b += '<path d="M0 -44L38 -22V22L0 44L-38 22V-22Z" transform="translate(' + n(x) + " " + n(y - 2) + ')" fill="#59D9F2" fill-opacity="' + n(0.3 * es) + '" stroke="#BDF4FF" stroke-width="3" opacity="' + n(es) + '" stroke-linejoin="round"/>'; }
+          if (cae < 0.5) {
+            var ya = y - 43, mal = V[i] && i !== 1, w = 74;
+            b += '<rect x="' + (x - w / 2) + '" y="' + n(ya - 18) + '" width="' + w + '" height="36" rx="9" fill="#061129" fill-opacity=".94" stroke="' + (yo ? (ok ? "#5EE6A8" : "#FF9A8B") : mal ? "#FF9A8B" : "#59D9F2") + '" stroke-width="2.4"/>' + (i === 0 ? raiz(x, ya + 9, "16", 23, "#fff") : txt(x, ya + 8.5, i === 1 ? "2" : "8", 24, "#fff"));
+          }
+        }
+        if (ok) b += chispas(240, 126, tramo(u, 0.55, 1.5), "#8BF3C4") + circ(240, 126, 16 + 52 * tramo(u, 0.55, 1.1), "none", 'stroke="#5EE6A8" stroke-width="5" opacity="' + n(u > 0.55 ? 1 - tramo(u, 0.55, 1.1) : 0) + '"') + placa(240, 124, "5 − 3 = 2", { z: 21, b: "#5EE6A8", a: tramo(u, 0.9, 1.2) });
+        if (op === 0) b += placa(142, 184, "vale 4", { z: 20, b: "#FF9A8B", a: tramo(u, 0.9, 1.2) });
+        if (op === 2) b += placa(338, 184, "es 5 + 3", { z: 20, b: "#FF9A8B", a: tramo(u, 0.9, 1.2) });
+        return [a, b];
+      }
+    },
+
+    museo: {
+      d: [1.6, 2.2, 2.6],
+      fijo: '<defs><radialGradient id="mzGema"><stop offset="0" stop-color="#E6FBFF"/><stop offset=".35" stop-color="#7CE8FF" stop-opacity=".7"/><stop offset="1" stop-color="#3FC3F5" stop-opacity="0"/></radialGradient></defs><g stroke="#0B1430" stroke-width="2"><rect x="34" y="84" width="112" height="112" fill="#2C6FBF"/><rect x="146" y="84" width="50" height="112" fill="#E0A63A"/><rect x="34" y="196" width="112" height="50" fill="#E0A63A"/></g>' + txt(90, 149, "x²", 32, "#fff") + txt(171, 147, "5x", 22, "#2B1A02") + txt(90, 229, "5x", 22, "#2B1A02") + txt(90, 74, "x", 20, "#DDE6FF") + txt(171, 74, "5", 20, "#FFD66B") + txt(20, 147, "x", 20, "#DDE6FF") + txt(20, 229, "5", 20, "#FFD66B"),
+      pinta: function (t, op, u) {
+        var a = "", b = "", i, N = [10, 25, 100][op] || 0, ok = op === 1, p = 0.5 + 0.5 * sen(t * 2.6), g = ok ? paso(u, 1.5, 2.2) : 0;
+        a += '<rect x="146" y="196" width="50" height="50" fill="#fff" fill-opacity="' + n(op < 0 ? 0.06 + 0.12 * p : 0.08) + '" stroke="#FFD66B" stroke-width="2.6" stroke-dasharray="6 6"/>';
+        if (op < 0) a += txt(171, 231, "?", 30, "#FFD66B");
+        for (i = 0; i < Math.min(25, N); i++) {
+          var k = tramo(u, 0.1 + i * 0.045, 0.42 + i * 0.045), c = i % 5, f = 4 - Math.floor(i / 5); if (k <= 0) continue; k = k * k;
+          b += '<rect x="' + (146.8 + 10 * c) + '" y="' + n(mez(-20, 196.8 + 10 * f, k)) + '" width="8.4" height="8.4" rx="1.4" fill="#7CE8C4" stroke="#0B5A46" stroke-width="1"/>';
+        }
+        if (op === 2) for (i = 0; i < 34; i++) { /* las que no caben se riegan por el piso */
+          var z = tramo(u, 1.1 + i * 0.03, 1.95 + i * 0.03); if (z <= 0) continue;
+          var x0 = 150 + 42 * azar(i + 1), x1 = 214 + 150 * azar(i + 60), y1 = 262 + 46 * azar(i + 120), yy = mez(190, y1, z * z) - 62 * sen(PI * z) * (0.6 + (i % 4) * 0.2);
+          b += '<rect x="-4.2" y="-4.2" width="8.4" height="8.4" rx="1.4" fill="#FF9A8B" stroke="#7F1D1D" stroke-width="1" transform="translate(' + n(mez(x0, x1, z)) + " " + n(yy) + ") rotate(" + n(260 * z + 90 * azar(i + 9)) + ')"/>';
+        }
+        if (g) { a += circ(340, 155, 88, "url(#mzGema)", 'opacity="' + n(g * (0.8 + 0.2 * p)) + '" style="mix-blend-mode:screen"'); b += '<rect x="34" y="84" width="162" height="162" fill="none" stroke="#5EE6A8" stroke-width="5" opacity="' + n(g) + '"/>' + chispas(340, 155, tramo(u, 1.7, 2.8), "#BDF4FF"); }
+        if (op === 0) b += placa(118, 276, "faltan 15", { z: 19, b: "#FF9A8B", a: tramo(u, 1, 1.3) });
+        if (ok) b += placa(115, 276, "(x + 5)²", { z: 23, b: "#5EE6A8", a: g });
+        if (op === 2) b += placa(118, 276, "sobran 75", { z: 19, b: "#FF9A8B", a: tramo(u, 1.7, 2) });
+        return [a, b];
+      }
+    }
+  };
+
+  /* ---------- textos ---------- */
+  var RZ = function (s) { return '<span class="mz-rz">√<span>' + s + "</span></span>"; };
+  var F = {
+    rumbo: { q: "La lancha debe llegar al muelle en línea recta. ¿Qué coordenada marcas?", o: ["(2, 3)", "(3, 2)", "(−3, 2)"], ok: 1,
+      r: ["Esa es la isla: el 2 y el 3 quedaron al revés. Primero va lo horizontal.", "¡Entregado! Tres a la derecha y dos hacia arriba.", "Arrecife. El signo menos te mandó a la izquierda del origen."],
+      alt: "Mapa del mar con un plano cartesiano: una lancha en (−1, −2), un muelle, una isla y un arrecife." },
+    claro: { q: "Los murciélagos se duplican cada noche: M(x) = 2<sup>x</sup>. Hoy es la noche 3. ¿Para cuántos te preparas?", o: ["6", "9", "8"], ok: 2,
+      r: ["Eso es 2 · 3. El exponente dice cuántas veces se multiplica el 2: llegaron 8 y faltaron 2 defensas.", "Eso es 3². La base es 2, porque se duplican: llegaron 8 y sobró una defensa.", "¡El claro resiste! 2 · 2 · 2 = 8."],
+      alt: "Aldea cercada, de noche, con murciélagos que se duplican: uno en la noche 0 y dos en la noche 1." },
+    pliegue: { q: "El zorro necesita un cubo de papel para encender el farol. ¿Cuál plantilla se dobla y cierra?", o: ["A", "B", "C"], ok: 2, pre: "Plantilla ",
+      r: ["Casi. Las dos aletas caen en el mismo lado, una sobre otra, y el frente queda abierto.", "Cinco en fila dan la vuelta completa: la quinta cara tapa a la primera y falta una.", "¡Cerró! La escalera de tres pasos también es un cubo."],
+      alt: "Un zorro de papel frente a un farol apagado. A la izquierda, tres plantillas de seis cuadrados. A: cuatro en fila y dos aletas del mismo lado. B: cinco en fila y una aleta. C: una escalera de tres pasos." },
+    arquero: { q: "La diana está a 16 m. ¿A qué distancia pones el punto más alto del tiro?", o: ["8 m", "16 m", "4 m"], ok: 0,
+      r: ["¡Diana! La parábola es simétrica: 8 m subiendo y 8 m bajando.", "En su punto más alto va apenas por la mitad: esa flecha cae a los 32 m.", "Avanza 4 m subiendo y 4 m bajando: cayó a los 8 m."],
+      alt: "Un arquero al atardecer y una diana a 16 metros." },
+    cero: { q: "Este invasor vale −12. ¿Con qué par de torres queda exactamente en cero?", o: ["+10 y +2", "+10 y +5", "+5 y +5"], ok: 0,
+      r: ["¡Neutralizado! −12 + 10 + 2 = 0.", "−12 + 10 + 5 = 3. Se pasó de cero por 3.", "−12 + 5 + 5 = −2. Le faltaron 2 y alcanzó el cristal."],
+      alt: "Un invasor con el número −12 sale de un portal hacia un cristal. Hay dos sitios vacíos para poner torres." },
+    secreto: { q: "Toda la tripulación lleva un múltiplo de 3, menos el impostor. ¿A quién acusas?", o: ["Kiro, 27", "Branor, 51", "Nexo, 29"], ok: 2,
+      r: ["Kiro es inocente: 27 = 3 · 9.", "Branor es inocente. El 51 parece primo, pero es 3 · 17.", "¡Impostor! Al dividir 29 entre 3 sobran 2."],
+      alt: "Tres extraterrestres alrededor de una mesa con un vórtice: Kiro lleva el 27, Branor el 51 y Nexo el 29." },
+    aetheria: { q: "El puente sale del origen y debe cruzar el aro: avanza 6 m y sube 3 m. ¿Qué pendiente le das?", o: ["m = 1/2", "m = 2", "m = 1"], ok: 0,
+      r: ["¡Puente tendido! Sube 3 mientras avanza 6: 3 ÷ 6 = 1/2.", "Dividiste 6 ÷ 3. La pendiente es lo que sube entre lo que avanza.", "Con m = 1 sube lo mismo que avanza: a los 6 m ya va por 6 m de altura."],
+      alt: "Islas flotantes de noche. Un aro dorado queda 6 metros adelante y 3 metros arriba del punto de partida." },
+    vigia: { q: "Hipatia avisa: «La Sombra está a mitad de camino entre el pozo y la fuente». ¿A qué punto apuntas el farol?", o: ["(2, 8)", "(1, 4)", "(5, 1)"], ok: 1,
+      r: ["Sumaste las coordenadas, pero faltó dividir entre 2.", "¡Te vi! (−4 + 6) ÷ 2 = 1 y (3 + 5) ÷ 2 = 4.", "Esa es la mitad de la resta. El punto medio es la mitad de la suma."],
+      alt: "Plaza a oscuras sobre un plano cartesiano, con un farol en el origen, un pozo en (−4, 3) y una fuente en (6, 5). Una lechuza vigila." },
+    astral: { q: "Orden de misión: dispara solo al dron que vale " + RZ(25) + " − " + RZ(9) + ".", o: [RZ(16), "2", "8"], ok: 1,
+      r: ["Restaste adentro: 25 − 9 = 16. La raíz no se reparte en una resta.", "¡Blanco! 5 − 3 = 2.", "Eso es 5 + 3. La orden dice menos."],
+      alt: "Una nave frente a tres drones marcados con raíz de 16, 2 y 8." },
+    museo: { q: "Al-Juarismi convierte x² + 10x en un cuadrado. ¿Cuántas baldosas faltan en la esquina?", o: ["10", "25", "100"], ok: 1,
+      r: ["Con 10 quedan 15 huecos: la esquina mide 5 de ancho y 5 de alto.", "¡Completo! 5 · 5 = 25, y todo el cuadrado es (x + 5)².", "Eso es 10². Cada franja mide 5, la mitad de 10: sobran 75."],
+      alt: "Un cuadrado x² con dos franjas de 5x y la esquina vacía, frente al gran astrolabio del museo." }
+  };
+
+  /* ---------- la mesa ---------- */
+  function $(s, d) { return (d || mesa).querySelector(s); }
+  var escena = $(".mz-escena"), img = $(".mz-escena img"), svg = $(".mz-escena svg"), panel = $(".mz-panel");
+  var eTema = $(".mz-tema"), eNom = $(".mz-nombre"), eQ = $(".mz-q"), eOps = $(".mz-ops"), eR = $(".mz-r"), eIr = $(".mz-ir"), eOtra = $(".mz-otra"), eCuenta = document.getElementById("mzCuenta");
+  var cartas = [].slice.call(mano.querySelectorAll("a[data-c]")), orden = cartas.map(function (a) { return a.getAttribute("data-c"); });
+  var act = null, op = -1, t0 = 0, V = {}, ganadas = {}, capas = [], figs = {}, dicho = false, visible = false, bucle = 0, ultimo = 0, vuelo = 0, telones = [];
+
+  var FF = { pon: function (k, x, y, e, r, a) {
+    var g = figs[k]; if (!g) return;
+    g.setAttribute("transform", "translate(" + n(x) + " " + n(y) + ") rotate(" + n(r || 0) + ") scale(" + Math.round(e * 1000) / 1000 + ")");
+    g.setAttribute("opacity", a == null ? 1 : n(a));
+  } };
+  function pinta(ms) {
+    var t = quieto ? 0.6 : ms / 1000, u = op < 0 ? 0 : quieto ? 99 : (ms - t0) / 1000, s = J[act].pinta(t, op, u, FF, V);
+    capas[0].innerHTML = s[0]; capas[1].innerHTML = s[1];
+    if (op >= 0 && !dicho && u >= J[act].d[op]) cuenta();
+  }
+  function gira(ms) { /* en reposo basta la mitad de los cuadros */
+    bucle = 0; if (!visible || !act || document.hidden) return;
+    var calma = op < 0 || (ms - t0) / 1000 > J[act].d[op] + 1.5;
+    if (!calma || quieto || ms - ultimo > 30) { ultimo = ms; pinta(ms); }
+    if (!quieto) bucle = requestAnimationFrame(gira);
+  }
+  function anda() { if (!bucle && visible && act) bucle = requestAnimationFrame(gira); }
+
+  function carta(k) { return cartas[orden.indexOf(k)]; }
+  function monta(k) {
+    var c = carta(k), f = F[k], s = "", i, j = J[k];
+    act = k; op = -1; V = {}; dicho = false;
+    img.src = arte("mesa-" + k); escena.setAttribute("aria-label", f.alt);
+    s = "<g>" + (j.fijo || "") + '</g><g></g><g class="mz-figs">';
+    for (i in j.fig || {}) s += '<g data-f="' + i + '"><image href="' + arte(j.fig[i][0]) + '" x="' + -j.fig[i][1] / 2 + '" y="' + -j.fig[i][2] / 2 + '" width="' + j.fig[i][1] + '" height="' + j.fig[i][2] + '"/></g>';
+    svg.innerHTML = s + "</g><g></g>";
+    capas = [svg.children[1], svg.children[3]]; figs = {};
+    [].forEach.call(svg.querySelectorAll("[data-f]"), function (g) { figs[g.getAttribute("data-f")] = g; });
+    eTema.innerHTML = c.querySelector(".mz-palo").outerHTML + "<span>" + c.getAttribute("data-t") + ", " + c.getAttribute("data-g") + "</span>";
+    eNom.textContent = c.getAttribute("data-n"); eQ.innerHTML = f.q; eR.className = "mz-r"; eR.innerHTML = "";
+    eOps.innerHTML = f.o.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + (f.pre ? '<span class="mz-solo">' + f.pre + "</span>" : "") + "<span>" + o + "</span></button>"; }).join("");
+    eIr.setAttribute("href", c.getAttribute("href")); eIr.querySelector("span").innerHTML = (c.getAttribute("data-b") || "Abrir el juego") + '<span class="mz-solo"> ' + c.getAttribute("data-n") + "</span>";
+    panel.classList.toggle("gano", false);
+    cartas.forEach(function (a) { var si = a === c; a.setAttribute("aria-pressed", si ? "true" : "false"); a.parentNode.classList.toggle("en-mesa", si); });
+    if (mano.scrollWidth > mano.clientWidth + 4) mano.scrollLeft = c.parentNode.offsetLeft - mano.offsetLeft - (mano.clientWidth - c.offsetWidth) / 2; /* en el celular la mano se corre hasta la carta */
+    pinta(performance.now()); anda();
+  }
+  function elige(i) {
+    op = i; t0 = performance.now(); dicho = false; eR.className = "mz-r"; eR.innerHTML = "";
+    [].forEach.call(eOps.children, function (b, j) { b.classList.toggle("va", j === i); });
+    mira();
+    if (quieto || !visible) { pinta(t0); cuenta(); } else anda();
+  }
+  function cuenta() { /* la mesa ya mostró qué pasó: ahora se dice */
+    var f = F[act], ok = op === f.ok, b = eOps.children[op]; dicho = true; V[op] = true;
+    b.classList.remove("va"); b.classList.add(ok ? "bien" : "mal");
+    if (!b.querySelector(".mz-marca")) b.insertAdjacentHTML("beforeend", '<svg class="mz-marca" viewBox="0 0 16 16" aria-hidden="true"><path d="' + (ok ? "M3 8.5l3.4 3.4L13 4.8" : "M4 4l8 8M12 4l-8 8") + '"/></svg><span class="mz-solo">' + (ok ? ", correcta" : ", ya probada") + "</span>");
+    eR.className = "mz-r " + (ok ? "si" : "no"); eR.innerHTML = f.r[op];
+    if (ok) {
+      panel.classList.add("gano");
+      if (!ganadas[act]) {
+        ganadas[act] = 1; carta(act).parentNode.classList.add("ganada");
+        var g = Object.keys(ganadas).length, T = orden.length;
+        eCuenta.textContent = g === T ? "¡Ganaste la mano completa! Cada carta es apenas una jugada: la partida entera está en su juego." : g === 1 ? "Ganaste 1 carta de " + T + "." : "Ganaste " + g + " cartas de " + T + ".";
+      }
+    }
+  }
+
+  /* ---------- jugar una carta: vuela de la mano a la mesa y se abre ---------- */
+  function trae(k, luego) { /* baja el fondo y las figuras; si la red tarda, sigue sin esperar */
+    var L = ["mesa-" + k], i, falta, ya = false, fin = function () { if (!ya) { ya = true; if (luego) luego(); } };
+    for (i in J[k].fig || {}) if (L.indexOf(J[k].fig[i][0]) < 0) L.push(J[k].fig[i][0]);
+    falta = L.length;
+    L.forEach(function (q) { var im = new Image(); im.onload = im.onerror = function () { if (!--falta) fin(); }; im.src = arte(q); });
+    setTimeout(fin, 1500);
+  }
+  function juega(k, foco) {
+    var c = carta(k), turno = ++vuelo;
+    if (k === act) { /* vuelve a tocar la que está en la mesa: si otra venía volando, se devuelve */
+      telones.forEach(function (x) { x.cancel(); }); telones = [];
+      cartas.forEach(function (a) { a.parentNode.classList.toggle("en-mesa", a === c); }); mira(); return;
+    }
+    if (quieto || !escena.animate) { monta(k); mira(); if (foco) eOps.firstChild.focus({ preventScroll: true }); return; }
+    var B = mesa.getBoundingClientRect(), A = c.getBoundingClientRect(), Z = escena.getBoundingClientRect();
+    var g = document.createElement("div"), alto = Z.height, ancho = alto * 5 / 7, corte = "inset(0 " + n((Z.width - ancho) / 2) + "px round 16px)", abre = "inset(0 0px round 18px)";
+    g.className = "mz-vuela"; g.style.cssText = "left:" + (A.left + A.width / 2 - c.offsetWidth / 2 - B.left) + "px;top:" + (A.top + A.height / 2 - c.offsetHeight / 2 - B.top) + "px;width:" + c.offsetWidth + "px;height:" + c.offsetHeight + "px";
+    g.innerHTML = '<div class="mz-carta">' + c.innerHTML + "</div>"; g.className += " " + c.parentNode.className; g.setAttribute("aria-hidden", "true"); mesa.appendChild(g);
+    cartas.forEach(function (a) { a.parentNode.classList.toggle("en-mesa", a === c); });
+    var e = alto / c.offsetHeight, dx = Z.left + Z.width / 2 - (A.left + A.width / 2), dy = Z.top + Z.height / 2 - (A.top + A.height / 2), gi = getComputedStyle(c.parentNode).getPropertyValue("--r") || "0deg";
+    telones.push(escena.animate([{ clipPath: abre, opacity: 1 }, { clipPath: corte, opacity: 0 }], { duration: 240, easing: "ease-in", fill: "forwards" }));
+    var an = g.animate([{ transform: "rotate(" + gi + ")" }, { transform: "translate(" + n(dx * 0.55) + "px," + n(dy * 0.8) + "px) rotate(-7deg) scale(" + (1 + (e - 1) * 0.55) + ")", offset: 0.55 }, { transform: "translate(" + n(dx) + "px," + n(dy) + "px) rotate(0deg) scale(" + e + ")" }], { duration: 480, easing: "cubic-bezier(.3,.7,.25,1)", fill: "forwards" });
+    mira();
+    var listo = 0, sigue = function () {
+      if (++listo < 2) return;
+      if (turno !== vuelo) { g.remove(); return; }
+      monta(k); telones.forEach(function (x) { x.cancel(); }); telones = [];
+      escena.animate([{ clipPath: corte }, { clipPath: abre }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
+      g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).onfinish = function () { g.remove(); };
+      if (foco) eOps.firstChild.focus({ preventScroll: true });
+    };
+    an.onfinish = an.oncancel = sigue; trae(k, sigue);
+  }
+  function mira() { /* si la mesa quedó fuera de la pantalla, se acerca */
+    var r = escena.getBoundingClientRect(), b = document.querySelector(".topbar"), h = b ? b.getBoundingClientRect().bottom : 0, alto = window.innerHeight || 700;
+    if (r.top < h - 12 || r.top > h + 0.5 * (alto - h)) window.scrollTo({ top: window.pageYOffset + r.top - h - 14, behavior: quieto ? "auto" : "smooth" });
+  }
+
+  /* ---------- conexiones ---------- */
+  cartas.forEach(function (a) {
+    a.setAttribute("role", "button"); a.setAttribute("aria-pressed", "false");
+    a.addEventListener("click", function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); juega(a.getAttribute("data-c"), e.detail === 0); });
+    a.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); juega(a.getAttribute("data-c"), true); } });
+    var pre = function () { trae(a.getAttribute("data-c")); a.removeEventListener("pointerenter", pre); a.removeEventListener("focus", pre); };
+    a.addEventListener("pointerenter", pre); a.addEventListener("focus", pre);
+  });
+  eOps.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("button") : null; if (b) elige(+b.getAttribute("data-i")); });
+  eOtra.addEventListener("click", function (e) {
+    var i = orden.indexOf(act), j, k;
+    for (j = 1; j <= orden.length; j++) { k = orden[(i + j) % orden.length]; if (!ganadas[k] || j === orden.length) break; }
+    if (k === act) k = orden[(i + 1) % orden.length];
+    juega(k, e.detail === 0);
+  });
+  function zona(e) {
+    var z = act && J[act].zonas, r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 480, y = (e.clientY - r.top) / r.height * 320, i;
+    if (z) for (i = 0; i < z.length; i++) if (x >= z[i][0] && x <= z[i][0] + z[i][2] && y >= z[i][1] && y <= z[i][1] + z[i][3]) return i;
+    return -1;
+  }
+  svg.addEventListener("click", function (e) { var i = zona(e); if (i >= 0) elige(i); });
+  svg.addEventListener("pointermove", function (e) { svg.style.cursor = zona(e) >= 0 ? "pointer" : ""; });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) anda(); });
+
+  mesa.classList.add("viva");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; anda(); }, { rootMargin: "80px" }).observe(escena);
+    if (!quieto) {
+      mano.classList.add("por-repartir");
+      var rep = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { rep.disconnect(); mano.classList.add("repartida"); } }, { threshold: 0.25 });
+      rep.observe(mano);
+    }
+  } else visible = true;
+  monta(mesa.getAttribute("data-inicial") || orden[0]);
+})();
+</script>
 </body>
 </html>

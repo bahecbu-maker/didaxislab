@@ -345,6 +345,9 @@
           <a class="idlink" href="https://www.linkedin.com/in/hectorbanquez" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg>
             LinkedIn</a>
+          <a class="idlink" href="mailto:hbanquez@didaxislab.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5.2a2.6 2.6 0 0 0 5 0V12a9 9 0 1 0-3.6 7.2"/></svg>
+            hbanquez@didaxislab.com</a>
           <button class="idlink" type="button" id="btnAbrirContacto" aria-haspopup="dialog" aria-controls="dlg-contacto">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             Escribir</button>
@@ -445,13 +448,14 @@
             <div class="p-title">La multimodalidad en entornos Moodle como estrategia de aprendizaje híbrido:
               revisión integrativa de estudios en educación básica y media (2015–2025)</div>
             <p class="p-meta"><em>Revista Científica Innovación Educativa EduSciences</em>, 112–129, 2026 ·
-              <a href="doi.org/10.47230/EduSciences.v2.n2.2026.112-129" target="_blank" rel="noopener">doi.org/10.47230/EduSciences.v2.n2.2026.112-129</a></p>
+              <a href="https://revistas.unesum.edu.ec/edusciences/index.php/edusciences/article/view/25" target="_blank" rel="noopener">doi.org/10.47230/EduSciences.v2.n2.2026.112-129</a></p>
           </li>
-           <li>
+          <li>
             <div class="p-title">Fricción epistémica evaluativa: un marco para fortalecer la atribución de
-              comprensión matemática en tareas mediadas por inteligencia artificial generativa</div>
-            <p class="p-meta"><em>Revista Digital Docentes Conectados</em>, 9(18), 4–19, 2026 ·
-              <a href="https://docentesconectados.unsl.edu.ar/index.php/dc/article/view/378" target="_blank" rel="noopener">https://docentesconectados.unsl.edu.ar/index.php/dc/article/view/378.112-129</a></p>
+              comprensión matemática en tareas mediadas por inteligencia artificial generativa
+              </div>
+            <p class="p-meta"><em>Revista Digital Docentes Conectados</em>, Universidad Nacional de San Luis,
+              Argentina</p>
           </li>
         </ul>
 
@@ -667,7 +671,7 @@
         <button type="submit" id="c-enviar" class="btn">Enviar mensaje</button>
         <button type="button" id="c-cerrar" class="btn btn-sec">Cerrar</button>
       </div>
-      <p class="f-otra">¿El envío falla? Escríbeme por <a href="https://www.linkedin.com/in/hectorbanquez" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p class="f-otra">¿Prefieres tu propio correo? Escríbeme a <a href="mailto:hbanquez@didaxislab.com">hbanquez@didaxislab.com</a>.</p>
     </form>
   </dialog>
 
@@ -727,6 +731,7 @@
           <a href="/#fundamentacion">Fundamentación</a>
           <a href="/#incrustar">Llévalo a tu plataforma</a>
           <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
+          <a href="/autor/#escribir">Escribir al autor</a>
         </div>
       </div>
     </div>
@@ -776,6 +781,9 @@
   dlg.addEventListener("click", function (e) { if (e.target === dlg) { dlg.close(); } });
 
   if (location.hash === "#escribir") { abrirModal(); }
+  [].forEach.call(document.querySelectorAll('a[href$="#escribir"]'), function (enlace) {
+    enlace.addEventListener("click", function (e) { e.preventDefault(); abrirModal(); });
+  });
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -824,10 +832,10 @@
         form.reset();
         mostrarEstado("Mensaje enviado. Gracias por escribir, te responderé pronto al correo indicado.", "ok");
       } else {
-        mostrarEstado((json && json.error) || "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por LinkedIn.", "err");
+        mostrarEstado((json && json.error) || "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme al correo que está debajo.", "err");
       }
     } catch (err) {
-      mostrarEstado("No hubo conexión con el servicio de envío. Tu mensaje sigue aquí: revisa la red e inténtalo de nuevo, o escríbeme por LinkedIn.", "err");
+      mostrarEstado("No hubo conexión con el servicio de envío. Tu mensaje sigue aquí: revisa la red e inténtalo de nuevo, o escríbeme al correo que está debajo.", "err");
     } finally {
       btnEnviar.disabled = false;
       btnEnviar.textContent = "Enviar mensaje";

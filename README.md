@@ -21,7 +21,7 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 | `capsulas/` | Directorio, un archivo por cápsula y su imagen para compartir (`-og.png`) |
 | `fundamentacion/` | Marco de calidad de las cápsulas |
 | `autor/`, `privacidad/` y `creditos/` | Páginas del proyecto |
-| `og/` e `img/` | Imágenes para compartir y fotografías |
+| `og/` e `img/` | Imágenes para compartir y fotografías. En `img/juegos/` está el arte de las cartas de la portada |
 | `sitemap.xml` y `robots.txt` | Lo que leen los buscadores |
 | `CAMBIOS.md` | Qué cambió en cada versión |
 
@@ -35,6 +35,16 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 6. **Cuida lo que guarda el navegador.** El avance de cada cápsula queda en una clave como `didaxis.capsulas.carrera.1.1`. El directorio de cápsulas la lee para mostrar por dónde va el estudiante. Si la cambias en una cápsula, cámbiala también en `capsulas/index.html`.
 7. **Escribe el cambio en `CAMBIOS.md`.**
 
+## Las cartas de la portada
+
+La sección de juegos de `index.html` es una mano de diez cartas. Todo está en ese archivo, al final, en `<script id="juegos-mesa">`:
+
+- `F` tiene los textos: la pregunta `q`, las tres opciones `o`, cuál es la correcta `ok` (se cuenta desde 0) y la explicación de cada una `r`.
+- `J` tiene los dibujos animados de cada escena, en un lienzo de 480 por 320.
+- Cada juego usa dos imágenes de `img/juegos/`: `carta-….webp` en la mano y `mesa-….webp` como fondo.
+
+Si cambias una opción de `F`, cambia también lo que `J` dibuja para ella.
+
 ## Incrustar un recurso
 
 La portada da el código listo para Moodle y Google Sites. También está en cada ficha de laboratorio y en el directorio de cápsulas. El marco de los laboratorios lleva `allow="clipboard-write"`: sin ese permiso, sus botones de copiar no funcionan dentro de otra página.
@@ -42,3 +52,7 @@ La portada da el código listo para Moodle y Google Sites. También está en cad
 ## Licencia y citas
 
 El contenido se comparte con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Las tipografías, los programas de otros autores y las imágenes tienen sus propios créditos en <https://didaxislab.com/creditos/>. Cada ficha trae la cita en APA y el DOI cuando el recurso está en Zenodo.
+
+## Contacto
+
+Héctor Enrique Banquez Buendía, hbanquez@didaxislab.com
