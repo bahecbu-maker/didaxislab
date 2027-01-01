@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wl1BIycgCvgInJzX6RPEwbOVwAwftnwRjf00O4OJARc='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prueba un recurso en tu clase — Didaxis Lab</title>
+<meta name="description" content="Lo que hace un docente que prueba un recurso de Didaxis Lab con su grupo: los permisos, los códigos, la clase de 50 minutos y lo que envía después.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://didaxislab.com/aulas/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Héctor Enrique Banquez Buendía">
+<meta name="theme-color" content="#1B2A5A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Prueba un recurso en tu clase">
+<meta property="og:description" content="Una clase de 50 minutos y una hoja para contar qué pasó.">
+<meta property="og:url" content="https://didaxislab.com/aulas/">
+<meta property="og:image" content="https://didaxislab.com/og/og-aulas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una regla de 50 minutos dividida en cuatro partes: predice, explora, discute y cierra">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --navy:#1B2A5A; --navy-dark:#0F1C3F; --cyan:#0BC0D8; --cyan-soft:#E2F7FA;
+    --cyan-deep:#0E7888; --amber-ink:#9A3412; --amber-soft:#FBF1DF;
+    --ink:#1B2A5A; --muted:#5B6B82; --line:#E6E9EF; --bg:#FAFBFC; --panel:#FFFFFF;
+    --grid:rgba(11,192,216,0.06); --radius:16px;
+    --shadow:0 1px 2px rgba(22,36,58,.04), 0 8px 24px rgba(22,36,58,.06);
+    --shadow-lg:0 12px 40px rgba(22,36,58,.12); --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:var(--navy);text-decoration:none;}
+  h1,h2,h3{letter-spacing:-.02em;color:var(--navy);}
+  section{scroll-margin-top:78px;}
+  [hidden]{display:none !important;}
+
+  /* ── Barra superior (unificada con portada, recursos y juegos) ── */
+  .topbar{border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);
+    backdrop-filter:saturate(180%) blur(8px);position:sticky;top:0;z-index:30;}
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:13px 22px;display:flex;
+    align-items:center;justify-content:space-between;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:0 0 auto;}
+  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;}
+  .brand .name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy);}
+  .nav{display:flex;align-items:center;gap:22px;}
+  .nav a{font-size:14.5px;font-weight:600;color:var(--muted);
+    min-height:44px;display:inline-flex;align-items:center;}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--navy);}
+  .nav .nav-cta{color:#fff;background:var(--navy);padding:8px 15px;border-radius:9px;
+    min-height:44px;display:inline-flex;align-items:center;}
+  .nav .nav-cta:hover{background:var(--navy-dark);color:#fff;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:54px 22px;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;
+    font-size:15px;font-weight:700;padding:12px 20px;border-radius:11px;min-height:44px;border:0;
+    cursor:pointer;transition:.18s;color:#fff;background:var(--navy);white-space:nowrap;}
+  .btn:hover:not(:disabled){background:var(--navy-dark);color:#fff;transform:translateY(-1px);}
+  .btn:disabled{opacity:.62;cursor:wait;}
+  .btn-sec{color:var(--navy);background:var(--panel);border:1px solid #BFE6EE;}
+  .btn-sec:hover:not(:disabled){background:#fff;border-color:var(--cyan);color:var(--cyan-deep);}
+
+  
+  .cab{background:var(--panel);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;}
+  .cab-in{max-width:820px;margin:0 auto;padding:50px 22px 44px;}
+  .cab h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;font-weight:800;}
+  .cab p{margin-top:14px;font-size:18.5px;line-height:1.55;color:var(--ink);max-width:60ch;}
+  .hoja{max-width:820px;margin:0 auto;padding:40px 22px 64px;font-size:17px;line-height:1.65;}
+  .hoja h2{font-size:clamp(21px,2.6vw,26px);font-weight:800;line-height:1.2;margin:42px 0 12px;}
+  .hoja h2:first-child{margin-top:0;}
+  .hoja p{margin:0 0 14px;max-width:68ch;}
+  .hoja ul{margin:0 0 16px 1.1em;max-width:68ch;} .hoja li{margin-bottom:8px;} .hoja li::marker{color:var(--cyan-deep);}
+  .hoja a{color:var(--cyan-deep);font-weight:600;border-bottom:1px solid rgba(11,192,216,.5);} .hoja a:hover{color:var(--navy);border-bottom-color:var(--navy);}
+  .tabla{overflow-x:auto;margin:6px 0 20px;} .tabla table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;}
+  .tabla th,.tabla td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);} .tabla thead th{color:var(--muted);font-size:14px;border-bottom:2px solid var(--navy);} .tabla tbody th{font-weight:700;width:27%;}
+  .fecha{color:var(--muted);font-size:15px;}
+  .foot-bottom a{color:var(--cyan-deep);font-weight:600;} .foot-bottom a:hover{color:var(--navy);}
+/* ── Footer completo (unificado con portada, recursos y juegos) ── */
+  footer{border-top:1px solid var(--line);background:var(--panel);}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:34px 22px;display:flex;
+    align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .foot-brand{display:flex;flex-direction:column;gap:8px;max-width:320px;}
+  .foot-brand .row{display:flex;align-items:center;gap:9px;}
+  .foot-brand .logo-mark{width:26px;height:26px;}
+  .foot-brand .name{font-weight:800;font-size:17px;color:var(--navy);}
+  .foot-brand small{color:var(--muted);font-size:13px;line-height:1.5;}
+  .foot-links{display:flex;gap:44px;flex-wrap:wrap;}
+  .foot-col h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;}
+  .foot-col a{display:block;font-size:14px;color:var(--ink);margin-bottom:7px;}
+  .foot-col a:hover{color:var(--cyan-deep);}
+  .foot-bottom{border-top:1px solid var(--line);}
+  .foot-bottom div{max-width:var(--maxw);margin:0 auto;padding:16px 22px;display:flex;
+    justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);}
+
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  /* Con «Cápsulas» el menú tiene siete enlaces: pasa a dos filas desde 900 px */
+  @media (max-width:900px){
+    .topbar-inner{flex-wrap:wrap;gap:10px 0;padding:11px 18px 12px;}
+    .nav{width:100%;gap:0 16px;flex-wrap:wrap;justify-content:space-between;}
+    .nav a{font-size:14px;min-height:40px;display:inline-flex;align-items:center;}
+    .nav .nav-cta{display:none;}
+  }
+  @media (max-width:760px){
+    .wrap{padding:40px 18px;}
+  }
+    
+  @media (max-width:380px){
+    .nav{gap:0 10px;}
+    .nav a{font-size:13.3px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none!important;}
+    .btn:hover{transform:none;}
+  }
+  @media (max-width:560px){.tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);} .tabla tr{display:block;border-bottom:1px solid var(--line);padding:12px 0;} .tabla tbody th,.tabla td{display:block;width:auto;border:0;padding:2px 0;} .tabla td::before{content:attr(data-t) ". ";color:var(--muted);font-weight:600;}}
+
+
+  /* Prueba un recurso en tu clase */
+  .cab-in.ancho{max-width:1080px;}
+  .hitos{max-width:1080px;margin:0 auto;padding:0 22px 40px;}
+  .hito{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px 46px;padding:44px 0 46px;border-bottom:1px solid var(--line);} .hito:last-child{border-bottom:0;}
+  .hito > h2{font-size:clamp(21px,2.5vw,26px);font-weight:800;line-height:1.15;color:var(--cyan-deep);} .hito > h2 small{display:block;font-size:16px;font-weight:600;letter-spacing:0;color:var(--muted);margin-top:5px;}
+  .hito p{font-size:17px;line-height:1.6;max-width:64ch;} .hito p + p{margin-top:12px;} .hito .btn{margin-top:18px;min-height:46px;} .hito .nota{font-size:15.5px;color:#4A5A73;margin-top:14px;}
+  .hito p a:not(.btn){color:var(--cyan-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+
+  /* códigos */
+  .codigos{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px 40px;align-items:center;margin-top:6px;}
+  .campos{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;} .campos label{display:block;font-size:15px;font-weight:700;} .campos input{display:block;font:inherit;font-size:19px;font-weight:700;color:var(--ink);width:130px;min-height:50px;padding:6px 14px;margin-top:5px;border:1.5px solid #9FB0C7;border-radius:11px;background:#fff;} .campos input:focus-visible{outline:2px solid var(--cyan-deep);outline-offset:2px;}
+  .mazo{position:relative;height:128px;} .mazo div{position:absolute;left:50%;top:50%;width:118px;height:80px;margin:-40px 0 0 -59px;background:#fff;border:1.5px dashed #8FA3BF;border-radius:10px;box-shadow:var(--shadow);display:grid;place-content:center;text-align:center;font-size:21px;font-weight:800;color:var(--navy);transition:transform .25s;} .mazo div:nth-child(1){transform:translate(-97px,10px) rotate(-8deg);} .mazo div:nth-child(2){transform:translate(0,-5px);z-index:1;} .mazo div:nth-child(3){transform:translate(97px,10px) rotate(8deg);z-index:2;}
+  .cuenta{font-size:15px;color:#4A5A73;text-align:center;margin:0 auto!important;max-width:none!important;} .falla{color:var(--amber-ink);font-weight:600;font-size:15.5px!important;margin-top:12px;}
+
+  /* la regla de 50 minutos */
+  .regla{display:block;width:100%;height:auto;margin-top:2px;} .clase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px;list-style:none;} .clase h3{font-size:18px;font-weight:800;line-height:1.25;} .clase h3 small{display:block;font-size:14.5px;font-weight:600;letter-spacing:0;color:var(--muted);margin-top:2px;} .clase li{border-top:6px solid var(--c);padding-top:12px;} .clase p{font-size:15.5px;line-height:1.55;margin-top:7px;}
+  .ancho2{grid-column:1/-1;}
+
+  .envio{list-style:none;} .envio li{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 30px;align-items:center;} .envio li:first-child{border-top:0;padding-top:0;} .envio li:last-child{padding-bottom:0;} .envio h3{font-size:18px;font-weight:800;} .envio p{font-size:16px;margin-top:4px;} .hito .envio .btn{margin-top:0;}
+
+  #papel{display:none;}
+  @media (max-width:900px){.clase{grid-template-columns:repeat(2,minmax(0,1fr));} .hito{grid-template-columns:1fr;gap:16px;padding:34px 0 36px;} .hito > h2 small{display:inline;margin-left:10px;}}
+  @media (max-width:700px){.hitos{padding:0 18px 30px;} .codigos{grid-template-columns:1fr;} .mazo{max-width:320px;width:100%;margin:0 auto;} .envio li{grid-template-columns:1fr;} .hito .envio .btn{justify-self:start;margin-top:6px;}}
+  @media (max-width:480px){.clase{grid-template-columns:1fr;gap:18px;} .regla{overflow:visible;margin-bottom:12px;} .regla g{font-size:38px;transform:translateY(18px);}}
+  @media (max-width:360px){.mazo div:nth-child(1){transform:translate(-82px,10px) rotate(-8deg);} .mazo div:nth-child(3){transform:translate(82px,10px) rotate(8deg);}}
+  @media print{
+    @page{size:letter;margin:14mm;}
+    body{background:#fff;} body > *{display:none!important;} #papel{display:block!important;color:#1B2A5A;} *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    #papel h1{font-size:21pt;line-height:1.15;} #papel .sub{font-size:11pt;line-height:1.45;color:#33415A;margin:2mm 0 5mm;}
+    #papel table{width:100%;border-collapse:collapse;font-size:11pt;} #papel .dos{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;} #papel td,#papel th{text-align:left;border-bottom:.25mm solid #8E9BB8;height:7.1mm;padding:0 1mm;} #papel th{font-size:9.5pt;border-bottom:.6mm solid #1B2A5A;} #papel td:first-child,#papel th:first-child{width:24mm;font-weight:700;}
+    #papel .tarjetas{break-before:page;} #papel .rejilla{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4mm;} #papel .tar{border:.25mm dashed #8E9BB8;height:33mm;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 5mm;break-inside:avoid;} #papel .tar b{font-size:21pt;line-height:1.1;} #papel .tar span{font-size:8.6pt;line-height:1.3;color:#33415A;margin-top:1.4mm;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Didaxis Lab — inicio">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="15" fill="#0BC0D8"/><circle cx="80" cy="20" r="15" fill="#0BC0D8"/>
+          <circle cx="80" cy="80" r="15" fill="#0BC0D8"/><circle cx="20" cy="80" r="15" fill="#0BC0D8"/>
+        </svg>
+        <span class="name">Didaxis Lab</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="/recursos/">Recursos</a>
+        <a href="/juegos/">Juegos</a>
+        <a href="/capsulas/">Cápsulas</a>
+        <a href="/#por-que">Por qué</a>
+        <a href="/#fundamentacion">Fundamentación</a>
+        <a href="/autor/">El autor</a>
+        <a class="nav-cta" href="/#proyecto">El proyecto</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="principal">
+  <section class="cab"><div class="cab-in ancho">
+    <h1>Prueba un recurso en tu clase</h1>
+    <p>Son 50 minutos con tu grupo. Después nos cuentas qué pasó, también si algo no funcionó, y con eso se corrige el recurso.</p>
+  </div></section>
+  <div class="hitos">
+    <section class="hito">
+      <h2>Antes <small>los permisos</small></h2>
+      <div>
+        <p>El colegio autoriza, el acudiente consiente y el estudiante acepta. Los tres textos ya están escritos: llena lo resaltado y llévalos a firmar.</p>
+        <p>Quien no entregue el permiso hace la misma clase, y sus respuestas no se envían. Participar no da ni quita nota.</p>
+        <a class="btn" href="/aulas/archivos/Modelos-de-permisos.docx" download>Descargar los textos (Word)</a>
+        <p class="nota">Si tu colegio tiene sus propios formatos, usa esos.</p>
+      </div>
+    </section>
+    <section class="hito">
+      <h2>El día anterior <small>los códigos</small></h2>
+      <div>
+        <p>Cada estudiante usa un código en lugar de su nombre. Escribe tu grupo y cuántos son, y sale una lista para ti y una tarjeta para cada uno.</p>
+        <form id="formCod" class="codigos" novalidate>
+          <div>
+            <div class="campos"><label for="grupo">Grupo<input type="text" id="grupo" value="8B" maxlength="8" autocomplete="off" spellcheck="false"></label><label for="cuantos">Estudiantes<input type="text" id="cuantos" value="35" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="falla"></label></div>
+            <p class="falla" id="falla" role="alert" hidden>Escribe un número de estudiantes entre 1 y 60.</p>
+            <button class="btn" type="submit">Imprimir la lista y las tarjetas</button>
+          </div>
+          <div><div class="mazo" id="mazo" aria-hidden="true"><div></div><div></div><div></div></div><p class="cuenta" id="cuenta" aria-live="polite"></p></div>
+        </form>
+        <p class="nota">Lo que escribes aquí no sale de este equipo. La lista con los nombres se queda en el colegio.</p>
+        <p>Ese mismo día recorre el recurso completo, como estudiante, en uno de los equipos que van a usar.</p>
+      </div>
+    </section>
+    <section class="hito">
+      <h2>En clase <small>50 minutos</small></h2>
+      <div>
+        <svg class="regla" viewBox="0 0 1000 96" role="img" aria-label="Una regla de 50 minutos: 8 para predecir, 25 para explorar, 12 para discutir y 5 para cerrar"><rect x="4" y="6" width="992" height="66" rx="9" fill="#fff" stroke="#C4D0E0" stroke-width="1.5"/><path d="M10 12H165.3V40H10Z" fill="#0E7888"/><path d="M168.3 12H655.3000000000001V40H168.3Z" fill="#1B2A5A"/><path d="M658.3000000000001 12H890.5000000000001V40H658.3000000000001Z" fill="#5B3FB0"/><path d="M893.5000000000001 12H990.0000000000001V40H893.5000000000001Z" fill="#B4500B"/><path d="M10.0 72V48M29.6 72V61M49.2 72V61M68.8 72V61M88.4 72V61M108.0 72V54M127.6 72V61M147.2 72V61M166.8 72V61M186.4 72V61M206.0 72V48M225.6 72V61M245.2 72V61M264.8 72V61M284.4 72V61M304.0 72V54M323.6 72V61M343.2 72V61M362.8 72V61M382.4 72V61M402.0 72V48M421.6 72V61M441.2 72V61M460.8 72V61M480.4 72V61M500.0 72V54M519.6 72V61M539.2 72V61M558.8 72V61M578.4 72V61M598.0 72V48M617.6 72V61M637.2 72V61M656.8 72V61M676.4 72V61M696.0 72V54M715.6 72V61M735.2 72V61M754.8 72V61M774.4 72V61M794.0 72V48M813.6 72V61M833.2 72V61M852.8 72V61M872.4 72V61M892.0 72V54M911.6 72V61M931.2 72V61M950.8 72V61M970.4 72V61M990.0 72V48" stroke="#1B2A5A" stroke-width="1.6"/><g font-size="17" font-weight="700" fill="#4A5A73" text-anchor="middle"><text x="14" y="92">0</text><text x="166.8" y="92">8</text><text x="656.8000000000001" y="92">33</text><text x="892.0000000000001" y="92">45</text><text x="986" y="92">50</text></g></svg>
+        <ol class="clase"><li style="--c:#0E7888"><h3>Predice <small>8 minutos, en papel</small></h3><p>Cada quien responde solo y sin pantalla: ¿tiene razón el personaje?, ¿por qué? No digas todavía quién acierta.</p></li><li style="--c:#1B2A5A"><h3>Explora <small>25 minutos, en parejas</small></h3><p>Uno maneja y el otro dice qué hacer. Cambian a la mitad. Pregúntales qué esperaban y qué los hizo dudar.</p></li><li style="--c:#5B3FB0"><h3>Discute <small>12 minutos, todo el grupo</small></h3><p>Dos o tres parejas cuentan su explicación. Empieza por una que cambió de idea y deja la más completa para el final.</p></li><li style="--c:#B4500B"><h3>Cierra <small>5 minutos, en papel</small></h3><p>Vuelven a responder la misma pregunta. Después escriben su código en el recurso y descargan el informe.</p></li></ol>
+        <a class="btn" href="/aulas/archivos/Primera-clase.pdf" target="_blank" rel="noopener">Abrir la guía de la clase (PDF)</a>
+        <p class="nota">Trae la cápsula de cada grado, qué preguntar si usas un laboratorio y qué hacer si hay pocos equipos o solo celulares.</p>
+      </div>
+    </section>
+    <section class="hito">
+      <h2>Después <small>lo que envías</small></h2>
+      <div>
+        <ol class="envio">
+          <li><div><h3>Junta los informes</h3><p>Suéltalos en el lector. Te muestra quién cambió de idea y te da los números que pide la hoja.</p></div><a class="btn btn-sec" href="/informes/">Abrir el lector de informes</a></li>
+          <li><div><h3>Llena la hoja de uso</h3><p>Es una página por cada clase. Lo que falló también cuenta.</p></div><a class="btn btn-sec" href="/aulas/archivos/Hoja-de-uso.pdf" target="_blank" rel="noopener">Abrir la hoja (PDF)</a></li>
+          <li><div><h3>Envíala por correo</h3><p>Una foto sirve. Adjunta los informes solo si tienes los permisos firmados.</p></div><a class="btn btn-sec" href="mailto:hbanquez@didaxislab.com?subject=Hoja%20de%20uso%20de%20un%20recurso&body=Recurso%3A%0AGrado%20y%20grupo%3A%0AColegio%20y%20municipio%3A%0A%0AAdjunto%20la%20hoja%20de%20uso.%0A%C2%BFTengo%20los%20permisos%20firmados%20para%20enviar%20los%20informes%3F%20(s%C3%AD%20o%20no)%3A%0A">Escribir el correo</a></li>
+        </ol>
+      </div>
+    </section>
+    <section class="hito">
+      <h2>Los datos <small>de tus estudiantes</small></h2>
+      <div>
+        <p>Los resultados se cuentan por grupo, nunca por estudiante, y tu colegio recibe un resumen. No se graba voz ni imagen.</p>
+        <p>Si algo falla o no queda claro, escribe a <a href="mailto:hbanquez@didaxislab.com">hbanquez@didaxislab.com</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <div class="row">
+          <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+            <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="15" fill="#0BC0D8"/><circle cx="80" cy="20" r="15" fill="#0BC0D8"/>
+            <circle cx="80" cy="80" r="15" fill="#0BC0D8"/><circle cx="20" cy="80" r="15" fill="#0BC0D8"/>
+          </svg>
+          <span class="name">Didaxis Lab</span>
+        </div>
+        <small>Simuladores, juegos y cápsulas de aprendizaje de matemáticas, abiertos para toda el aula.</small>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h3>Recursos</h3>
+          <a href="/recursos/fracciones-vivas/">Fracciones Vivas</a>
+          <a href="/recursos/area-vs-perimetro/">Área vs Perímetro</a>
+          <a href="/recursos/poliedros-redes-3d/">Poliedros y Redes 3D</a>
+          <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
+          <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
+          <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
+          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 13 laboratorios →</a>
+        </div>
+        <div class="foot-col">
+          <h3>Juegos</h3>
+          <a href="/juegos/rumbo-cartesiano.html">Rumbo Cartesiano</a>
+          <a href="/juegos/el-ultimo-pliegue.html">El último pliegue</a>
+          <a href="/juegos/aetheria.html">Aetheria: funciones 3D</a>
+          <a href="/juegos/vigia.html">Vigía</a>
+          <a href="/juegos/astral-math.html">Astral Math</a>
+          <a href="/juegos/museo-matematicas.html">Museo de Historia</a>
+          <a href="/juegos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 10 juegos →</a>
+        </div>
+        <div class="foot-col">
+          <h3>Cápsulas</h3>
+          <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
+          <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca…?</a>
+          <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
+          <a href="/capsulas/quien-deformo-al-robot.html">¿Quién deformó al robot?</a>
+          <a href="/capsulas/sube-lo-mismo-en-cada-parada.html">¿Sube lo mismo en cada parada?</a>
+          <a href="/capsulas/quien-iba-mas-rapido.html">¿Quién iba más rápido?</a>
+          <a href="/capsulas/" style="font-weight:700;color:var(--cyan-deep)">Ver las 12 cápsulas →</a>
+        </div>
+        <div class="foot-col">
+          <h3>Proyecto</h3>
+          <a href="/autor/">El autor</a>
+          <a href="/#rutas">Rutas para clase</a>
+          <a href="/#por-que">Por qué Didaxis Lab</a>
+          <a href="/#fundamentacion">Fundamentación</a>
+          <a href="/#incrustar">Llévalo a tu plataforma</a>
+          <a href="/informes/">Lector de informes</a>
+          <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
+          <a href="/autor/#escribir">Escribir al autor</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>
+        <span>© 2026–2027 Didaxis Lab · Héctor Banquez</span>
+        <span><a href="/privacidad/">Privacidad</a> · <a href="/creditos/">Créditos</a> · CC BY 4.0</span>
+      </div>
+    </div>
+  </footer>
+<div id="papel"></div>
+<script>
+(function () {
+'use strict';
+// Códigos del grupo: se arman y se imprimen en el equipo del docente. Nada se envía ni se guarda.
+var $ = function (id) { return document.getElementById(id); };
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+function grupo() { return $('grupo').value.toUpperCase().replace(/[^0-9A-ZÑ]/g, '').slice(0, 6); }
+function cuantos() { var v = $('cuantos').value.trim(), n = /^\d+$/.test(v) ? +v : 0; return n >= 1 && n <= 60 ? n : 0; }
+function codigo(i) { var g = grupo(); return (g ? g + '-' : '') + (i < 10 ? '0' : '') + i; }
+function pinta() {
+  var n = cuantos(), M = $('mazo').children; $('falla').hidden = !!n || !$('cuantos').value.trim();
+  for (var i = 0; i < 3; i++) { M[i].textContent = codigo(i + 1); M[i].style.visibility = !n || i < n ? '' : 'hidden'; }
+  $('cuenta').textContent = n ? (n === 1 ? 'Una tarjeta, ' + codigo(1) : n + ' tarjetas, de ' + codigo(1) + ' a ' + codigo(n)) : '';
+}
+function imprime(e) {
+  e.preventDefault(); var n = cuantos(); if (!n) { $('falla').hidden = false; $('cuantos').focus(); return; }
+  var P = $('papel'), g = grupo(), A = el('section'), B = el('section', 'tarjetas'), dos = el('div', 'dos'), rej = el('div', 'rejilla'), mitad = Math.ceil(n / 2), tabla = null, cuerpo = null; P.textContent = '';
+  A.appendChild(el('h1', '', 'Lista de códigos' + (g ? ' del grupo ' + g : ''))); A.appendChild(el('p', 'sub', 'Se queda en el colegio y no se envía. Se destruye el ____ / ____ / ________'));
+  for (var i = 1; i <= n; i++) {
+    if (i === 1 || i === mitad + 1) { tabla = el('table'); var h = el('thead'), r0 = el('tr'); r0.appendChild(el('th', '', 'Código')); r0.appendChild(el('th', '', 'Nombre')); h.appendChild(r0); tabla.appendChild(h); cuerpo = el('tbody'); tabla.appendChild(cuerpo); dos.appendChild(tabla); }
+    var r = el('tr'); r.appendChild(el('td', '', codigo(i))); r.appendChild(el('td')); cuerpo.appendChild(r);
+    var t = el('div', 'tar'); t.appendChild(el('b', '', codigo(i))); t.appendChild(el('span', '', 'Escríbelo en lugar de tu nombre, en la hoja y antes de descargar tu informe.')); rej.appendChild(t);
+  }
+  A.appendChild(dos); B.appendChild(el('h1', '', 'Tarjetas para recortar')); B.appendChild(rej); P.appendChild(A); P.appendChild(B); window.print();
+}
+['grupo', 'cuantos'].forEach(function (id) { $(id).addEventListener('input', pinta); }); $('formCod').addEventListener('submit', imprime); pinta();
+})();
+</script>
+</body>
+</html>

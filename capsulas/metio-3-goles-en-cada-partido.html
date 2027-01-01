@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vUk1BuIyNgvxZ1E5d3QSp0hkxlXYFRc+TSNdR1RR2ls='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zM/jrJKdl8shekB5d8WO+MT5aFpsFC89YIFU0k2h+Pk='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Metió 3 goles en cada partido? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/metio-3-goles-en-cada-partido">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -437,6 +437,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .fold summary,summary.suave{color:var(--cyan-a);font-size:1rem;padding:11px 0;min-height:44px;font-weight:700;cursor:pointer}
 .fold .tools{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 6px}
 .fold .tools .btn{font-size:.88rem}
+.miNombre{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0 12px}.miNombre label{font-weight:700;font-size:.95rem}.miNombre input[type=text]{flex:1 1 9em;width:auto;max-width:320px;min-height:44px;padding:6px 12px}
 .fold [data-pz],#modal [data-pz]{text-align:left}
 .unfold{animation:asoma .19s ease-out}
 @keyframes asoma{from{transform:translateY(4px)}}
@@ -868,7 +869,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 <span class="sr-only" role="status" id="aparece" aria-atomic="true"></span>
 <p id="tip" role="alert"></p>
 <div id="moves" class="actions"></div>
-<details id="tools" class="fold" hidden><summary>Mi trabajo</summary><div class="tools"><button class="btn btn-quiet btn-small" type="button" id="aPortada">Portada</button><button class="btn btn-small" type="button" id="verInforme">Ver informe</button><button class="btn btn-quiet btn-small" type="button" id="bajaInforme">Descargar informe</button><button class="btn btn-quiet btn-small" type="button" id="bajaTexto">Trabajo en TXT</button><button class="btn btn-quiet btn-small" type="button" id="reinicia">Empezar de nuevo</button></div></details>
+<details id="tools" class="fold" hidden><summary>Mi trabajo</summary><div class="miNombre"><label for="miNombre">Tu nombre o código</label><input type="text" id="miNombre" maxlength="60" autocomplete="off"></div><div class="tools"><button class="btn btn-quiet btn-small" type="button" id="aPortada">Portada</button><button class="btn btn-small" type="button" id="verInforme">Ver informe</button><button class="btn btn-quiet btn-small" type="button" id="bajaInforme">Descargar informe</button><button class="btn btn-quiet btn-small" type="button" id="bajaTexto">Trabajo en TXT</button><button class="btn btn-quiet btn-small" type="button" id="reinicia">Empezar de nuevo</button></div></details>
 </div>
 </div>
 <footer class="idline">Didaxis Lab · Versión 1.1 · Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Atkinson Hyperlegible (OFL)</footer>
@@ -2222,7 +2223,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
     }
     function opciones() { todos('.opt', $('app')).concat(todos('.opt', $('modal')), todos('.opt', $('rutas'))).forEach(function (o) { var i = o.querySelector('input'); if (i) { o.classList.toggle('on', i.checked); o.classList.toggle('off', i.disabled); } }); }
     function herramientas() {
-      $('tools').hidden = !state.max; $('aPortada').hidden = !state.etapa;
+      $('tools').hidden = !state.max; $('aPortada').hidden = !state.etapa; if ($('miNombre').value !== state.nombre) $('miNombre').value = state.nombre || '';
       $('bajaInforme').hidden = state.etapa === 6 && state.termina;
       app.classList.toggle('fin', state.etapa === 6 && !!state.termina);
     }
@@ -2818,7 +2819,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
       ['infHtml', 'bajaInforme'].forEach(function (id) { $(id).addEventListener('click', bajaHtml); });
       ['infTxt', 'bajaTexto'].forEach(function (id) { $(id).addEventListener('click', bajaTexto); });
       $('infCierra').addEventListener('click', function () { $('informe').close(); });
-      $('nombre').addEventListener('input', function () { state.nombre = this.value; save(); diploma(); });
+      ['nombre', 'miNombre'].forEach(function (id) { $(id).addEventListener('input', function () { state.nombre = this.value; $(id === 'nombre' ? 'miNombre' : 'nombre').value = this.value; save(); diploma(); }); });
       $('bajaDiploma').addEventListener('click', function () { if (state.termina) $('diploma').toBlob(function (b) { if (b) baja(b, 'Diploma-' + CAP.archivo + '.png'); else dice('diplomaDice', 'No se pudo preparar la imagen. Puedes descargar el informe.'); }, 'image/png'); });
       function verifica() { var r = codeRead($('codigoIn').value); dice('codigoRes', r.msg); if (r.ok) SFX.ok(); else SFX.review(); }
       $('codigoVer').addEventListener('click', verifica); $('codigoIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verifica(); } });

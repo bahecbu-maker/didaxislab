@@ -2,6 +2,13 @@
 
 ## 31 de diciembre de 2026
 
+### Para docentes
+
+- **Lector de informes, en `/informes/`.** Se sueltan los `.txt` de la clase, la carpeta o el ZIP que baja Moodle. La página muestra quién cambió de idea, dónde se detuvo el grupo, qué ideas se repiten y qué escribió cada uno. Las respuestas se pueden clasificar con categorías propias, sin ver de quién son, y salen en una tabla para Excel.
+- Lee los informes de las doce cápsulas y de los trece laboratorios. Abre los archivos en el equipo del docente y no sube ninguno. Puede cambiar los nombres por códigos.
+- **El nombre o el código se escribe desde el comienzo.** En las cápsulas está en «Mi trabajo»: antes solo se podía al terminar, y los informes a medias llegaban sin dueño. ¿Vale el paso? y Un instante de velocidad ahora también lo piden antes de descargar la traza.
+- **Página para docentes que prueban un recurso, en `/aulas/`.** Trae los permisos, una lista de códigos con tarjetas para recortar, la clase de 50 minutos y lo que se envía después. No está en el menú ni en el mapa del sitio: se comparte con el enlace.
+
 ### Portada
 
 - **Las cápsulas salen de una máquina.** Se gira la manija, cae una cápsula y de ella sale un personaje con su idea. Quien visita decide si le convence y recibe una prueba corta, sin la respuesta. Las doce están también en la vitrina de abajo, y se pueden filtrar por grado.
@@ -41,6 +48,10 @@
 ### Catálogo
 
 - La cita y el nombre de descarga de **¿Queda al mismo precio?** ya dicen la versión 1.1.1.
+- La traza de **Un instante de velocidad** decía versión 1.0. Ahora dice 1.2.
+- El directorio de cápsulas dice que las doce traen guía docente. Decía once.
+- El aviso de derechos dice 2026–2027.
+- En el celular, los enlaces del menú de la portada dejaban el título de la sección debajo de la barra. Ya no.
 
 ## 30 de diciembre de 2026, segunda publicación
 

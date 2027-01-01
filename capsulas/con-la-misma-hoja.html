@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AvY/eIgHgRat1rf1Rm/zlJ7BLsVV0vsbv17srDayWqI='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vbgzX6P6qD+COz/5dCqoQKGmYcVvfqw1lvyUTs/i9rw='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Con la misma hoja cabe lo mismo? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/con-la-misma-hoja">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -389,6 +389,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .fold summary,summary.suave{color:var(--cyan-a);font-size:1rem;padding:11px 0;min-height:44px;font-weight:700;cursor:pointer}
 .fold .tools{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 6px}
 .fold .tools .btn{font-size:.88rem}
+.miNombre{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0 12px}.miNombre label{font-weight:700;font-size:.95rem}.miNombre input[type=text]{flex:1 1 9em;width:auto;max-width:320px;min-height:44px;padding:6px 12px}
 .fold [data-pz],#modal [data-pz]{text-align:left}
 .unfold{animation:asoma .19s ease-out}
 @keyframes asoma{from{transform:translateY(4px)}}
@@ -1228,7 +1229,8 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 
   <details id="tools" class="fold" hidden>
     <summary>Mi trabajo</summary>
-    <div class="tools">
+    <div class="miNombre"><label for="miNombre">Tu nombre o código</label><input type="text" id="miNombre" maxlength="60" autocomplete="off"></div>
+      <div class="tools">
       <button class="btn btn-quiet btn-small" type="button" id="aPortada">Portada</button>
       <button class="btn btn-small" type="button" id="verInforme">Ver informe</button>
       <button class="btn btn-quiet btn-small" type="button" id="bajaInforme">Descargar informe</button>
@@ -2780,7 +2782,7 @@ function syncPath() {
   $('h1Fijo').hidden = (n === 0);
   $('app').classList.toggle('portada', n === 0);
   $('app').classList.toggle('fin', n === 6 && Boolean(state.m6Done));
-  $('tools').hidden = state.max === 0;
+  $('tools').hidden = state.max === 0; if ($('miNombre').value !== state.name) $('miNombre').value = state.name || '';
   $('empieza').textContent = !state.max ? 'Ir al puesto de crispetas' : (state.finished ? 'Ver mi diploma' : `Continuar · ${NOMBRES[state.max]}`);
   $('aPortada').hidden = n === 0;
   qsa('.step[data-go]').forEach(btn => {
@@ -3440,7 +3442,7 @@ function requestDiplomaDraw() {
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 40px "Atkinson Hyperlegible"'), document.fonts.load('400 28px "Atkinson Hyperlegible"')]).then(run, run);
   else run();
 }
-$('nombre').addEventListener('input', () => { state.name = $('nombre').value; save(); requestDiplomaDraw(); });
+['nombre', 'miNombre'].forEach(id => $(id).addEventListener('input', () => { state.name = $(id).value; $(id === 'nombre' ? 'miNombre' : 'nombre').value = state.name; save(); if (state.m6Done) requestDiplomaDraw(); }));
 $('bajaDiploma').onclick = () => {
   const cv = $('diploma'); if (!cv || !state.m6Done) return;
   const fname = `Diploma-con-la-misma-hoja-${codeIni(state.name || 'estudiante').toLowerCase()}.png`;

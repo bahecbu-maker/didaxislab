@@ -20,6 +20,8 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 | `juegos/` | Directorio y un archivo por juego. En `mini/` están las vistas previas del directorio |
 | `capsulas/` | Directorio, un archivo por cápsula y su imagen para compartir (`-og.png`) |
 | `fundamentacion/` | Marco de calidad de las cápsulas |
+| `informes/` | Lector de informes: junta los archivos que descargan los estudiantes de una clase |
+| `aulas/` | Página para docentes que prueban un recurso, con sus documentos en `archivos/`. No está enlazada ni sale en los buscadores |
 | `autor/`, `privacidad/` y `creditos/` | Páginas del proyecto |
 | `og/` e `img/` | Imágenes para compartir y fotografías. En `img/juegos/` está el arte de las cartas de la portada |
 | `sitemap.xml` y `robots.txt` | Lo que leen los buscadores |
@@ -29,7 +31,7 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 
 1. **Edita esta copia.** No guardes la página desde el navegador para editarla: Cloudflare le agrega su contador al servirla, y ese código se queda en el archivo.
 2. **Cambia la versión en todas partes el mismo día.** El número va en el simulador (etiquetas `citation_`, pie de página y archivos que descarga), la ficha, la guía docente, la portada, el directorio y Zenodo.
-3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas y los simuladores de Un instante de velocidad, ¿Vale el paso? y Función Racional solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
+3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas, las páginas `informes/` y `aulas/`, y los simuladores de Un instante de velocidad, ¿Vale el paso? y Función Racional solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
 4. **Revisa la imagen para compartir.** Mide 1200 × 630 píxeles y su nombre está en la etiqueta `og:image`.
 5. **Anota la página y la fecha en `sitemap.xml`.** Los simuladores no van ahí, porque su dirección oficial es la ficha.
 6. **Cuida lo que guarda el navegador.** El avance de cada cápsula queda en una clave como `didaxis.capsulas.carrera.1.1`. El directorio de cápsulas la lee para mostrar por dónde va el estudiante. Si la cambias en una cápsula, cámbiala también en `capsulas/index.html`.
@@ -53,6 +55,15 @@ La sección de cápsulas de `index.html` es una máquina con las doce adentro. E
 - **La prueba no dice la respuesta.** Propone una cuenta o un experimento corto. La explicación queda para la cápsula.
 - **El color es el grado.** Está en `GRADO` y se repite en la base, la concha y el botón.
 - Sin JavaScript, la vitrina enlaza las doce cápsulas. Con «reducir movimiento», la cápsula aparece de una vez.
+
+## El lector de informes
+
+`informes/index.html` lee los `.txt` que descargan las doce cápsulas y los trece laboratorios. Trabaja en el equipo del docente: su política de seguridad no deja que envíe nada.
+
+- **Si cambias lo que dice un informe, revisa el lector.** Reconoce cada recurso por su primera línea y busca frases exactas, como `Estudiante · ` o `Retos completados: `. La lista `RECURSOS`, al comienzo del programa, tiene la primera línea de cada uno, las respuestas correctas y las ideas que se repiten.
+- **Para agregar un recurso:** una ficha en `RECURSOS`. Las cápsulas nuevas usan la forma `comun`, que ya está hecha.
+- El grupo de ejemplo es inventado y vive en el mismo archivo.
+- No lee los juegos. Guardianes del Cero y Guardianes del Claro descargan una tabla `.csv`, que es otro formato.
 
 ## Incrustar un recurso
 

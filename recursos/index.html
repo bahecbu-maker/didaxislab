@@ -531,7 +531,7 @@
     border:1px solid rgba(255,255,255,.25);padding:10px 18px;border-radius:10px;white-space:nowrap;}
   .bridge:hover .bridge-go{background:rgba(11,192,216,.25);border-color:#0BC0D8;}
 
-  /* Variante clara para el segundo puente, el de las cápsulas */
+  /* Variante clara para los puentes a las cápsulas y al lector de informes */
   .bridge + .bridge{margin-top:14px;}
   .bridge-light{background:var(--panel);border:1px solid var(--line);}
   .bridge-light .bridge-ico{background:var(--cyan-soft);color:var(--cyan-deep);}
@@ -956,7 +956,7 @@
       <article class="card" data-pensamiento="aleatorio" data-min="6" data-max="10"
                data-tags="azar probabilidad monedas dados arboles ruletas frecuencia relativa teorica ley grandes numeros estadistica pensamiento aleatorio">
         <div class="cover" data-preview="azar" tabindex="0" role="button"
-             aria-label="Vista previa de Azar y Probabilidad: lanza monedas y observa la convergencia">
+             aria-label="Vista previa de Azar y Probabilidad. Toca para lanzar monedas y observa la convergencia">
           <svg viewBox="0 0 300 158" aria-hidden="true">
             <g stroke="#DCEDF1" stroke-width="1"><path d="M22 34h266M22 106h266"/></g>
             <line x1="22" y1="70" x2="288" y2="70" stroke="#C77B12" stroke-width="1.6" stroke-dasharray="5 4"/>
@@ -1612,6 +1612,16 @@
       </div>
       <span class="bridge-go">Ver las cápsulas →</span>
     </a>
+    <a class="bridge bridge-light" href="/informes/">
+      <span class="bridge-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 3.500-4"/></svg>
+      </span>
+      <div class="bridge-text">
+        <h2>¿Ya usaste uno con tu grupo?</h2>
+        <p>Suelta los informes que descargaron tus estudiantes y mira quién cambió de idea, dónde se detuvo el grupo y qué escribió cada uno.</p>
+      </div>
+      <span class="bridge-go">Leer los informes →</span>
+    </a>
   </main>
 
   <dialog id="dlg-incrustar" aria-labelledby="dlg-titulo">
@@ -1682,6 +1692,7 @@
           <a href="/#por-que">Por qué Didaxis Lab</a>
           <a href="/#fundamentacion">Fundamentación</a>
           <a href="/#incrustar">Llévalo a tu plataforma</a>
+          <a href="/informes/">Lector de informes</a>
           <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
           <a href="/autor/#escribir">Escribir al autor</a>
         </div>
@@ -1689,7 +1700,7 @@
     </div>
     <div class="foot-bottom">
       <div>
-        <span>© 2026 Didaxis Lab · Héctor Banquez</span>
+        <span>© 2026–2027 Didaxis Lab · Héctor Banquez</span>
         <span><a href="/privacidad/">Privacidad</a> · <a href="/creditos/">Créditos</a> · CC BY 4.0</span>
       </div>
     </div>
@@ -1891,7 +1902,7 @@
       tn.textContent = "n = " + n;
       tf.textContent = n ? "frecuencia = " + n2(caras / n) : "frecuencia = —";
       root.setAttribute("aria-label", (n ? "frecuencia = " + n2(caras / n) + ". " : "") + "Azar y Probabilidad: " + n + " lanzamientos, frecuencia relativa " +
-        (n ? n2(caras / n) : "sin datos") + ". Activa para lanzar más monedas.");
+        (n ? n2(caras / n) : "sin datos") + ". Toca para lanzar más monedas.");
     }
     function step() {
       if (n >= MAX) { stop(); return; }

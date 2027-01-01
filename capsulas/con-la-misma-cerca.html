@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6ByxaTEEVYfd5gr5OaLa/aOiTvdd3QtPg5Gctg3k1qk='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UJ71pO1K+vVBdmTsTTz4CSK+t/AK0AKd55l1DmyiRsM='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://didaxislab.com/capsulas/con-la-misma-cerca">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="description" content="Compara los huertos de Tomás y Lucía con 24 metros de cerca y descubre por qué el perímetro no determina el área. Cápsula de matemáticas de 5.º con laboratorio de cercas, pizarras narradas y cinco encargos.">
@@ -234,6 +234,7 @@ input[type=range]{accent-color:var(--cyan-a);cursor:pointer}
 .fold summary{color:var(--cyan-a);font-size:1rem;padding:11px 0;min-height:44px;font-weight:700;cursor:pointer}
 .fold .tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 6px;margin:0}
 .fold .tools button{font-size:.88rem}
+.miNombre{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0 12px}.miNombre label{font-weight:700;font-size:.95rem}.miNombre input[type=text]{flex:1 1 9em;width:auto;max-width:320px;min-height:44px;padding:6px 12px}
 /* Diálogos */
 dialog{width:min(92vw,640px);max-height:86vh;overflow:auto;border:2px solid var(--navy);border-radius:18px;padding:20px 22px;color:var(--navy)}
 dialog::backdrop{background:rgba(27,42,90,.55)}
@@ -929,6 +930,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 <div id="moves" class="actions"></div>
 <details id="tools" class="fold" hidden>
 <summary>Mi trabajo</summary>
+<div class="miNombre"><label for="miNombre">Tu nombre o código</label><input type="text" id="miNombre" maxlength="60" autocomplete="off"></div>
 <div class="tools">
 <button class="btn btn-quiet btn-small" type="button" id="home">Portada</button>
 <button class="btn btn-quiet btn-small" type="button" id="openReportTools">Ver informe</button>
@@ -2455,7 +2457,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     const inLab = i === 2 || (i === 4 && state.transfer11.part === 0);
     document.querySelector('main').classList.toggle('labstage', inLab);
     pages.forEach((p, k) => p.hidden = k !== i);
-    $('tools').hidden = !state.max;
+    $('tools').hidden = !state.max; if ($('miNombre').value !== (state.name || '')) $('miNombre').value = state.name || '';
     $('start').textContent = state.max ? 'Continuar · ' + steps[state.resume - 1].querySelector('.slabel').textContent : 'Entrar al huerto';
 
     const inRoute = i === 3 && state.route5 && !state.route5.done;
@@ -4467,7 +4469,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if (state.finished) { state.finished = false; }
     msg('tip', ''); FX.play('tick'); questions3(true); renderClosing(); moves(); path(); save();
   });
-  $('studentName').oninput = () => { state.name = $('studentName').value; drawDiploma(); save(); };
+  ['studentName', 'miNombre'].forEach(id => { $(id).oninput = () => { state.name = $(id).value; $(id === 'studentName' ? 'miNombre' : 'studentName').value = state.name; save(); if (state.finished) drawDiploma(); }; });
 
   function renderClosing() {
     if (state.stage !== 6) return;

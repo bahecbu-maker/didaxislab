@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Didaxis Lab — Laboratorios, juegos y cápsulas de matemáticas, abiertos</title>
-<meta name="description" content="Doce laboratorios, diez juegos y doce cápsulas de matemáticas: interactivos, abiertos y gratuitos para profesores y estudiantes. Manipula, explora y aprende sin conexión. Alineados a los DBA de Colombia y listos para incrustar en Moodle.">
+<meta name="description" content="Trece laboratorios, diez juegos y doce cápsulas de matemáticas: interactivos, abiertos y gratuitos para profesores y estudiantes. Manipula, explora y aprende sin conexión. Alineados a los DBA de Colombia y listos para incrustar en Moodle.">
 
 <!-- ============ METADATOS ============ -->
 <link rel="canonical" href="https://didaxislab.com/">
@@ -878,6 +878,7 @@
   a{color:var(--navy);text-decoration:none;}
   h1,h2,h3{letter-spacing:-.02em;color:var(--navy);}
   section{scroll-margin-top:78px;}
+  @media (max-width:900px){ section{scroll-margin-top:118px;} } /* la barra ocupa dos o tres renglones */
 
   /* ---------- Topbar ---------- */
   .topbar{border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);
@@ -1347,6 +1348,7 @@
   .feat-ico svg{width:22px;height:22px;}
   .feat h3{font-size:16.5px;font-weight:700;margin-bottom:3px;}
   .feat p{font-size:14px;color:var(--muted);}
+  .feat p a{color:var(--cyan-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   /* ---------- Incrustar ---------- */
   .embed{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start;}
@@ -2285,7 +2287,7 @@
 
         <div class="feat">
           <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 3v18"/></svg></span>
-          <div><h3>Con guía docente</h3><p>Secuencia didáctica, preguntas con retroalimentación y errores frecuentes, en PDF.</p></div>
+          <div><h3>Con guía docente</h3><p>Secuencia didáctica, preguntas con retroalimentación y errores frecuentes, en PDF. Después de la clase, el <a href="/informes/">lector de informes</a> te muestra quién cambió de idea.</p></div>
         </div>
 
         <div class="feat">
@@ -2545,6 +2547,7 @@
           <a href="#por-que">Por qué Didaxis Lab</a>
           <a href="#fundamentacion">Fundamentación</a>
           <a href="#incrustar">Llévalo a tu plataforma</a>
+          <a href="/informes/">Lector de informes</a>
           <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
           <a href="/autor/#escribir">Escribir al autor</a>
         </div>
@@ -2552,7 +2555,7 @@
     </div>
     <div class="foot-bottom">
       <div>
-        <span>© 2026 Didaxis Lab · Héctor Banquez</span>
+        <span>© 2026–2027 Didaxis Lab · Héctor Banquez</span>
         <span><a href="/privacidad/">Privacidad</a> · <a href="/creditos/">Créditos</a> · CC BY 4.0</span>
       </div>
     </div>

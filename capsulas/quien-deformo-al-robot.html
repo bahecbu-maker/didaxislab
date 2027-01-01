@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jWJOfx3u+2EIvZfcE9aw6buFnZHiatx7ofTbWc4Q2Jo='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><link rel="canonical" href="https://didaxislab.com/capsulas/quien-deformo-al-robot">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Iy2gIbvAts4n0UeBvczEpADA7DLiLlr+HP7jp6LBiYg='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"><link rel="canonical" href="https://didaxislab.com/capsulas/quien-deformo-al-robot">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="description" content="Compara los planos de R-8 y descubre cuándo una réplica conserva su forma. Cápsula de matemáticas de 8.º con laboratorio, once pizarras narradas y cinco encargos.">
 <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
@@ -442,6 +442,7 @@ footer a{color:var(--cyan-a);font-weight:bold}.stage .btn:disabled{opacity:.65}
 .fold{margin:12px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;background:transparent}
 .fold summary{color:var(--cyan-a);font-size:1rem;padding:11px 0;min-height:44px;font-weight:700;cursor:pointer}
 .fold .tools{border:0;padding:0;margin:0}
+.miNombre{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0 12px}.miNombre label{font-weight:700;font-size:.95rem}.miNombre input[type=text]{flex:1 1 9em;width:auto;max-width:320px;min-height:44px;padding:6px 12px}
 #moves.pending>.btn-primary{display:none}
 #moves .btn:not(.btn-primary),#hello{background:transparent;border-color:transparent;color:var(--cyan-a);box-shadow:none;text-decoration:underline;text-underline-offset:4px}
 #moves .btn:not(.btn-primary):hover,#hello:hover{background:white;border-color:var(--cyan-a)}
@@ -931,7 +932,7 @@ body:has(#class13[open]){overflow:hidden}
 <input type="text" id="studentName" maxlength="60" autocomplete="off"><p class="small">Aparecerá en el diploma y en el informe. Se guarda en este navegador.</p><canvas width="1500" height="1000" class="dip" id="diploma" role="img" aria-label="Vista previa del diploma de finalización"></canvas>
 <div class="actions"><button class="btn btn-primary" id="png7">Descargar diploma PNG</button></div><p id="fileMessage" role="status" hidden></p></div><details class="fold"><summary>Repasar las pizarras</summary><div class="actions"><button class="btn btn-small" data-solo data-pz="historia">Historia</button><button class="btn btn-small" data-solo data-pz="porque">Explicación</button><button class="btn btn-small" data-solo data-pz="truco">Estrategia</button><button class="btn btn-small" data-solo data-pz="suma">Sumar lo mismo</button><button class="btn btn-small" data-solo data-pz="lado">Solo cambia el ancho</button><button class="btn btn-small" data-solo data-pz="sentido">Ampliar o reducir</button><button class="btn btn-small" data-solo data-pz="factor">Factor de escala</button><button class="btn btn-small" data-solo data-pz="razones">Comparar razones</button><button class="btn btn-small" data-solo data-pz="reducir">Reducir un plano</button><button class="btn btn-small" data-solo data-pz="area">El área al duplicar</button><button class="btn btn-small" data-solo data-pz="postal">Del mural a la postal</button></div></details></section>
 <span class="sr-only" role="status" id="unfold" aria-atomic="true"></span><p id="tip" role="alert"></p><div id="moves" class="actions"></div>
-<details id="tools" class="fold"><summary>Mi trabajo</summary><div class="tools"><button class="btn btn-quiet btn-small" id="home">Portada</button><button id="viewReport12" class="btn btn-small">Ver informe</button><button class="btn btn-quiet btn-small" id="download">Descargar informe</button><button class="btn btn-quiet btn-small" id="plain7">Trabajo en TXT</button><button class="btn btn-quiet btn-small" id="reset">Empezar de nuevo</button></div></details>
+<details id="tools" class="fold"><summary>Mi trabajo</summary><div class="miNombre"><label for="miNombre">Tu nombre o código</label><input type="text" id="miNombre" maxlength="60" autocomplete="off"></div><div class="tools"><button class="btn btn-quiet btn-small" id="home">Portada</button><button id="viewReport12" class="btn btn-small">Ver informe</button><button class="btn btn-quiet btn-small" id="download">Descargar informe</button><button class="btn btn-quiet btn-small" id="plain7">Trabajo en TXT</button><button class="btn btn-quiet btn-small" id="reset">Empezar de nuevo</button></div></details>
 </div></div><footer class="idline">Didaxis Lab · Versión 1.1 · Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Atkinson Hyperlegible (OFL)</footer></main>
 <p class="sr-only" id="status" role="status"></p>
 <dialog id="class13" aria-labelledby="ask13">
@@ -1970,7 +1971,7 @@ function go(i,focus=true){
  document.querySelector('main').classList.toggle('portada',!i);
  document.querySelector('.plans').hidden=![1,3].includes(i);
  pages.forEach((p,k)=>p.hidden=k!==i);
- $('tools').hidden=!state.max;$('home').hidden=!i;$('start').textContent=state.max?'Continuar · '+steps[state.resume-1].querySelector('.slabel').textContent:'Entrar al taller';
+ $('tools').hidden=!state.max;if($('miNombre').value!==(state.name||''))$('miNombre').value=state.name||'';$('home').hidden=!i;$('start').textContent=state.max?'Continuar · '+steps[state.resume-1].querySelector('.slabel').textContent:'Entrar al taller';
  $('show').checked=state.show;$('sceneCtrls').hidden=!i;
  fields.forEach(id=>$(id).value=state[id]||'');
  radios.forEach((r,k)=>{r.checked=state.choice===options[k];r.disabled=!!state.locked});
@@ -2478,7 +2479,7 @@ async function diploma7(){
  $('png7').disabled=false
  }catch{msg('fileMessage','No se pudo preparar la imagen. Puedes descargar el informe.')}
 }
-$('studentName').oninput=()=>{state.name=$('studentName').value;save();diploma7()};
+['studentName','miNombre'].forEach(id=>{$(id).oninput=()=>{state.name=$(id).value;$(id==='studentName'?'miNombre':'studentName').value=state.name;save();if(state.finished)diploma7()}});
 $('png7').onclick=()=>{
  if(!state.finished)return;
  $('diploma').toBlob(b=>{if(b)file7(b,'Diploma-R8.png');else msg('fileMessage','No se pudo generar el archivo de imagen.')},'image/png')
