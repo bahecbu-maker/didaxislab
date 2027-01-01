@@ -1,5 +1,23 @@
 # Cambios
 
+## 1 de enero de 2027
+
+### De un solo trazo
+
+- **Página nueva en `/trazo/`.** Una historia animada de poco más de dos minutos. Una sola línea, movida por un punto, toma una figura por grado, de 3.º a 11.º. Cada figura sale de un recurso del sitio y lleva a él. La línea se rompe en 11.º, cuando la x llega al denominador.
+- Tiene subtítulos, sonidos, la voz del equipo y pantalla completa. En cualquier momento se puede tomar el punto y mover la figura, con el ratón, con el dedo o con las flechas.
+- Al final, la línea es la recta de los grados y lleva encima los 35 recursos. El mapa se abre directo en `/trazo/#mapa`, y cada grado en un enlace como `/trazo/#7`.
+- Con «reducir movimiento» activado, las figuras cambian sin doblarse. La historia también está escrita, con sus enlaces, y se puede descargar en video para un salón sin internet.
+
+### Portada
+
+- **Una línea viva subraya el título** y sigue hasta formar la figura de cada grado, que se puede arrastrar. Recorre los nueve grados una vez y se detiene. También se puede pausar. Reemplaza la parábola.
+- La sección de rutas enlaza el mapa de los 35 recursos.
+
+### Catálogo
+
+- La página de error dice trece simuladores. Decía doce.
+
 ## 31 de diciembre de 2026
 
 ### Para docentes

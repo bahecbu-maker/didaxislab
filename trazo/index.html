@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/JivbA0zclz102sWx1qYyQ5cf2BSPP3YI7TorVnydYA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>De un solo trazo — Didaxis Lab</title>
+<meta name="description" content="Una sola línea recorre las ideas de Didaxis Lab: llena cuadrados en 3.º, se vuelve onda en 10.º y se rompe en 11.º. Una historia animada de dos minutos que se puede tocar.">
+<link rel="canonical" href="https://didaxislab.com/trazo/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Héctor Enrique Banquez Buendía">
+<meta name="theme-color" content="#1B2A5A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Didaxis Lab">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="De un solo trazo">
+<meta property="og:description" content="Una línea, un punto y nueve grados de matemática.">
+<meta property="og:url" content="https://didaxislab.com/trazo/">
+<meta property="og:image" content="https://didaxislab.com/og/og-trazo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una sola línea que pasa por un cuadrado, dos pájaros, la figura de Pitágoras, una parábola y una onda, y se rompe al final">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["CreativeWork","LearningResource"],"name":"De un solo trazo","description":"Una sola línea recorre las ideas de Didaxis Lab: llena cuadrados en 3.º, se vuelve onda en 10.º y se rompe en 11.º. Una historia animada de dos minutos que se puede tocar.","url":"https://didaxislab.com/trazo/","image":"https://didaxislab.com/og/og-trazo.png","inLanguage":"es-CO","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by/4.0/","learningResourceType":"Animación interactiva","educationalLevel":"Grados 3.º a 11.º","dateCreated":"2027-01-01","author":{"@type":"Person","name":"Héctor Enrique Banquez Buendía","url":"https://didaxislab.com/autor/","identifier":"https://orcid.org/0009-0007-6705-0407"},"video":{"@type":"VideoObject","name":"De un solo trazo","description":"Una sola línea recorre las ideas de Didaxis Lab: llena cuadrados en 3.º, se vuelve onda en 10.º y se rompe en 11.º. Una historia animada de dos minutos que se puede tocar.","thumbnailUrl":"https://didaxislab.com/og/og-trazo.png","contentUrl":"https://didaxislab.com/trazo/de-un-solo-trazo.mp4","uploadDate":"2027-01-01T08:00:00-05:00","duration":"PT2M22S"},"isPartOf":{"@type":"WebSite","name":"Didaxis Lab","url":"https://didaxislab.com/"}}</script>
+<style>
+  :root{
+    --navy:#1B2A5A; --navy-dark:#0F1C3F; --cyan:#0BC0D8; --cyan-soft:#E2F7FA;
+    --cyan-deep:#0E7888; --amber-ink:#9A3412; --amber-soft:#FBF1DF;
+    --ink:#1B2A5A; --muted:#5B6B82; --line:#E6E9EF; --bg:#FAFBFC; --panel:#FFFFFF;
+    --grid:rgba(11,192,216,0.06); --radius:16px;
+    --shadow:0 1px 2px rgba(22,36,58,.04), 0 8px 24px rgba(22,36,58,.06);
+    --shadow-lg:0 12px 40px rgba(22,36,58,.12); --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:var(--navy);text-decoration:none;}
+  h1,h2,h3{letter-spacing:-.02em;color:var(--navy);}
+  section{scroll-margin-top:78px;}
+  [hidden]{display:none !important;}
+
+  /* ── Barra superior (unificada con portada, recursos y juegos) ── */
+  .topbar{border-bottom:1px solid var(--line);background:rgba(255,255,255,.85);
+    backdrop-filter:saturate(180%) blur(8px);position:sticky;top:0;z-index:30;}
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:13px 22px;display:flex;
+    align-items:center;justify-content:space-between;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;min-height:44px;flex:0 0 auto;}
+  .brand .logo-mark{width:30px;height:30px;flex:0 0 auto;}
+  .brand .name{font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--navy);}
+  .nav{display:flex;align-items:center;gap:22px;}
+  .nav a{font-size:14.5px;font-weight:600;color:var(--muted);
+    min-height:44px;display:inline-flex;align-items:center;}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--navy);}
+  .nav .nav-cta{color:#fff;background:var(--navy);padding:8px 15px;border-radius:9px;
+    min-height:44px;display:inline-flex;align-items:center;}
+  .nav .nav-cta:hover{background:var(--navy-dark);color:#fff;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:54px 22px;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;
+    font-size:15px;font-weight:700;padding:12px 20px;border-radius:11px;min-height:44px;border:0;
+    cursor:pointer;transition:.18s;color:#fff;background:var(--navy);white-space:nowrap;}
+  .btn:hover:not(:disabled){background:var(--navy-dark);color:#fff;transform:translateY(-1px);}
+  .btn:disabled{opacity:.62;cursor:wait;}
+  .btn-sec{color:var(--navy);background:var(--panel);border:1px solid #BFE6EE;}
+  .btn-sec:hover:not(:disabled){background:#fff;border-color:var(--cyan);color:var(--cyan-deep);}
+
+  
+  .cab{background:var(--panel);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;}
+  .cab-in{max-width:820px;margin:0 auto;padding:50px 22px 44px;}
+  .cab h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;font-weight:800;}
+  .cab p{margin-top:14px;font-size:18.5px;line-height:1.55;color:var(--ink);max-width:60ch;}
+  .hoja{max-width:820px;margin:0 auto;padding:40px 22px 64px;font-size:17px;line-height:1.65;}
+  .hoja h2{font-size:clamp(21px,2.6vw,26px);font-weight:800;line-height:1.2;margin:42px 0 12px;}
+  .hoja h2:first-child{margin-top:0;}
+  .hoja p{margin:0 0 14px;max-width:68ch;}
+  .hoja ul{margin:0 0 16px 1.1em;max-width:68ch;} .hoja li{margin-bottom:8px;} .hoja li::marker{color:var(--cyan-deep);}
+  .hoja a{color:var(--cyan-deep);font-weight:600;border-bottom:1px solid rgba(11,192,216,.5);} .hoja a:hover{color:var(--navy);border-bottom-color:var(--navy);}
+  .tabla{overflow-x:auto;margin:6px 0 20px;} .tabla table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;}
+  .tabla th,.tabla td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);} .tabla thead th{color:var(--muted);font-size:14px;border-bottom:2px solid var(--navy);} .tabla tbody th{font-weight:700;width:27%;}
+  .fecha{color:var(--muted);font-size:15px;}
+  .foot-bottom a{color:var(--cyan-deep);font-weight:600;} .foot-bottom a:hover{color:var(--navy);}
+/* ── Footer completo (unificado con portada, recursos y juegos) ── */
+  footer{border-top:1px solid var(--line);background:var(--panel);}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:34px 22px;display:flex;
+    align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .foot-brand{display:flex;flex-direction:column;gap:8px;max-width:320px;}
+  .foot-brand .row{display:flex;align-items:center;gap:9px;}
+  .foot-brand .logo-mark{width:26px;height:26px;}
+  .foot-brand .name{font-weight:800;font-size:17px;color:var(--navy);}
+  .foot-brand small{color:var(--muted);font-size:13px;line-height:1.5;}
+  .foot-links{display:flex;gap:44px;flex-wrap:wrap;}
+  .foot-col h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;}
+  .foot-col a{display:block;font-size:14px;color:var(--ink);margin-bottom:7px;}
+  .foot-col a:hover{color:var(--cyan-deep);}
+  .foot-bottom{border-top:1px solid var(--line);}
+  .foot-bottom div{max-width:var(--maxw);margin:0 auto;padding:16px 22px;display:flex;
+    justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);}
+
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  /* Con «Cápsulas» el menú tiene siete enlaces: pasa a dos filas desde 900 px */
+  @media (max-width:900px){
+    .topbar-inner{flex-wrap:wrap;gap:10px 0;padding:11px 18px 12px;}
+    .nav{width:100%;gap:0 16px;flex-wrap:wrap;justify-content:space-between;}
+    .nav a{font-size:14px;min-height:40px;display:inline-flex;align-items:center;}
+    .nav .nav-cta{display:none;}
+  }
+  @media (max-width:760px){
+    .wrap{padding:40px 18px;}
+  }
+    
+  @media (max-width:380px){
+    .nav{gap:0 10px;}
+    .nav a{font-size:13.3px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none!important;}
+    .btn:hover{transform:none;}
+  }
+  @media (max-width:560px){.tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);} .tabla tr{display:block;border-bottom:1px solid var(--line);padding:12px 0;} .tabla tbody th,.tabla td{display:block;width:auto;border:0;padding:2px 0;} .tabla td::before{content:attr(data-t) ". ";color:var(--muted);font-weight:600;}}
+
+
+  /* De un solo trazo */
+  .esc{position:relative;height:calc(100vh - 78px);min-height:500px;max-height:1100px;overflow:hidden;isolation:isolate;color:var(--navy);background-color:#F8FBFD;background-image:linear-gradient(#E7F2F6 1px,transparent 1px),linear-gradient(90deg,#E7F2F6 1px,transparent 1px);background-size:44px 44px;background-position:center;border-bottom:1px solid var(--line);}
+  .esc::before{content:"";position:absolute;inset:0;background:#101B40;opacity:var(--n,0);} .esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block;} .esc.noche{color:#fff;}
+  .esc [hidden]{display:none!important;}
+  .ini{position:absolute;inset:0;text-align:center;padding:0 20px;transition:opacity .45s,visibility .45s;opacity:0;visibility:hidden;} .inicio .ini{opacity:1;visibility:visible;}
+  .ini h1{position:absolute;left:0;right:0;bottom:calc(100% - var(--cy) + 20px);font-size:clamp(40px,7.4vw,124px);line-height:1;letter-spacing:-.045em;font-weight:800;} .ini div{position:absolute;left:0;right:0;top:calc(var(--cy) + 30px);padding:0 20px;}
+  .ini p{font-size:clamp(18px,1.8vw,29px);line-height:1.45;color:#33415A;} .ini .acc{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;} .ini .btn{min-height:52px;font-size:17px;padding:12px 24px;} .ini .btn svg{width:17px;height:17px;margin:0 9px 0 -2px;} .ini small{display:block;margin-top:16px;font-size:15px;color:var(--muted);}
+  .placa{position:absolute;left:0;right:0;top:22px;width:-moz-fit-content;width:fit-content;margin:0 auto;display:flex;line-height:1.25;align-items:center;gap:12px;min-height:44px;max-width:calc(100% - 32px);padding:5px 20px 5px 6px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--navy);font-size:16px;font-weight:600;text-decoration:none;box-shadow:var(--shadow);} .placa b{flex:0 0 auto;display:grid;place-items:center;min-width:46px;height:34px;padding:0 9px;border-radius:99px;background:var(--navy);color:#fff;font-size:16px;} .placa:hover span{text-decoration:underline;text-underline-offset:3px;} .noche .placa{background:#1B2A5A;border-color:#3A4C85;color:#fff;} .noche .placa b{background:#55D3E4;color:#0F1C3F;}
+  .punto{position:absolute;left:0;top:0;width:60px;height:60px;border:0;padding:0;background:none;border-radius:50%;cursor:grab;touch-action:none;} .toma,.toma .punto{cursor:grabbing;} .punto:focus{outline:none;} .punto:focus-visible{outline:3px solid var(--cyan-deep);outline-offset:-6px;} .noche .punto:focus-visible{outline-color:#fff;}
+  .sub{position:absolute;left:0;right:0;bottom:136px;min-height:2.6em;margin:0 auto;padding:0 22px;max-width:31em;display:grid;align-content:end;justify-content:center;text-align:center;font-size:clamp(20px,2.3vw,31px);line-height:1.3;font-weight:700;letter-spacing:-.018em;text-wrap:balance;pointer-events:none;} .inicio .sub,.inicio .mando{visibility:hidden;}
+
+  /* mandos: la recta de los grados y los botones */
+  .mando{position:absolute;left:0;right:0;bottom:0;padding:0 22px 16px;transition:opacity .4s;} .quieto .mando,.quieto .placa{opacity:0;} .quieto{cursor:none;} .mando-in{max-width:1120px;margin:0 auto;}
+  .grados{position:relative;display:grid;grid-template-columns:repeat(9,1fr);border-top:2px solid #B9C9DC;list-style:none;} .noche .grados{border-color:#4A5C94;} .grados button{display:block;position:relative;width:100%;min-height:38px;padding:8px 0 4px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#4A5A73;cursor:pointer;} .grados button::before{content:"";position:absolute;left:50%;top:-7px;width:2px;height:12px;margin-left:-1px;background:#8FA3BF;} .grados button:hover{color:var(--navy);} .grados .va{color:var(--navy);font-weight:800;} .grados .va::before{width:14px;height:14px;top:-8px;margin-left:-7px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 3px #fff;} .noche .grados button{color:#C3CDE6;} .noche .grados .va,.noche .grados button:hover{color:#fff;}
+  .teclas{display:flex;align-items:center;gap:8px;margin-top:8px;} .teclas i{flex:1;} .teclas button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:46px;height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:600;cursor:pointer;} .teclas button:hover{border-color:var(--cyan-deep);} .teclas button:disabled{opacity:.45;cursor:default;} .teclas svg{width:21px;height:21px;flex:0 0 auto;} .teclas #ver2{min-width:58px;background:var(--navy);border-color:var(--navy);color:#fff;} .teclas .pau{display:none;} .teclas .pausa .pau{display:block;} .teclas .pausa .pla{display:none;} .teclas [aria-pressed=false] .si{display:none;} .teclas [aria-pressed=true] .no{display:none;} .teclas button[aria-pressed=false]:not(:disabled){color:#4A5A73;} .noche .teclas button{background:#1B2A5A;border-color:#3A4C85;color:#fff;} .noche .teclas #ver2{background:#55D3E4;border-color:#55D3E4;color:#0F1C3F;}
+  .grados button:focus-visible,.teclas button:focus-visible,.placa:focus-visible,.mapa button:focus-visible{outline:3px solid var(--cyan-deep);outline-offset:2px;} .noche .grados button:focus-visible,.noche .teclas button:focus-visible,.noche .placa:focus-visible{outline-color:#fff;}
+
+  /* los 35 recursos sobre la recta */
+  .final .grados{border-color:transparent;} .final .grados button::before{opacity:0;} .final .sub{bottom:auto;top:30px;min-height:0;} .mapa{list-style:none;} .mapa button{position:absolute;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;} .mapa i{display:block;width:72%;height:72%;border-radius:50%;background:var(--navy);transition:transform .15s;} .mapa .c i{width:54%;height:78%;border-radius:99px;background:linear-gradient(#0BC0D8 50%,#9BE3EE 50%);} .mapa .j i{width:56%;height:56%;border-radius:22%;transform:rotate(45deg);background:#F59E0B;} .mapa button:hover i{transform:scale(1.14);} .mapa .j:hover i{transform:rotate(45deg) scale(1.14);} .mapa [aria-pressed=true]{background:var(--cyan-soft);box-shadow:0 0 0 2px var(--cyan-deep);}
+  .ficha{position:absolute;left:0;right:0;top:118px;margin:0 auto;padding:0 20px;text-align:center;} .ficha .ley{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;font-size:16px;color:#33415A;} .ficha .ley span{display:inline-flex;align-items:center;gap:9px;} .ficha .ley i{width:16px;height:16px;border-radius:50%;background:var(--navy);} .ficha .ley .c{width:12px;height:18px;border-radius:99px;background:linear-gradient(#0BC0D8 50%,#9BE3EE 50%);} .ficha .ley .j{width:13px;height:13px;border-radius:3px;transform:rotate(45deg);background:#F59E0B;}
+  .ficha .det{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding:12px 14px 12px 22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);text-align:left;} .ficha .det p{font-size:15px;color:#4A5A73;line-height:1.35;} .ficha .det b{display:block;font-size:19px;color:var(--navy);line-height:1.25;} .ficha .btn{min-height:44px;}
+  .esc.completa{height:100vh;max-height:none;border:0;}
+  @media (min-width:1500px){.completa .sub{font-size:clamp(31px,2.5vw,54px);bottom:150px;} .completa .placa{top:28px;min-height:60px;font-size:24px;gap:16px;padding:7px 28px 7px 8px;} .completa .placa b{font-size:24px;min-width:66px;height:46px;} .completa .grados button{font-size:22px;min-height:46px;} .completa .ficha .ley{font-size:22px;} .completa.final .sub{bottom:auto;top:44px;} .completa .ficha{top:196px;} .completa .mando-in{max-width:1400px;}}
+
+  /* debajo del escenario */
+  .bajo{max-width:1080px;margin:0 auto;padding:64px 22px 76px;} .bajo h2{font-size:clamp(23px,2.9vw,31px);font-weight:800;letter-spacing:-.028em;line-height:1.15;} .dos{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;} .dos p,.dos li{font-size:17px;line-height:1.6;color:#33415A;} .dos p{margin-top:12px;} .dos ul{margin:16px 0 0;padding-left:1.15em;} .dos li{margin-top:12px;} .dos li::marker{color:#D97706;} .baja a{color:var(--cyan-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;} .dos .baja{margin-top:20px;}
+  .escrita{margin-top:66px;} .escrita ol{list-style:none;margin-top:22px;border-top:1px solid var(--line);} .escrita li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,15em);gap:4px 26px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;} .escrita li b{font-size:19px;font-weight:800;color:var(--cyan-deep);} .escrita a{color:var(--cyan-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+  @media (max-width:900px){.topbar{position:static;} .esc{height:calc(100vh - 118px);} .esc:not(.inicio){height:100vh;height:100svh;}}
+  @media (max-width:760px){.dos{grid-template-columns:1fr;} .escrita li{grid-template-columns:48px minmax(0,1fr);} .escrita li a{grid-column:2;}}
+  @media (max-width:700px){.mando{padding:0 12px 12px;} .grados button{font-size:14px;} .teclas{gap:6px;} .teclas button{min-width:44px;height:44px;padding:0 9px;font-size:14px;} .teclas .pal{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);} .sub{bottom:122px;padding:0 16px;min-height:3.9em;} .placa{top:14px;font-size:15px;} .final .sub{top:16px;min-height:0;font-size:19px;} .ficha{top:100px;} .ficha .ley{gap:4px 16px;font-size:15px;}}
+  @media (max-width:560px){.esc{height:calc(100vh - 158px);}}
+  @media (max-height:640px) and (min-width:701px){.sub{bottom:122px;font-size:20px;}}
+  @media (max-height:480px) and (min-width:561px){.esc{min-height:330px;} .sub{bottom:112px;min-height:0;font-size:18px;max-width:none;} .placa{top:12px;margin:0 14px;} .mando{padding-bottom:8px;} .teclas{margin-top:2px;} .final .sub{top:12px;} .ficha{top:46px;} .elegido .sub{visibility:hidden;} .elegido .ficha{top:8px;} .ini h1{font-size:44px;} .ini .acc{margin-top:12px;} .ini small{margin-top:8px;}}
+  @media (max-width:400px){.teclas{gap:4px;} .teclas button{min-width:41px;padding:0 7px;} .teclas #ver2{min-width:50px;}}
+  @media print{.esc{display:none;}}
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Didaxis Lab — inicio">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="15" fill="#0BC0D8"/><circle cx="80" cy="20" r="15" fill="#0BC0D8"/>
+          <circle cx="80" cy="80" r="15" fill="#0BC0D8"/><circle cx="20" cy="80" r="15" fill="#0BC0D8"/>
+        </svg>
+        <span class="name">Didaxis Lab</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="/recursos/">Recursos</a>
+        <a href="/juegos/">Juegos</a>
+        <a href="/capsulas/">Cápsulas</a>
+        <a href="/#por-que">Por qué</a>
+        <a href="/#fundamentacion">Fundamentación</a>
+        <a href="/autor/">El autor</a>
+        <a class="nav-cta" href="/#proyecto">El proyecto</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="principal">
+  <section class="esc inicio" id="esc" aria-label="De un solo trazo, historia animada">
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="ini"><h1>De un solo trazo</h1><div><p>Una línea, un punto y nueve grados de matemática.</p><p class="acc"><button class="btn" id="ver" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="pla"><path d="M7 4.6v14.8a1 1 0 0 0 1.53.85l11.6-7.4a1 1 0 0 0 0-1.7L8.53 3.75A1 1 0 0 0 7 4.6z"/></svg>Ver la historia</button><button class="btn btn-sec" id="juega" type="button">Jugar con la línea</button></p><small>Dura unos dos minutos, con voz, sonido y subtítulos.</small></div></div>
+    <a class="placa" id="placa" href="/recursos/" hidden><b></b><span></span></a>
+    <div class="punto" id="punto" role="slider" tabindex="0" aria-label="El punto" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"></div>
+    <p class="sub" id="sub" aria-live="polite"></p>
+    <ul class="mapa" id="mapa" aria-label="Los 35 recursos, por grado" hidden></ul>
+    <div class="ficha" id="ficha" hidden><p class="ley"><span><i></i>Laboratorio</span><span><i class="j"></i>Juego</span><span><i class="c"></i>Cápsula</span></p><div class="det" aria-live="polite" hidden><p><span></span><b></b></p><a class="btn" href="/recursos/">Abrir</a></div></div>
+    <div class="mando"><div class="mando-in">
+      <div class="grados" id="grados" role="group" aria-label="Ir a un grado"><div><button type="button" aria-label="3.º: Fábrica de Cuadrados">3.º</button></div><div><button type="button" aria-label="4.º: ¿Dónde cae el pico?">4.º</button></div><div><button type="button" aria-label="5.º: ¿Con la misma cerca cabe el mismo huerto?">5.º</button></div><div><button type="button" aria-label="6.º: Azar y Probabilidad">6.º</button></div><div><button type="button" aria-label="7.º: Pitágoras Interactivo">7.º</button></div><div><button type="button" aria-label="8.º: ¿Quién deformó al robot?">8.º</button></div><div><button type="button" aria-label="9.º: Función Cuadrática">9.º</button></div><div><button type="button" aria-label="10.º: Círculo Unitario y Ondas">10.º</button></div><div><button type="button" aria-label="11.º: Función Racional: Ver para dudar">11.º</button></div></div>
+      <div class="teclas"><button type="button" id="ant" aria-label="Figura anterior" title="Figura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="ver2" aria-label="Ver la historia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="pla"><path d="M7 4.6v14.8a1 1 0 0 0 1.53.85l11.6-7.4a1 1 0 0 0 0-1.7L8.53 3.75A1 1 0 0 0 7 4.6z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="pau"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button><button type="button" id="sig" aria-label="Figura siguiente" title="Figura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><i></i><button type="button" id="bmapa" title="Los 35 recursos en la recta de los grados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><circle cx="6.500" cy="15" r="1.600"/><circle cx="12" cy="15" r="1.600"/><circle cx="12" cy="9.500" r="1.600"/><circle cx="17.500" cy="15" r="1.600"/></svg><span class="pal">Mapa</span></button><button type="button" id="bvoz" aria-label="Voz" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/><path class="no" d="M4 4l16 16"/></svg></button><button type="button" id="bson" aria-label="Sonido" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="si" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button type="button" id="bpan" aria-label="Pantalla completa" aria-pressed="false" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    </div></div>
+  </section>
+  <div class="bajo">
+    <div class="dos">
+      <section><h2>Para abrir una clase o una charla</h2><p>Ponla en pantalla completa y sin voz. Al terminar, pregunta:</p><ul><li>¿Qué se conserva en cada cambio: el largo, el área, la altura de los puntos, la forma?</li><li>¿Por qué la línea se rompe justo cuando la x llega al denominador?</li><li>Si en 11.º la línea parece entera, ¿cómo sabes que le falta un punto?</li></ul><p class="baja">¿No hay internet en el salón? <a href="/trazo/de-un-solo-trazo.mp4" download>Descarga el video</a>. Pesa 7,4&nbsp;MB y trae sonidos y subtítulos, sin voz.</p></section>
+      <section><h2>Cuatro cosas para mirar otra vez</h2><ul><li>En 11.º falta el 6. Es la velocidad, a los 3 segundos, de un móvil que en t segundos recorre t² metros.</li><li>La figura de Pitágoras sale sin levantar el lápiz porque a cada esquina llega un número par de lados.</li><li>Sus lados también suenan: las tres notas están en la razón 3 a 4 a 5, la de un acorde mayor.</li><li>Cuando el círculo se estira, cada punto conserva su altura. Por eso la onda es la gráfica del seno.</li></ul></section>
+    </div>
+    <section class="escrita"><h2>La historia, por escrito</h2><ol><li><b>3.º</b><span>En 3.º se dobla y va llenando cuadrados: 1, 4, 9, 16.</span><a href="/recursos/fabrica-de-cuadrados/">Fábrica de Cuadrados</a></li><li><b>4.º</b><span>En 4.º se mira en el espejo. Lo que pasa a un lado, pasa al otro.</span><a href="/capsulas/donde-cae-el-pico">¿Dónde cae el pico?</a></li><li><b>5.º</b><span>En 5.º es una cerca. Siempre mide lo mismo; el terreno de adentro, no.</span><a href="/capsulas/con-la-misma-cerca">¿Con la misma cerca cabe el mismo huerto?</a></li><li><b>6.º</b><span>En 6.º sigue a una moneda. Tiembla, y con muchos lanzamientos se calma cerca de la mitad.</span><a href="/recursos/azar-probabilidad/">Azar y Probabilidad</a></li><li><b>7.º</b><span>En 7.º dibuja tres cuadrados sin levantar el lápiz. Las dos áreas pequeñas suman la grande.</span><a href="/recursos/pitagoras/">Pitágoras Interactivo</a></li><li><b>8.º</b><span>En 8.º crece sin deformarse: todo se multiplica por el mismo número.</span><a href="/capsulas/quien-deformo-al-robot">¿Quién deformó al robot?</a></li><li><b>9.º</b><span>En 9.º se curva, y sigue el camino de un balón.</span><a href="/recursos/funcion-cuadratica/">Función Cuadrática</a></li><li><b>10.º</b><span>En 10.º da una vuelta completa. Si la estiras, aparece una onda.</span><a href="/recursos/circulo-ondas/">Círculo Unitario y Ondas</a></li><li><b>11.º</b><span>En 11.º la x pasa al denominador, y la línea se rompe. Donde el denominador vale cero, no hay punto. A veces los dos lados se vuelven a encontrar. Parece entera, y le falta un punto. Ahí no puedes pisar. Pero puedes acercarte: 5,9; 5,99; 5,999.</span><a href="/recursos/funcion-racional/">Función Racional: Ver para dudar</a></li><li><b>11.º</b><span>Ese número que falta es una velocidad: la de un solo instante. De cerca, la curva parece recta. Y queda una línea, la misma del comienzo.</span><a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a></li></ol></section>
+  </div>
+</main>
+
+<footer>
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <div class="row">
+          <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <line x1="22" y1="22" x2="78" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+            <line x1="78" y1="22" x2="22" y2="78" stroke="#1B2A5A" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="15" fill="#0BC0D8"/><circle cx="80" cy="20" r="15" fill="#0BC0D8"/>
+            <circle cx="80" cy="80" r="15" fill="#0BC0D8"/><circle cx="20" cy="80" r="15" fill="#0BC0D8"/>
+          </svg>
+          <span class="name">Didaxis Lab</span>
+        </div>
+        <small>Simuladores, juegos y cápsulas de aprendizaje de matemáticas, abiertos para toda el aula.</small>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h3>Recursos</h3>
+          <a href="/recursos/fracciones-vivas/">Fracciones Vivas</a>
+          <a href="/recursos/area-vs-perimetro/">Área vs Perímetro</a>
+          <a href="/recursos/poliedros-redes-3d/">Poliedros y Redes 3D</a>
+          <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
+          <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
+          <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
+          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 13 laboratorios →</a>
+        </div>
+        <div class="foot-col">
+          <h3>Juegos</h3>
+          <a href="/juegos/rumbo-cartesiano.html">Rumbo Cartesiano</a>
+          <a href="/juegos/el-ultimo-pliegue.html">El último pliegue</a>
+          <a href="/juegos/aetheria.html">Aetheria: funciones 3D</a>
+          <a href="/juegos/vigia.html">Vigía</a>
+          <a href="/juegos/astral-math.html">Astral Math</a>
+          <a href="/juegos/museo-matematicas.html">Museo de Historia</a>
+          <a href="/juegos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 10 juegos →</a>
+        </div>
+        <div class="foot-col">
+          <h3>Cápsulas</h3>
+          <a href="/capsulas/a-quien-le-toca-mas-chocolatina.html">¿A quién le toca más chocolatina?</a>
+          <a href="/capsulas/con-la-misma-cerca.html">¿Con la misma cerca…?</a>
+          <a href="/capsulas/cual-jugo-sabe-mas-dulce.html">¿Cuál jugo sabe más dulce?</a>
+          <a href="/capsulas/quien-deformo-al-robot.html">¿Quién deformó al robot?</a>
+          <a href="/capsulas/sube-lo-mismo-en-cada-parada.html">¿Sube lo mismo en cada parada?</a>
+          <a href="/capsulas/quien-iba-mas-rapido.html">¿Quién iba más rápido?</a>
+          <a href="/capsulas/" style="font-weight:700;color:var(--cyan-deep)">Ver las 12 cápsulas →</a>
+        </div>
+        <div class="foot-col">
+          <h3>Proyecto</h3>
+          <a href="/autor/">El autor</a>
+          <a href="/#rutas">Rutas para clase</a>
+          <a href="/trazo/">De un solo trazo</a>
+          <a href="/#por-que">Por qué Didaxis Lab</a>
+          <a href="/#fundamentacion">Fundamentación</a>
+          <a href="/#incrustar">Llévalo a tu plataforma</a>
+          <a href="/informes/">Lector de informes</a>
+          <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
+          <a href="/autor/#escribir">Escribir al autor</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>
+        <span>© 2026–2027 Didaxis Lab · Héctor Banquez</span>
+        <span><a href="/privacidad/">Privacidad</a> · <a href="/creditos/">Créditos</a> · CC BY 4.0</span>
+      </div>
+    </div>
+  </footer>
+<script>
+(function () {
+'use strict';
+// De un solo trazo. El motor: una línea que se dobla como un alambre y un punto que la mueve.
+// Todo se calcula en píxeles del escenario (y crece hacia abajo). Cada escena recibe su caja B y su valor u.
+var TRAZO = (function () {
+  var N = 640, PI = Math.PI;
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function tope(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return x < a ? a : x > b ? b : x; }
+  function suave(t) { t = tope(t); return t * t * t * (t * (6 * t - 15) + 10); }
+  function llega(t) { return 1 - Math.pow(1 - tope(t), 3); }
+  function num(x, d) { return x.toFixed(d || 0).replace('.', ',').replace('-', '−'); }
+  function corto(x, d) { return num(x, d).replace(/,?0+$/, function (z) { return z.charAt(0) === ',' ? '' : x.toFixed(d).indexOf('.') < 0 ? z : ''; }); } // sin ceros sobrantes: 22,75 · 22,5 · 20
+  function caja(x, y, w, h) { return { x: x, y: y, w: w, h: h, cx: x + w / 2, cy: y + h / 2 }; }
+
+  // ---------- la línea ----------
+  // Reparte n puntos a igual distancia sobre un recorrido de vértices.
+  function reparte(V, n) {
+    var m = V.length, S = [0], i, j = 1, X = new Float64Array(n), Y = new Float64Array(n);
+    for (i = 1; i < m; i++) S[i] = S[i - 1] + Math.hypot(V[i][0] - V[i - 1][0], V[i][1] - V[i - 1][1]);
+    var L = S[m - 1] || 1e-6;
+    for (i = 0; i < n; i++) { var s = L * i / (n - 1); while (j < m - 1 && S[j] < s) j++; var q = S[j] - S[j - 1], t = q > 0 ? tope((s - S[j - 1]) / q) : 0; X[i] = lerp(V[j - 1][0], V[j][0], t); Y[i] = lerp(V[j - 1][1], V[j][1], t); }
+    return { X: X, Y: Y, L: L };
+  }
+  function muestra(V) {
+    if (!V.corte) return reparte(V, N);
+    var h = N / 2, a = reparte(V.slice(0, V.corte), h), b = reparte(V.slice(V.corte), h), X = new Float64Array(N), Y = new Float64Array(N);
+    X.set(a.X); X.set(b.X, h); Y.set(a.Y); Y.set(b.Y, h); return { X: X, Y: Y, L: a.L + b.L, corte: h };
+  }
+  function borde(X, Y) { var a = 1e9, b = -1e9, c = 1e9, d = -1e9, i; for (i = 0; i < N; i++) { if (X[i] < a) a = X[i]; if (X[i] > b) b = X[i]; if (Y[i] < c) c = Y[i]; if (Y[i] > d) d = Y[i]; } return [a, c, b, d]; }
+  function centro(X, Y) { var q = borde(X, Y); return [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2]; }
+  // La forma como alambre: el ángulo y el largo de cada pedacito. Doblar es cambiar los ángulos, no arrastrar los puntos.
+  function alambre(P) {
+    var A = new Float64Array(N - 1), D = new Float64Array(N - 1), ant = 0, suma = 0, i;
+    for (i = 0; i < N - 1; i++) { var dx = P.X[i + 1] - P.X[i], dy = P.Y[i + 1] - P.Y[i], d = Math.hypot(dx, dy), a = d > 1e-9 ? Math.atan2(dy, dx) : ant; while (a - ant > PI + 1e-6) a -= 2 * PI; while (a - ant < -PI - 1e-6) a += 2 * PI; A[i] = a; D[i] = d; ant = a; suma += a; }
+    return { A: A, D: D, c: centro(P.X, P.Y), media: suma / (N - 1), corte: P.corte };
+  }
+  function cabe(P, m) { var q = borde(P.X, P.Y); return q[0] > m[0] - 2 && q[1] > m[1] - 2 && q[2] < m[2] + 2 && q[3] < m[3] + 2 ? 1 : 0; }
+  // t va de 0 a 1. El doblez empieza en un extremo y corre hasta el otro. «m» es el marco del que la línea no se sale mientras se dobla.
+  function dobla(p, q, t, m, c0, c1) {
+    var X = new Float64Array(N), Y = new Float64Array(N), giro = 2 * PI * Math.round((p.media - q.media) / (2 * PI)), x = 0, y = 0, i, s = 0.55, w = suave(t);
+    for (i = 0; i < N - 1; i++) { var e = suave(t * (1 + s) - s * i / (N - 2)), a = p.A[i] + (q.A[i] + giro - p.A[i]) * e, d = lerp(p.D[i], q.D[i], e); x += d * Math.cos(a); y += d * Math.sin(a); X[i + 1] = x; Y[i + 1] = y; }
+    var b = borde(X, Y), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, gx = lerp(p.c[0], q.c[0], w), gy = lerp(p.c[1], q.c[1], w), z = 1, an = (b[2] - b[0]) / 2, al = (b[3] - b[1]) / 2, v = m ? lerp(c0, c1, w) : 0;
+    if (v) { z = lerp(1, Math.min(1, (m[2] - m[0]) / 2 / (an || 1), (m[3] - m[1]) / 2 / (al || 1)), v); gx = lerp(gx, tope(gx, m[0] + an * z, Math.max(m[0] + an * z, m[2] - an * z)), v); gy = lerp(gy, tope(gy, m[1] + al * z, Math.max(m[1] + al * z, m[3] - al * z)), v); }
+    for (i = 0; i < N; i++) { X[i] = gx + (X[i] - cx) * z; Y[i] = gy + (Y[i] - cy) * z; }
+    return { X: X, Y: Y, corte: p.corte || q.corte };
+  }
+  function cerca(P, x, y) { var k = 0, m = 1e12, i; for (i = 0; i < N; i++) { var d = (P.X[i] - x) * (P.X[i] - x) + (P.Y[i] - y) * (P.Y[i] - y); if (d < m) { m = d; k = i; } } return k; }
+
+  // ---------- escritura en el lienzo ----------
+  var LETRA = window.getComputedStyle(document.body).fontFamily;
+  function texto(c, t, x, y, px, col, al, peso) { c.font = (peso || 700) + ' ' + px + 'px ' + LETRA; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+  function raya(c, x0, y0, x1, y1, col, w, guion) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(guion || []); c.stroke(); c.setLineDash([]); }
+  function poli(c, V, col) { c.beginPath(); V.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath(); c.fillStyle = col; c.fill(); }
+  function fraccion(c, x, y, a, b, px, col) { c.font = '700 ' + px + 'px ' + LETRA; var w = Math.max(c.measureText(a).width, c.measureText(b).width) + px * 0.5, i = c.measureText('y = ').width; texto(c, 'y =', x, y, px, col, 'left'); raya(c, x + i + 2, y, x + i + 2 + w, y, col, Math.max(1.6, px / 11)); texto(c, a, x + i + 2 + w / 2, y - px * 0.78, px, col); texto(c, b, x + i + 2 + w / 2, y + px * 0.84, px, col); }
+
+  // ---------- 3.º: la línea pasa por cada cuadrito y va cerrando cuadrados (1, 4, 9, 16…) ----------
+  var CELDAS = (function () { var R = [[0, 0]], n, k; for (n = 1; n < 5; n++) { var L = []; for (k = 0; k <= n; k++) L.push([n, k]); for (k = n - 1; k >= 0; k--) L.push([k, n]); if (n % 2 === 0) L.reverse(); R = R.concat(L); } return R; })(); // 25 cuadritos
+  // ---------- 4.º: un pájaro y su reflejo, con un solo trazo ----------
+  function hilo(P, pasos) { // curva suave por los puntos; un punto con tercer valor es una esquina
+    var R = [], n = P.length, i, k;
+    function q(i) { return P[tope(i, 0, n - 1)]; }
+    for (i = 0; i < n - 1; i++) { var a = P[i][2] ? P[i] : q(i - 1), b = P[i], d = P[i + 1], e = P[i + 1][2] ? P[i + 1] : q(i + 2), r = P[i][2] && P[i + 1][2];
+      for (k = 0; k < (r ? 1 : pasos); k++) { var t = k / pasos, t2 = t * t, t3 = t2 * t; R.push([0, 1].map(function (j) { return 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t2 + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t3); })); } }
+    R.push(P[n - 1].slice(0, 2)); return R;
+  }
+  function pajaro(d, h) { // en cuadritos: el eje está en x = 0, el pico en (−d, h)
+    return hilo([[-15.5, 0, 1], [-9.1, 0, 1], [-9.1, 1.5, 1], [-11.2, 2.3], [-13.3, 4.1], [-15.3, 6.3, 1], [-12.6, 6.1], [-10.2, 6.6], [-8.7, 8.1], [-7.2, 9.1], [-5.6, 8.7], [-5.0, 7.9, 1], [-d, h, 1], [-5.1, 6.6, 1], [-4.9, 5.0], [-5.6, 2.9], [-7.3, 1.5, 1], [-7.3, 0, 1], [0, 0, 1]], 9);
+  }
+  // ---------- 6.º: una moneda con memoria fija, para que la historia siempre sea la misma ----------
+  var TIROS = 400, FREC = (function () { var s = 1539, r = [0.5], c = 0, i; for (i = 1; i <= TIROS; i++) { s = (s * 48271) % 2147483647; if (s / 2147483647 < 0.5) c++; r.push(c / i); } return r; })();
+  function frec(n) { var i = Math.floor(n), f = n - i; return i >= TIROS ? FREC[TIROS] : lerp(FREC[i], FREC[i + 1], f); }
+  // ---------- 7.º: la figura de Pitágoras en un circuito: cada lado se recorre una sola vez ----------
+  function pita(al) { // lado mayor 5; al = ángulo en la esquina izquierda
+    var s = Math.sin(al), k = Math.cos(al), A = [0, 0], B = [5, 0], C = [5 * k * k, 5 * k * s], a = 5 * s, b = 5 * k;
+    return { A: A, B: B, C: C, A1: [0, -5], B1: [5, -5], B2: [B[0] + a * k, a * s], C1: [C[0] + a * k, C[1] + a * s], C2: [C[0] - b * s, C[1] + b * k], A2: [-b * s, b * k], a: a, b: b };
+  }
+  // ---------- 8.º: el robot, de 8 por 10,3 ----------
+  var ROBOT = [[1.5, 0], [1.5, 2], [1, 2], [1, 3.5], [0, 3.5], [0, 5.5], [1, 5.5], [1, 6], [3.4, 6], [3.4, 6.6], [2, 6.6], [2, 9.4], [3.8, 9.4], [3.8, 10.3], [4.2, 10.3], [4.2, 9.4], [6, 9.4], [6, 6.6], [4.6, 6.6], [4.6, 6], [7, 6], [7, 5.5], [8, 5.5], [8, 3.5], [7, 3.5], [7, 2], [6.5, 2], [6.5, 0], [4.5, 0], [4.5, 2], [3.5, 2], [3.5, 0], [1.5, 0]];
+
+  function tinta(M, a) { return M.n > 0.5 ? 'rgba(255,255,255,' + a + ')' : 'rgba(27,42,90,' + a + ')'; }
+  function gris(M, a) { return M.n > 0.5 ? 'rgba(206,218,240,' + a + ')' : 'rgba(74,90,115,' + a + ')'; }
+  var CIAN = 'rgba(11,192,216,', AMBAR = 'rgba(217,119,6,';
+
+  // Cada escena: V(u, B) el recorrido, P(u, B) dónde va el punto, X(c, u, B, a, M) los apuntes, D(x, y, B, u) el valor al arrastrar.
+  var E = {
+    linea: { u: [1], V: function (u, B) { return [[B.x, B.cy], [B.x + B.w, B.cy]]; }, P: function (u, B) { return [B.x + B.w, B.cy]; } },
+
+    cuadrado: {
+      u: [16], lado: function (B) { return Math.min(B.w, B.h) / 5.1; },
+      xy: function (i, B) { var q = this.lado(B), p = CELDAS[i]; return [B.cx + (p[0] - 1.62) * q, B.cy + (1.62 - p[1]) * q]; },
+      V: function (u, B) { var n = tope(u[0], 1.02, 25), k = Math.floor(n), R = [], i, a, b; for (i = 0; i < k; i++) R.push(this.xy(i, B)); if (n > k && k < 25) { a = this.xy(k - 1, B); b = this.xy(k, B); R.push([lerp(a[0], b[0], n - k), lerp(a[1], b[1], n - k)]); } return R; },
+      P: function (u, B) { var V = this.V(u, B); return V[V.length - 1]; },
+      X: function (c, u, B, a, M) {
+        var q = this.lado(B), n = Math.round(tope(M.c === undefined ? u[0] : M.c, 1, 25)), i, p, r = Math.sqrt(n), ent = Math.abs(r - Math.round(r)) < 1e-9, m = Math.floor(r + 1e-9);
+        for (i = 0; i < n; i++) { p = this.xy(i, B); c.fillStyle = CIAN + (i < m * m ? 0.2 : 0.1) * a + ')'; c.fillRect(p[0] - q / 2 + 1.5, p[1] - q / 2 + 1.5, q - 3, q - 3); }
+        p = this.xy(0, B); texto(c, ent ? m + ' × ' + m + ' = ' + n : String(n), p[0] - q / 2 + m * q / 2, p[1] + q / 2 + M.e * 24, M.e * 22, tinta(M, a));
+      },
+      D: function (x, y, B) { var k = 0, m = 1e12, i, p; for (i = 0; i < 25; i++) { p = this.xy(i, B); var d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < m) { m = d; k = i; } } return [k + 1]; },
+      teclas: [1, 1, 25], dice: function (u) { var n = Math.round(u[0]), r = Math.sqrt(n); return r % 1 ? n + ' cuadritos' : r + ' por ' + r + ', ' + n; }
+    },
+
+    espejo: {
+      u: [2, 7.3], q: function (B) { return Math.min(B.w / 31.5, B.h / 11.5); }, xy: function (p, B) { var q = this.q(B); return [B.cx + p[0] * q, B.cy + (4.7 - p[1]) * q]; },
+      V: function (u, B) { var s = this, L = pajaro(u[0], u[1]), R = L.slice(0, -1).reverse().map(function (p) { return [-p[0], p[1]]; }); return L.concat(R).map(function (p) { return s.xy(p, B); }); },
+      P: function (u, B) { return this.xy([-u[0], u[1]], B); },
+      X: function (c, u, B, a, M) {
+        var s = this, q = this.q(B), o = this.xy([0, 0], B), p = this.P(u, B), r = this.xy([u[0], u[1]], B), d = num(u[0], u[0] % 1 > 0.04 && u[0] % 1 < 0.96 ? 1 : 0);
+        raya(c, o[0], o[1] + q * 0.9, o[0], o[1] - q * 10.6, CIAN + 0.95 * a + ')', 2, [7, 7]);
+        raya(c, p[0] + M.e * 13, p[1], r[0], r[1], gris(M, 0.75 * a), 1.6, [2, 5]);
+        var ju = u[0] * q < M.e * 46, al = p[1] - M.e * (ju ? 28 : 17), lg = M.e * 7; texto(c, d, ju ? o[0] - lg : (p[0] + o[0]) / 2 + M.e * 5, al, M.e * 17, tinta(M, a), ju ? 'right' : 'center'); texto(c, d, ju ? o[0] + lg : (r[0] + o[0]) / 2, al, M.e * 17, tinta(M, a), ju ? 'left' : 'center');
+        c.beginPath(); c.arc(r[0], r[1], M.e * 6, 0, 2 * PI); c.fillStyle = AMBAR + 0.5 * a + ')'; c.fill();
+        [-6.5, 6.5].forEach(function (x) { var v = s.xy([x, 7.95], B); c.beginPath(); c.arc(v[0], v[1], Math.max(2.4, q * 0.17), 0, 2 * PI); c.fillStyle = tinta(M, a); c.fill(); });
+      },
+      D: function (x, y, B) { var q = this.q(B); return [tope(-(x - B.cx) / q, 0.6, 4.6), tope(4.7 - (y - B.cy) / q, 5.4, 9.4)]; },
+      teclas: [0.2, 0.6, 4.6], dice: function (u) { return 'El pico está a ' + num(u[0], 1) + ' del eje. Su reflejo, también.'; }
+    },
+
+    cerca: {
+      u: [5], q: function (B) { return Math.min(B.w, B.h) / 9.3; },
+      V: function (u, B) { var q = this.q(B), w = u[0] * q / 2, h = (10 - u[0]) * q / 2; return [[B.cx - w, B.cy + h], [B.cx + w, B.cy + h], [B.cx + w, B.cy - h], [B.cx - w, B.cy - h], [B.cx - w, B.cy + h]]; },
+      P: function (u, B) { var V = this.V(u, B); return V[2]; },
+      X: function (c, u, B, a, M) {
+        var V = this.V(u, B), q = this.q(B), b = Math.round(u[0] * 10) / 10, h = Math.round(100 - b * 10) / 10, ar = corto(b * h, 2); poli(c, V.slice(0, 4), CIAN + 0.14 * a + ')');
+        var est = b * q < M.e * 120; if (est) { texto(c, 'Área ' + ar, V[1][0] + M.e * 20, B.cy, M.e * 24, tinta(M, a), 'left'); } else { texto(c, 'Área', B.cx, B.cy - M.e * 21, M.e * 17, gris(M, a), 'center', 600); texto(c, ar, B.cx, B.cy + M.e * 10, M.e * 36, tinta(M, a)); }
+        texto(c, corto(b, 1), B.cx, V[0][1] + M.e * 22, M.e * 18, gris(M, a)); texto(c, corto(h, 1), V[0][0] - M.e * 20, B.cy, M.e * 18, gris(M, a));
+      },
+      D: function (x, y, B) { var q = this.q(B), a = (x - B.cx) / q * 2, h = (B.cy - y) / q * 2; return [tope((a + 10 - h) / 2, 1, 9)]; },
+      teclas: [0.5, 1, 9], dice: function (u) { var b = Math.round(u[0] * 10) / 10, h = Math.round(100 - b * 10) / 10; return 'Base ' + corto(b, 1) + ', alto ' + corto(h, 1) + ', área ' + corto(b * h, 2) + '. La cerca sigue midiendo 20.'; }
+    },
+
+    moneda: {
+      u: [TIROS], y: function (f, B) { return B.cy - (f - 0.5) * B.h * 0.92; }, x: function (n, B) { return B.x + B.w * Math.pow(n / TIROS, 0.72); },
+      V: function (u, B) { var n = tope(u[0], 0, TIROS), R = [], i; for (i = 0; i <= n; i++) R.push([this.x(i, B), this.y(FREC[i], B)]); R.push([this.x(n, B), this.y(frec(n), B)]); if (n < TIROS) R.push([B.x + B.w, this.y(frec(n), B)]); return R; },
+      P: function (u, B) { var n = tope(u[0], 0, TIROS); return [this.x(n, B), this.y(frec(n), B)]; },
+      X: function (c, u, B, a, M) {
+        var n = Math.round(u[0]), y = this.y(0.5, B); raya(c, B.x, y, B.x + B.w, y, CIAN + 0.9 * a + ')', 2, [7, 7]); if (M.cola) texto(c, '1/2', B.x + B.w, y + M.e * 31, M.e * 17, gris(M, a), 'right'); else texto(c, '1/2', B.x - M.e * 8, y, M.e * 17, gris(M, a), 'right');
+        if (n > 0) texto(c, n === 1 ? '1 lanzamiento' : n + ' lanzamientos', B.x + B.w, B.y + B.h * 0.1, M.e * 17, gris(M, a), 'right', 600); if (n > 0) texto(c, 'caras: ' + num(FREC[tope(n, 1, TIROS)] * 100, 0) + ' %', B.x + B.w, B.y + B.h * 0.1 + M.e * 27, M.e * 21, tinta(M, a), 'right');
+      },
+      D: function (x, y, B) { return [Math.round(tope(Math.pow(tope((x - B.x) / B.w), 1 / 0.72) * TIROS, 1, TIROS))]; },
+      teclas: [10, 1, TIROS], dice: function (u) { var n = Math.round(u[0]); return n + ' lanzamientos, ' + num(FREC[n] * 100, 0) + ' por ciento de caras'; }
+    },
+
+    pitagoras: {
+      u: [Math.acos(0.6)], q: function (B) { return Math.min(B.w / 10.2, B.h / 10.8); }, xy: function (p, B) { var q = this.q(B); return [B.cx + (p[0] - 2.5) * q, B.cy + (0.3 - p[1]) * q]; },
+      V: function (u, B) { var s = this, p = pita(u[0]); return ['A', 'A1', 'B1', 'B', 'B2', 'C1', 'C', 'C2', 'A2', 'A', 'B', 'C', 'A'].map(function (k) { return s.xy(p[k], B); }); },
+      P: function (u, B) { return this.xy(pita(u[0]).C, B); },
+      X: function (c, u, B, a, M) {
+        var s = this, p = pita(u[0]), q = this.q(B), t = M.t === undefined ? 1 : M.t, a1 = Math.round(p.a * p.a * 10) / 10;
+        function cua(k, al, n, px) { var V = k.map(function (z) { return s.xy(p[z], B); }), cx = (V[0][0] + V[2][0]) / 2, cy = (V[0][1] + V[2][1]) / 2; poli(c, V, CIAN + 0.17 * al + ')'); texto(c, n, cx, cy, px, tinta(M, al)); }
+        cua(['C', 'A', 'A2', 'C2'], a * tope(t * 3), corto(25 - a1, 1), M.e * tope(p.b * q * 0.24 / M.e, 15, 30)); cua(['B', 'C', 'C1', 'B2'], a * tope(t * 3 - 1), corto(a1, 1), M.e * tope(p.a * q * 0.24 / M.e, 15, 32)); cua(['A', 'B', 'B1', 'A1'], a * tope(t * 3 - 2), '25', M.e * tope(5 * q * 0.2 / M.e, 20, 40));
+      },
+      D: function (x, y, B) { var a = this.xy([2.5, 0], B), g = Math.atan2(a[1] - y, x - a[0]); return [tope((g < -1 ? PI : g) / 2, 0.45, 1.12)]; },
+      teclas: [-0.04, 0.45, 1.12], dice: function (u) { var A = Number((25 * Math.pow(Math.sin(u[0]), 2)).toFixed(1)); return corto(25 - A, 1) + ' más ' + corto(A, 1) + ' da 25'; }
+    },
+
+    robot: {
+      u: [2], q: function (B) { return Math.min(B.w / 20, (B.w - 94) / 16, B.h / 21.4); }, o: function (B) { var q = this.q(B); return [Math.max(B.x + 2, Math.min(B.cx - 8.6 * q, B.x + B.w - 16 * q - 92)), B.y + B.h - q * 0.3]; },
+      xy: function (p, k, B) { var q = this.q(B), o = this.o(B); return [o[0] + p[0] * k * q, o[1] - p[1] * k * q]; },
+      V: function (u, B) { var s = this; return ROBOT.map(function (p) { return s.xy(p, u[0], B); }); },
+      P: function (u, B) { return this.xy([8, 5.5], u[0], B); },
+      X: function (c, u, B, a, M) {
+        var s = this, o = this.o(B), k = u[0], d = num(k, Math.abs(k * 2 - Math.round(k * 2)) < 0.02 && Math.round(k * 2) % 2 === 0 ? 0 : 1);
+        [[8, 5.5], [6, 9.4], [2, 9.4]].forEach(function (p) { var f = s.xy(p, 2.12, B); raya(c, o[0], o[1], f[0], f[1], CIAN + 0.75 * a + ')', 1.6, [6, 7]); });
+        c.beginPath(); ROBOT.forEach(function (p, i) { var v = s.xy(p, 1, B); if (i) c.lineTo(v[0], v[1]); else c.moveTo(v[0], v[1]); }); c.fillStyle = CIAN + 0.2 * a + ')'; c.fill();
+        [1, k].forEach(function (z, i) { [[3.1, 8], [4.9, 8]].forEach(function (p) { var v = s.xy(p, z, B); c.beginPath(); c.arc(v[0], v[1], 0.42 * z * s.q(B), 0, 2 * PI); c.fillStyle = i ? tinta(M, a) : CIAN + 0.8 * a + ')'; c.fill(); }); });
+        var x = s.xy([8, 0], 2, B)[0] + M.e * 26, y = s.xy([0, 9.4], 2, B)[1]; texto(c, 'ancho × ' + d, x, y + M.e * 2, M.e * 19, tinta(M, a), 'left'); texto(c, 'alto × ' + d, x, y + M.e * 30, M.e * 19, tinta(M, a), 'left');
+      },
+      D: function (x, y, B) { var o = this.o(B), q = this.q(B); return [tope(((x - o[0]) * 8 + (o[1] - y) * 5.5) / (94.25 * q), 1, 2.1)]; },
+      teclas: [0.1, 1, 2.1], dice: function (u) { return 'Ancho por ' + num(u[0], 1) + ' y alto por ' + num(u[0], 1); }
+    },
+
+    balon: {
+      u: [0, 1], R: function (B) { return Math.min(B.w * 0.34, B.h * 0.78); }, pi: function (B) { return B.y + B.h * 0.94; },
+      V: function (u, B) { var r = this.R(B), y0 = this.pi(B), h = u[1] * B.h * 0.84, x = B.cx + u[0] * r, R = [[B.x, y0]], i, t; for (i = 0; i <= 90; i++) { t = -1 + i / 45; R.push([x + t * r, y0 - h * (1 - t * t)]); } R.push([B.x + B.w, y0]); return R; },
+      P: function (u, B) { return [B.cx + u[0] * this.R(B), this.pi(B) - u[1] * B.h * 0.84]; },
+      X: function (c, u, B, a, M) {
+        var p = this.P(u, B), y0 = this.pi(B), r = this.R(B), h = y0 - p[1], t = 0.62, y = y0 - h * (1 - t * t); raya(c, p[0], p[1], p[0], y0, CIAN + 0.95 * a + ')', 2, [7, 7]);
+        if (h > 60) { raya(c, p[0] - t * r, y, p[0] + t * r, y, gris(M, 0.7 * a), 1.6, [2, 5]); [-1, 1].forEach(function (s) { c.beginPath(); c.arc(p[0] + s * t * r, y, M.e * 5, 0, 2 * PI); c.fillStyle = tinta(M, a); c.fill(); }); }
+        texto(c, 'y = −x²', p[0] + r * 1.02, y0 - h * 0.78, M.e * 20, tinta(M, a * (M.libre ? 0 : 1)), 'left');
+      },
+      D: function (x, y, B) { var r = this.R(B), m = (B.w / 2 - r) / r; return [tope((x - B.cx) / r, -m, m), tope((this.pi(B) - y) / (B.h * 0.84), 0.12, 1.08)]; },
+      teclas: [0.1, -0.4, 0.4], dice: function (u) { var d = Math.round(Math.abs(u[0]) * 100); return (d < 3 ? 'El punto más alto está en el centro.' : 'El punto más alto se corrió ' + d + ' por ciento a la ' + (u[0] > 0 ? 'derecha' : 'izquierda') + '.') + ' La curva sigue siendo simétrica.'; }
+    },
+
+    onda: {
+      u: [1], r: function (B) { return Math.min(B.h * 0.42, B.w / 7.2); },
+      pt: function (th, u, B) { var r = this.r(B), x = lerp(-Math.cos(th) * r, (th - PI) * r * 1.08, u); return [B.cx + x, B.cy - Math.sin(th) * r]; },
+      V: function (u, B) { var R = [], i; for (i = 0; i <= 180; i++) R.push(this.pt(2 * PI * i / 180, u[0], B)); return R; },
+      P: function (u, B) { return this.pt(2 * PI, u[0], B); },
+      X: function (c, u, B, a, M) {
+        var s = this, r = s.r(B), iz = B.cx - Math.PI * r * 1.08; if (M.vuelta !== undefined) { var g = s.pt(M.vuelta, u[0], B); raya(c, B.cx, B.cy, g[0], g[1], CIAN + 0.95 * a + ')', 2.4); }
+        raya(c, Math.min(iz, B.cx - r) - 14, B.cy, Math.max(B.cx + Math.PI * r * 1.08, B.cx + r) + 14, B.cy, gris(M, 0.35 * a), 1.4);
+        [0.25, 0.5, 1.5 / 2].forEach(function (f, i) { if (i === 1) return; var th = 2 * PI * f, p = s.pt(th, u[0], B), q = s.pt(th, 0, B); raya(c, q[0], q[1], p[0], p[1], CIAN + 0.85 * a * tope(u[0] * 4) + ')', 1.8, [2, 5]); c.beginPath(); c.arc(p[0], p[1], M.e * 5.5, 0, 2 * PI); c.fillStyle = tinta(M, a); c.fill(); });
+        if (u[0] > 0.02) { c.beginPath(); c.arc(B.cx, B.cy, r, 0, 2 * PI); c.strokeStyle = CIAN + 0.55 * a * tope(u[0] * 4) + ')'; c.lineWidth = 1.8; c.setLineDash([6, 7]); c.stroke(); c.setLineDash([]); }
+      },
+      D: function (x, y, B) { var r = this.r(B); return [tope((x - B.cx + r) / (PI * r * 1.08 + r))]; },
+      teclas: [0.05, 0, 1], dice: function (u) { return u[0] < 0.05 ? 'Un círculo' : u[0] > 0.95 ? 'Una onda. Cada punto conserva su altura.' : 'Desenrollado al ' + Math.round(u[0] * 100) + ' por ciento. Cada punto conserva su altura.'; }
+    },
+
+    // y = (x² − 9 + c)/(x − 3) = x + 3 + c/(x − 3). Con c = 0 queda un hueco en (3; 6); con cualquier otro valor, una asíntota.
+    // Ese hueco es el mismo de la velocidad media de s = t² entre 3 y x segundos: (x² − 9)/(x − 3). Le falta el 6, la velocidad a los 3 s.
+    racional: {
+      u: [-1, 1], q: function (B) { return Math.min(B.w / 11, B.h / 7); }, xy: function (x, y, B) { var q = this.q(B); return [B.cx + (x - 3) * q, B.cy - (y - 6) * q]; },
+      V: function (u, B) {
+        var s = this, q = s.q(B), c = u[0], al = u[1] * (B.y + B.h + 60) / q, m = B.w / 2 / q, R = [], S = [], i, x, f;
+        function y(d) { var v = Math.abs(c) < 1e-4 ? 0 : c / d; return d + tope(v, -al, al); }
+        for (i = 0; i <= 150; i++) { f = Math.pow(1 - i / 150, 2.6); x = Math.max(f * m, 1e-3); R.push(s.xy(3 - x, 6 + y(-x), B)); S.unshift(s.xy(3 + x, 6 + y(x), B)); }
+        var V = R.concat(S); V.corte = R.length; return V;
+      },
+      PX: 1.5, en: function (d, c) { return d + (Math.abs(c) < 1e-4 ? 0 : c / d); }, P: function (u, B) { return this.xy(3 + this.PX, 6 + this.en(this.PX, u[0]), B); },
+      X: function (c, u, B, a, M) {
+        var s = this, k = u[0], h = s.xy(3, 6, B), q = s.q(B), roto = Math.abs(k) > 1e-3, px = M.e * 22;
+        if (roto) raya(c, h[0], 0, h[0], M.H, CIAN + 0.9 * a * u[1] + ')', 2, [7, 8]);
+        fraccion(c, M.cola ? h[0] + q * 2.1 : B.x + M.e * 4, M.cola ? B.y + B.h - px * (M.alza || 1.7) : B.y + px * 1.9, 'x² − ' + num(9 - k, Math.abs(k - Math.round(k)) < 0.04 ? 0 : 1), 'x − 3', px, tinta(M, a));
+        texto(c, 'x = 3', h[0] + (k < 0 ? -1 : 1) * M.e * 12, B.y + B.h - M.e * 6, M.e * 17, gris(M, a * (roto ? 1 : 0)), k < 0 ? 'right' : 'left');
+        if (!roto) { c.beginPath(); c.arc(h[0], h[1], M.e * 9.5, 0, 2 * PI); c.fillStyle = M.fondo; c.fill(); c.strokeStyle = M.n > 0.5 ? 'rgba(85,211,228,' + a + ')' : 'rgba(27,42,90,' + a + ')'; c.lineWidth = M.e * 3.2; c.stroke(); }
+      },
+      D: function (x, y, B) { var q = this.q(B), c = ((B.cy - y) / q - this.PX) * this.PX; return [Math.abs(c) < 0.24 ? 0 : tope(c, -3.5, 3.5), 1]; },
+      teclas: [0.5, -3.5, 3.5], dice: function (u) { var k = 9 - u[0]; return 'x al cuadrado menos ' + num(k, Math.abs(k - Math.round(k)) < 0.04 ? 0 : 1) + ', sobre x menos 3. ' + (Math.abs(u[0]) < 1e-3 ? 'Parece entera, y en x = 3 le falta un punto.' : 'En x = 3 la línea se rompe.'); }
+    },
+
+    // s = t², vista cada vez más cerca de t = 3. En la ventana de ancho w, la curva es (h/w)(1 + h/6).
+    instante: {
+      u: [3, 0.62, 0.5], m: function (u, B) { return u[1] * Math.min(B.h, B.w * 0.6) / 1.35; }, y: function (h, u, B) { return B.cy - this.m(u, B) * h * (1 + h * u[0] / 6); },
+      V: function (u, B) { var R = [], i, h; for (i = 0; i <= 120; i++) { h = -1 + i / 60; R.push([B.cx + h * B.w / 2, this.y(h, u, B)]); } return R; },
+      P: function (u, B, libre) { return libre ? [B.cx + u[2] * B.w / 2, this.y(u[2], u, B)] : [B.cx, B.cy]; },
+      X: function (c, u, B, a, M) {
+        var d = u[0] * u[2], m = this.m(u, B), q = this.P(u, B, true), f = d > 0.5 ? 1 : 2, fin = d < 0.0051, o = M.libre ? [B.cx, B.cy] : q, ty = (q[1] - B.cy) / (q[0] - B.cx || 1), k = B.w * 0.47;
+        raya(c, B.x, B.cy + m, B.x + B.w, B.cy - m, CIAN + 0.95 * a + ')', 2, [7, 7]); if (!fin) raya(c, B.cx - k * 0.35, B.cy - k * 0.35 * ty, B.cx + k, B.cy + k * ty, gris(M, 0.6 * a * tope(u[0] * 2)), 1.8);
+        c.beginPath(); c.arc(o[0], o[1], M.e * 6, 0, 2 * PI); c.fillStyle = tinta(M, M.libre ? a : a * tope(u[0] * 3)); c.fill();
+        texto(c, fin ? 'a los 3 s' : 'de 3 s a ' + num(3 + d, f) + ' s', B.cx + M.e * 22, B.cy + M.e * 34, M.e * 18, gris(M, a), 'left', 600); texto(c, (fin ? '6' : num(6 + d, f)) + ' m/s', B.cx + M.e * 22, B.cy + M.e * 64, M.e * 28, tinta(M, a), 'left');
+      },
+      D: function (x, y, B, u) { var s = tope((x - B.cx) / (B.w * 0.42)); return [3 * Math.pow(0.004, 1 - s), u[1], 0.84 * Math.max(s, 0.16)]; },
+      teclas: [-0.2, 0.01, 3], dice: function (u) { var d = u[0] * u[2]; return d < 0.0051 ? 'A los 3 segundos: 6 metros por segundo' : 'De 3 segundos a ' + num(3 + d, 2) + ' segundos: ' + num(6 + d, 2) + ' metros por segundo'; }
+    },
+
+    recta: { u: [0], V: function (u, B) { return [[B.x, B.y + B.h], [B.x + B.w, B.y + B.h]]; }, P: function (u, B) { return [lerp(B.x, B.x + B.w, u[0]), B.y + B.h]; } }
+  };
+  return { N: N, E: E, FREC: FREC, CELDAS: CELDAS, pita: pita, lerp: lerp, tope: tope, suave: suave, llega: llega, num: num, corto: corto, caja: caja, muestra: muestra, alambre: alambre, dobla: dobla, cabe: cabe, cerca: cerca, texto: texto, raya: raya, LETRA: LETRA };
+})();
+// ================= Voz del dispositivo (Web Speech API) =================
+// Sin archivos de audio ni servidores: habla la voz que ya trae el celular, la tableta o el computador.
+// Las preferencias se comparten entre las cápsulas de Didaxis Lab y viven solo en este equipo.
+var VOZ = (function () {
+  var syn = window.speechSynthesis || null, Utt = window.SpeechSynthesisUtterance, KEY = 'didaxis.voz', AND = /Android/i.test(window.navigator.userAgent);
+  var pref = { on: true, rate: 1, uri: '', auto: false }, list = [], token = 0, hold = null, lastCancel = 0, fails = 0, late = 0, timers = [], changed = null;
+  try { var saved = JSON.parse(window.localStorage.getItem(KEY) || '{}'); ['on', 'rate', 'uri', 'auto'].forEach(function (k) { if (typeof saved[k] === typeof pref[k]) pref[k] = saved[k]; }); } catch (e) { /* sin almacenamiento: valen los valores de fábrica */ }
+  if ([0.85, 1, 1.15].indexOf(pref.rate) < 0) pref.rate = 1;
+  function keep() { try { window.localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) { /* solo esta sesión */ } }
+  // es-US, es_US o spa-USA-f000: cada Android escribe el idioma a su manera.
+  var R3 = { usa: 'us', mex: 'mx', esp: 'es', col: 'co', arg: 'ar' };
+  function tag(v) { var p = String(v && v.lang || '').replace(/_/g, '-').toLowerCase().split('-'); return (p[0] === 'spa' ? 'es' : p[0]) + (p[1] ? '-' + (R3[p[1]] || p[1]) : ''); }
+  var F = /paulina|m[oó]nica|sabina|helena|elena|laura|salom|dalia|elvira|paloma|marisol|lupe|pen[eé]lope|conchita|luc[ií]a|m[ií]a\b|isabel|francisca|catalina|camila|ximena|soledad|ang[eé]lica|marcela|karla|larissa|nuria|beatriz|estrella|irene|triana|vera|abril|female|mujer|femenin/i;
+  var M = /jorge|juan|diego|carlos|ra[uú]l|pablo|gonzalo|alonso|[aá]lvaro|tom[aá]s|andr[eé]s|enrique|miguel|lorenzo|alex|mateo|emilio|cecilio|gerardo|liberto|luciano|pelayo|yago|arnau|dario|el[ií]as|nil|sa[uú]l|teo|\bmale|hombre|masculin/i;
+  // Primero el español de Colombia, luego el de América y al final el de España; las voces naturales suman y las de juguete restan.
+  function score(v) {
+    var l = tag(v), n = v.name || '', s = l === 'es-co' ? 100 : (l === 'es-mx' ? 92 : (l === 'es-us' || l === 'es-419' ? 90 : (l === 'es-es' ? 62 : (l.indexOf('es-') === 0 ? 82 : 55))));
+    if (AND && l === 'es-us') s += 12; // la que Android suele traer instalada en América Latina
+    if (/natural|neural|premium|enhanced|mejorad|siri/i.test(n)) s += 16;
+    if (/google/i.test(n)) s += 6;
+    if (/espeak|compact|eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(n)) s -= 45;
+    return s;
+  }
+  function load() {
+    if (!syn) return;
+    var all = [], seen = {}; try { all = syn.getVoices() || []; } catch (e) { all = []; }
+    list = Array.prototype.filter.call(all, function (v) { var k = v && v.name + '|' + tag(v); if (!v || seen[k] || !/^es(-|$)/.test(tag(v))) return false; seen[k] = true; return true; }).sort(function (a, b) { return score(b) - score(a); });
+    list.any = all.length > 0;
+    if (changed) changed();
+  }
+  if (syn) { load(); if ('onvoiceschanged' in syn) syn.addEventListener ? syn.addEventListener('voiceschanged', load) : (syn.onvoiceschanged = load); window.setTimeout(load, 600); window.setTimeout(load, 2500); }
+  // La voz que falla (las de internet, sin conexión) o que nunca arranca se deja a un lado y habla otra del equipo.
+  var bad = {}, slow = {};
+  function usable(v) { return !bad[v.voiceURI] && !slow[v.voiceURI] && !(v.localService === false && window.navigator.onLine === false); }
+  function some() { for (var i = 0; i < list.length; i++) if (usable(list[i])) return true; return false; }
+  // Si el equipo tiene voces pero ninguna en español, no se habla: leer español con voz inglesa confunde.
+  function able() { return !!(syn && Utt) && (some() || !list.any) && fails < 2; }
+  function main() {
+    var i;
+    for (i = 0; i < list.length; i++) if (list[i].voiceURI === pref.uri && usable(list[i])) return list[i];
+    for (i = 0; i < list.length; i++) if (usable(list[i])) return list[i];
+    return null;
+  }
+  // Las voces naturales de Edge no cambian de tono: ahí cada personaje necesita otra voz.
+  function flat(v) { return !!v && /microsoft.*(natural|online)/i.test(v.name || ''); }
+  // Cada personaje tiene su timbre: otra voz del equipo si la hay; si no, la misma con otro tono.
+  var CAST = { sara: ['F', 1.28], elena: ['F', 1.22], leo: ['M', 1.18], bruno: ['M', 1.12], abril: ['F', 1.25], samuel: ['M', 1.15], nico: ['M', 1.24], isa: ['F', 1.14], julian: ['M', 0.97], rosa: ['F', 0.92], pajaro: ['F', 1.6] };
+  function cast(who) {
+    var m = main(), c = CAST[who];
+    if (!c) return { v: m, p: 1 };
+    var g = c[0] === 'F' ? F : M, no = c[0] === 'F' ? M : F, best = null, v;
+    if (who === 'pajaro' && !flat(m)) return { v: m, p: 1.6 };
+    for (var i = 0; i < list.length && !best; i++) { v = list[i]; if (usable(v) && !(v === m && flat(m)) && g.test(v.name) && !(c[0] === 'M' && F.test(v.name)) && score(v) >= (m ? score(m) : 0) - 34) best = v; }
+    if (best) return { v: best, p: c[1] };
+    return { v: m, p: c[0] === 'F' ? 1.32 : (m && no.test(m.name) ? 0.78 : 0.84) };
+  }
+  function clearTimers() { timers.forEach(function (t) { window.clearTimeout(t); }); timers = []; }
+  function later(f, ms) { timers.push(window.setTimeout(f, ms)); }
+  function quiet() { try { syn.cancel(); } catch (e) { /* ya estaba detenida */ } lastCancel = Date.now(); }
+  function stop() { token++; clearTimers(); hold = null; if (syn && (syn.speaking || syn.pending)) quiet(); }
+  // o: { who, solo, start, word(charIndex), end(motivo) } · devuelve false si no hay voz disponible.
+  // Motivos: 'end' terminó, 'cut' no avisó que terminó, 'late' tarda en despertar (se puede volver a intentar) y 'error'.
+  function speak(text, o, again) {
+    stop();
+    if (!able()) return false;
+    var my = token, started = false, done = false, t1 = 0, still = 0, c = cast(o.who), id = c.v && c.v.voiceURI;
+    var u = new Utt(text.replace(/[<>&]/g, ' ')), rate = pref.rate * 0.95; // un poco más pausada que el habla corriente
+    function fin(kind, why) {
+      if (my !== token || done) return;
+      done = true; clearTimers();
+      if (kind === 'error' && why !== 'not-allowed') {
+        if (why) { if (id) bad[id] = true; }
+        else if (!late) { late = 1; kind = 'late'; } // la primera vez, la voz de un celular puede tardar en despertar
+        else { late = 0; if (id) slow[id] = true; }
+        if (kind === 'error' && id && !o.solo && !started && (again || 0) < 2 && some()) { quiet(); if (speak(text, o, (again || 0) + 1)) return; }
+      }
+      if (kind === 'error') fails = why === 'not-allowed' || (id && some()) ? fails + 1 : 2;
+      else if (kind !== 'late') { fails = 0; late = 0; }
+      if (kind !== 'end') quiet();
+      o.end(kind);
+    }
+    function begin() { if (started) return; started = true; t1 = Date.now(); if (o.start) o.start(); }
+    if (c.v) { u.voice = c.v; u.lang = tag(c.v).replace(/-(\w+)$/, function (m) { return m.toUpperCase(); }); } else u.lang = 'es-MX';
+    u.pitch = flat(c.v) ? 1 : c.p; u.rate = Math.max(0.6, Math.min(1.6, rate)); u.volume = 1;
+    u.onstart = function () { if (my === token) begin(); };
+    u.onboundary = function (e) { if (my !== token || (e.name && e.name !== 'word')) return; begin(); if (o.word) o.word(e.charIndex); };
+    u.onend = function () { fin('end'); };
+    u.onerror = function (e) { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; fin('error', e && e.error || 'error'); };
+    hold = u; // referencia viva: algunos navegadores descartan la locución y nunca avisan que terminó
+    // Hay equipos que terminan de hablar y no lo avisan: si ya no suena nada y pasó tiempo de sobra, se da por terminada.
+    function watch() { later(function () { if (started && !syn.speaking && !syn.pending) still++; else still = 0; if (still > 1 && Date.now() - t1 > text.length * 58 / u.rate) fin('end'); else watch(); }, 350); }
+    function go() {
+      if (my !== token) return;
+      try { if (syn.paused) syn.resume(); syn.speak(u); } catch (e) { fin('error', 'speak'); return; }
+      later(function () { if (!started && !syn.speaking && !syn.pending) fin('error'); }, 3000);
+      later(function () { if (!started) fin('error'); }, again || late ? 3200 : 4500);
+      later(function () { fin('cut'); }, 5000 + text.length * 130 / u.rate);
+      watch();
+    }
+    // Tras cancelar, Safari ignora lo que se le pida enseguida: se espera un instante. La primera vez se habla dentro del toque.
+    var gap = 160 - (Date.now() - lastCancel);
+    if (gap > 0) later(go, gap); else go();
+    return true;
+  }
+
+  return {
+    pref: pref, keep: keep, able: able, stop: stop, speak: speak, hablando: function () { return !!(hold && syn && syn.speaking); },
+    voices: function () { return list; }, current: main, onlist: function (f) { changed = f; },
+    supported: !!(syn && Utt), tag: tag, retry: function (uri) { fails = 0; late = 0; slow = {}; if (uri) delete bad[uri]; }
+  };
+})();
+
+// Sonidos hechos en el equipo, sin archivos. Los mismos eventos sirven en vivo y para el video.
+var SON = (function () {
+  var c = null, b = null, on = true, KEY = 'didaxis.trazo.sonido';
+  try { on = window.localStorage.getItem(KEY) !== 'no'; } catch (e) { /* vale lo de fábrica */ }
+  function arma(x) { // bus: volumen general, un compresor suave y un eco corto
+    var g = x.createGain(), k = x.createDynamicsCompressor(), r = x.createConvolver(), w = x.createGain(), n = Math.floor(x.sampleRate * 2.1), B = x.createBuffer(2, n, x.sampleRate), s = 7, i, j;
+    for (j = 0; j < 2; j++) { var D = B.getChannelData(j), a = 0; for (i = 0; i < n; i++) { s = (s * 48271) % 2147483647; var z = (s / 2147483647 * 2 - 1) * Math.pow(1 - i / n, 3.2); a += (z - a) * 0.34; D[i] = a; } }
+    r.buffer = B; w.gain.value = 0.55; g.gain.value = 0.85; k.threshold.value = -16; k.ratio.value = 3; g.connect(k); g.connect(r); r.connect(w); w.connect(k); k.connect(x.destination); return g;
+  }
+  function env(x, sal, t, v, at, d) { var g = x.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(v, 0.0002), t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + d); g.connect(sal); return g; }
+  function osc(x, sal, t, f, d, tipo) { var o = x.createOscillator(); o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t); o.connect(sal); o.start(t); o.stop(t + d + 0.05); return o; }
+  // e = [cuándo, tipo, frecuencia, volumen, duración, otra frecuencia]
+  function toca(x, sal, t, e) {
+    var f = e[2], v = e[3], d = e[4];
+    if (e[1] === 'n') { osc(x, env(x, sal, t, v, 0.006, d), t, f, d); osc(x, env(x, sal, t, v * 0.3, 0.004, d * 0.45), t, f * 2, d); osc(x, env(x, sal, t, v * 0.12, 0.003, d * 0.16), t, f * 4, d); } // cajita de música
+    else if (e[1] === 's') { osc(x, env(x, sal, t, v, d * 0.4, d), t, f, d); } // onda pura
+    else if (e[1] === 'g') { var o = osc(x, env(x, sal, t, v, d * 0.3, d), t, f, d); o.frequency.exponentialRampToValueAtTime(e[5], t + d * 0.86); } // desliza
+    else if (e[1] === 'b') { var p = osc(x, env(x, sal, t, v, 0.01, d), t, f, d); p.frequency.exponentialRampToValueAtTime(f * 0.45, t + d * 0.7); } // golpe bajo
+  }
+  return {
+    arma: arma, toca: toca, puesto: function () { return on; },
+    despierta: function () { if (!on) return; try { var A = window.AudioContext || window.webkitAudioContext; if (!c && A) { c = new A(); b = arma(c); } if (c && c.state === 'suspended') c.resume(); } catch (e) { c = null; } },
+    ya: function (e) { if (on && c && c.state === 'running') toca(c, b, c.currentTime + 0.01, e); },
+    cambia: function () { on = !on; try { window.localStorage.setItem(KEY, on ? 'si' : 'no'); } catch (e) { /* solo esta vez */ } return on; },
+    calla: function () { if (c && b) { b.gain.cancelScheduledValues(c.currentTime); b.gain.setTargetAtTime(0.0001, c.currentTime, 0.08); } }, vuelve: function () { if (c && b) { b.gain.cancelScheduledValues(c.currentTime); b.gain.setTargetAtTime(0.85, c.currentTime, 0.05); } }
+  };
+})();
+// La historia: qué hace la línea en cada paso, qué dice y cómo suena.
+var HIS = (function () {
+  var T = TRAZO, s = T.suave, PI = Math.PI;
+  function r(t, a, b) { return T.tope((t - a) / (b - a)); }
+  var G3 = 196, A3 = 220, B3 = 246.94, C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392, A4 = 440, B4 = 493.88, C5 = 523.25, D5 = 587.33, E5 = 659.26, G5 = 783.99, PENTA = [G3, A3, B3, D4, E4, G4, A4, B4, D5, E5];
+  // Las escenas en orden de grado. «h» es la pregunta cuando el visitante toma el punto.
+  var ESC = [
+    { k: 'linea', h: '' },
+    { k: 'cuadrado', g: 3, r: 'Fábrica de Cuadrados', u: '/recursos/fabrica-de-cuadrados/', h: 'Arrastra el punto. ¿Con cuántos cuadritos se cierra un cuadrado?' },
+    { k: 'espejo', g: 4, r: '¿Dónde cae el pico?', u: '/capsulas/donde-cae-el-pico', h: 'Arrastra el pico. ¿Qué hace el otro?' },
+    { k: 'cerca', g: 5, r: '¿Con la misma cerca cabe el mismo huerto?', u: '/capsulas/con-la-misma-cerca', h: 'Arrastra la esquina. ¿Cuándo cabe más?' },
+    { k: 'moneda', g: 6, r: 'Azar y Probabilidad', u: '/recursos/azar-probabilidad/', h: 'Arrastra el punto. ¿Desde cuándo se calma la línea?' },
+    { k: 'pitagoras', g: 7, r: 'Pitágoras Interactivo', u: '/recursos/pitagoras/', h: 'Arrastra la esquina recta. ¿Qué es lo que no cambia?' },
+    { k: 'robot', g: 8, r: '¿Quién deformó al robot?', u: '/capsulas/quien-deformo-al-robot', h: 'Arrastra la mano del robot. ¿Se deforma?' },
+    { k: 'balon', g: 9, r: 'Función Cuadrática', u: '/recursos/funcion-cuadratica/', h: 'Arrastra el punto más alto. ¿Qué conserva la curva?' },
+    { k: 'onda', g: 10, r: 'Círculo Unitario y Ondas', u: '/recursos/circulo-ondas/', h: 'Arrastra la punta y estira la vuelta. ¿Qué conserva cada punto?' },
+    { k: 'racional', g: 11, r: 'Función Racional: Ver para dudar', u: '/recursos/funcion-racional/', h: 'Arrastra el punto hasta que la línea parezca entera. ¿Lo está?' },
+    { k: 'instante', g: 11, r: 'Un instante de velocidad', u: '/recursos/un-instante-de-velocidad/', h: 'Arrastra el punto para acercarte. ¿A qué velocidad llegas?' },
+    { k: 'recta', h: 'Cada figura es un recurso, puesta en el grado desde el que se usa. Toca una.' }
+  ];
+  var CUENTA = [[2.3, 1], [3.3, 4], [4.5, 9], [6.1, 16]];
+  function cuenta(t) { var i; if (t <= CUENTA[0][0]) return 1; for (i = 1; i < 4; i++) if (t < CUENTA[i][0]) return T.lerp(CUENTA[i - 1][1], CUENTA[i][1], r(t, CUENTA[i - 1][0], CUENTA[i][0])); return 16; }
+  function tMoneda(n) { return 1.9 + 5.9 * Math.pow(n / 400, 1 / 2.3); }
+  function penta(f) { var q = G3 * Math.pow(2, f * 1.75), m = PENTA[0]; PENTA.forEach(function (x) { if (Math.abs(x - q) < Math.abs(m - q)) m = x; }); return m; }
+
+  // e: escena. t: subtítulo. v: lo que dice la voz. d: segundos. m: segundos que tarda en doblarse. f(t, S): el estado. s: sonidos.
+  var PASOS = [
+    { e: 0, d: 3.6, m: 0, t: 'Todo empieza con un punto.', f: function (t, S) { S.g = 1 - s(r(t, 0.1, 1.5)); S.p = 1 + 0.55 * Math.sin(PI * r(t, 1.55, 2.05)); }, s: [[0.1, 'g', G4, 0.05, 1.5, C4], [1.6, 'n', C4, 0.34, 2.2]] },
+    { e: 0, d: 3.9, t: 'Se mueve, y deja una línea.', f: function (t, S) { S.g = s(r(t, 0.25, 3)); }, s: [[0.3, 'g', C4, 0.09, 2.9, G4]] },
+    { e: 1, d: 7.6, m: 2, t: 'En 3.º se dobla y va llenando cuadrados: 1, 4, 9, 16.', v: 'En tercero se dobla y va llenando cuadrados: uno, cuatro, nueve, dieciséis.', f: function (t, S) { var c = cuenta(t); S.x.c = Math.floor(c + 1e-6); S.i = (c - 1) / 15; }, s: [[2.3, 'n', D4, 0.3, 1.2], [3.3, 'n', E4, 0.3, 1.2], [4.5, 'n', G4, 0.3, 1.2], [6.1, 'n', A4, 0.34, 2]] },
+    { e: 2, d: 3.7, m: 2, t: 'En 4.º se mira en el espejo.', v: 'En cuarto se mira en el espejo.', s: [[2, 'n', E4, 0.26, 1.4], [2.35, 'n', G4, 0.26, 1.6]] },
+    { e: 2, d: 5, t: 'Lo que pasa a un lado, pasa al otro.', f: function (t, S) { var a = s(r(t, 0.5, 1.7)), b = s(r(t, 1.9, 3.1)), c = s(r(t, 3.3, 4.4)); S.u = [2 + 1.9 * a - 3 * b + 1.1 * c, 7.3 + 0.9 * a - 1.9 * b + c]; }, s: [[0.9, 'n', G4, 0.24, 1.3], [1.15, 'n', G4, 0.12, 1.3], [2.3, 'n', D4, 0.24, 1.3], [2.55, 'n', D4, 0.12, 1.3], [3.7, 'n', E4, 0.24, 1.6], [3.95, 'n', E4, 0.12, 1.6]] },
+    { e: 3, d: 8.6, m: 1.9, t: 'En 5.º es una cerca. Siempre mide lo mismo; el terreno de adentro, no.', v: 'En quinto es una cerca. Siempre mide lo mismo. El terreno de adentro, no.', i0: [1], f: function (t, S) { S.u = [1 + 4 * s(r(t, 2.9, 6.6))]; }, s: [[2, 'n', G3, 0.28, 1.4], [4.1, 'n', D4, 0.26, 1.3], [4.75, 'n', G4, 0.26, 1.3], [5.35, 'n', B4, 0.26, 1.3], [6.5, 'n', D5, 0.28, 2]] },
+    { e: 4, d: 9.4, m: 1.7, t: 'En 6.º sigue a una moneda. Tiembla, y con muchos lanzamientos se calma cerca de la mitad.', v: 'En sexto sigue a una moneda. Tiembla, y con muchos lanzamientos se calma cerca de la mitad.', i0: [0], f: function (t, S) { S.u = [400 * Math.pow(r(t, 1.9, 7.8), 2.3)]; }, s: [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 19, 25, 34, 48, 70, 105, 160, 250, 390].map(function (n, i) { return [tMoneda(n), 'n', penta(T.FREC[n]), i < 8 ? 0.2 : 0.15, 0.9]; }) },
+    { e: 5, d: 10.4, m: 1.35, entra: 'traza', t: 'En 7.º dibuja tres cuadrados sin levantar el lápiz. Las dos áreas pequeñas suman la grande.', v: 'En séptimo dibuja tres cuadrados sin levantar el lápiz. Las dos áreas pequeñas suman la grande.', f: function (t, S) { S.g = r(t, 1.4, 5.8); S.a = 1; S.x.t = r(t, 6, 8.3); if (t > 5.9) S.i = T.lerp(1, 0.9375, s(r(t, 5.9, 6.5))); }, s: [[6, 'n', 196.22, 0.28, 2.4], [6.8, 'n', 261.63, 0.28, 2.4], [7.6, 'n', 327.04, 0.3, 2.4], [8.5, 'n', 196.22, 0.2, 2.6], [8.5, 'n', 261.63, 0.2, 2.6], [8.5, 'n', 327.04, 0.22, 2.6]] },
+    { e: 6, d: 7.6, m: 2, t: 'En 8.º crece sin deformarse: todo se multiplica por el mismo número.', v: 'En octavo crece sin deformarse: todo se multiplica por el mismo número.', i0: [1], f: function (t, S) { S.u = [1 + s(r(t, 2.7, 5.9))]; }, s: [[2, 'n', A3, 0.26, 1.2], [2.7, 'g', A3, 0.08, 3.4, A4], [5.9, 'n', A4, 0.28, 1.8]] },
+    { e: 7, d: 7, m: 1.9, t: 'En 9.º se curva, y sigue el camino de un balón.', v: 'En noveno se curva, y sigue el camino de un balón.', f: function (t, S) { var v = r(t, 2.1, 4.3); S.a = r(t, 4.4, 5); if (t < 4.5) S.bal = -1 + 2 * v; else S.bal = T.lerp(1, 0, s(r(t, 4.5, 5.4))); }, s: [[2.15, 'n', D4, 0.24, 0.8], [2.4, 'n', G4, 0.24, 0.8], [2.72, 'n', B4, 0.24, 0.9], [3.2, 'n', D5, 0.28, 1.2], [3.68, 'n', B4, 0.24, 0.9], [4, 'n', G4, 0.24, 0.8], [4.25, 'n', D4, 0.24, 1.4]] },
+    { e: 8, d: 9.4, m: 1.9, t: 'En 10.º da una vuelta completa. Si la estiras, aparece una onda.', v: 'En décimo da una vuelta completa. Si la estiras, aparece una onda.', i0: [0], f: function (t, S) { var v = s(r(t, 2.1, 4.3)); S.u = [s(r(t, 4.8, 7.7))]; S.i = t < 4.3 ? v : 1; if (t < 4.7) S.x.vuelta = 2 * PI * v; }, s: [[2.1, 's', E4, 0.1, 2.4], [4.7, 's', E4, 0.15, 4.4], [5.1, 's', E4 * 1.5, 0.05, 3.6]] },
+    { e: 9, d: 7.4, m: 1.8, t: 'En 11.º la x pasa al denominador, y la línea se rompe.', v: 'En undécimo, la equis pasa al denominador. Y la línea se rompe.', i0: [0, 0], f: function (t, S) { var c = s(r(t, 4.1, 5.2)); S.u = [-c, r(t, 4.1, 4.6)]; S.n = r(t, 4, 4.8); S.a = r(t, 4.3, 5); S.x.sin = c < 0.001; S.en = T.lerp(-3.4, -0.06, Math.pow(r(t, 1.9, 4.15), 1.25)); }, s: [[2, 'n', G3, 0.24, 0.9], [2.8, 'n', A3, 0.24, 0.9], [3.5, 'n', B3, 0.26, 0.55], [4.12, 'b', 92, 0.5, 1.5]] },
+    { e: 9, d: 4.9, t: 'Donde el denominador vale cero, no hay punto.', f: function (t, S) { S.u = [-1, 1]; S.n = 1; S.p = 0; S.x.late = t; } },
+    { e: 9, d: 8.6, t: 'A veces los dos lados se vuelven a encontrar. Parece entera, y le falta un punto.', f: function (t, S) { var c = 1 - s(r(t, 0.5, 3.5)); S.u = [c < 0.004 ? 0 : -c, 1 - r(t, 2.7, 3.5)]; S.n = 1; S.p = 0; if (c < 0.004) S.x.late = t - 3.5; }, s: [[1.1, 'n', F4, 0.2, 1.4], [2.2, 'n', E4, 0.2, 1.4], [3.4, 'n', D4, 0.24, 2.6]] },
+    { e: 9, d: 9.6, t: 'Ahí no puedes pisar. Pero puedes acercarte: 5,9; 5,99; 5,999.', v: 'Ahí no puedes pisar. Pero puedes acercarte. Cinco coma nueve. Cinco coma noventa y nueve. Cinco coma novecientos noventa y nueve.', f: function (t, S) { S.u = [0, 0]; S.n = 1; S.en = T.lerp(-3.6, -0.62, s(r(t, 0.3, 2.7))); S.x.cerca = r(t, 2.9, 3.3); S.x.z = Math.max(0, (t - 3.3) / 1.9); }, s: [[3.3, 'n', C4 * 5.9 / 6, 0.24, 1.8], [5.2, 'n', C4 * 5.99 / 6, 0.24, 1.8], [7.1, 'n', C4 * 5.999 / 6, 0.24, 2.2]] },
+    { e: 10, d: 6.8, m: 2, t: 'Ese número que falta es una velocidad: la de un solo instante.', f: function (t, S) { S.u = [3, 0.62, 0.5]; S.n = 1 - r(t, 0.2, 1.3); }, s: [[1.9, 'n', C4, 0.34, 3.2], [2.05, 'n', E4, 0.24, 3], [2.2, 'n', G4, 0.24, 3]] },
+    { e: 10, d: 6.6, t: 'De cerca, la curva parece recta.', f: function (t, S) { S.u = [3 * Math.pow(0.0033, s(r(t, 0.5, 5.2))), 0.62, 0.5]; }, s: [[0.5, 'g', G4, 0.05, 4.9, C5], [5.2, 'n', C5, 0.28, 2.4]] },
+    { e: 10, d: 4.8, t: 'Y queda una línea, la misma del comienzo.', f: function (t, S) { S.u = [0.0099, 0.62 * (1 - s(r(t, 0.5, 2.9))), 0.5]; S.a = 1 - r(t, 0, 0.6); }, s: [[2.8, 'n', C4, 0.3, 2.4]] },
+    { e: 11, d: 8, m: 2, t: 'De 3.º a 11.º, de un solo trazo.', v: 'De tercero a undécimo, de un solo trazo.', f: function (t, S) { S.u = [s(r(t, 2.1, 5.9))]; S.fin = true; }, s: [C4, D4, E4, G4, A4, C5, D5, E5, G5].map(function (f, i) { return [2.15 + i * 0.42, 'n', f, 0.2, 1.1]; }).concat([[6.2, 'n', C4, 0.2, 3.4], [6.2, 'n', E4, 0.18, 3.4], [6.2, 'n', G4, 0.18, 3.4], [6.2, 'n', C5, 0.2, 3.4]]) }
+  ];
+  PASOS.forEach(function (p) { p.m = p.m || 0; p.s = (p.s || []).slice().sort(function (a, b) { return a[0] - b[0]; }); if (!p.v) p.v = p.t; });
+
+  // Los 35 recursos: tipo, nombre, grado desde el que se usa, último grado, enlace.
+  var MAPA = [
+    ['l', 'Fábrica de Cuadrados', 3, 5, '/recursos/fabrica-de-cuadrados/'], ['l', 'Fracciones Vivas', 3, 7, '/recursos/fracciones-vivas/'], ['l', 'Área vs Perímetro', 3, 11, '/recursos/area-vs-perimetro/'],
+    ['c', '¿A quién le toca más chocolatina?', 4, 4, '/capsulas/a-quien-le-toca-mas-chocolatina'], ['c', '¿Quién saltó más lejos?', 4, 4, '/capsulas/quien-salto-mas-lejos'], ['c', '¿Dónde cae el pico?', 4, 4, '/capsulas/donde-cae-el-pico'],
+    ['l', 'Poliedros y Redes 3D', 5, 8, '/recursos/poliedros-redes-3d/'], ['c', '¿Con la misma cerca cabe el mismo huerto?', 5, 5, '/capsulas/con-la-misma-cerca'], ['c', '¿Metió 3 goles en cada partido?', 5, 5, '/capsulas/metio-3-goles-en-cada-partido'], ['c', '¿Es justo el sorteo?', 5, 5, '/capsulas/es-justo-el-sorteo'], ['j', 'Misión Número Secreto', 5, 8, '/juegos/mision-numero-secreto'],
+    ['l', 'Azar y Probabilidad', 6, 10, '/recursos/azar-probabilidad/'], ['c', '¿Cuál jugo sabe más dulce?', 6, 6, '/capsulas/cual-jugo-sabe-mas-dulce'], ['j', 'El último pliegue', 6, 9, '/juegos/el-ultimo-pliegue'], ['j', 'Rumbo Cartesiano', 6, 9, '/juegos/rumbo-cartesiano'], ['j', 'Vigía', 6, 9, '/juegos/vigia'],
+    ['l', 'Pitágoras Interactivo', 7, 11, '/recursos/pitagoras/'], ['l', 'Escala, Semejanza y Tales', 7, 9, '/recursos/escala-semejanza-tales/'], ['l', 'El Peso de los Datos', 7, 10, '/recursos/el-peso-de-los-datos/'], ['c', '¿Queda al mismo precio?', 7, 7, '/capsulas/queda-al-mismo-precio'], ['j', 'Guardianes del Cero', 7, 11, '/juegos/guardianes-del-cero'], ['j', 'Museo de Historia de las Matemáticas', 7, 11, '/juegos/museo-matematicas'],
+    ['l', '¿Vale el paso?', 8, 8, '/recursos/vale-el-paso/'], ['c', '¿Quién deformó al robot?', 8, 8, '/capsulas/quien-deformo-al-robot'], ['j', 'La senda del arquero', 8, 9, '/juegos/senda-del-arquero'], ['j', 'Astral Math', 8, 11, '/juegos/astral-math'],
+    ['l', 'Función Cuadrática', 9, 11, '/recursos/funcion-cuadratica/'], ['c', '¿Con la misma hoja cabe lo mismo?', 9, 9, '/capsulas/con-la-misma-hoja'], ['j', 'Guardianes del Claro', 9, 11, '/juegos/guardianes-del-claro'], ['j', 'Aetheria: el corazón de las funciones', 9, 11, '/juegos/aetheria'],
+    ['l', 'Círculo Unitario y Ondas', 10, 11, '/recursos/circulo-ondas/'], ['l', 'Función Racional: Ver para dudar', 10, 11, '/recursos/funcion-racional/'], ['c', '¿Sube lo mismo en cada parada?', 10, 10, '/capsulas/sube-lo-mismo-en-cada-parada'],
+    ['l', 'Un instante de velocidad', 11, 11, '/recursos/un-instante-de-velocidad/'], ['c', '¿Quién iba más rápido?', 11, 11, '/capsulas/quien-iba-mas-rapido']
+  ];
+  return { ESC: ESC, PASOS: PASOS, MAPA: MAPA, r: r };
+})();
+// El escenario: dibuja la línea, lleva la historia y deja que el visitante tome el punto en cualquier momento.
+var ESCENA = (function () {
+  var T = TRAZO, E = T.E, H = HIS, r = H.r, $ = function (id) { return document.getElementById(id); }, todos = function (q, e) { return Array.prototype.slice.call((e || document).querySelectorAll(q)); };
+  var esc = $('esc'), cv = $('lienzo'), c = cv.getContext('2d'), sub = $('sub'), placa = $('placa'), punto = $('punto'), mapa = $('mapa'), ficha = $('ficha'), grados = $('grados');
+  var W = 0, Al = 0, B, BF, M = { e: 1 }, quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var est = 'inicio', ini = 0, k = 0, t = 0, sc = 0, U = {}, mor = null, sale = null, L = { V: null, g: 1, a: 0, P: null }, S = null, pos = [0, 0], ult = 0, sucio = true, tocado = false, sono = 0, voz = { dice: false, fin: 0, malas: 0 }, sel = -1, vis = true, rafa = 0;
+  var TIPO = { l: 'Laboratorio', j: 'Juego', c: 'Cápsula' };
+
+  // ---------- medidas ----------
+  function mide() {
+    var q = esc.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); W = q.width; Al = q.height;
+    if (cv.width !== Math.round(W * d) || cv.height !== Math.round(Al * d)) { cv.width = Math.round(W * d); cv.height = Math.round(Al * d); } c.setTransform(d, 0, 0, d, 0, 0);
+    M.e = T.tope(Math.min(W / 1060, Al / 640), 0.8, 1.75); M.H = Al; M.W = W;
+    var m = Math.max(35, W * 0.07), a = Math.min(W - 2 * m, Math.max(1120, Al * 1.4)), bajito = Al < 430, arr = bajito ? 28 : W < 700 ? 92 : W >= 1500 && esc.classList.contains('completa') ? 122 : 84, ab = sub.offsetTop - (bajito ? 14 : W < 700 ? 26 : 31 * M.e); B = T.caja((W - a) / 2, arr, a, Math.max(150, ab - arr)); M.cola = bajito; M.alza = bajito ? 3.1 : 0;
+    var b = todos('button', grados), x = function (z) { var w = z.getBoundingClientRect(); return w.left - q.left + w.width / 2; }, y = grados.getBoundingClientRect().top - q.top + 1; BF = T.caja(x(b[0]), 0, x(b[8]) - x(b[0]), y);
+    esc.style.setProperty('--cy', B.cy + 'px'); pon35(); sucio = true;
+  }
+  function cajaDe(i) { return H.ESC[i].k === 'recta' ? BF : B; }
+
+  // ---------- estado de cada instante ----------
+  function pasoS(i, t) { var p = H.PASOS[i], ant = i > 0 && H.PASOS[i - 1].e === p.e, z = { u: E[H.ESC[p.e].k].u.slice(), g: 1, n: 0, a: ant ? 1 : r(t, p.m, p.m + 0.5), p: 1, x: {} }; if (p.f) p.f(t, z); return z; }
+  function libreS() { var q = H.ESC[sc].k; return { u: (U[sc] || E[q].u).slice(), g: 1, n: q === 'racional' ? 1 : 0, a: 1, p: q === 'recta' || q === 'linea' ? 0 : 1, x: { libre: true }, fin: q === 'recta' }; }
+  function ahora() { return est === 'corre' ? pasoS(k, t) : est === 'inicio' ? { u: [1], g: quieto ? 1 : T.suave(r(ini, 0.2, 1.9)), n: 0, a: 0, p: 1, x: {} } : libreS(); }
+  function foto() { if (!L.V) return T.muestra([[B.x, B.cy], [B.x + B.w, B.cy]]); return L.P || T.muestra(L.g < 1 ? corta(L.V, L.g) : L.V); }
+  function corta(V, g) { var P = T.muestra(V), n = Math.max(2, Math.round(g * (T.N - 1)) + 1), R = [], i; for (i = 0; i < n; i++) R.push([P.X[i], P.Y[i]]); return R; }
+  // Cambia de forma doblando la línea que esté en pantalla, sea cual sea.
+  function cambia(i, seg, u, traza, fija) {
+    var P = foto(), q = E[H.ESC[i].k], V = q.V(u, cajaDe(i)), Q = T.muestra(V), f = q.P(u, cajaDe(i), est !== 'corre');
+    sale = L.a > 0.02 && L.q ? { q: L.q, u: L.u, x: L.x, B: L.B, a: L.a } : null;
+    var m = [16, 18, W - 16, sub.offsetTop - 12];
+    mor = { m: m, c0: T.cabe(P, m), c1: T.cabe(Q, m), a: T.alambre(P), b: T.alambre(Q), P0: P, i0: T.cerca(P, pos[0], pos[1]), i1: T.cerca(Q, f[0], f[1]), x: 0, d: quieto ? 0.01 : seg, traza: traza, fija: fija, p0: pos.slice(), A: [Q.X[0], Q.Y[0]] }; sc = i; L.P = null;
+  }
+
+  // ---------- dibujo ----------
+  function mezcla(n) { return 'rgb(' + [[27, 85], [42, 211], [90, 228]].map(function (p) { return Math.round(T.lerp(p[0], p[1], n)); }).join(',') + ')'; }
+  function trazo(P, i0, i1) { c.beginPath(); for (var i = i0; i <= i1; i++) { if (i === i0 || (P.corte && i === P.corte)) c.moveTo(P.X[i], P.Y[i]); else c.lineTo(P.X[i], P.Y[i]); } c.stroke(); }
+  function apuntes(q, u, b, a, x) { if (a < 0.02 || !q.X) return; M.libre = x.libre; M.t = x.t; M.vuelta = x.vuelta; M.c = x.c; c.save(); q.X(c, u, b, a, M); c.restore(); }
+  function disco(x, y, R, col) { c.beginPath(); c.arc(x, y, R, 0, 2 * Math.PI); c.fillStyle = col; c.fill(); }
+  function pinta() {
+    var q = E[H.ESC[sc].k], b = cajaDe(sc), n = S.n, lw = T.tope(M.e * 5.4, 4.2, 9.4), dob = mor && !mor.traza, V = null, p = null, i, g = S.g;
+    M.n = n; M.fondo = n > 0.5 ? '#101B40' : '#F8FBFD'; c.clearRect(0, 0, W, Al);
+    if (sale && mor) apuntes(sale.q, sale.u, sale.B, sale.a * (1 - r(mor.x, 0, 0.35)), sale.x);
+    var a = mor && !mor.fija && !mor.traza ? 0 : S.a; if (H.ESC[sc].k !== 'racional' || !S.x.sin) apuntes(q, S.u, b, a, S.x);
+    c.strokeStyle = mezcla(n); c.lineWidth = lw; c.lineJoin = c.lineCap = 'round';
+    if (dob) { var z = mor.x / mor.d, D = T.dobla(mor.a, mor.b, z, mor.m, mor.c0, mor.c1); L.P = D; trazo(D, 0, T.N - 1); i = T.lerp(mor.i0, mor.i1, T.suave(z)); p = enP(D, i); }
+    else {
+      V = q.V(S.u, b); L.P = null;
+      if (mor) { // recoge la línea en el punto, lo lleva a la primera esquina y vuelve a dibujar
+        var w = T.suave(r(mor.x, 0, 0.75)), v = T.suave(r(mor.x, 0.75, 1.35)); if (w < 1) trazo(mor.P0, Math.round(w * mor.i0), Math.round(T.lerp(T.N - 1, mor.i0, w))); p = [T.lerp(mor.p0[0], mor.A[0], v), T.lerp(mor.p0[1], mor.A[1], v)]; g = 0;
+      } else if (g < 1) { if (g > 0.002) { var R = corta(V, g); c.beginPath(); R.forEach(function (z, j) { if (j) c.lineTo(z[0], z[1]); else c.moveTo(z[0], z[1]); }); c.stroke(); p = R[R.length - 1]; } else p = V[0]; }
+      else { c.beginPath(); V.forEach(function (z, j) { if (!j || j === V.corte) c.moveTo(z[0], z[1]); else c.lineTo(z[0], z[1]); }); c.stroke(); }
+      if (!p) p = S.i !== undefined ? enP(T.muestra(V), S.i * (T.N - 1)) : S.en !== undefined ? q.xy(3 + S.en, 6 + q.en(S.en, S.u[0]), b) : S.bal !== undefined ? [b.cx + S.bal * q.R(b), q.pi(b) - S.u[1] * b.h * 0.84 * (1 - S.bal * S.bal)] : q.P(S.u, b, S.x.libre);
+      L.V = V; L.g = g;
+    }
+    L.q = q; L.u = S.u; L.x = S.x; L.B = b; L.a = a; pos = p;
+    if (H.ESC[sc].k === 'racional' && !mor) hueco(q, b);
+    if (H.ESC[sc].k === 'racional' || L.rac) desvanece(); L.rac = H.ESC[sc].k === 'racional' || !!mor && L.rac;
+    if (H.ESC[sc].k === 'recta') rectaFinal(b);
+    if (S.p > 0.01) {
+      var R0 = M.e * 11 * S.p, late = est !== 'corre' && !tocado && !mor ? (Math.sin(ult / 320) + 1) / 2 : 0;
+      if (est === 'explora' && !mor) disco(p[0], p[1], R0 * (1.75 + late * 0.75), 'rgba(245,158,11,' + (0.26 - late * 0.12) + ')');
+      disco(p[0], p[1], R0 + M.e * 2.6, '#FFFFFF'); disco(p[0], p[1], R0, '#F59E0B');
+    }
+    var fuera = S.p < 0.5 || p[1] < -20; punto.style.transform = 'translate(' + (p[0] - 30).toFixed(1) + 'px,' + (p[1] - 30).toFixed(1) + 'px)'; punto.style.visibility = est === 'inicio' || fuera ? 'hidden' : 'visible';
+    if (n !== L.n) { L.n = n; esc.style.setProperty('--n', n.toFixed(3)); esc.classList.toggle('noche', n > 0.5); }
+  }
+  // La línea que se va hacia abajo se apaga antes de llegar al subtítulo.
+  function desvanece() { var y1 = sub.offsetTop + 2, y0 = y1 - 70, f = c.createLinearGradient(0, y0, 0, y1); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = f; c.fillRect(0, y0, W, Al - y0); c.globalCompositeOperation = 'source-over'; }
+  function enP(P, i) { i = T.tope(i, 0, T.N - 1); var j = Math.min(T.N - 2, Math.floor(i)), f = i - j; return [T.lerp(P.X[j], P.X[j + 1], f), T.lerp(P.Y[j], P.Y[j + 1], f)]; }
+  // El hueco late, y al acercarse se ve que siempre queda más camino: cada marco es diez veces más pequeño que el anterior.
+  function hueco(q, b) {
+    var h = q.xy(3, 6, b), v = S.x.late, z = S.x.cerca;
+    if (v !== undefined && v > 0) { var f = (v % 1.6) / 1.6; c.beginPath(); c.arc(h[0], h[1], M.e * (11 + 34 * f), 0, 2 * Math.PI); c.strokeStyle = 'rgba(245,158,11,' + (0.75 * (1 - f) * Math.min(1, v * 2)) + ')'; c.lineWidth = 2.4; c.stroke(); }
+    if (z) {
+      for (var j = -1; j < 5; j++) { var l = M.e * 30 * Math.pow(10, S.x.z - j), al = T.tope((l / M.e - 18) / 30) * T.tope(1.6 - l / (Al * 0.9)) * 0.5 * z; if (al > 0.01) { c.strokeStyle = 'rgba(85,211,228,' + al + ')'; c.lineWidth = 1.5; c.strokeRect(h[0] - l, h[1] - l, 2 * l, 2 * l); } }
+      var u = Math.min(2, Math.floor(S.x.z + 0.02)), x = h[0] + M.e * 34; T.texto(c, 'x = 2,' + '999'.slice(0, u + 1), x, h[1] + M.e * 34, M.e * 19, 'rgba(206,218,240,' + z + ')', 'left', 600); T.texto(c, 'y = 5,' + '999'.slice(0, u + 1), x, h[1] + M.e * 66, M.e * 29, 'rgba(255,255,255,' + z + ')', 'left');
+    }
+  }
+  // ---------- la recta de los grados y los 35 recursos ----------
+  function pon35() {
+    if (!mapa.children.length) return; var N = {}, paso = BF.w / 8, lado = Math.min(paso * 0.86, W < 700 ? 34 : Math.max(44, 38 * M.e), (BF.y + BF.h - (Al < 430 ? 82 : 190)) / 6.2);
+    H.MAPA.forEach(function (m, i) { var j = N[m[2]] = (N[m[2]] || 0) + 1, b = mapa.children[i].firstChild; b.style.left = (BF.x + (m[2] - 3) * paso - lado / 2) + 'px'; b.style.top = (BF.y + BF.h - M.e * 16 - j * lado) + 'px'; b.style.width = b.style.height = lado + 'px'; b.dataset.j = j; });
+  }
+  function rectaFinal(b) {
+    var i, x, v = est === 'corre' ? t : 99; if (mor && est !== 'corre') v = mor.x / mor.d > 0.7 ? 99 : 0;
+    for (i = 0; i < 9; i++) { x = b.x + b.w * i / 8; var a = r(v, 1.9 + i * 0.1, 2.2 + i * 0.1); if (a > 0) T.raya(c, x, b.y + b.h - 9 * a, x, b.y + b.h + 9 * a, mezcla(0), 3); }
+    if (sel >= 0) { var m = H.MAPA[sel], x0 = b.x + b.w * (m[2] - 3) / 8, x1 = b.x + b.w * (m[3] - 3) / 8; c.beginPath(); c.moveTo(x0 - (m[2] === m[3] ? 0.1 : 0), b.y + b.h); c.lineTo(x1, b.y + b.h); c.strokeStyle = '#0BC0D8'; c.lineWidth = M.e * 11; c.stroke(); }
+    H.MAPA.forEach(function (m, i) { var e = mapa.children[i].firstChild, f = T.llega(r(v, 2.15 + (m[2] - 3) * 0.42 + Number(e.dataset.j) * 0.06, 2.5 + (m[2] - 3) * 0.42 + Number(e.dataset.j) * 0.06)); e.style.opacity = f; e.style.transform = 'scale(' + (0.3 + 0.7 * f) + ')'; });
+  }
+  function elige(i) {
+    sel = i; esc.classList.add('elegido'); todos('button', mapa).forEach(function (b, j) { b.setAttribute('aria-pressed', String(i === j)); b.tabIndex = j === Math.max(0, i) ? 0 : -1; }); var m = H.MAPA[i], g = m[2] === m[3] ? 'Grado ' + m[2] + '.º' : 'De ' + m[2] + '.º a ' + m[3] + '.º';
+    ficha.querySelector('.ley').hidden = true; var d = ficha.querySelector('.det'); d.hidden = false; d.querySelector('span').textContent = TIPO[m[0]] + '. ' + g; d.querySelector('b').textContent = m[1]; d.querySelector('a').href = m[4]; d.querySelector('a').setAttribute('aria-label', 'Abrir ' + m[1]); sucio = true;
+  }
+
+  // ---------- la historia ----------
+  function di(txt) { if (sub.textContent !== txt) sub.textContent = txt; }
+  function rotulo() {
+    var e = H.ESC[sc], f = e.k === 'recta'; placa.hidden = !e.u; if (e.u) { placa.href = e.u; placa.firstChild.textContent = e.g + '.º'; placa.children[1].textContent = e.r; }
+    esc.classList.toggle('final', f); mapa.hidden = !f; ficha.hidden = !f || est === 'corre'; todos('button', grados).forEach(function (b, i) { var si = e.g === i + 3; b.classList.toggle('va', si); if (si) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    punto.setAttribute('aria-label', e.h ? e.h.split(/[.?]/)[0] : 'El punto'); aria();
+  }
+  function aria() { var q = E[H.ESC[sc].k]; if (!q.dice) return; var u = S && S.u || q.u, v = q.teclas; punto.setAttribute('aria-valuemin', v[1]); punto.setAttribute('aria-valuemax', v[2]); punto.setAttribute('aria-valuenow', String(Math.round(u[0] * 100) / 100)); punto.setAttribute('aria-valuetext', q.dice(u)); }
+  function habla() { voz.dice = false; voz.fin = 0; if (!VOZ.pref.on || !VOZ.able() || voz.malas > 1) return; voz.dice = VOZ.speak(H.PASOS[k].v, { solo: true, end: function (x) { voz.dice = false; voz.fin = t; voz.malas = x === 'cut' ? voz.malas + 1 : 0; } }); } // si el equipo nunca avisa que terminó de hablar, la historia sigue sin voz
+  function entra(i, suelta) { // empieza el paso i; «suelta» cuando la forma en pantalla no es la que el paso espera
+    var p = H.PASOS[i], ant = sc; k = i; t = 0; sono = 0; di(p.t); var z = pasoS(i, p.m); if (p.i0) z.u = p.i0;
+    if (p.m && !(p.e === 0)) cambia(p.e, p.entra ? 1.35 : p.m, z.u, p.entra); else if (p.e !== ant || (suelta && p.e)) cambia(p.e, 0.9, pasoS(i, 0).u, false, true); else mor = null;
+    rotulo(); habla();
+  }
+  // En el celular el escenario pasa a ocupar toda la pantalla
+  function ocupa() { if (est !== 'inicio' || window.innerWidth > 900) return; window.setTimeout(function () { window.scrollTo({ top: esc.getBoundingClientRect().top + window.pageYOffset, behavior: quieto ? 'auto' : 'smooth' }); }, 30); }
+  function corre(i) { ocupa(); est = 'corre'; sel = -1; voz.malas = 0; esc.classList.remove('inicio', 'elegido'); esc.classList.add('corre'); SON.despierta(); SON.vuelve(); boton(); sub.setAttribute('aria-live', VOZ.pref.on && VOZ.able() ? 'off' : 'polite'); entra(i, true); latido(); }
+  function explora(i, u, seg) {
+    var f = H.ESC[i].k === 'recta'; VOZ.stop(); SON.calla(); voz.dice = false; ocupa(); est = f ? 'fin' : 'explora'; esc.classList.remove('inicio', 'corre', 'quieto', 'elegido'); if (u) U[i] = u; S = null; sel = -1; if (f) { ficha.querySelector('.ley').hidden = false; ficha.querySelector('.det').hidden = true; }
+    if (seg !== 0) { var q = E[H.ESC[i].k]; cambia(i, seg || 1.25, U[i] || q.u); } else { mor = null; sc = i; } S = libreS(); sub.setAttribute('aria-live', 'polite'); di(H.ESC[i].h); rotulo(); boton(); sucio = true;
+  }
+  function pausa() { if (est !== 'corre') return; var q = H.ESC[sc].k, u = S.u.slice(); if (q === 'linea') { VOZ.stop(); SON.calla(); explora(1); return; } if (q === 'onda' && u[0] < 0.02) u = [0.02]; if (q === 'racional') u[1] = 1; if (q === 'instante') u = [T.tope(u[0], 0.012, 3), 0.62, 0.5]; if (q === 'moneda') u = [Math.max(1, Math.round(u[0]))]; if (q === 'cuadrado') u = [16]; explora(sc, u, mor || L.g < 1 ? 0.7 : 0.35); }
+  function sigue() { if (est === 'corre') { pausa(); return; } if (est === 'inicio' || est === 'fin') { corre(0); return; } for (var i = 0; i < H.PASOS.length; i++) if (H.PASOS[i].e === sc) { corre(i); return; } }
+  function ve(i) { i = T.tope(i, 1, H.ESC.length - 1); if (est === 'corre') { for (var j = 0; j < H.PASOS.length; j++) if (H.PASOS[j].e === i) { SON.calla(); SON.vuelve(); entra(j, true); return; } } else explora(i); }
+  function boton() { var b = $('ver2'), c0 = est === 'corre'; b.classList.toggle('pausa', c0); b.setAttribute('aria-label', c0 ? 'Pausar' : est === 'fin' ? 'Ver la historia otra vez' : 'Ver la historia'); b.title = b.getAttribute('aria-label'); $('ant').disabled = est === 'inicio'; }
+
+  // ---------- el reloj ----------
+  function cuadro(ms) {
+    rafa = 0; var dt = Math.min(0.2, Math.max(0, (ms - ult) / 1000)); ult = ms; avanza(dt); if (est === 'corre' || mor || sucio || (!tocado && est === 'explora') || (est === 'inicio' && ini < 2.1)) { S = ahora(); pinta(); sucio = false; } latido();
+  }
+  function avanza(dt) {
+    if (mor) { mor.x += dt; if (mor.x >= mor.d) { if (est === 'corre' && mor.traza && t < mor.d) t = mor.d; mor = null; sale = null; L.P = null; sucio = true; } }
+    if (est === 'inicio') ini += dt; if (est !== 'corre') return; if (mor && mor.fija) return;
+    var p = H.PASOS[k]; t += dt; while (sono < p.s.length && p.s[sono][0] <= t) { SON.ya(p.s[sono]); sono++; }
+    if (t >= Math.max(p.d + (quieto ? 0.8 : 0), voz.fin + 0.5) && (!voz.dice || t > p.d + 9)) { if (k + 1 < H.PASOS.length) entra(k + 1); else { est = 'fin'; esc.classList.remove('corre', 'quieto'); S = libreS(); di(H.ESC[sc].h); sub.setAttribute('aria-live', 'polite'); rotulo(); boton(); sucio = true; if (document.activeElement === punto) $('ver2').focus(); } }
+  }
+  function latido() { if (!rafa && vis && !document.hidden) rafa = window.requestAnimationFrame(cuadro); }
+
+  // ---------- manos ----------
+  function mueve(x, y) { var q = E[H.ESC[sc].k]; if (!q.D) return; U[sc] = q.D(x, y, B, libreS().u); S = libreS(); tocado = true; sucio = true; aria(); }
+  var toma = null;
+  punto.addEventListener('pointerdown', function (e) { if (e.button) return; e.preventDefault(); var q = esc.getBoundingClientRect(); if (est === 'corre') pausa(); if (est !== 'explora') return; toma = [pos[0] - (e.clientX - q.left), pos[1] - (e.clientY - q.top)]; try { punto.setPointerCapture(e.pointerId); } catch (x) { /* sigue sin captura */ } punto.focus({ preventScroll: true }); esc.classList.add('toma'); });
+  punto.addEventListener('pointermove', function (e) { if (!toma || mor) return; var q = esc.getBoundingClientRect(); toma[0] *= 0.9; toma[1] *= 0.9; mueve(e.clientX - q.left + toma[0], e.clientY - q.top + toma[1]); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { punto.addEventListener(n, function () { toma = null; esc.classList.remove('toma'); }); });
+  punto.addEventListener('keydown', function (e) {
+    var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 3, PageDown: -3 }[e.key], q = E[H.ESC[sc].k]; if (!d || !q.teclas) return; e.preventDefault(); e.stopPropagation(); if (est === 'corre') pausa(); mor = null; var u = libreS().u, v = q.teclas;
+    if (H.ESC[sc].k === 'instante') { var s0 = 1 - Math.log(u[0] / 3) / Math.log(0.004); s0 = T.tope(s0 + 0.08 * d); u = [3 * Math.pow(0.004, 1 - s0), 0.62, 0.84 * Math.max(s0, 0.16)]; } else { u[0] = T.tope(u[0] + Math.abs(v[0]) * d, v[1], v[2]); if (H.ESC[sc].k === 'racional') u[0] = Math.abs(u[0]) < 0.2 ? 0 : Math.round(u[0] * 2) / 2; }
+    U[sc] = u; S = libreS(); tocado = true; sucio = true; aria();
+  });
+  function monta() {
+    H.MAPA.forEach(function (m, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = m[0]; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', m[1] + ', ' + TIPO[m[0]].toLowerCase() + ' desde ' + m[2] + '.º'); b.tabIndex = i ? -1 : 0; b.appendChild(document.createElement('i')); b.addEventListener('click', function () { elige(i); }); li.appendChild(b); mapa.appendChild(li); });
+    mapa.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); var L = todos('button', mapa), i = L.indexOf(document.activeElement); i = T.tope(i + d, 0, L.length - 1); elige(i); L[i].focus(); });
+    todos('button', grados).forEach(function (b, i) { b.addEventListener('click', function () { ve(i + 1); }); });
+    $('ver').addEventListener('click', function () { corre(0); $('ver2').focus({ preventScroll: true }); }); $('juega').addEventListener('click', function () { explora(1); punto.focus({ preventScroll: true }); }); $('ver2').addEventListener('click', sigue);
+    $('ant').addEventListener('click', function () { ve(sc - 1); }); $('sig').addEventListener('click', function () { ve(est === 'inicio' ? 1 : sc + 1); }); $('bmapa').addEventListener('click', function () { ve(11); });
+    var bv = $('bvoz'), bs = $('bson'), bp = $('bpan');
+    function ajustes() { var hay = VOZ.able(); bv.disabled = !hay; bv.setAttribute('aria-pressed', String(hay && VOZ.pref.on)); bv.title = hay ? (VOZ.pref.on ? 'Quitar la voz' : 'Poner la voz') : 'Este equipo no tiene una voz en español'; bs.setAttribute('aria-pressed', String(SON.puesto())); bs.title = SON.puesto() ? 'Quitar el sonido' : 'Poner el sonido'; }
+    bv.addEventListener('click', function () { VOZ.pref.on = !VOZ.pref.on; VOZ.keep(); if (!VOZ.pref.on) { VOZ.stop(); voz.dice = false; } else if (est === 'corre') habla(); sub.setAttribute('aria-live', VOZ.pref.on && est === 'corre' ? 'off' : 'polite'); ajustes(); });
+    bs.addEventListener('click', function () { SON.cambia(); if (SON.puesto()) { SON.despierta(); SON.vuelve(); } else SON.calla(); ajustes(); }); VOZ.onlist(ajustes); ajustes();
+    var pide = esc.requestFullscreen || esc.webkitRequestFullscreen; if (!pide || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) bp.hidden = true;
+    bp.addEventListener('click', function () { var f = document.fullscreenElement || document.webkitFullscreenElement; if (f) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { var x = pide.call(esc); if (x && x.catch) x.catch(function () { /* el equipo no lo permite aquí */ }); } });
+    function pant() { var f = !!(document.fullscreenElement || document.webkitFullscreenElement); esc.classList.toggle('completa', f); bp.setAttribute('aria-pressed', String(f)); bp.title = f ? 'Salir de pantalla completa' : 'Pantalla completa'; bp.setAttribute('aria-label', bp.title); window.setTimeout(mide, 60); }
+    document.addEventListener('fullscreenchange', pant); document.addEventListener('webkitfullscreenchange', pant);
+    var reloj = 0; function despierto() { esc.classList.remove('quieto'); window.clearTimeout(reloj); reloj = window.setTimeout(function () { if (est === 'corre' && esc.classList.contains('completa')) esc.classList.add('quieto'); }, 2600); } ['pointermove', 'pointerdown', 'keydown'].forEach(function (n) { esc.addEventListener(n, despierto); });
+    esc.addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey) return; var b = e.target.tagName === 'BUTTON' || e.target.tagName === 'A'; if (e.key === ' ' && !b) { e.preventDefault(); sigue(); } else if (e.key === 'ArrowRight' && est !== 'inicio') { e.preventDefault(); ve(sc + 1); } else if (e.key === 'ArrowLeft' && est !== 'inicio') { e.preventDefault(); ve(sc - 1); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { if (est === 'corre') pausa(); } else { ult = window.performance.now(); latido(); } }); window.addEventListener('pagehide', function () { VOZ.stop(); });
+    if (window.IntersectionObserver) new window.IntersectionObserver(function (L) { vis = L[L.length - 1].isIntersecting; if (vis) latido(); else if (est === 'corre') pausa(); }, { threshold: 0.05 }).observe(esc);
+    if (window.ResizeObserver) new window.ResizeObserver(mide).observe(esc); else window.addEventListener('resize', mide);
+    mide(); S = ahora(); pos = [B.x + B.w, B.cy]; boton(); pinta(); var h = window.location.hash, n = Number(h.slice(1)); if (h === '#mapa') explora(H.ESC.length - 1); else if (n >= 3 && n <= 11) explora(Math.round(n) - 2); latido();
+  }
+  return { monta: monta };
+})();
+ESCENA.monta();
+})();
+</script>
+</body>
+</html>

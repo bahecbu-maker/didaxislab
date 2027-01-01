@@ -20,6 +20,7 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 | `juegos/` | Directorio y un archivo por juego. En `mini/` están las vistas previas del directorio |
 | `capsulas/` | Directorio, un archivo por cápsula y su imagen para compartir (`-og.png`) |
 | `fundamentacion/` | Marco de calidad de las cápsulas |
+| `trazo/` | «De un solo trazo»: la historia animada de la línea, su video y el mapa de los 35 recursos |
 | `informes/` | Lector de informes: junta los archivos que descargan los estudiantes de una clase |
 | `aulas/` | Página para docentes que prueban un recurso, con sus documentos en `archivos/`. No está enlazada ni sale en los buscadores |
 | `autor/`, `privacidad/` y `creditos/` | Páginas del proyecto |
@@ -31,11 +32,21 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 
 1. **Edita esta copia.** No guardes la página desde el navegador para editarla: Cloudflare le agrega su contador al servirla, y ese código se queda en el archivo.
 2. **Cambia la versión en todas partes el mismo día.** El número va en el simulador (etiquetas `citation_`, pie de página y archivos que descarga), la ficha, la guía docente, la portada, el directorio y Zenodo.
-3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas, las páginas `informes/` y `aulas/`, y los simuladores de Un instante de velocidad, ¿Vale el paso? y Función Racional solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
+3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas, las páginas `trazo/`, `informes/` y `aulas/`, y los simuladores de Un instante de velocidad, ¿Vale el paso? y Función Racional solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
 4. **Revisa la imagen para compartir.** Mide 1200 × 630 píxeles y su nombre está en la etiqueta `og:image`.
 5. **Anota la página y la fecha en `sitemap.xml`.** Los simuladores no van ahí, porque su dirección oficial es la ficha.
 6. **Cuida lo que guarda el navegador.** El avance de cada cápsula queda en una clave como `didaxis.capsulas.carrera.1.1`. El directorio de cápsulas la lee para mostrar por dónde va el estudiante. Si la cambias en una cápsula, cámbiala también en `capsulas/index.html`.
 7. **Escribe el cambio en `CAMBIOS.md`.**
+
+## La línea viva
+
+La línea que subraya el título de la portada y la página `trazo/` usan el mismo motor de dibujo, `var TRAZO`, copiado en los dos archivos. Si cambias una figura, cámbiala en ambos.
+
+- En `index.html`, la lista `FIG` tiene el grado, el recurso, el enlace y la pregunta de cada figura.
+- En `trazo/index.html`, `PASOS` tiene la historia: el subtítulo `t`, lo que lee la voz `v`, los segundos `d` y las notas `s`.
+- `MAPA` tiene los 35 recursos: el tipo (`l`, `j` o `c`), el nombre, el primer grado, el último y el enlace. **Cuando publiques un recurso, agrégalo ahí** y cambia el 35 en la portada.
+- `/trazo/#mapa` abre el mapa y `/trazo/#7` abre la figura de 7.º. Sirve con cualquier grado, de 3 a 11.
+- `trazo/index.html` tiene huella de seguridad: si cambias algo del programa, actualízala. El video no cambia solo: si cambias la historia, vuelve a grabarlo o quita su enlace.
 
 ## Las cartas de la portada
 
