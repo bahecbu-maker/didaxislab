@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recursos y laboratorios interactivos — Didaxis Lab</title>
-<meta name="description" content="Directorio docente de los doce laboratorios interactivos de Didaxis Lab: simuladores abiertos de matemáticas con retos y preguntas tipo Saber 11, guías y fichas imprimibles, código para Moodle y cita APA.">
+<meta name="description" content="Directorio docente de los trece laboratorios interactivos de Didaxis Lab: simuladores abiertos de matemáticas con retos y preguntas tipo Saber 11, guías y fichas imprimibles, código para Moodle y cita APA.">
 
 <!-- ============ METADATOS Y SEO ============ -->
 <link rel="canonical" href="https://didaxislab.com/recursos/">
@@ -40,7 +40,7 @@
       "@id": "https://didaxislab.com/recursos/#pagina",
       "name": "Recursos y laboratorios interactivos — Didaxis Lab",
       "url": "https://didaxislab.com/recursos/",
-      "description": "Directorio docente de los doce laboratorios interactivos de matemáticas de Didaxis Lab, con retos y preguntas tipo Saber 11, guías y fichas imprimibles y uso sin conexión.",
+      "description": "Directorio docente de los trece laboratorios interactivos de matemáticas de Didaxis Lab, con retos y preguntas tipo Saber 11, guías y fichas imprimibles y uso sin conexión.",
       "inLanguage": "es-CO",
       "isPartOf": { "@id": "https://didaxislab.com/#website" },
       "mainEntity": { "@id": "https://didaxislab.com/recursos/#lista" }
@@ -57,7 +57,7 @@
       "@type": "ItemList",
       "@id": "https://didaxislab.com/recursos/#lista",
       "name": "Laboratorios interactivos de Didaxis Lab",
-      "numberOfItems": 12,
+      "numberOfItems": 13,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -281,6 +281,24 @@
             "author": { "@id": "https://didaxislab.com/#autor" },
             "teaches": "Interpretar la velocidad instantánea como razón de cambio en intervalos cada vez más cortos y pendiente de la recta tangente, contrastando trayectorias suaves y por tramos."
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "LearningResource",
+            "name": "Función Racional: Ver para dudar",
+            "version": "2.2 (en pilotaje)",
+            "url": "https://didaxislab.com/recursos/funcion-racional/",
+            "description": "Tres trampas visuales de las funciones racionales —un hueco que no se ve, una asíntota que sí se cruza y una curva que parece tocar— para conjeturar, contrastar y argumentar con datos y garantía.",
+            "learningResourceType": "Simulación interactiva",
+            "educationalLevel": "Grados 10.º y 11.º",
+            "inLanguage": "es-CO",
+            "isAccessibleForFree": true,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "author": { "@id": "https://didaxislab.com/#autor" },
+            "teaches": "Analizar dominio, huecos y asíntotas de funciones racionales contrastando gráfica, tabla y álgebra, y argumentar con datos, garantía y refutación en lugar de confiar solo en la imagen."
+          }
         }
       ]
     }
@@ -452,9 +470,8 @@
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan-deep);background:var(--cyan-soft);}
   .btn-ghost svg{width:15px;height:15px;flex:0 0 auto;}
 
-  /* ── Tarjeta editorial de cierre (ocupa todo el ancho bajo la rejilla 2×6) ── */
-  .card-suggest{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);
-    gap:18px 28px;align-items:center;
+  /* ── Tarjeta editorial de cierre (con 13 laboratorios, llena el puesto que queda en la última fila) ── */
+  .card-suggest{display:flex;flex-direction:column;justify-content:center;gap:26px;
     background:linear-gradient(155deg,#F7FBFD 0%,#FFFFFF 62%,#EEF8FA 100%);
     border:1.5px dashed #B9DCE4;box-shadow:none;padding:26px 28px;}
   .card-suggest:hover{transform:none;border-color:var(--cyan);box-shadow:var(--shadow);}
@@ -465,7 +482,7 @@
   .suggest-list{list-style:none;margin-top:0;padding-top:0;border-top:0;
     display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--ink);}
   .card-suggest .acciones{padding-top:4px;margin-top:0;}
-  @media (max-width:880px){ .card-suggest{grid-template-columns:1fr;padding:24px 22px;} }
+  @media (max-width:880px){ .card-suggest{gap:18px;padding:24px 22px;} }
   .suggest-list li{display:flex;align-items:flex-start;gap:9px;}
   .suggest-list li::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;
     background:var(--cyan);margin-top:8px;}
@@ -605,9 +622,9 @@
     <div class="page-head-inner">
       <span class="eyebrow">Directorio docente · Didaxis Lab</span>
       <h1>Recursos</h1>
-      <p>Los doce laboratorios interactivos de matemáticas con ficha curricular, código para incrustar en Moodle y cita APA lista para copiar. Cada recurso incluye retos con retroalimentación y materiales para el docente; los de grados superiores practican las competencias de Saber 11.</p>
+      <p>Los trece laboratorios interactivos de matemáticas con ficha curricular, código para incrustar en Moodle y cita APA lista para copiar. Cada recurso incluye retos con retroalimentación y materiales para el docente; los de grados superiores practican las competencias de Saber 11.</p>
       <div class="head-chips">
-        <span>12 laboratorios abiertos</span>
+        <span>13 laboratorios abiertos</span>
         <span>5 pensamientos matemáticos</span>
         <span>Retos y preguntas Saber 11</span>
         <span>Guías y fichas imprimibles</span>
@@ -622,10 +639,10 @@
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label class="sr-only" for="buscador">Buscar laboratorio por tema o concepto</label>
-          <input id="buscador" type="search" autocomplete="off" placeholder="Buscar por tema o concepto (ej. parábola, Tales, fracciones, media, ecuaciones, velocidad…)">
+          <input id="buscador" type="search" autocomplete="off" placeholder="Buscar por tema o concepto (ej. parábola, Tales, fracciones, media, ecuaciones, asíntotas…)">
           <button type="button" class="search-clear" id="btnLimpiarBusq" aria-label="Limpiar búsqueda" hidden>✕</button>
         </div>
-        <span class="fcount" id="fcount" role="status" aria-live="polite">12 de 12 laboratorios</span>
+        <span class="fcount" id="fcount" role="status" aria-live="polite">13 de 13 laboratorios</span>
       </div>
 
       <div class="filters" role="group" aria-label="Filtrar laboratorios">
@@ -1475,7 +1492,72 @@
         </div>
       </article>
 
-      <!-- Tarjeta editorial de cierre: ocupa el ancho completo bajo la rejilla 2×6 -->
+      <!-- 13. Función Racional -->
+      <article class="card" data-pensamiento="variacional" data-min="10" data-max="11"
+               data-tags="funcion racional ver para dudar hueco discontinuidad evitable asintota vertical horizontal oblicua dominio pixeles trampas argumentacion toulmin calculo pensamiento variacional algebra">
+        <div class="cover" data-preview="racional" tabindex="0" role="slider"
+             aria-label="Vista previa de Función Racional: mueve x de −2 a 4 y busca el punto que falta"
+             aria-valuemin="-20" aria-valuemax="40" aria-valuenow="10" aria-valuetext="x igual a 1, cero sobre cero, falta un punto">
+          <svg viewBox="0 0 300 158" aria-hidden="true">
+            <!-- Hoja con la recta que dibuja la pantalla -->
+            <rect x="10" y="9" width="184" height="106" rx="10" fill="#FFFFFF" stroke="#DCE8EE" stroke-width="1.4"/>
+            <g stroke="#E6F2F5" stroke-width="1"><path d="M25 14v96M50 14v96M100 14v96M125 14v96M150 14v96M175 14v96M15 107h174M15 77h174M15 62h174M15 47h174M15 32h174M15 17h174"/></g>
+            <g stroke="#1B2A5A" stroke-width="1.5" stroke-linecap="round"><path d="M15 92h174M75 14v96"/></g>
+            <line x1="20" y1="110" x2="180" y2="14" stroke="#0E7888" stroke-width="3" stroke-linecap="round"/>
+            <path class="pv-guia" d="M100 62V92" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="3 3.5"/>
+            <circle class="pv-halo" cx="100" cy="62" r="13" fill="#F59E0B" opacity=".25"/>
+            <circle class="pv-hueco" cx="100" cy="62" r="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2.4"/>
+            <circle class="pv-punto" cx="100" cy="62" r="5.5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2" opacity="0"/>
+            <!-- Lo que responde el cálculo -->
+            <rect class="pv-caja" x="204" y="9" width="86" height="106" rx="10" fill="#FFF7ED" stroke="#F59E0B" stroke-width="1.6"/>
+            <text x="247" y="28" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#1B2A5A" text-anchor="middle">(x² − 1)/(x − 1)</text>
+            <line x1="214" y1="36" x2="280" y2="36" stroke="#DCE8EE" stroke-width="1.2"/>
+            <text class="pv-x" x="247" y="54" font-family="inherit" font-size="11" font-weight="700" fill="#5B6B82" text-anchor="middle">x = 1</text>
+            <text class="pv-f" x="247" y="79" font-family="inherit" font-size="21" font-weight="800" fill="#B91C1C" text-anchor="middle">0/0</text>
+            <text class="pv-dice" x="247" y="101" font-family="inherit" font-size="10" font-weight="800" fill="#B45309" text-anchor="middle">¡Falta un punto!</text>
+            <!-- Control de x, de −2 a 4 -->
+            <line x1="25" y1="131" x2="175" y2="131" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="100" cy="131" r="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+            <text x="25" y="149" font-family="inherit" font-size="8.5" fill="#5B6B82" text-anchor="middle">−2</text>
+            <text x="100" y="149" font-family="inherit" font-size="9" font-weight="800" fill="#B45309" text-anchor="middle">1</text>
+            <text x="175" y="149" font-family="inherit" font-size="8.5" fill="#5B6B82" text-anchor="middle">4</text>
+            <g class="pv-knob" transform="translate(100,131)"><circle r="6.5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2"/></g>
+          </svg>
+          <span class="hint">Arrastra</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="chip">Pensamiento variacional</span>
+            <span class="level-tag">10.° y 11.°</span>
+          </div>
+          <h2><a href="/recursos/funcion-racional/">Función Racional: Ver para dudar</a></h2>
+          <p>Descubre tres trampas de las gráficas: un hueco que no se ve, una asíntota que sí se cruza y una curva que parece tocar. Conjetura, contrasta y argumenta.</p>
+          <dl class="facts">
+            <div><dt>Foco DBA</dt><dd>Dominio, huecos y asíntotas con tabla, gráfica y álgebra, y argumentación sobre la tendencia de una función</dd></div>
+            <div><dt>Incluye</dt><dd>3 trampas con mapa de argumento, explorador con 6 retos, 5 preguntas tipo Saber 11, bitácora, guía en PDF y fichas</dd></div>
+            <div class="fact-cite">
+              <dt>Cómo citar</dt>
+              <dd>
+                <span class="cite-txt">Banquez Buendía, H. E. (2026). <em>Función Racional: Ver para dudar</em> (Versión 2.2, en pilotaje) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/funcion-racional/" target="_blank" rel="noopener">https://didaxislab.com/recursos/funcion-racional/</a></span>
+                <button class="btn-cite-copy" type="button" data-copiar-cita aria-label="Copiar cita APA de Función Racional">Copiar</button>
+              </dd>
+            </div>
+          </dl>
+          <p class="game-pair">Juego relacionado: <a href="/juegos/aetheria.html">Aetheria, el corazón de las funciones →</a></p>
+          <div class="acciones">
+            <a class="btn" href="/recursos/funcion-racional/">
+              Abrir laboratorio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn-ghost" type="button" data-incrustar="/recursos/funcion-racional/simulador" data-nombre="Función Racional">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+              Incrustar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta editorial de cierre: completa la última fila, al lado del laboratorio 13 -->
       <aside class="card card-suggest" id="cardSuggest" aria-label="Laboratorio en preparación y contacto docente">
         <div>
           <span class="eyebrow">En construcción</span>
@@ -1502,7 +1584,7 @@
 
     <div class="empty" id="empty">
       <p>Ningún laboratorio coincide con esa búsqueda o combinación de filtros todavía.</p>
-      <button type="button" class="btn-ghost" id="btnResetFiltros">Mostrar los 12 laboratorios</button>
+      <button type="button" class="btn-ghost" id="btnResetFiltros">Mostrar los 13 laboratorios</button>
     </div>
 
     <a class="bridge" href="/juegos/">
@@ -1571,7 +1653,7 @@
           <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
           <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
           <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
-          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 12 laboratorios →</a>
+          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 13 laboratorios →</a>
         </div>
         <div class="foot-col">
           <h3>Juegos</h3>
@@ -2123,11 +2205,41 @@
     } };
   }
 
+  function pvRacional(root) {
+    var punto = q(root, ".pv-punto"), hueco = q(root, ".pv-hueco"), halo = q(root, ".pv-halo"), guia = q(root, ".pv-guia");
+    var caja = q(root, ".pv-caja"), tx = q(root, ".pv-x"), tf = q(root, ".pv-f"), dice = q(root, ".pv-dice"), knob = q(root, ".pv-knob");
+    function num(v) {
+      var s = Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : n1(v);
+      return s.replace("-", "−");
+    }
+    return { rest: 0.5, demoDur: 3600, set: function (t) {
+      var raw = -2 + clamp(t, 0, 1) * 6;
+      var falta = Math.abs(raw - 1) < 0.16;            /* el imán deja caer el control justo en x = 1 */
+      var x = falta ? 1 : Math.round(raw * 10) / 10;
+      var px = 75 + x * 25, py = 92 - (x + 1) * 15;
+
+      punto.setAttribute("cx", px.toFixed(1)); punto.setAttribute("cy", py.toFixed(1));
+      punto.setAttribute("opacity", falta ? "0" : "1");
+      guia.setAttribute("d", "M" + px.toFixed(1) + " " + py.toFixed(1) + "V92");
+      guia.setAttribute("stroke", falta ? "#F59E0B" : "#9FD9E4");
+      hueco.setAttribute("opacity", falta ? "1" : "0"); halo.setAttribute("opacity", falta ? "0.25" : "0");
+
+      caja.setAttribute("fill", falta ? "#FFF7ED" : "#F8FCFD"); caja.setAttribute("stroke", falta ? "#F59E0B" : "#DCE8EE");
+      tx.textContent = "x = " + num(x);
+      tf.textContent = falta ? "0/0" : num(x + 1); tf.setAttribute("fill", falta ? "#B91C1C" : "#1B2A5A");
+      dice.textContent = falta ? "¡Falta un punto!" : "Hay punto"; dice.setAttribute("fill", falta ? "#B45309" : "#0E7888");
+      knob.setAttribute("transform", "translate(" + (25 + (x + 2) * 25).toFixed(1) + ",131)");
+
+      root.setAttribute("aria-valuenow", String(Math.round(x * 10)));
+      root.setAttribute("aria-valuetext", "x igual a " + num(x) + ", " + (falta ? "cero sobre cero, falta un punto" : "la función vale " + num(x + 1)));
+    } };
+  }
+
   var FACTORIES = {
     fracciones: pvFracciones, area: pvArea, pitagoras: pvPitagoras,
     cuadratica: pvCuadratica, circulo: pvCirculo, azar: pvAzar,
     poliedros: pvPoliedros, cuadrados: pvCuadrados, escala: pvEscala,
-    datos: pvDatos, paso: pvPaso, velocidad: pvVelocidad
+    datos: pvDatos, paso: pvPaso, velocidad: pvVelocidad, racional: pvRacional
   };
 
   /* ---------- Conexión con puntero, teclado y viewport ---------- */

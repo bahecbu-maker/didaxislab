@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="Didaxis Lab">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Didaxis Lab — Laboratorios, juegos y cápsulas de matemáticas">
-<meta property="og:description" content="Matemática que se manipula: 12 laboratorios, 10 juegos y 12 cápsulas, abiertos, descargables y listos para tu clase.">
+<meta property="og:description" content="Matemática que se manipula: 13 laboratorios, 10 juegos y 12 cápsulas, abiertos, descargables y listos para tu clase.">
 <meta property="og:url" content="https://didaxislab.com/">
 <meta property="og:image" content="https://didaxislab.com/og-home.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Didaxis Lab — Simuladores y juegos interactivos de matemáticas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Didaxis Lab — Laboratorios, juegos y cápsulas de matemáticas">
-<meta name="twitter:description" content="Matemática que se manipula: 12 laboratorios, 10 juegos y 12 cápsulas, abiertos, descargables y listos para tu clase.">
+<meta name="twitter:description" content="Matemática que se manipula: 13 laboratorios, 10 juegos y 12 cápsulas, abiertos, descargables y listos para tu clase.">
 <meta name="twitter:image" content="https://didaxislab.com/og-home.png">
 
 <script type="application/ld+json">
@@ -390,6 +390,30 @@
               "alignmentType": "teaches",
               "educationalFramework": "Derechos Básicos de Aprendizaje de Matemáticas v2 (MEN, Colombia)",
               "targetName": "Pensamiento variacional: razón de cambio, derivada y recta tangente (11.º)"
+            }
+          ]
+        },
+        {
+          "@type": "LearningResource",
+          "name": "Función Racional: Ver para dudar",
+          "url": "https://didaxislab.com/recursos/funcion-racional/",
+          "version": "2.2 (en pilotaje)",
+          "description": "Tres trampas visuales de las funciones racionales —un hueco que no se ve, una asíntota que sí se cruza y una curva que parece tocar— para conjeturar, contrastar y argumentar con datos y garantía.",
+          "learningResourceType": "Simulación interactiva",
+          "educationalLevel": "Grados 10.º y 11.º",
+          "inLanguage": "es-CO",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "author": {
+            "@id": "https://didaxislab.com/#autor"
+          },
+          "teaches": "Analizar dominio, huecos y asíntotas de funciones racionales contrastando gráfica, tabla y álgebra, y argumentar con datos, garantía y refutación en lugar de confiar solo en la imagen.",
+          "educationalAlignment": [
+            {
+              "@type": "AlignmentObject",
+              "alignmentType": "teaches",
+              "educationalFramework": "Derechos Básicos de Aprendizaje de Matemáticas v2 (MEN, Colombia)",
+              "targetName": "Pensamiento variacional: funciones racionales, dominio y asíntotas (DBA 7 de 10.º y DBA 4 de 11.º)"
             }
           ]
         }
@@ -1160,61 +1184,130 @@
   @media (prefers-reduced-motion:reduce){.mz-mano li,.mz-ops button,.mz-pie > *{transition:none;}}
 
   
-/* ---------- Cápsulas ---------- */
+/* ---------- Cápsulas: la máquina ---------- */
   .caps-wrap{padding:8px 0 18px;}
-  .caps-band{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);
-    background-color:#F4F6FA;
-    background-image:linear-gradient(rgba(11,192,216,.09) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(11,192,216,.09) 1px,transparent 1px);
-    background-size:30px 30px;
-    display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;padding:38px;}
-  .caps-copy{max-width:52ch;}
   .caps-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
     letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-deep);margin-bottom:12px;}
   .caps-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);}
-  .caps-band h2{font-size:clamp(24px,3.4vw,33px);line-height:1.14;font-weight:800;}
-  .caps-copy > p{margin-top:12px;color:var(--muted);font-size:15.5px;}
-  .caps-topics{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
-  .caps-topics li{font-size:12.5px;font-weight:600;color:var(--navy);background:var(--panel);
-    border:1px solid #CDEDF3;padding:5px 12px;border-radius:999px;}
-  .caps-btn{display:inline-flex;align-items:center;gap:9px;margin-top:24px;background:var(--navy);color:#fff;
-    font-weight:800;font-size:15.5px;padding:13px 22px;border-radius:11px;transition:.18s;}
+  .caps-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--navy);color:#fff;
+    font-weight:800;font-size:15.5px;min-height:48px;padding:11px 22px;border-radius:11px;transition:.18s;}
   .caps-btn:hover{background:var(--navy-dark);color:#fff;transform:translateY(-2px);}
-  .caps-btn svg{width:16px;height:16px;}
-  .caps-note{margin-top:14px;font-size:12.5px;color:var(--muted);}
-
-  /* Conversación de muestra: los personajes de las cápsulas */
-  .caps-chat{display:flex;flex-direction:column;gap:12px;min-width:0;}
-  .cmsg{display:flex;align-items:flex-end;gap:12px;}
-  .cface{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);overflow:hidden;background:#fff;}
-  .cface svg{display:block;width:100%;height:100%;}
-  .cface.amb{background:#FFF0CF;} .cface.cya{background:#DDF6FA;} .cface.sla{background:#E4E9F5;} .cface.cor{background:#FDE7E2;}
-  .cbub{position:relative;background:#fff;border:2px solid var(--navy);border-radius:18px 18px 18px 7px;
-    padding:9px 15px;font-size:15px;font-weight:700;line-height:1.35;color:var(--navy);}
-  .cgrade{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;
-    color:var(--cyan-deep);background:var(--cyan-soft);border:1px solid #CDEDF3;
-    border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:1px;}
-  .cbub::before,.cbub::after{content:"";position:absolute;clip-path:polygon(0 50%,100% 0,100% 100%);}
-  .cbub::before{left:-13px;bottom:11px;width:13px;height:18px;background:var(--navy);}
-  .cbub::after{left:-9.49px;bottom:12.39px;width:10.99px;height:15.22px;background:#fff;}
-  .cme{position:relative;align-self:flex-end;background:var(--navy);color:#fff;border-radius:18px 18px 7px 18px;
-    padding:11px 20px;font-size:18px;font-weight:800;margin-top:2px;}
-  .cme::before{content:"";position:absolute;right:-13px;bottom:11px;width:13px;height:18px;background:var(--navy);
-    clip-path:polygon(100% 50%,0 0,0 100%);}
-  @keyframes capsPop{from{opacity:0;transform:translateY(8px) scale(.97);}to{opacity:1;transform:none;}}
-  .caps-band.anim .cmsg,.caps-band.anim .cme{opacity:0;}
-  .caps-band.anim.in .cmsg,.caps-band.anim.in .cme{animation:capsPop .36s cubic-bezier(.2,.7,.3,1) forwards;
-    animation-delay:calc(var(--n) * .3s);}
-  .cmsg{transform-origin:0 100%;} .cme{transform-origin:100% 100%;}
-
-  @media (max-width:900px){
-    .caps-band{grid-template-columns:1fr;padding:32px 24px 28px;gap:26px;}
-    .caps-copy{max-width:none;}
+  .caps-btn svg{width:16px;height:16px;flex:none;}
+  .mq{--nv:#1B2A5A;--col:#F26B4E;position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);
+    background-color:#F1F6FB;background-image:linear-gradient(rgba(11,192,216,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(11,192,216,.09) 1px,transparent 1px);background-size:30px 30px;padding:38px 36px 0;}
+  .mq button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .mq [hidden]{display:none!important;}
+  .mq-cab{display:flex;align-items:flex-end;gap:28px;justify-content:space-between;}
+  .mq-cab > div{max-width:60ch;}
+  .mq h2{font-size:clamp(24px,3.4vw,33px);line-height:1.14;font-weight:800;}
+  .mq-cab p{margin-top:10px;color:var(--muted);font-size:16px;}
+  .mq-cab .caps-btn{flex:none;}
+  /* Grados */
+  .mq-grados{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;}
+  .mq-grados > span{font-size:14px;font-weight:700;color:var(--ink);margin-right:6px;}
+  .mq-grados .mq-una{font-weight:600;color:var(--cyan-deep);margin:0 0 0 6px;}
+  .mq .mq-g{min-width:44px;min-height:44px;padding:0 13px;border-radius:12px;background:#fff;border:2px solid #CFD9E8;font-size:15px;font-weight:800;color:var(--nv);display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .16s,background-color .16s,transform .16s;}
+  .mq-g i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;}
+  .mq-g:hover{border-color:var(--nv);}
+  .mq .mq-g[aria-pressed="true"]{background:var(--nv);border-color:var(--nv);color:#fff;}
+  .mq-g[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff;}
+  /* Escena: la máquina y la tarima, sobre el mismo mostrador */
+  .mq-escena{position:relative;display:grid;grid-template-columns:344px minmax(0,1fr);gap:34px;align-items:end;margin-top:14px;}
+  .mq-aparato{position:relative;width:344px;aspect-ratio:360/520;z-index:1;}
+  .mq-aparato > svg,.mq-aparato > canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+  .mq-aparato > svg{pointer-events:none;}
+  .mq-aparato > canvas{left:7.2%;top:5%;width:85.6%;height:auto;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:pan-y;}
+  .mq-aparato > canvas.toma{cursor:grabbing;}
+  .mq .mq-manija{position:absolute;left:21.4%;top:69.2%;width:31.2%;aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;}
+  .mq-manija:active{cursor:grabbing;} .mq-manija svg{display:block;width:100%;height:100%;overflow:visible;}
+  .mq-giro{transform-origin:56px 56px;}
+  .mq-manija:hover .mq-eje{fill:#FFC65C;}
+  .mq-pista{transform-origin:56px 56px;animation:mqPista 2.6s ease-in-out infinite;} .mq.usada .mq-pista{display:none;}
+  @keyframes mqPista{0%,55%,100%{transform:rotate(-16deg);}28%{transform:rotate(18deg);}}
+  .mq-boca{position:absolute;left:57.5%;top:69.8%;width:22.6%;height:16.6%;overflow:hidden;border-radius:15%;pointer-events:none;}
+  .mq-boca svg,.mq-suelta svg{display:block;width:100%;height:100%;overflow:visible;}
+  .mq-boca div{position:absolute;left:8%;bottom:0;width:84%;aspect-ratio:1;}
+  .mq-suelta{position:absolute;left:0;top:0;width:66px;height:66px;z-index:3;pointer-events:none;}
+  .mq-suelta > div{width:100%;height:100%;}
+  /* Tarima */
+  .mq-tarima{position:relative;min-height:478px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;}
+  .mq-hola{align-self:center;max-width:470px;margin:auto 0;text-align:left;}
+  .mq-hola h3{font-size:22px;font-weight:800;line-height:1.25;}
+  .mq-hola p{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.6;}
+  .mq-hola ol{list-style:none;display:grid;gap:10px;margin-top:18px;counter-reset:p;padding:0;}
+  .mq-hola li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600;color:var(--ink);counter-increment:p;}
+  .mq-hola li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid var(--nv);display:grid;place-items:center;font-weight:800;font-size:14.5px;}
+  .mq-globo{position:relative;background:#fff;border:2.5px solid var(--nv);border-radius:22px;padding:16px 20px 17px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:start;margin-bottom:26px;transform-origin:96px calc(100% + 22px);}
+  .mq-globo .mq-quien{font-size:14px;color:var(--muted);font-weight:600;line-height:1.45;} .mq-quien b{color:var(--ink);font-weight:800;}
+  .mq-cara{display:none;width:34px;height:34px;border-radius:50%;background:#E3F7FA;border:2px solid var(--nv);vertical-align:middle;margin-right:8px;}
+  .mq-dicho{grid-column:1;font-size:clamp(19px,2.1vw,23px);line-height:1.32;font-weight:800;color:var(--nv);text-wrap:balance;}
+  .mq-rabo{position:absolute;left:74px;top:calc(100% - 2.5px);width:36px;height:27px;overflow:visible;}
+  .mq .mq-oir{grid-column:2;grid-row:1/3;align-self:center;width:46px;height:46px;border-radius:50%;background:#E3F7FA;color:var(--nv);display:grid;place-items:center;transition:background-color .16s;}
+  .mq-oir:hover{background:#C6EFF6!important;} .mq-oir svg{width:24px;height:24px;} .mq-oir[aria-pressed="true"]{background:var(--nv)!important;color:#fff!important;}
+  .mq-pie{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:end;}
+  .mq-fig{position:relative;height:300px;--col:#F26B4E;}
+  .mq-base{position:absolute;left:50%;bottom:0;width:150px;height:62px;margin-left:-75px;}
+  .mq-base svg{display:block;width:100%;height:100%;overflow:visible;}
+  .mq-muneco{position:absolute;left:0;right:0;bottom:50px;height:246px;display:flex;justify-content:center;align-items:flex-end;transform-origin:50% 100%;pointer-events:none;}
+  .mq-muneco > svg{display:block;flex:none;overflow:visible;}
+  .mq-tapa{position:absolute;left:50%;bottom:44px;width:136px;height:82px;margin-left:-68px;opacity:0;pointer-events:none;} .mq-tapa svg{width:100%;height:100%;overflow:visible;}
+  .mq-juicio{align-self:center;padding-bottom:20px;min-height:236px;display:flex;flex-direction:column;justify-content:center;}
+  .mq-preg{font-size:20px;font-weight:800;color:var(--nv);}
+  .mq-ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .mq .mq-op{flex:1 1 150px;min-height:52px;padding:10px 16px;border-radius:13px;background:#fff;border:2.5px solid var(--nv);font-size:16px;font-weight:800;color:var(--nv);transition:transform .16s,box-shadow .16s;box-shadow:0 4px 0 var(--nv);}
+  .mq-op:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--nv);} .mq-op:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nv);}
+  .mq-lema{font-size:15px;font-weight:700;color:var(--cyan-deep);}
+  .mq-test{margin-top:6px;font-size:17px;line-height:1.5;font-weight:600;color:var(--ink);}
+  .mq-sigue{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .mq .mq-otra{min-height:48px;padding:10px 18px;border-radius:11px;border:2px solid #B9C6DB;background:#fff;font-size:15.5px;font-weight:800;color:var(--nv);transition:border-color .16s;} .mq-otra:hover{border-color:var(--nv)!important;}
+  .mq-titulo{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted);} .mq-titulo b{color:var(--ink);}
+  /* Mostrador con vitrina */
+  .mq-mostrador{position:relative;margin:0 -36px;border-top:4px solid var(--nv);background:#F7D9A4;height:16px;}
+  .mq-vitrina{background:var(--nv);margin:0 -36px;padding:16px 36px 22px;color:#fff;}
+  .mq-vitrina > p{display:flex;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;color:#C9D6F5;margin-bottom:11px;} .mq-vitrina > p b{color:#fff;font-weight:800;}
+  .mq-vitrina ol{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px;padding:0;margin:0;}
+  .mq .mq-casilla{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;height:96px;border-radius:12px;background:#2A3C74;border:2px solid #41558F;color:#DCE6FB;font-size:14px;line-height:1.3;font-weight:800;padding:0 2px 6px;overflow:hidden;transition:background-color .2s,border-color .2s,transform .16s;}
+  .mq .mq-casilla:hover{border-color:#8FD9E6;transform:translateY(-3px);}
+  .mq-casilla svg{display:block;} .mq-casilla .mq-cerrada{width:48px;height:48px;margin-bottom:5px;overflow:visible;}
+  .mq-casilla .mq-busto{display:none;}
+  .mq .mq-casilla.sale{background:#fff;border-color:#fff;color:var(--nv);}
+  .mq-casilla.sale .mq-cerrada{display:none;} .mq-casilla.sale .mq-busto{display:block;width:100%;height:68px;margin-bottom:3px;}
+  .mq .mq-casilla.fuera{border-color:#FFC65C;box-shadow:0 0 0 2px #FFC65C;}
+  .mq-casilla svg{transition:opacity .2s;} .mq-casilla.tenue svg{opacity:.28;} .mq .mq-casilla.sale.tenue{background:#DDE4F2;border-color:#DDE4F2;}
+  .mq-nota{margin:0 -36px;padding:14px 36px 18px;background:#fff;color:var(--muted);font-size:14.5px;line-height:1.55;}
+  /* Vida de las figuras */
+  .mq .b1,.mq .b2{visibility:hidden;}
+  .mq-fig .vivo{animation:mqResp 3.6s ease-in-out infinite;} .mq-fig .ojos{animation:mqOjos 4.6s linear infinite;transform-origin:0 1px;} .mq-fig .cab{animation:mqMece 5.4s ease-in-out infinite;transform-origin:0 24px;}
+  .mq-fig .saluda{animation:mqSal 1.1s ease-in-out infinite;transform-origin:0 0;} .mq-fig .saluda2{animation:mqSal 1.1s ease-in-out infinite reverse;transform-origin:0 0;} .mq-fig .giro{animation:mqGira 9s linear infinite;transform-origin:0 0;} .mq-fig .flota{animation:mqFlo 2.4s ease-in-out infinite;} .mq-fig .colgante{animation:mqCol 1.8s ease-in-out infinite;transform-origin:0 0;}
+  .mq-fig.habla .b0{animation:mqCalla .46s steps(1) infinite;} .mq-fig.habla .b1{animation:mqAbre .46s steps(1) infinite;} .mq-fig.habla .b2{animation:mqOh .46s steps(1) infinite;}
+  .mq-fig[data-c="robot"] .r8p{transform:translate(10px,26px);} .mq-fig[data-c="robot"]{transform:translateX(14px);} /* R-8 se para en el mostrador, al lado de la base */
+  @keyframes mqResp{0%,100%{transform:translateY(0);}50%{transform:translateY(-1.4px);}} @keyframes mqOjos{0%,93%,100%{transform:scaleY(1);}96%{transform:scaleY(.08);}} @keyframes mqMece{0%,100%{transform:rotate(-1.6deg);}50%{transform:rotate(1.8deg);}}
+  @keyframes mqSal{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(12deg);}} @keyframes mqGira{to{transform:rotate(360deg);}} @keyframes mqFlo{0%,100%{transform:translateY(5px) rotate(-6deg);}50%{transform:translateY(-8px) rotate(7deg);}} @keyframes mqCol{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+  @keyframes mqCalla{0%,55%{visibility:hidden;}78%,100%{visibility:visible;}} @keyframes mqAbre{0%,30%{visibility:visible;}32%,100%{visibility:hidden;}} @keyframes mqOh{0%,30%{visibility:hidden;}32%,55%{visibility:visible;}78%,100%{visibility:hidden;}}
+  .mq button:focus-visible,.mq a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:12px;} .mq .mq-manija:focus-visible,.mq .mq-oir:focus-visible{border-radius:50%;}
+  /* Sin JavaScript: la vitrina enlaza las cápsulas y la máquina queda de adorno */
+  .mq:not(.lista) .mq-grados,.mq:not(.lista) .mq-suelta{display:none;}
+  @media (max-width:1060px){.mq-escena{grid-template-columns:300px minmax(0,1fr);gap:24px;}.mq-aparato{width:300px;}.mq-pie{grid-template-columns:160px minmax(0,1fr);gap:16px;}}
+  @media (max-width:860px){
+    .mq{padding:30px 24px 0;} .mq-mostrador,.mq-vitrina,.mq-nota{margin-left:-24px;margin-right:-24px;} .mq-vitrina,.mq-nota{padding-left:24px;padding-right:24px;}
+    .mq-cab{flex-direction:column;align-items:flex-start;gap:18px;}
+    .mq-escena{grid-template-columns:1fr;gap:0;justify-items:center;} .mq-aparato{width:min(320px,100%);}
+    .mq-aparato::after{content:"";position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:1.4%;height:12px;background:#F7D9A4;border-top:4px solid var(--nv);border-bottom:4px solid var(--nv);z-index:-1;}
+    .mq-tarima{width:100%;min-height:0;margin-top:20px;justify-content:flex-start;} .mq-hola{margin:4px 0 30px;max-width:none;}
+    .mq-vitrina ol{grid-template-columns:repeat(6,minmax(0,1fr));}
   }
   @media (max-width:560px){
-    .caps-btn{width:100%;justify-content:center;}
-    .cbub{font-size:14.5px;}
+    .mq{padding:26px 16px 0;} .mq-mostrador,.mq-vitrina,.mq-nota{margin-left:-16px;margin-right:-16px;} .mq-vitrina,.mq-nota{padding-left:16px;padding-right:16px;}
+    .mq{display:flex;flex-direction:column;} .mq-cab{display:contents;} .mq-cab .caps-btn{order:2;margin:16px 0;} .mq-grados{gap:7px;margin-top:16px;} .mq-grados > span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);} .mq .mq-g{padding:0 6px;} .mq .mq-g[value="0"]{padding:0 11px;} .mq-g i{display:none;} .mq .mq-g[style]{box-shadow:inset 0 -5px 0 var(--c);}
+    .mq-globo{padding:13px 14px 14px 16px;margin-bottom:22px;} .mq-rabo{left:40px;}
+    .mq-pie{grid-template-columns:118px minmax(0,1fr);gap:10px;} .mq-fig{height:236px;} .mq-muneco{height:190px;bottom:38px;} .mq-base{width:112px;height:46px;margin-left:-56px;} .mq-tapa{width:104px;height:63px;margin-left:-52px;bottom:34px;}
+    .mq-juicio{min-height:0;padding-bottom:18px;} .mq-preg{font-size:18px;} .mq .mq-op{flex-basis:100%;min-height:50px;}
+    .mq-caso.probada .mq-pie{align-items:start;} .mq-caso.probada .mq-juicio{grid-column:1/-1;} .mq-caso.probada .mq-fig,.mq-caso.probada .mq-rabo{display:none;} .mq-caso.probada .mq-cara{display:inline-block;} .mq-caso.probada .mq-globo{margin-bottom:14px;}
+    .mq-sigue .caps-btn,.mq .mq-otra{width:100%;}
+    .mq .mq-casilla{height:82px;} .mq-casilla .mq-cerrada{width:38px;height:38px;} .mq-casilla.sale .mq-busto{height:54px;}
+    .mq-fig[data-c="robot"]{transform:translateX(20px);} .mq-fig[data-c="robot"] .r8p{transform:translate(15px,28px);}
   }
+  @media (prefers-reduced-motion:reduce){.mq *{animation:none!important;transition:none!important;}}
 
   /* ---------- Rutas de aula (Simulador + Juego) ---------- */
   .routes-wrap{padding:18px 0 60px;}
@@ -1277,8 +1370,11 @@
     min-height:44px;}
   .copybtn:hover{background:#3ED6E8;}
   .copybtn.done{background:#8FE6C0;}
-  .codebox pre{margin:0;padding:15px 14px 17px;overflow-x:auto;}
-  .codebox code{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#BFE9F2;white-space:pre;}
+  .codebox pre{margin:0;padding:15px 16px 17px;}
+  .codebox code{display:block;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#BFE9F2;}
+  /* Cada atributo en su renglón. Si uno no cabe, sigue debajo con sangría: nada se sale a los lados */
+  .codebox code span{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:4ch;text-indent:-2ch;}
+  .codebox code span:first-child{padding-left:2ch;}
   .embed-note{margin-top:12px;font-size:13px;color:var(--muted);}
 
   /* ---------- Capa académica ---------- */
@@ -1469,7 +1565,7 @@
   <!-- ================= CIFRAS ================= -->
   <section class="stats" aria-label="El proyecto en cifras">
     <div class="stats-inner">
-      <div class="stat"><b data-count="12">12</b><span>laboratorios<br>publicados</span></div>
+      <div class="stat"><b data-count="13">13</b><span>laboratorios<br>publicados</span></div>
       <div class="stat"><b data-count="10">10</b><span>juegos<br>matemáticos</span></div>
       <div class="stat"><b data-count="12">12</b><span>cápsulas de<br>aprendizaje</span></div>
       <div class="stat"><b data-count="5">5</b><span>pensamientos<br>matemáticos</span></div>
@@ -1483,10 +1579,10 @@
     <div class="sec-head sec-head-row">
       <div class="sec-head-copy">
         <h2>Laboratorios destacados</h2>
-        <p>Una selección de seis de los doce simuladores —combinando clásicos con DOI y lanzamientos recientes— de 3.º a 11.º en los cinco pensamientos matemáticos.
+        <p>Una selección de seis de los trece simuladores —combinando clásicos con DOI y lanzamientos recientes— de 3.º a 11.º en los cinco pensamientos matemáticos.
            Las portadas funcionan: arrástralas antes de entrar.</p>
       </div>
-      <a class="sec-all-link" href="/recursos/">Ver los 12 laboratorios →</a>
+      <a class="sec-all-link" href="/recursos/">Ver los 13 laboratorios →</a>
     </div>
 
     <div class="grid" id="grid">
@@ -1876,20 +1972,21 @@
 
     </div>
 
-    <div class="more-labs" aria-label="Otros seis laboratorios disponibles en el directorio">
+    <div class="more-labs" aria-label="Otros siete laboratorios disponibles en el directorio">
       <div class="more-labs-body">
-        <span class="more-labs-kicker">6 laboratorios más en el directorio</span>
-        <h3>¿Buscas números cuadrados, Pitágoras, Tales, parábolas, trigonometría o probabilidad?</h3>
+        <span class="more-labs-kicker">7 laboratorios más en el directorio</span>
+        <h3>¿Buscas números cuadrados, Pitágoras, Tales, parábolas, asíntotas, trigonometría o probabilidad?</h3>
         <div class="more-labs-pills">
           <a href="/recursos/fabrica-de-cuadrados/">Fábrica de Cuadrados</a>
           <a href="/recursos/pitagoras/">Pitágoras Interactivo</a>
           <a href="/recursos/escala-semejanza-tales/">Escala, Semejanza y Tales</a>
           <a href="/recursos/funcion-cuadratica/">Función Cuadrática</a>
+          <a href="/recursos/funcion-racional/">Función Racional</a>
           <a href="/recursos/circulo-ondas/">Círculo Unitario y Ondas</a>
           <a href="/recursos/azar-probabilidad/">Azar y Probabilidad</a>
         </div>
       </div>
-      <a class="btn btn-primary more-labs-cta" href="/recursos/">Explorar los 12 laboratorios →</a>
+      <a class="btn btn-primary more-labs-cta" href="/recursos/">Explorar los 13 laboratorios →</a>
     </div>
   </section>
 
@@ -1973,42 +2070,90 @@
   <!-- ================= CÁPSULAS ================= -->
   <section id="capsulas" class="caps-wrap">
     <div class="wrap" style="padding-top:10px;padding-bottom:10px;">
-      <div class="caps-band" id="capsBand">
+      <!-- La máquina de cápsulas: se gira la manija y sale una idea. Sin JavaScript, la vitrina enlaza las doce. -->
+      <div class="mq" id="maquina">
 
-        <div class="caps-copy">
-          <span class="caps-eyebrow">Cápsulas de aprendizaje</span>
-          <h2>Alguien dice algo que suena lógico. ¿Tendrá razón?</h2>
-          <p>En 20 a 25 minutos el estudiante recorre seis momentos: predice antes de calcular, investiga en
-             un laboratorio, construye su explicación, transfiere a nuevos contextos, practica y refuta un caso
-             límite —y cierra con informe imprimible y diploma. De cuarto a undécimo grado, en un solo archivo sin internet.</p>
-          <ul class="caps-topics">
-            <li>Fracciones y decimales</li>
-            <li>Perímetro, área y volumen</li>
-            <li>Promedio y azar</li>
-            <li>Proporciones y porcentajes</li>
-            <li>Semejanza y seno</li>
-            <li>Velocidad y derivada</li>
-          </ul>
-          <a class="caps-btn" href="/capsulas/">
-            Ver las 12 cápsulas
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <p class="caps-note">Doce cápsulas (4.º a 11.º) · Versión 1.1 · Con pizarras narradas, informe docente y diploma sin internet</p>
+        <div class="mq-cab">
+          <div>
+            <span class="caps-eyebrow">Cápsulas de aprendizaje</span>
+            <h2>Alguien dice algo que suena lógico. ¿Tendrá razón?</h2>
+            <p>Gira la manija y deja salir una idea. Tú decides si te convence.</p>
+          </div>
+          <a class="caps-btn" href="/capsulas/">Ver las 12 cápsulas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
 
-        <!-- Conversación de muestra con personajes de 4.º a 11.º -->
-        <div class="caps-chat" aria-hidden="true">
-          <!-- Sara (4.º · Fracciones) -->
-          <div class="cmsg" style="--n:0"><span class="cface amb"><svg focusable="false" viewBox="-38 -47 76 76" aria-hidden="true"><circle cx="-24" cy="-6" r="10" fill="#2A1C17"></circle><circle cx="-20" cy="-21" r="11" fill="#2A1C17"></circle><circle cx="-8" cy="-31" r="12" fill="#2A1C17"></circle><circle cx="8" cy="-31" r="12" fill="#2A1C17"></circle><circle cx="20" cy="-21" r="11" fill="#2A1C17"></circle><circle cx="24" cy="-6" r="10" fill="#2A1C17"></circle><circle cx="-26" cy="8" r="8" fill="#2A1C17"></circle><circle cx="26" cy="8" r="8" fill="#2A1C17"></circle><path d="M-32 74 C-32 44 -22 29 0 29 C22 29 32 44 32 74 Z" fill="#F59E0B" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="-6" y="18" width="12" height="14" rx="4" fill="#B07A55"></rect><circle cx="0" cy="0" r="24" fill="#B07A55" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M-23 -6 C-20 -24 20 -24 23 -6 C14 -15 -10 -15 -23 -6 Z" fill="#2A1C17"></path><circle cx="19" cy="-21" r="5.5" fill="#F59E0B" stroke="#1B2A5A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></circle><ellipse cx="-9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="-15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><ellipse cx="15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><path d="M-7 11 Q0 17 7 11" fill="none" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><p class="cbub"><span class="cgrade">4.º</span>Somos menos en la mesa. ¡Nos toca más chocolatina!</p></div>
-          <!-- Mateo (7.º · Porcentajes sucesivos) -->
-          <div class="cmsg" style="--n:1"><span class="cface cya"><svg focusable="false" viewBox="-38 -47 76 76" aria-hidden="true"><path d="M-32 74 C-32 44 -22 29 0 29 C22 29 32 44 32 74 Z" fill="#FFE9C2" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="-6" y="18" width="12" height="14" rx="4" fill="#F1C7A0"></rect><circle cx="0" cy="0" r="24" fill="#F1C7A0" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M-24 -2 C-27 -24 -12 -32 0 -32 C12 -32 27 -24 24 -2 C19 -15 -19 -15 -24 -2 Z" fill="#1E1A17"></path><path d="M-26 -7 C-28 -30 -14 -38 0 -38 C14 -38 28 -30 26 -7 C14 -12 -14 -12 -26 -7 Z" fill="#25366E" stroke="#1B2A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="0" cy="-38.5" r="2.6" fill="#25366E" stroke="#1B2A5A" stroke-width="1.6"></circle><path d="M-29 -6 C-16 -13 16 -13 29 -6 C18 -3.5 -18 -3.5 -29 -6 Z" fill="#12A5B8" stroke="#1B2A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="-9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="-15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><ellipse cx="15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><path d="M-7 11 Q0 17 7 11" fill="none" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><p class="cbub"><span class="cgrade">7.º</span>Subió 20 % y bajó 20 %. ¡Quedó al mismo precio!</p></div>
-          <!-- Julián (10.º · Trigonometría) -->
-          <div class="cmsg" style="--n:2"><span class="cface cor"><svg focusable="false" viewBox="-38 -47 76 76" aria-hidden="true"><path d="M-32 74 C-32 44 -22 29 0 29 C22 29 32 44 32 74 Z" fill="#D8503F" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="-6" y="18" width="12" height="14" rx="4" fill="#8D5A3B"></rect><circle cx="0" cy="0" r="24" fill="#8D5A3B" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M-24 -3C-27 -17 -23 -27 -15 -31C-9 -38 -1 -36 2 -33C9 -39 19 -33 20 -27C27 -21 26 -11 24 -3C21 -10 19 -13 15 -15C5 -17 -5 -17 -15 -15C-19 -13 -21 -10 -24 -3Z" fill="#1E1512"></path><ellipse cx="-9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="-15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><ellipse cx="15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><path d="M-7 11 Q0 17 7 11" fill="none" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><p class="cbub"><span class="cgrade">10.º</span>La rueda gira parejo. ¡En cada parada subimos lo mismo!</p></div>
-          <!-- La transmisión (11.º · Velocidad y derivada) -->
-          <div class="cmsg" style="--n:3"><span class="cface sla"><svg focusable="false" viewBox="-38 -47 76 76" aria-hidden="true"><path d="M-32 74 C-32 44 -22 29 0 29 C22 29 32 44 32 74 Z" fill="#E4573F" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="-6" y="18" width="12" height="14" rx="4" fill="#C68E62"></rect><circle cx="0" cy="0" r="24" fill="#C68E62" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M-25 0 C-28 -20 -16 -33 0 -33 C16 -33 28 -20 25 0 C22 -10 16 -14 10 -12 C4 -18 -4 -18 -10 -12 C-16 -14 -22 -10 -25 0 Z" fill="#33211B"></path><ellipse cx="-9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="9" cy="1" rx="2.7" ry="3.5" fill="#1B2A5A"></ellipse><ellipse cx="-15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><ellipse cx="15" cy="10" rx="4.2" ry="2.6" fill="#E9776A" opacity="0.4"></ellipse><path d="M-7 11 Q0 17 7 11" fill="none" stroke="#1B2A5A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-25 -2C-28 -42 28 -42 25 -2" fill="none" stroke="#1B2A5A" stroke-width="7.6"></path><path d="M-25 -2C-28 -42 28 -42 25 -2" fill="none" stroke="#F4F6FA" stroke-width="3.4"></path><rect x="-32" y="-9" width="11" height="20" rx="5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2.2"></rect><rect x="21" y="-9" width="11" height="20" rx="5" fill="#0BC0D8" stroke="#1B2A5A" stroke-width="2.2"></rect><path d="M-27 9C-27 20 -18 23 -9 21" fill="none" stroke="#1B2A5A" stroke-width="2.6" stroke-linecap="round"></path><ellipse cx="-7" cy="20.5" rx="5" ry="3.6" fill="#1B2A5A"></ellipse></svg></span><p class="cbub"><span class="cgrade">11.º</span>¡Empate! Llegaron juntos, así que venían igual de rápido.</p></div>
-          <p class="cme" style="--n:4">¿Tendrán razón?</p>
+        <div class="mq-grados" role="group" aria-labelledby="mqGr"><span id="mqGr">Grado</span>
+          <button class="mq-g" type="button" value="0" aria-pressed="true">Todos</button>
+          <button class="mq-g" type="button" value="4" aria-pressed="false" style="--c:#F26B4E"><i></i>4.º</button>
+          <button class="mq-g" type="button" value="5" aria-pressed="false" style="--c:#F59E0B"><i></i>5.º</button>
+          <button class="mq-g" type="button" value="6" aria-pressed="false" style="--c:#2FA36B"><i></i>6.º</button>
+          <button class="mq-g" type="button" value="7" aria-pressed="false" style="--c:#0FAFC6"><i></i>7.º</button>
+          <button class="mq-g" type="button" value="8" aria-pressed="false" style="--c:#3F7FDB"><i></i>8.º</button>
+          <button class="mq-g" type="button" value="9" aria-pressed="false" style="--c:#7E66C8"><i></i>9.º</button>
+          <button class="mq-g" type="button" value="10" aria-pressed="false" style="--c:#C4508F"><i></i>10.º</button>
+          <button class="mq-g" type="button" value="11" aria-pressed="false" style="--c:#3A4E94"><i></i>11.º</button>
+          <span class="mq-una" aria-hidden="true" hidden></span>
         </div>
 
+        <noscript><style>.mq-aparato,.mq-grados,.mq-cab p{display:none!important;}.mq .mq-escena{grid-template-columns:1fr;}.mq .mq-tarima{min-height:0;margin:22px 0 30px;}.mq-hola{margin:0;align-self:flex-start;}</style></noscript>
+        <div class="mq-escena">
+          <div class="mq-aparato">
+            <svg viewBox="0 0 360 520" aria-hidden="true" focusable="false"><defs><radialGradient id="mqV" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#CDEBF4"/></radialGradient></defs><ellipse cx="180" cy="505" rx="146" ry="8" fill="#1B2A5A" opacity=".16"/><circle cx="180" cy="180" r="157" fill="url(#mqV)" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/><ellipse cx="180" cy="327" rx="52" ry="7" fill="#9DB4CF"/></svg>
+            <canvas width="10" height="10" aria-hidden="true"></canvas>
+            <svg viewBox="0 0 360 520" aria-hidden="true" focusable="false"><path d="M52 138C66 92 98 58 142 44" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".78"/><circle cx="166" cy="38" r="6.5" fill="#fff" opacity=".78"/><path d="M309 232C301 262 284 286 262 303" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+<path d="M126 36C130 16 152 8 180 8S230 16 234 36Z" fill="#EF6248" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/><rect x="116" y="31" width="128" height="15" rx="7.5" fill="#FFB938" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/><circle cx="180" cy="9" r="0" fill="none"/>
+<path d="M82 336H278L302 486H58Z" fill="#EF6248" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/><path d="M256 338.5H275.5L299 483.5H262Z" fill="#D24A33" opacity=".55"/><path d="M95 347L75.5 470" stroke="#FF9C86" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+<rect x="62" y="312" width="236" height="29" rx="14.5" fill="#FFB938" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/><text x="180" y="332.5" text-anchor="middle" font-family="Inter,'Segoe UI',Roboto,Arial,sans-serif" font-size="15.5" font-weight="800" fill="#1B2A5A">Una vuelta, una idea</text>
+<rect x="44" y="480" width="272" height="24" rx="11" fill="#D24A33" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/>
+<rect x="202" y="358" width="92" height="98" rx="17" fill="#FFF3D9" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/><rect x="207" y="363" width="82" height="86" rx="13" fill="#101B3D"/></svg>
+            <div class="mq-boca" aria-hidden="true"></div>
+            <svg viewBox="0 0 360 520" aria-hidden="true" focusable="false"><path d="M207 363h82v20c-18 8-64 8-82 0Z" fill="#8CDDEB" opacity=".32"/><rect x="196" y="444" width="104" height="19" rx="9.5" fill="#FFB938" stroke="#1B2A5A" stroke-width="5" stroke-linejoin="round"/></svg>
+            <button class="mq-manija" type="button" aria-label="Girar la manija y sacar una cápsula"><svg viewBox="0 0 112 112" aria-hidden="true" focusable="false"><circle cx="56" cy="56" r="50" fill="#FFF3D9" stroke="#1B2A5A" stroke-width="5"/><g stroke="#1B2A5A" stroke-width="3" stroke-linecap="round" opacity=".38"><path d="M56 14V19" transform="rotate(0 56 56)"/><path d="M56 14V19" transform="rotate(30 56 56)"/><path d="M56 14V19" transform="rotate(60 56 56)"/><path d="M56 14V19" transform="rotate(90 56 56)"/><path d="M56 14V19" transform="rotate(120 56 56)"/><path d="M56 14V19" transform="rotate(150 56 56)"/><path d="M56 14V19" transform="rotate(180 56 56)"/><path d="M56 14V19" transform="rotate(210 56 56)"/><path d="M56 14V19" transform="rotate(240 56 56)"/><path d="M56 14V19" transform="rotate(270 56 56)"/><path d="M56 14V19" transform="rotate(300 56 56)"/><path d="M56 14V19" transform="rotate(330 56 56)"/></g><g class="mq-pista"><path d="M21 33A41.5 41.5 0 0 1 86 27" fill="none" stroke="#0E7888" stroke-width="5.5" stroke-linecap="round"/><path d="M87.5 14.5V29H73" fill="none" stroke="#0E7888" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mq-giro"><rect class="mq-eje" x="17" y="44" width="78" height="24" rx="12" fill="#FFB938" stroke="#1B2A5A" stroke-width="5"/><circle cx="56" cy="56" r="16" fill="#FFB938" stroke="#1B2A5A" stroke-width="5"/><circle cx="56" cy="56" r="5" fill="#1B2A5A"/><path d="M29 50H38M74 50H83" stroke="#FFE3AE" stroke-width="4" stroke-linecap="round"/></g></svg></button>
+          </div>
+
+          <div class="mq-tarima">
+            <div class="mq-hola">
+              <h3>Cada cápsula trae a una persona muy segura de lo que dice.</h3>
+              <ol>
+                <li>Oyes su idea y decides si tiene razón.</li>
+                <li>La pones a prueba en un laboratorio.</li>
+                <li>Explicas por qué funciona o por qué falla.</li>
+              </ol>
+              <p>Hay doce, de 4.º a 11.º. Cada una toma entre 20 y 25 minutos, funciona sin internet y termina con informe y diploma.</p>
+            </div>
+            <div class="mq-caso" hidden>
+              <div class="mq-globo"><p class="mq-quien"></p><p class="mq-dicho"></p><button class="mq-oir" type="button" aria-label="Escuchar lo que dice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg></button><svg class="mq-rabo" viewBox="0 0 36 27" aria-hidden="true" focusable="false"><path d="M3 0C5 11 4 19 1 25.5C15 21 26 12 31 0Z" fill="#fff"/><path d="M3 1.2C5 11 4 19 1 25.5C15 21 26 12 31 1.2" fill="none" stroke="#1B2A5A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+              <div class="mq-pie">
+                <div class="mq-fig" aria-hidden="true"><div class="mq-base"></div><div class="mq-tapa"></div><div class="mq-muneco"></div></div>
+                <div class="mq-juicio">
+                  <div class="mq-pregunta"><p class="mq-preg">¿Tiene razón?</p><div class="mq-ops"><button class="mq-op" type="button" value="si">Sí, tiene razón</button><button class="mq-op" type="button" value="no">No me convence</button></div></div>
+                  <div class="mq-prueba" hidden><p class="mq-lema"></p><p class="mq-test"></p><div class="mq-sigue"><a class="caps-btn mq-abre" href="/capsulas/">Abrir la cápsula <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="mq-otra" type="button">Otra cápsula</button></div><p class="mq-titulo"></p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mq-suelta" aria-hidden="true" hidden><div></div></div>
+        </div>
+
+        <div class="mq-mostrador" aria-hidden="true"></div>
+        <div class="mq-vitrina">
+          <p><b>Las doce cápsulas</b> <span class="mq-cuenta"></span></p>
+          <ol>
+            <li><a class="mq-casilla" href="/capsulas/a-quien-le-toca-mas-chocolatina.html" title="¿A quién le toca más chocolatina?" aria-label="¿A quién le toca más chocolatina? 4.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#F26B4E"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#c2563e" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-5.7 7.5H-17.1V4.7L-13.3 0.8Q-12.1 -0.4 -11.4 -1.2Q-10.7 -1.9 -10.5 -2.4Q-10.2 -3 -10.2 -3.5Q-10.2 -4.2 -10.7 -4.6Q-11.1 -4.9 -11.7 -4.9Q-12.5 -4.9 -13.2 -4.4Q-14 -4 -14.9 -3.2L-17.3 -5.9Q-16.6 -6.6 -15.8 -7.1Q-15 -7.7 -13.9 -8.1Q-12.8 -8.4 -11.2 -8.4Q-9.6 -8.4 -8.5 -7.9Q-7.3 -7.3 -6.6 -6.3Q-6 -5.4 -6 -4.1Q-6 -2.8 -6.5 -1.7Q-7 -0.6 -8 0.4Q-9 1.5 -10.5 2.9L-11.6 3.9V4H-5.7ZM4.8 -8.4 -1 7.7H-4.8L1.1 -8.4ZM16.4 -4.8Q16.4 -3.7 15.9 -2.9Q15.4 -2.1 14.6 -1.5Q13.9 -1 12.9 -0.8V-0.7Q14.8 -0.5 15.8 0.4Q16.8 1.3 16.8 3Q16.8 4.3 16.2 5.4Q15.5 6.4 14 7.1Q12.6 7.7 10.3 7.7Q8.8 7.7 7.7 7.5Q6.6 7.3 5.6 6.9V3.3Q6.6 3.9 7.7 4.1Q8.8 4.4 9.7 4.4Q11.2 4.4 11.8 3.9Q12.4 3.5 12.4 2.8Q12.4 2.2 12.1 1.8Q11.8 1.5 11.1 1.3Q10.4 1.1 9 1.1H8.1V-2.1H9Q10.2 -2.1 10.9 -2.4Q11.6 -2.6 12 -2.9Q12.3 -3.3 12.3 -3.8Q12.3 -4.4 11.8 -4.7Q11.3 -5 10.5 -5Q9.8 -5 9.2 -4.8Q8.6 -4.6 8.1 -4.4Q7.6 -4.2 7.4 -4L5.6 -6.8Q6.6 -7.5 7.9 -8Q9.1 -8.4 11.2 -8.4Q13.6 -8.4 15 -7.5Q16.4 -6.5 16.4 -4.8Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#F26B4E" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>4.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/quien-salto-mas-lejos.html" title="¿Quién saltó más lejos?" aria-label="¿Quién saltó más lejos? 4.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#F26B4E"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#c2563e" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-6.2 7.5H-10.5V-0.3Q-10.5 -0.5 -10.5 -1.1Q-10.5 -1.6 -10.5 -2.3Q-10.4 -3 -10.4 -3.6Q-10.7 -3.3 -10.9 -3Q-11.2 -2.8 -11.4 -2.6L-13.2 -1.1L-15.4 -3.8L-10 -8.2H-6.2ZM1.9 4.3 2.1 4.5Q1.9 5.3 1.6 6.4Q1.3 7.5 0.9 8.6Q0.6 9.7 0.2 10.6H-2.8Q-2.6 9.6 -2.4 8.4Q-2.2 7.3 -2 6.2Q-1.8 5.2 -1.7 4.3ZM9.9 -8.4Q11.4 -8.4 12.6 -8Q13.8 -7.6 14.5 -6.7Q15.1 -5.9 15.1 -4.6Q15.1 -3.7 14.8 -2.9Q14.4 -2.2 13.8 -1.7Q13.2 -1.2 12.4 -0.8Q13.2 -0.4 13.9 0.2Q14.6 0.8 15.1 1.5Q15.6 2.3 15.6 3.3Q15.6 4.6 15 5.6Q14.4 6.6 13.1 7.1Q11.8 7.7 9.8 7.7Q7.9 7.7 6.6 7.2Q5.3 6.6 4.7 5.6Q4.1 4.7 4.1 3.4Q4.1 2.3 4.5 1.5Q4.9 0.8 5.5 0.2Q6.2 -0.3 7 -0.7Q6.3 -1.1 5.8 -1.7Q5.2 -2.3 4.9 -3Q4.6 -3.7 4.6 -4.6Q4.6 -5.9 5.3 -6.7Q5.9 -7.6 7.1 -8Q8.3 -8.4 9.9 -8.4ZM8 3.2Q8 3.8 8.5 4.3Q9 4.7 9.8 4.7Q10.8 4.7 11.2 4.3Q11.7 3.9 11.7 3.3Q11.7 2.8 11.4 2.4Q11.1 2 10.7 1.7Q10.4 1.4 10.1 1.3L9.8 1.1Q9.3 1.3 8.9 1.7Q8.5 2 8.3 2.3Q8 2.7 8 3.2ZM9.9 -5.4Q9.3 -5.4 9 -5.1Q8.6 -4.8 8.6 -4.2Q8.6 -3.9 8.7 -3.6Q8.9 -3.3 9.2 -3Q9.5 -2.8 9.8 -2.6Q10.1 -2.8 10.4 -3Q10.7 -3.2 10.9 -3.5Q11.1 -3.8 11.1 -4.2Q11.1 -4.8 10.8 -5.1Q10.4 -5.4 9.9 -5.4Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#F26B4E" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>4.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/donde-cae-el-pico.html" title="¿Dónde cae el pico?" aria-label="¿Dónde cae el pico? 4.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#F26B4E"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#c2563e" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-5 -9V9H-18ZM5 -9V9H18Z" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -11V11" stroke="#fff" stroke-width="2.4" stroke-dasharray="3.4 3.4"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#F26B4E" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>4.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/con-la-misma-cerca.html" title="¿Con la misma cerca cabe el mismo huerto?" aria-label="¿Con la misma cerca cabe el mismo huerto? 5.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#F59E0B"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#c47e09" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M0.9 -4.3Q2.9 -4.3 3.9 -3.3Q5 -2.3 5 -0.1V7.5H1V1.2Q1 -0.1 0.6 -0.7Q0.3 -1.2 -0.4 -1.2Q-1.4 -1.2 -1.8 -0.3Q-2.2 0.5 -2.2 2.1V7.5H-6.2V1.2Q-6.2 0.3 -6.3 -0.2Q-6.5 -0.7 -6.8 -0.9Q-7.1 -1.2 -7.5 -1.2Q-8.2 -1.2 -8.6 -0.8Q-9 -0.3 -9.1 0.5Q-9.3 1.3 -9.3 2.4V7.5H-13.3V-4.1H-10.3L-9.7 -2.7H-9.6Q-9.3 -3.2 -8.8 -3.5Q-8.3 -3.9 -7.6 -4.1Q-7 -4.3 -6.1 -4.3Q-4.8 -4.3 -4 -3.9Q-3.2 -3.5 -2.6 -2.7H-2.5Q-2 -3.5 -1.1 -3.9Q-0.2 -4.3 0.9 -4.3ZM14 -1.2H7.1V-3.4L9.3 -5.5Q9.9 -6.1 10.2 -6.5Q10.5 -6.9 10.7 -7.2Q10.8 -7.5 10.8 -7.7Q10.8 -8 10.6 -8.1Q10.5 -8.3 10.2 -8.3Q9.8 -8.3 9.4 -8.1Q9 -7.9 8.4 -7.4L6.9 -9.1Q7.6 -9.7 8.5 -10.1Q9.4 -10.5 10.7 -10.5Q12.3 -10.5 13 -9.8Q13.8 -9.1 13.8 -8Q13.8 -7.2 13.4 -6.5Q13 -5.9 12.4 -5.3Q11.8 -4.7 11.1 -4.1L10.4 -3.5H14Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#F59E0B" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>5.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/metio-3-goles-en-cada-partido.html" title="¿Metió 3 goles en cada partido?" aria-label="¿Metió 3 goles en cada partido? 5.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#F59E0B"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#c47e09" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><g fill="#fff"><rect x="-19" y="2" width="6" height="8" rx="1.4"/><rect x="-10.5" y="-8" width="6" height="18" rx="1.4"/><rect x="-2" y="-3" width="6" height="13" rx="1.4"/><rect x="6.5" y="-11" width="6" height="21" rx="1.4"/><rect x="15" y="4" width="6" height="6" rx="1.4"/></g></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#F59E0B" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>5.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/es-justo-el-sorteo.html" title="¿Es justo el sorteo?" aria-label="¿Es justo el sorteo? 5.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#F59E0B"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#c47e09" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><circle cx="-11" r="5" fill="#fff"/><path d="M-11 -10.5V-8M-11 8V10.5M-21.5 0H-19M-3 0H-.5M-18.4 -7.4L-16.7 -5.7M-5.3 5.7L-3.6 7.4M-18.4 7.4L-16.7 5.7M-5.3 -5.7L-3.6 -7.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M17 -9A10 10 0 1 0 20 6A8.5 8.5 0 0 1 17 -9Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#F59E0B" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>5.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/cual-jugo-sabe-mas-dulce.html" title="¿Cuál jugo sabe más dulce?" aria-label="¿Cuál jugo sabe más dulce? 6.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#2FA36B"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#268256" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-6 7.5H-10.3V-0.3Q-10.3 -0.5 -10.3 -1.1Q-10.3 -1.6 -10.2 -2.3Q-10.2 -3 -10.2 -3.6Q-10.5 -3.3 -10.7 -3Q-11 -2.8 -11.2 -2.6L-13 -1.1L-15.2 -3.8L-9.8 -8.2H-6ZM-2.3 5.7Q-2.3 4.6 -1.6 4.1Q-0.9 3.7 0 3.7Q0.9 3.7 1.6 4.1Q2.2 4.6 2.2 5.7Q2.2 6.8 1.6 7.3Q0.9 7.8 0 7.8Q-0.9 7.8 -1.6 7.3Q-2.3 6.8 -2.3 5.7ZM-2.3 -2.8Q-2.3 -3.9 -1.6 -4.4Q-0.9 -4.8 0 -4.8Q0.9 -4.8 1.6 -4.4Q2.2 -3.9 2.2 -2.8Q2.2 -1.7 1.6 -1.2Q0.9 -0.7 0 -0.7Q-0.9 -0.7 -1.6 -1.2Q-2.3 -1.7 -2.3 -2.8ZM14.7 -4.8Q14.7 -3.7 14.2 -2.9Q13.8 -2.1 13 -1.5Q12.2 -1 11.2 -0.8V-0.7Q13.1 -0.5 14.1 0.4Q15.2 1.3 15.2 3Q15.2 4.3 14.5 5.4Q13.8 6.4 12.3 7.1Q10.9 7.7 8.6 7.7Q7.1 7.7 6 7.5Q4.9 7.3 3.9 6.9V3.3Q5 3.9 6 4.1Q7.1 4.4 8 4.4Q9.5 4.4 10.1 3.9Q10.7 3.5 10.7 2.8Q10.7 2.2 10.4 1.8Q10.1 1.5 9.4 1.3Q8.7 1.1 7.3 1.1H6.4V-2.1H7.4Q8.6 -2.1 9.3 -2.4Q10 -2.6 10.3 -2.9Q10.6 -3.3 10.6 -3.8Q10.6 -4.4 10.1 -4.7Q9.6 -5 8.8 -5Q8.1 -5 7.5 -4.8Q6.9 -4.6 6.4 -4.4Q6 -4.2 5.7 -4L4 -6.8Q4.9 -7.5 6.2 -8Q7.5 -8.4 9.5 -8.4Q11.9 -8.4 13.3 -7.5Q14.7 -6.5 14.7 -4.8Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#2FA36B" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>6.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/queda-al-mismo-precio.html" title="¿Queda al mismo precio?" aria-label="¿Queda al mismo precio? 7.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#0FAFC6"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#0c8c9e" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-6.3 -8.7Q-4.4 -8.7 -3.2 -7.3Q-2 -6 -2 -3.5Q-2 -1.1 -3.1 0.3Q-4.2 1.7 -6.3 1.7Q-8.2 1.7 -9.3 0.3Q-10.5 -1.1 -10.5 -3.5Q-10.5 -6 -9.4 -7.3Q-8.3 -8.7 -6.3 -8.7ZM-6.3 -5.9Q-6.7 -5.9 -6.9 -5.3Q-7.1 -4.6 -7.1 -3.5Q-7.1 -2.4 -6.9 -1.7Q-6.7 -1 -6.3 -1Q-5.8 -1 -5.6 -1.7Q-5.4 -2.4 -5.4 -3.5Q-5.4 -4.6 -5.6 -5.3Q-5.8 -5.9 -6.3 -5.9ZM6.2 -8.4 -2.9 8H-6.3L2.8 -8.4ZM6.2 -2.1Q8.1 -2.1 9.3 -0.8Q10.5 0.6 10.5 3Q10.5 5.4 9.4 6.8Q8.3 8.2 6.2 8.2Q4.3 8.2 3.2 6.8Q2 5.4 2 3Q2 0.6 3.1 -0.8Q4.2 -2.1 6.2 -2.1ZM6.2 0.6Q5.8 0.6 5.6 1.3Q5.4 1.9 5.4 3.1Q5.4 4.2 5.6 4.8Q5.8 5.5 6.2 5.5Q6.7 5.5 6.9 4.8Q7.1 4.2 7.1 3.1Q7.1 1.9 6.9 1.3Q6.7 0.6 6.2 0.6Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#0FAFC6" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>7.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/quien-deformo-al-robot.html" title="¿Quién deformó al robot?" aria-label="¿Quién deformó al robot? 8.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#3F7FDB"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#3266af" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><rect x="-19" y="-1" width="11" height="11" rx="1.5" fill="#fff"/><rect x="-2" y="-11" width="21" height="21" rx="2.4" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#3F7FDB" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>8.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/con-la-misma-hoja.html" title="¿Con la misma hoja cabe lo mismo?" aria-label="¿Con la misma hoja cabe lo mismo? 9.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#7E66C8"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#6552a0" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-9 -7V7C-9 11.5 9 11.5 9 7V-7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cy="-7" rx="9" ry="3.8" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#7E66C8" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>9.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/sube-lo-mismo-en-cada-parada.html" title="¿Sube lo mismo en cada parada?" aria-label="¿Sube lo mismo en cada parada? 10.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#C4508F"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#9d4072" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-20 0C-15 -13 -6 -13 0 0S15 13 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#C4508F" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>10.º</span></a></li>
+            <li><a class="mq-casilla" href="/capsulas/quien-iba-mas-rapido.html" title="¿Quién iba más rápido?" aria-label="¿Quién iba más rápido? 11.º grado"><svg class="mq-cerrada" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/><path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="#3A4E94"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="#2e3e76" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="#1B2A5A" stroke-width="4"/><g transform="translate(50 78) scale(.92)"><path d="M-4.8 -3.8Q-2.9 -3.8 -1.9 -2.8Q-0.9 -1.8 -0.9 0.3V7.5H-4.7V1.5Q-4.7 0.2 -5 -0.3Q-5.4 -0.8 -6 -0.8Q-7 -0.8 -7.3 0Q-7.7 0.9 -7.7 2.3V7.5H-11.5V1.5Q-11.5 0.7 -11.6 0.2Q-11.8 -0.3 -12.1 -0.5Q-12.3 -0.8 -12.8 -0.8Q-13.4 -0.8 -13.8 -0.4Q-14.2 0 -14.3 0.8Q-14.5 1.6 -14.5 2.7V7.5H-18.3V-3.6H-15.4L-14.8 -2.2H-14.7Q-14.4 -2.6 -14 -3Q-13.5 -3.3 -12.9 -3.6Q-12.2 -3.8 -11.4 -3.8Q-10.2 -3.8 -9.4 -3.3Q-8.6 -2.9 -8.1 -2.2H-8Q-7.5 -3 -6.6 -3.4Q-5.8 -3.8 -4.8 -3.8ZM9.2 -7 3.9 7.7H0.5L5.8 -7ZM18.8 4.1Q18.8 5.2 18.3 6Q17.9 6.8 16.8 7.2Q15.8 7.7 14.1 7.7Q12.9 7.7 12 7.6Q11.1 7.4 10.1 7.1V4Q11.2 4.5 12.2 4.7Q13.3 4.9 13.9 4.9Q14.6 4.9 14.9 4.8Q15.2 4.6 15.2 4.4Q15.2 4.1 15 3.9Q14.8 3.8 14.3 3.5Q13.8 3.3 12.8 2.9Q11.9 2.6 11.3 2.1Q10.7 1.7 10.4 1Q10.1 0.4 10.1 -0.5Q10.1 -2.1 11.3 -2.9Q12.6 -3.8 14.6 -3.8Q15.7 -3.8 16.7 -3.5Q17.7 -3.3 18.7 -2.8L17.7 -0.4Q16.8 -0.7 16 -1Q15.2 -1.2 14.7 -1.2Q14.2 -1.2 14 -1.1Q13.7 -0.9 13.7 -0.7Q13.7 -0.5 13.9 -0.4Q14.1 -0.2 14.6 0Q15 0.2 15.9 0.6Q16.9 1 17.5 1.4Q18.2 1.9 18.5 2.5Q18.8 3.1 18.8 4.1Z" fill="#fff"/></g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="#3A4E94" stroke="#1B2A5A" stroke-width="4"/><path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/></svg><svg class="mq-busto" viewBox="-42 -47 84 76" aria-hidden="true" focusable="false"></svg><span>11.º</span></a></li>
+          </ol>
+        </div>
+        <p class="sr-only mq-aviso" role="status"></p>
       </div>
     </div>
   </section>
@@ -2045,7 +2190,7 @@
           <p>Une la variación no lineal con laboratorios de parámetros y cierra modelando seis familias de funciones en mundo abierto.</p>
           <ol class="route-steps">
             <li><span class="route-kind rk-cap">Cápsula</span><a href="/capsulas/sube-lo-mismo-en-cada-parada.html">¿Sube lo mismo en cada parada?</a><span>Refuta la subida lineal en la rueda y descubre el seno.</span></li>
-            <li><span class="route-kind rk-lab">Laboratorios</span><a href="/recursos/funcion-cuadratica/">Función Cuadrática</a> y <a href="/recursos/circulo-ondas/">Círculo y Ondas</a><span>Manipula vértice, raíces, giro y ondas periódicas.</span></li>
+            <li><span class="route-kind rk-lab">Laboratorios</span><a href="/recursos/funcion-cuadratica/">Función Cuadrática</a>, <a href="/recursos/funcion-racional/">Función Racional</a> y <a href="/recursos/circulo-ondas/">Círculo y Ondas</a><span>Manipula vértice y raíces, duda de las asíntotas y recorre ondas periódicas.</span></li>
             <li><span class="route-kind rk-jue">Juegos</span><a href="/juegos/senda-del-arquero.html">La senda del arquero</a> y <a href="/juegos/aetheria.html">Aetheria</a><span>Ajusta trayectorias y modela seis familias de funciones en 3D.</span></li>
           </ol>
         </article>
@@ -2172,7 +2317,7 @@
           <div class="codebox-top">
             <label class="sr-only" for="embedSel">Laboratorio, juego o cápsula para incrustar</label>
             <select id="embedSel">
-              <optgroup label="Laboratorios interactivos (12)">
+              <optgroup label="Laboratorios interactivos (13)">
                 <option value="recursos/fracciones-vivas/simulador" data-h="740">Fracciones Vivas</option>
                 <option value="recursos/area-vs-perimetro/simulador" data-h="740" selected>Área vs Perímetro</option>
                 <option value="recursos/pitagoras/simulador" data-h="740">Pitágoras Interactivo</option>
@@ -2185,6 +2330,7 @@
                 <option value="recursos/el-peso-de-los-datos/simulador" data-h="740">El Peso de los Datos</option>
                 <option value="recursos/vale-el-paso/simulador" data-h="740">¿Vale el paso?</option>
                 <option value="recursos/un-instante-de-velocidad/simulador" data-h="740">Un instante de velocidad</option>
+                <option value="recursos/funcion-racional/simulador" data-h="740">Función Racional</option>
               </optgroup>
               <optgroup label="Juegos matemáticos (10)">
                 <option value="juegos/rumbo-cartesiano" data-h="640">Rumbo Cartesiano</option>
@@ -2215,7 +2361,7 @@
             </select>
             <button class="copybtn" type="button" data-copy="embedCode">Copiar código</button>
           </div>
-          <pre tabindex="0" role="group" aria-label="Código para incrustar"><code id="embedCode"></code></pre>
+          <pre role="group" aria-label="Código para incrustar"><code id="embedCode"></code></pre>
         </div>
         <p class="embed-note">Ancho flexible y alto recomendado según el recurso. Si tu plataforma bloquea los iframes,
            enlaza directamente o sube el archivo HTML a tu servidor.</p>
@@ -2277,12 +2423,13 @@
               <option value="lab-azar">Azar y Probabilidad (v. 2.1)</option>
               <option value="lab-poliedros">Poliedros y Redes 3D (v. 1.1)</option>
             </optgroup>
-            <optgroup label="Laboratorios recientes (5)">
+            <optgroup label="Laboratorios recientes (6)">
               <option value="lab-cuadrados">Fábrica de Cuadrados (v. 1.2)</option>
               <option value="lab-escala">Escala, Semejanza y Tales (v. 1.2)</option>
               <option value="lab-datos">El Peso de los Datos (v. 1.2)</option>
               <option value="lab-paso">¿Vale el paso? (en pilotaje)</option>
               <option value="lab-velocidad">Un instante de velocidad (v. 1.2)</option>
+              <option value="lab-racional">Función Racional (v. 2.2, en pilotaje)</option>
             </optgroup>
             <optgroup label="Juegos matemáticos con DOI (6)">
               <option value="jue-rumbo">Rumbo Cartesiano</option>
@@ -2369,7 +2516,7 @@
           <a href="/recursos/el-peso-de-los-datos/">El Peso de los Datos</a>
           <a href="/recursos/vale-el-paso/">¿Vale el paso?</a>
           <a href="/recursos/un-instante-de-velocidad/">Un instante de velocidad</a>
-          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 12 laboratorios →</a>
+          <a href="/recursos/" style="font-weight:700;color:var(--cyan-deep)">Ver los 13 laboratorios →</a>
         </div>
         <div class="foot-col">
           <h3>Juegos</h3>
@@ -3057,12 +3204,20 @@
   function updateEmbed() {
     var opt = embedSel.options[embedSel.selectedIndex];
     var h = opt.getAttribute("data-h") || "720";
-    embedCode.textContent =
-      '<iframe src="https://didaxislab.com/' + embedSel.value + '"\n' +
-      '        width="100%" height="' + h + '" style="border:0;border-radius:12px"\n' +
-      '        loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen\n' +
-      '        title="' + opt.text + ' — Didaxis Lab">\n' +
-      '</iframe>';
+    embedCode.textContent = "";
+    [
+      '<iframe',
+      'src="https://didaxislab.com/' + embedSel.value + '"',
+      'width="100%" height="' + h + '"',
+      'style="border:0;border-radius:12px"',
+      'loading="lazy" allowfullscreen',
+      'allow="fullscreen; clipboard-write"',
+      'title="' + opt.text + ' — Didaxis Lab"></iframe>'
+    ].forEach(function (t) { /* un bloque por atributo: al copiar, cada uno queda en su renglón */
+      var s = document.createElement("span");
+      s.textContent = t;
+      embedCode.appendChild(s);
+    });
   }
   if (embedSel && embedCode) {
     embedSel.addEventListener("change", updateEmbed);
@@ -3088,6 +3243,7 @@
     "lab-datos": 'Banquez Buendía, H. E. (2026). <em>El Peso de los Datos</em> (Versión 1.2) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/el-peso-de-los-datos/" target="_blank" rel="noopener">https://didaxislab.com/recursos/el-peso-de-los-datos/</a>',
     "lab-paso": 'Banquez Buendía, H. E. (2026). <em>¿Vale el paso?</em> (Versión 1.0, en pilotaje) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/vale-el-paso/" target="_blank" rel="noopener">https://didaxislab.com/recursos/vale-el-paso/</a>',
     "lab-velocidad": 'Banquez Buendía, H. E. (2026). <em>Un instante de velocidad</em> (Versión 1.2) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/un-instante-de-velocidad/" target="_blank" rel="noopener">https://didaxislab.com/recursos/un-instante-de-velocidad/</a>',
+    "lab-racional": 'Banquez Buendía, H. E. (2026). <em>Función Racional: Ver para dudar</em> (Versión 2.2, en pilotaje) [Simulación interactiva]. Didaxis Lab. <a href="https://didaxislab.com/recursos/funcion-racional/" target="_blank" rel="noopener">https://didaxislab.com/recursos/funcion-racional/</a>',
     "jue-rumbo": 'Banquez Buendía, H. E. (2026). <em>Rumbo Cartesiano</em> [Juego educativo abierto]. Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24795021" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24795021</a>',
     "jue-claro": 'Banquez Buendía, H. E. (2026). <em>Guardianes del Claro</em> [Juego educativo abierto]. Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24795635" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24795635</a>',
     "jue-pliegue": 'Banquez Buendía, H. E. (2026). <em>El último pliegue</em> [Juego educativo abierto]. Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24796649" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24796649</a>',
@@ -3163,14 +3319,6 @@
   });
 
   /* ------------- Conversación de la banda de cápsulas: entra una vez ------------- */
-  var capsBand = document.getElementById("capsBand");
-  if (capsBand && !reduce && "IntersectionObserver" in window) {
-    capsBand.classList.add("anim");
-    var io3 = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { capsBand.classList.add("in"); io3.disconnect(); }
-    }, { threshold: 0.35 });
-    io3.observe(capsBand);
-  }
 
 })();
 </script>
@@ -3733,6 +3881,258 @@
     }
   } else visible = true;
   monta(mesa.getAttribute("data-inicial") || orden[0]);
+})();
+</script>
+<script id="capsulas-maquina">
+/* La máquina de cápsulas. El globo es un lienzo con física sencilla (círculos dentro de un círculo); lo demás es HTML.
+   Girar la manija, tocar una cápsula o elegirla en la vitrina hace lo mismo: saca(cápsula). Las figuras llegan de /img/capsulas/figuras.json cuando la sección está cerca. */
+(function () {
+  'use strict';
+  var raiz = document.getElementById('maquina');
+  if (!raiz || !window.requestAnimationFrame || !raiz.animate || !window.Promise) return;
+  var CAPS = [
+    {"id":"choco","slug":"a-quien-le-toca-mas-chocolatina","titulo":"¿A quién le toca más chocolatina?","grado":4,"tema":"Fracciones y reparto","quien":"Sara","dice":["En mi mesa somos menos niños. ¡Nos toca más chocolatina!"],"prueba":"En su mesa hay 2 chocolatinas para 3 niños. En la otra hay 3 para 4. ¿Cuánto le falta a cada niño para completar una entera?"},
+    {"id":"salto","slug":"quien-salto-mas-lejos","titulo":"¿Quién saltó más lejos?","grado":4,"tema":"Comparar decimales","quien":"Leo","dice":["¡Gané yo! Salté ",["1,45 m","uno coma cuarenta y cinco metros"]," y Sara, ",["1,8 m","uno coma ocho"],". ¡Y ",["45","cuarenta y cinco"]," es más que ",["8","ocho"],"!"],"prueba":"Pasa los dos saltos a centímetros. ¿Cuántos centímetros son 1,8 m?"},
+    {"id":"pico","slug":"donde-cae-el-pico","titulo":"¿Dónde cae el pico?","grado":4,"tema":"Reflexión de figuras","quien":"Samuel","dice":["Las dos mitades de la hoja son iguales. Si la doblamos, ¡el pájaro sale igualito!"],"prueba":"Párate frente a un espejo y levanta la mano derecha. ¿Cuál mano parece que levanta tu reflejo?"},
+    {"id":"cerca","slug":"con-la-misma-cerca","titulo":"¿Con la misma cerca cabe el mismo huerto?","grado":5,"tema":"Perímetro y área","quien":"Tomás","dice":["Los dos usamos ",["24 m","veinticuatro metros"]," de cerca. Entonces en los dos huertos caben las mismas plantas."],"prueba":"Con 24 m de cerca salen un huerto de 6 m por 6 m y otro de 11 m por 1 m. ¿Cuántos metros cuadrados tiene cada uno?"},
+    {"id":"goles","slug":"metio-3-goles-en-cada-partido","titulo":"¿Metió 3 goles en cada partido?","grado":5,"tema":"Promedio","quien":"Leo","dice":["Mi equipo promedia ",["3","tres"]," goles por partido. O sea que metimos ",["3","tres"]," en cada uno."],"prueba":"Inventa cinco marcadores distintos que sumen 15 goles. ¿Cuánto da el promedio?"},
+    {"id":"sorteo","slug":"es-justo-el-sorteo","titulo":"¿Es justo el sorteo?","grado":5,"tema":"Probabilidad","quien":"Leo","dice":["Si sale sol, gana Sara. Si sale luna, gano yo. Un símbolo para cada uno: ¡es justo!"],"prueba":"En la bolsa hay 3 soles y 1 luna. Si repites el sorteo 100 veces, ¿quién esperas que gane más?"},
+    {"id":"jugo","slug":"cual-jugo-sabe-mas-dulce","titulo":"¿Cuál jugo sabe más dulce?","grado":6,"tema":"Razones y proporciones","quien":"Bruno","dice":["Hice la receta de Elena con un vaso más de mango y uno más de agua. ¡Tiene que saber igual!"],"prueba":"Exagera. A un jugo con 1 vaso de mango y 3 de agua súmale 100 vasos de cada uno. ¿Sabría igual?"},
+    {"id":"precio","slug":"queda-al-mismo-precio","titulo":"¿Queda al mismo precio?","grado":7,"tema":"Porcentajes sucesivos","quien":"Mateo","dice":["La mochila subió ",["20 %","veinte por ciento"]," y después bajó ",["20 %","veinte por ciento"],". ¡Quedó en el mismo precio!"],"prueba":"Ponle un precio: $ 100.000. Súbele el 20 % y a lo que te dé bájale el 20 %. ¿En cuánto quedó?"},
+    {"id":"robot","slug":"quien-deformo-al-robot","titulo":"¿Quién deformó al robot?","grado":8,"tema":"Semejanza y escala","quien":"Martín","dice":["El ancho pasó de ",["4","cuatro"]," a ",["8","ocho"],". Si a la altura también le sumo ",["4","cuatro"],", el robot conserva su forma."],"prueba":"Dibuja un rectángulo de 4 por 12: el alto es el triple del ancho. Súmale 4 a cada medida. ¿El alto sigue siendo el triple?"},
+    {"id":"hoja","slug":"con-la-misma-hoja","titulo":"¿Con la misma hoja cabe lo mismo?","grado":9,"tema":"Volumen y capacidad","quien":"Andrés","dice":["Los dos envases salieron de hojas iguales. ¡Les caben las mismas crispetas!"],"prueba":"Enrolla dos hojas iguales, una a lo alto y otra a lo ancho. Mete el tubo alto en el ancho, llénalo de granos y levántalo. ¿Se llena el ancho?"},
+    {"id":"rueda","slug":"sube-lo-mismo-en-cada-parada","titulo":"¿Sube lo mismo en cada parada?","grado":10,"tema":"Seno y movimiento circular","quien":"Julián","dice":["La rueda gira parejo. ¡En cada parada subimos lo mismo!"],"prueba":"Mira el minutero de un reloj. ¿Su punta sube lo mismo cuando va del 6 al 7 que cuando va del 8 al 9?"},
+    {"id":"rapido","slug":"quien-iba-mas-rapido","titulo":"¿Quién iba más rápido?","grado":11,"tema":"Velocidad y derivada","quien":"La transmisión","dice":["¡Empate! Cruzaron la meta al mismo tiempo, así que venían a la misma velocidad."],"prueba":"Dos amigos corren 100 m y llegan juntos. Uno corre parejo y el otro arranca despacio. ¿Quién cruza la meta más rápido?"}
+  ], GRADO = {"4":["#F26B4E","Cuarto grado"],"5":["#F59E0B","Quinto grado"],"6":["#2FA36B","Sexto grado"],"7":["#0FAFC6","Séptimo grado"],"8":["#3F7FDB","Octavo grado"],"9":["#7E66C8","Noveno grado"],"10":["#C4508F","Décimo grado"],"11":["#3A4E94","Undécimo grado"]}, SIGNO = {"pico":"<path d=\"M-5 -9V9H-18ZM5 -9V9H18Z\" stroke=\"#fff\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 -11V11\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-dasharray=\"3.4 3.4\"/>","goles":"<g fill=\"#fff\"><rect x=\"-19\" y=\"2\" width=\"6\" height=\"8\" rx=\"1.4\"/><rect x=\"-10.500\" y=\"-8\" width=\"6\" height=\"18\" rx=\"1.4\"/><rect x=\"-2\" y=\"-3\" width=\"6\" height=\"13\" rx=\"1.4\"/><rect x=\"6.500\" y=\"-11\" width=\"6\" height=\"21\" rx=\"1.4\"/><rect x=\"15\" y=\"4\" width=\"6\" height=\"6\" rx=\"1.4\"/></g>","sorteo":"<circle cx=\"-11\" r=\"5\" fill=\"#fff\"/><path d=\"M-11 -10.500V-8M-11 8V10.500M-21.500 0H-19M-3 0H-.5M-18.400 -7.400L-16.700 -5.700M-5.300 5.700L-3.600 7.400M-18.400 7.400L-16.700 5.700M-5.300 -5.700L-3.600 -7.400\" stroke=\"#fff\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><path d=\"M17 -9A10 10 0 1 0 20 6A8.500 8.500 0 0 1 17 -9Z\" fill=\"#fff\"/>","robot":"<rect x=\"-19\" y=\"-1\" width=\"11\" height=\"11\" rx=\"1.500\" fill=\"#fff\"/><rect x=\"-2\" y=\"-11\" width=\"21\" height=\"21\" rx=\"2.400\" stroke=\"#fff\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","hoja":"<path d=\"M-9 -7V7C-9 11.500 9 11.500 9 7V-7\" stroke=\"#fff\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cy=\"-7\" rx=\"9\" ry=\"3.800\" stroke=\"#fff\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","rueda":"<path d=\"M-20 0C-15 -13 -6 -13 0 0S15 13 20 0\" stroke=\"#fff\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>","choco":"<path d=\"M-5.7 7.5H-17.1V4.7L-13.3 0.8Q-12.1 -0.4 -11.4 -1.2Q-10.7 -1.9 -10.5 -2.4Q-10.2 -3 -10.2 -3.5Q-10.2 -4.2 -10.7 -4.6Q-11.1 -4.9 -11.7 -4.9Q-12.5 -4.9 -13.2 -4.4Q-14 -4 -14.9 -3.2L-17.3 -5.9Q-16.6 -6.6 -15.8 -7.1Q-15 -7.7 -13.9 -8.1Q-12.8 -8.4 -11.2 -8.4Q-9.6 -8.4 -8.5 -7.9Q-7.3 -7.3 -6.6 -6.3Q-6 -5.4 -6 -4.1Q-6 -2.8 -6.5 -1.7Q-7 -0.6 -8 0.4Q-9 1.5 -10.5 2.9L-11.6 3.9V4H-5.7ZM4.8 -8.4 -1 7.7H-4.8L1.1 -8.4ZM16.4 -4.8Q16.4 -3.7 15.9 -2.9Q15.4 -2.1 14.6 -1.5Q13.9 -1 12.9 -0.8V-0.7Q14.8 -0.5 15.8 0.4Q16.8 1.3 16.8 3Q16.8 4.3 16.2 5.4Q15.5 6.4 14 7.1Q12.6 7.7 10.3 7.7Q8.8 7.7 7.7 7.5Q6.6 7.3 5.6 6.9V3.3Q6.6 3.9 7.7 4.1Q8.8 4.4 9.7 4.4Q11.2 4.4 11.8 3.9Q12.4 3.5 12.4 2.8Q12.4 2.2 12.1 1.8Q11.8 1.5 11.1 1.3Q10.4 1.1 9 1.1H8.1V-2.1H9Q10.2 -2.1 10.9 -2.4Q11.6 -2.6 12 -2.9Q12.3 -3.3 12.3 -3.8Q12.3 -4.4 11.8 -4.7Q11.3 -5 10.5 -5Q9.8 -5 9.2 -4.8Q8.6 -4.6 8.1 -4.4Q7.6 -4.2 7.4 -4L5.6 -6.8Q6.6 -7.5 7.9 -8Q9.1 -8.4 11.2 -8.4Q13.6 -8.4 15 -7.5Q16.4 -6.5 16.4 -4.8Z\" fill=\"#fff\"/>","salto":"<path d=\"M-6.2 7.5H-10.5V-0.3Q-10.5 -0.5 -10.5 -1.1Q-10.5 -1.6 -10.5 -2.3Q-10.4 -3 -10.4 -3.6Q-10.7 -3.3 -10.9 -3Q-11.2 -2.8 -11.4 -2.6L-13.2 -1.1L-15.4 -3.8L-10 -8.2H-6.2ZM1.9 4.3 2.1 4.5Q1.9 5.3 1.6 6.4Q1.3 7.5 0.9 8.6Q0.6 9.7 0.2 10.6H-2.8Q-2.6 9.6 -2.4 8.4Q-2.2 7.3 -2 6.2Q-1.8 5.2 -1.7 4.3ZM9.9 -8.4Q11.4 -8.4 12.6 -8Q13.8 -7.6 14.5 -6.7Q15.1 -5.9 15.1 -4.6Q15.1 -3.7 14.8 -2.9Q14.4 -2.2 13.8 -1.7Q13.2 -1.2 12.4 -0.8Q13.2 -0.4 13.9 0.2Q14.6 0.8 15.1 1.5Q15.6 2.3 15.6 3.3Q15.6 4.6 15 5.6Q14.4 6.6 13.1 7.1Q11.8 7.7 9.8 7.7Q7.9 7.7 6.6 7.2Q5.3 6.6 4.7 5.6Q4.1 4.7 4.1 3.4Q4.1 2.3 4.5 1.5Q4.9 0.8 5.5 0.2Q6.2 -0.3 7 -0.7Q6.3 -1.1 5.8 -1.7Q5.2 -2.3 4.9 -3Q4.6 -3.7 4.6 -4.6Q4.6 -5.9 5.3 -6.7Q5.9 -7.6 7.1 -8Q8.3 -8.4 9.9 -8.4ZM8 3.2Q8 3.8 8.5 4.3Q9 4.7 9.8 4.7Q10.8 4.7 11.2 4.3Q11.7 3.9 11.7 3.3Q11.7 2.8 11.4 2.4Q11.1 2 10.7 1.7Q10.4 1.4 10.1 1.3L9.8 1.1Q9.3 1.3 8.9 1.7Q8.5 2 8.3 2.3Q8 2.7 8 3.2ZM9.9 -5.4Q9.3 -5.4 9 -5.1Q8.6 -4.8 8.6 -4.2Q8.6 -3.9 8.7 -3.6Q8.9 -3.3 9.2 -3Q9.5 -2.8 9.8 -2.6Q10.1 -2.8 10.4 -3Q10.7 -3.2 10.9 -3.5Q11.1 -3.8 11.1 -4.2Q11.1 -4.8 10.8 -5.1Q10.4 -5.4 9.9 -5.4Z\" fill=\"#fff\"/>","cerca":"<path d=\"M0.9 -4.3Q2.9 -4.3 3.9 -3.3Q5 -2.3 5 -0.1V7.5H1V1.2Q1 -0.1 0.6 -0.7Q0.3 -1.2 -0.4 -1.2Q-1.4 -1.2 -1.8 -0.3Q-2.2 0.5 -2.2 2.1V7.5H-6.2V1.2Q-6.2 0.3 -6.3 -0.2Q-6.5 -0.7 -6.8 -0.9Q-7.1 -1.2 -7.5 -1.2Q-8.2 -1.2 -8.6 -0.8Q-9 -0.3 -9.1 0.5Q-9.3 1.3 -9.3 2.4V7.5H-13.3V-4.1H-10.3L-9.7 -2.7H-9.6Q-9.3 -3.2 -8.8 -3.5Q-8.3 -3.9 -7.6 -4.1Q-7 -4.3 -6.1 -4.3Q-4.8 -4.3 -4 -3.9Q-3.2 -3.5 -2.6 -2.7H-2.5Q-2 -3.5 -1.1 -3.9Q-0.2 -4.3 0.9 -4.3ZM14 -1.2H7.1V-3.4L9.3 -5.5Q9.9 -6.1 10.2 -6.5Q10.5 -6.9 10.7 -7.2Q10.8 -7.5 10.8 -7.7Q10.8 -8 10.6 -8.1Q10.5 -8.3 10.2 -8.3Q9.8 -8.3 9.4 -8.1Q9 -7.9 8.4 -7.4L6.9 -9.1Q7.6 -9.7 8.5 -10.1Q9.4 -10.5 10.7 -10.5Q12.3 -10.5 13 -9.8Q13.8 -9.1 13.8 -8Q13.8 -7.2 13.4 -6.5Q13 -5.9 12.4 -5.3Q11.8 -4.7 11.1 -4.1L10.4 -3.5H14Z\" fill=\"#fff\"/>","jugo":"<path d=\"M-6 7.5H-10.3V-0.3Q-10.3 -0.5 -10.3 -1.1Q-10.3 -1.6 -10.2 -2.3Q-10.2 -3 -10.2 -3.6Q-10.5 -3.3 -10.7 -3Q-11 -2.8 -11.2 -2.6L-13 -1.1L-15.2 -3.8L-9.8 -8.2H-6ZM-2.3 5.7Q-2.3 4.6 -1.6 4.1Q-0.9 3.7 0 3.7Q0.9 3.7 1.6 4.1Q2.2 4.6 2.2 5.7Q2.2 6.8 1.6 7.3Q0.9 7.8 0 7.8Q-0.9 7.8 -1.6 7.3Q-2.3 6.8 -2.3 5.7ZM-2.3 -2.8Q-2.3 -3.9 -1.6 -4.4Q-0.9 -4.8 0 -4.8Q0.9 -4.8 1.6 -4.4Q2.2 -3.9 2.2 -2.8Q2.2 -1.7 1.6 -1.2Q0.9 -0.7 0 -0.7Q-0.9 -0.7 -1.6 -1.2Q-2.3 -1.7 -2.3 -2.8ZM14.7 -4.8Q14.7 -3.7 14.2 -2.9Q13.8 -2.1 13 -1.5Q12.2 -1 11.2 -0.8V-0.7Q13.1 -0.5 14.1 0.4Q15.2 1.3 15.2 3Q15.2 4.3 14.5 5.4Q13.8 6.4 12.3 7.1Q10.9 7.7 8.6 7.7Q7.1 7.7 6 7.5Q4.9 7.3 3.9 6.9V3.3Q5 3.9 6 4.1Q7.1 4.4 8 4.4Q9.5 4.4 10.1 3.9Q10.7 3.5 10.7 2.8Q10.7 2.2 10.4 1.8Q10.1 1.5 9.4 1.3Q8.7 1.1 7.3 1.1H6.4V-2.1H7.4Q8.6 -2.1 9.3 -2.4Q10 -2.6 10.3 -2.9Q10.6 -3.3 10.6 -3.8Q10.6 -4.4 10.1 -4.7Q9.6 -5 8.8 -5Q8.1 -5 7.5 -4.8Q6.9 -4.6 6.4 -4.4Q6 -4.2 5.7 -4L4 -6.8Q4.9 -7.5 6.2 -8Q7.5 -8.4 9.5 -8.4Q11.9 -8.4 13.3 -7.5Q14.7 -6.5 14.7 -4.8Z\" fill=\"#fff\"/>","precio":"<path d=\"M-6.3 -8.7Q-4.4 -8.7 -3.2 -7.3Q-2 -6 -2 -3.5Q-2 -1.1 -3.1 0.3Q-4.2 1.7 -6.3 1.7Q-8.2 1.7 -9.3 0.3Q-10.5 -1.1 -10.5 -3.5Q-10.5 -6 -9.4 -7.3Q-8.3 -8.7 -6.3 -8.7ZM-6.3 -5.9Q-6.7 -5.9 -6.9 -5.3Q-7.1 -4.6 -7.1 -3.5Q-7.1 -2.4 -6.9 -1.7Q-6.7 -1 -6.3 -1Q-5.8 -1 -5.6 -1.7Q-5.4 -2.4 -5.4 -3.5Q-5.4 -4.6 -5.6 -5.3Q-5.8 -5.9 -6.3 -5.9ZM6.2 -8.4 -2.9 8H-6.3L2.8 -8.4ZM6.2 -2.1Q8.1 -2.1 9.3 -0.8Q10.5 0.6 10.5 3Q10.5 5.4 9.4 6.8Q8.3 8.2 6.2 8.2Q4.3 8.2 3.2 6.8Q2 5.4 2 3Q2 0.6 3.1 -0.8Q4.2 -2.1 6.2 -2.1ZM6.2 0.6Q5.8 0.6 5.6 1.3Q5.4 1.9 5.4 3.1Q5.4 4.2 5.6 4.8Q5.8 5.5 6.2 5.5Q6.7 5.5 6.9 4.8Q7.1 4.2 7.1 3.1Q7.1 1.9 6.9 1.3Q6.7 0.6 6.2 0.6Z\" fill=\"#fff\"/>","rapido":"<path d=\"M-4.8 -3.8Q-2.9 -3.8 -1.9 -2.8Q-0.9 -1.8 -0.9 0.3V7.5H-4.7V1.5Q-4.7 0.2 -5 -0.3Q-5.4 -0.8 -6 -0.8Q-7 -0.8 -7.3 0Q-7.7 0.9 -7.7 2.3V7.5H-11.5V1.5Q-11.5 0.7 -11.6 0.2Q-11.8 -0.3 -12.1 -0.5Q-12.3 -0.8 -12.8 -0.8Q-13.4 -0.8 -13.8 -0.4Q-14.2 0 -14.3 0.8Q-14.5 1.6 -14.5 2.7V7.5H-18.3V-3.6H-15.4L-14.8 -2.2H-14.7Q-14.4 -2.6 -14 -3Q-13.5 -3.3 -12.9 -3.6Q-12.2 -3.8 -11.4 -3.8Q-10.2 -3.8 -9.4 -3.3Q-8.6 -2.9 -8.1 -2.2H-8Q-7.5 -3 -6.6 -3.4Q-5.8 -3.8 -4.8 -3.8ZM9.2 -7 3.9 7.7H0.5L5.8 -7ZM18.8 4.1Q18.8 5.2 18.3 6Q17.9 6.8 16.8 7.2Q15.8 7.7 14.1 7.7Q12.9 7.7 12 7.6Q11.1 7.4 10.1 7.1V4Q11.2 4.5 12.2 4.7Q13.3 4.9 13.9 4.9Q14.6 4.9 14.9 4.8Q15.2 4.6 15.2 4.4Q15.2 4.1 15 3.9Q14.8 3.8 14.3 3.5Q13.8 3.3 12.8 2.9Q11.9 2.6 11.3 2.1Q10.7 1.7 10.4 1Q10.1 0.4 10.1 -0.5Q10.1 -2.1 11.3 -2.9Q12.6 -3.8 14.6 -3.8Q15.7 -3.8 16.7 -3.5Q17.7 -3.3 18.7 -2.8L17.7 -0.4Q16.8 -0.7 16 -1Q15.2 -1.2 14.7 -1.2Q14.2 -1.2 14 -1.1Q13.7 -0.9 13.7 -0.7Q13.7 -0.5 13.9 -0.4Q14.1 -0.2 14.6 0Q15 0.2 15.9 0.6Q16.9 1 17.5 1.4Q18.2 1.9 18.5 2.5Q18.8 3.1 18.8 4.1Z\" fill=\"#fff\"/>"}, CAJA = {"choco":[-63.8,-61.2,100.8,187.2],"salto":[-34.4,-41.7,68.8,167.7],"pico":[-45.2,-46,90.4,172],"cerca":[-58.8,-44.1,91.9,170.1],"goles":[-31.9,-76,63.9,202],"sorteo":[-34,-41.7,105,167.7],"jugo":[-32,-44.1,64,170.1],"precio":[-34,-44.1,104.2,170.1],"robot":[-100,-44.1,134.4,170.1],"hoja":[-34.4,-37,94.4,163],"rueda":[-34.4,-48.2,100.6,174.2],"rapido":[-35,-36,70.5,162]};
+  var NV = '#1B2A5A', calma = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function quieto() { return !!(calma && calma.matches); }
+  function $(s, d) { return (d || raiz).querySelector(s); }
+  function todos(s, d) { return Array.prototype.slice.call((d || raiz).querySelectorAll(s)); }
+  function escrito(c) { return c.dice.map(function (x) { return typeof x === 'string' ? x : x[0]; }).join(''); }
+  function hablado(c) { return c.dice.map(function (x) { return typeof x === 'string' ? x : x[1]; }).join(''); }
+  function entre(v, a, b) { return v < a ? a : v > b ? b : v; }
+
+  /* ---------- Dibujo de la cápsula ---------- */
+  function oscuro(h) { return 'rgb(' + [1, 3, 5].map(function (i) { return Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8); }).join(',') + ')'; }
+  function signo(c) { return SIGNO[c.id]; }
+  function cupula(cabeza) {
+    return '<path d="M5.1 60A46 46 0 1 1 94.9 60Z" fill="#F2FBFD" fill-opacity=".86"/>' + (cabeza ? '<clipPath id="cu"><path d="M7 60A44 44 0 1 1 93 60Z"/></clipPath><g clip-path="url(#cu)"><svg x="14.5" y="5.8" width="71" height="56" viewBox="-45.5 -44.5 91 71.8" overflow="visible">' + cabeza + '</svg></g>' : '') +
+      '<path d="M5.1 60A46 46 0 1 1 94.9 60" fill="none" stroke="' + NV + '" stroke-width="4"/>';
+  }
+  function concha(c) {
+    var k = GRADO[c.grado][0];
+    return '<path d="M5.1 60A46 46 0 0 0 94.9 60Z" fill="' + k + '"/><path d="M6 64A46 46 0 0 0 94 64C86 82 70 88 50 88S14 82 6 64Z" fill="' + oscuro(k) + '" opacity=".5"/><path d="M5.1 60A46 46 0 0 0 94.9 60" fill="none" stroke="' + NV + '" stroke-width="4"/><g transform="translate(50 78) scale(.92)">' + signo(c) + '</g><rect x="2.6" y="54.5" width="94.8" height="10.5" rx="5.2" fill="' + k + '" stroke="' + NV + '" stroke-width="4"/>';
+  }
+  var BRILLO = '<path d="M13.5 42C16 29 23.5 19.5 34 14.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".82"/><circle cx="42" cy="11.8" r="2.6" fill="#fff" opacity=".82"/>';
+  function svg(dentro, mas) { return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"' + (mas || '') + '>' + dentro + '</svg>'; }
+  /* La base es la misma concha, boca abajo, con el grado escrito */
+  function base(c) {
+    var k = GRADO[c.grado][0];
+    return '<svg viewBox="0 0 100 41.3" aria-hidden="true" focusable="false"><path d="M5.1 34A46 46 0 0 1 94.9 34Z" fill="' + k + '"/><path d="M62 4.600C80 9 90 20 94.900 34H74C74 22 70 12 62 4.600Z" fill="' + oscuro(k) + '" opacity=".45"/><path d="M5.1 34A46 46 0 0 1 94.9 34" fill="none" stroke="' + NV + '" stroke-width="2.900"/><rect x="2.6" y="30" width="94.8" height="9.800" rx="4.900" fill="' + k + '" stroke="' + NV + '" stroke-width="2.900"/><text x="50" y="26.500" text-anchor="middle" font-family="Inter,\'Segoe UI\',Roboto,Arial,sans-serif" font-size="17" font-weight="800" fill="#fff">' + c.grado + '.º</text></svg>';
+  }
+
+  /* ---------- Física del globo, en unidades del dibujo ---------- */
+  var R = 150, r = 32.4, LADO = 308, G = 1500, P = CAPS.map(function (c) { return { c: c, x: 0, y: 0, vx: 0, vy: 0, a: 0, w: 0, dentro: true, luz: 1, meta: 1, img: null }; });
+  var FILAS = [[-68, -90], [0, -96], [68, -90], [-104, -24], [-35, -26], [35, -26], [104, -24], [-103, 42], [-34, 40], [34, 40], [103, 42], [0, 106]];
+  P.slice().sort(function () { return Math.random() - 0.5; }).forEach(function (b, i) { b.x = FILAS[i][0]; b.y = FILAS[i][1]; b.a = Math.random() * 6.28; b.vx = (Math.random() - 0.5) * 120; b.vy = -Math.random() * 160; b.w = (Math.random() - 0.5) * 3; });
+  var revuelve = 0, toma = null, despierta = 0;
+  function paso(dt) {
+    var i, j, k, b, q, dx, dy, d, n, m;
+    for (i = 0; i < P.length; i++) {
+      b = P[i]; if (!b.dentro) continue;
+      if (b.sale) { b.sale.t += dt / 0.36; n = Math.min(1, b.sale.t); m = n * n * (3 - 2 * n); b.x = b.sale.x * (1 - m); b.y = b.sale.y + (R + r + 8 - b.sale.y) * n * n; b.a += b.w * dt; if (n >= 1) { b.dentro = false; m = b.sale.fin; b.sale = null; if (m) m(); } continue; }
+      b.vy += G * dt;
+      if (revuelve) { /* el molino del fondo: empuja en círculo y hacia arriba */
+        d = Math.sqrt(b.x * b.x + b.y * b.y) || 1; n = revuelve * (0.35 + d / R);
+        b.vx += (-b.y / d) * 2300 * n * dt; b.vy += (b.x / d) * 2300 * n * dt; if (b.y > 20) b.vy -= Math.abs(revuelve) * (1500 + Math.random() * 3200) * dt; b.vx += (Math.random() - 0.5) * 2600 * Math.abs(revuelve) * dt;
+      }
+      if (toma && toma.b === b) { b.vx = entre((toma.x - b.x) * 16, -1500, 1500); b.vy = entre((toma.y - b.y) * 16, -1500, 1500); }
+      b.vx *= 0.9985; b.vy *= 0.9985; b.w *= 0.995; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.w * dt;
+    }
+    for (k = 0; k < 4; k++) {
+      for (i = 0; i < P.length; i++) {
+        b = P[i]; if (!b.dentro || b.sale) continue;
+        for (j = i + 1; j < P.length; j++) {
+          q = P[j]; if (!q.dentro || q.sale) continue;
+          dx = q.x - b.x; dy = q.y - b.y; d = dx * dx + dy * dy; if (d >= 4 * r * r) continue;
+          d = Math.sqrt(d) || 0.01; dx /= d; dy /= d; n = (2 * r - d) / 2; b.x -= dx * n; b.y -= dy * n; q.x += dx * n; q.y += dy * n;
+          n = (q.vx - b.vx) * dx + (q.vy - b.vy) * dy; if (n < 0) { m = -(1 + (n < -90 ? 0.28 : 0)) * n / 2; b.vx -= dx * m; b.vy -= dy * m; q.vx += dx * m; q.vy += dy * m; }
+          n = (q.vx - b.vx) * -dy + (q.vy - b.vy) * dx - (b.w + q.w) * r; m = Math.abs(n) < 24 ? 0 : entre(n * 0.06, -40, 40); b.vx += -dy * m; b.vy += dx * m; q.vx -= -dy * m; q.vy -= dx * m; b.w += m / r * 1.6; q.w += m / r * 1.6;
+        }
+        d = Math.sqrt(b.x * b.x + b.y * b.y);
+        if (d > R - r) { dx = b.x / d; dy = b.y / d; b.x = dx * (R - r); b.y = dy * (R - r); n = b.vx * dx + b.vy * dy; if (n > 0) { m = (1 + (n > 120 ? 0.34 : 0)) * n; b.vx -= dx * m; b.vy -= dy * m; }
+          n = b.vx * -dy + b.vy * dx + b.w * r; m = Math.abs(n) < 24 ? 0 : n * 0.1; b.vx -= -dy * m; b.vy -= dx * m; b.w -= m / r * 1.8; }
+      }
+    }
+    if (!revuelve) for (i = 0; i < P.length; i++) { b = P[i]; if (b.vx * b.vx + b.vy * b.vy < 260) { b.vx *= 0.7; b.vy *= 0.7; } if (Math.abs(b.w) < 0.6) b.w *= 0.72; } /* roce: lo que casi no se mueve, se queda */
+  }
+  /* cuánto se movió la que más se movió desde el cuadro anterior; una pila apretada siempre guarda algo de velocidad, pero no se desplaza */
+  function movida() { var m = 0; P.forEach(function (b) { if (b.dentro) m = Math.max(m, b.sale ? 9 : Math.abs(b.x - b.px) + Math.abs(b.y - b.py) + Math.abs(b.a - b.pa) * r, Math.abs(b.luz - b.meta) * 9); b.px = b.x; b.py = b.y; b.pa = b.a; }); return m; }
+
+  /* ---------- Lienzo ---------- */
+  var lienzo = $('canvas'), x = lienzo.getContext('2d'), px = 0, FIG = null, ANCHO = 0;
+  function mide() { var w = lienzo.clientWidth, d = Math.min(3, window.devicePixelRatio || 1); if (!w) return false; if (w * d !== px) { px = w * d; ANCHO = w; lienzo.width = lienzo.height = Math.round(px); P.forEach(prepara); } return true; }
+  function prepara(b) { /* cada cápsula se dibuja una vez en su propio lienzo; al rodar solo se copia */
+    var n = Math.ceil(px * (2 * r + 3) / LADO * (px / ANCHO < 2 ? 2 : 1)), im = new Image();
+    im.onload = function () { var c = document.createElement('canvas'); c.width = c.height = n; try { c.getContext('2d').drawImage(im, 0, 0, n, n); } catch (e) { return; } b.img = c; despertar(); };
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + n + '" height="' + n + '" viewBox="0 0 100 100"><style>.b1,.b2{visibility:hidden}</style>' + cupula(FIG ? FIG[b.c.id] : '') + concha(b.c) + '</svg>');
+  }
+  function pinta() {
+    var k = px / LADO, i, b, t = 2 * r + 3; x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, lienzo.width, lienzo.height); x.setTransform(k, 0, 0, k, px / 2, px / 2);
+    for (i = 0; i < P.length; i++) { b = P[i]; if (!b.dentro || !b.img) continue;
+      x.globalAlpha = b.luz; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.drawImage(b.img, -t / 2, -t / 2, t, t); x.restore();
+      x.globalAlpha = 0.8 * b.luz; x.strokeStyle = '#fff'; x.lineWidth = 3; x.lineCap = 'round'; x.beginPath(); x.arc(b.x, b.y, r - 6.5, 3.5, 4.35); x.stroke(); } /* el brillo no gira: la luz viene siempre del mismo lado */
+    x.globalAlpha = 1;
+  }
+
+  /* ---------- Reloj: solo corre si se ve la máquina y algo se mueve ---------- */
+  var corre = 0, antes = 0, resto = 0, visible = false, calmada = 0;
+  function cuadro(t) {
+    corre = 0; if (!visible || document.hidden) return;
+    var dt = antes ? Math.min(0.12, (t - antes) / 1000) : 0.016, i; antes = t; resto = Math.min(0.06, resto + dt); mueveManija(dt);
+    for (i = 0; resto >= 1 / 120 && i < 7; i++) { paso(1 / 120); resto -= 1 / 120; }
+    P.forEach(function (b) { b.luz += entre(b.meta - b.luz, -dt * 4, dt * 4); });
+    pinta(); i = revuelve || toma || gira.va ? 9 : movida(); calmada = i < 0.2 ? calmada + 1 : 0;
+    if (i < 1.2) P.forEach(function (b) { b.vx *= 0.9; b.vy *= 0.9; b.w *= 0.86; }); /* al final se van quedando quietas */
+    if (calmada < 30) corre = window.requestAnimationFrame(cuadro); else antes = 0;
+  }
+  function despertar() { calmada = 0; if (quieto()) { asienta(); return; } if (!corre && visible) { antes = 0; corre = window.requestAnimationFrame(cuadro); } }
+  function asienta() { var i; for (i = 0; i < 700; i++) paso(1 / 120); P.forEach(function (b) { b.luz = b.meta; b.vx = b.vy = b.w = 0; }); if (px) pinta(); }
+
+  /* ---------- Manija ---------- */
+  var manija = $('.mq-manija'), eje = $('.mq-giro'), gira = { ang: 0, va: false, hasta: 0, fin: null, lleva: 0, mano: null };
+  function ponManija() { eje.style.transform = 'rotate(' + gira.ang.toFixed(1) + 'deg)'; }
+  function mueveManija(dt) {
+    if (gira.va) { var v = entre((gira.hasta - gira.ang) * 7 + 130, 130, 760) * dt; gira.ang += v; revuelve = entre(v / dt / 520, 0.2, 1.1); if (gira.ang >= gira.hasta) { gira.ang = gira.hasta; gira.va = false; revuelve = 0; var f = gira.fin; gira.fin = null; if (f) f(); } ponManija(); }
+    else if (gira.mano) revuelve = entre(gira.mano.v / 420, -1, 1), gira.mano.v *= 0.86;
+    else revuelve = 0;
+  }
+  function vuelta(fin) { raiz.classList.add('usada'); if (quieto()) { fin(); return; } gira.va = true; gira.hasta = gira.ang + 360; gira.fin = fin; despertar();
+    window.setTimeout(function () { if (gira.fin === fin) { gira.ang = gira.hasta; gira.va = false; revuelve = 0; gira.fin = null; ponManija(); fin(); } }, 1700); } /* si la máquina no está a la vista, el reloj está parado: la vuelta termina igual */
+  function angulo(e) { var b = manija.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 57.2958; }
+  manija.addEventListener('pointerdown', function (e) { if (ocupada || quieto() || e.button > 0) return; gira.mano = { a: angulo(e), suma: 0, v: 0, id: e.pointerId }; try { manija.setPointerCapture(e.pointerId); } catch (f) { /* sin captura también funciona */ } });
+  manija.addEventListener('pointermove', function (e) {
+    var m = gira.mano; if (!m || m.id !== e.pointerId) return; var a = angulo(e), d = a - m.a; if (d > 180) d -= 360; if (d < -180) d += 360; m.a = a; m.suma += d; m.v = m.v * 0.5 + d * 30; gira.ang += d; raiz.classList.add('usada'); ponManija(); despertar();
+    if (Math.abs(m.suma) >= 300) { gira.mano = null; gira.saltaClic = true; gira.va = true; gira.hasta = Math.ceil(gira.ang / 180) * 180; gira.fin = null; saca(azar()); } /* queda derecha */
+  });
+  function suelta() { var m = gira.mano; if (!m) return; gira.mano = null; revuelve = 0; if (Math.abs(m.suma) > 12) { gira.saltaClic = true; if (m.suma > 60) { gira.va = true; gira.hasta = gira.ang + 360 - Math.min(300, m.suma); gira.fin = function () { saca(azar()); }; despertar(); } } }
+  manija.addEventListener('pointerup', suelta); manija.addEventListener('pointercancel', suelta);
+  manija.addEventListener('click', function () { if (gira.saltaClic) { gira.saltaClic = false; return; } if (!ocupada && !gira.va) { ocupada = true; vuelta(function () { ocupada = false; saca(azar()); }); } });
+
+  /* ---------- Tocar y lanzar las cápsulas ---------- */
+  function sitio(e) { var b = lienzo.getBoundingClientRect(), k = LADO / b.width; return { x: (e.clientX - b.left) * k - LADO / 2, y: (e.clientY - b.top) * k - LADO / 2 }; }
+  function bajo(p) { var m = null, d, dm = r * r * 1.1; P.forEach(function (b) { if (!b.dentro || b.sale) return; d = (b.x - p.x) * (b.x - p.x) + (b.y - p.y) * (b.y - p.y); if (d < dm) { dm = d; m = b; } }); return m; }
+  lienzo.addEventListener('pointerdown', function (e) { if (e.button > 0) return; var p = sitio(e), b = bajo(p); if (!b) return; toma = { b: b, x: p.x, y: p.y, x0: p.x, y0: p.y, t: Date.now(), id: e.pointerId, lejos: 0 }; lienzo.classList.add('toma'); try { lienzo.setPointerCapture(e.pointerId); } catch (f) { /* igual */ } despertar(); });
+  lienzo.addEventListener('pointermove', function (e) { if (!toma || toma.id !== e.pointerId) return; var p = sitio(e), d = Math.sqrt(p.x * p.x + p.y * p.y), t = R - r; if (d > t) { p.x *= t / d; p.y *= t / d; } toma.x = p.x; toma.y = p.y; toma.lejos = Math.max(toma.lejos, Math.abs(p.x - toma.x0) + Math.abs(p.y - toma.y0)); despertar(); });
+  function dejaBola(e) { if (!toma) return; var t = toma; toma = null; lienzo.classList.remove('toma'); if (e.type === 'pointerup' && t.lejos < 9 && Date.now() - t.t < 500) saca(t.b); }
+  lienzo.addEventListener('pointerup', dejaBola); lienzo.addEventListener('pointercancel', dejaBola);
+  /* al desplazar la página, las cápsulas se sacuden un poco */
+  var ya = window.pageYOffset; window.addEventListener('scroll', function () { var n = window.pageYOffset, d = entre(n - ya, -40, 40); ya = n; if (!visible || quieto() || Math.abs(d) < 3) return; P.forEach(function (b) { if (b.dentro && !b.sale) { b.vy -= d * (3 + Math.random() * 3); b.vx += (Math.random() - 0.5) * Math.abs(d) * 3; } }); despertar(); }, { passive: true });
+
+  /* ---------- Elegir ---------- */
+  var grado = 0, fuera = null, vistas = {}, ocupada = false, dice = $('.mq-aviso'), una = $('.mq-una');
+  function sirve(b) { return !grado || b.c.grado === grado; }
+  function azar() {
+    var L = P.filter(function (b) { return sirve(b) && b !== fuera; }), nota = '';
+    if (!L.length) { nota = 'En ' + grado + '.º solo hay una. Esta es de otro grado. '; ponGrado(0); L = P.filter(function (b) { return b !== fuera; }); }
+    var N = L.filter(function (b) { return !vistas[b.c.id]; }); if (N.length) L = N; var b = L[Math.floor(Math.random() * L.length)]; b.nota = nota; return b;
+  }
+  function ponGrado(g) { grado = g; todos('.mq-g').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.value === g)); }); P.forEach(function (b) { b.meta = sirve(b) ? 1 : 0.2; if (g && b.dentro && !b.sale && sirve(b) && !quieto()) { b.vy -= 520 + Math.random() * 260; b.vx += (Math.random() - 0.5) * 200; } }); todos('.mq-casilla').forEach(function (e, i) { e.classList.toggle('tenue', !sirve(P[i])); }); despertar(); }
+  todos('.mq-g').forEach(function (b) { b.addEventListener('click', function () { una.hidden = true; ponGrado(+b.value); }); });
+
+  /* ---------- Sale una cápsula ---------- */
+  var escena = $('.mq-escena'), boca = $('.mq-boca'), suelta1 = $('.mq-suelta'), caso = $('.mq-caso'), hola = $('.mq-hola'), fig = $('.mq-fig'), muneco = $('.mq-muneco'), peana = $('.mq-base'), tapa = $('.mq-tapa'), globo = $('.mq-globo');
+  function espera(ms) { return new Promise(function (f) { window.setTimeout(f, quieto() ? 0 : ms); }); }
+  function anima(el, cuadros, o) { if (quieto() || !el.animate) return Promise.resolve(); var a = el.animate(cuadros, o); return new Promise(function (f) { a.onfinish = a.oncancel = f; window.setTimeout(f, (o.duration || 0) + (o.delay || 0) + 250); }); }
+  function saca(b) {
+    if (ocupada || !b) return; ocupada = true; calla(); raiz.classList.add('usada'); una.textContent = (b.nota || '').split('. Esta')[0]; una.hidden = !b.nota;
+    var antesF = fuera; fuera = b; casillas();
+    if (antesF === b) { ocupada = false; return; }
+    if (antesF) { /* la anterior vuelve a entrar por arriba */
+      antesF.dentro = true; antesF.x = (Math.random() - 0.5) * 60; antesF.y = -(R - r - 2); antesF.vx = (Math.random() - 0.5) * 260; antesF.vy = 120; antesF.w = 3; }
+    var listo = Promise.resolve();
+    if (!caso.hidden) { anima(muneco, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(30px) scale(.15,.1)', opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }); listo = anima(caso, [{ opacity: 1 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }], { duration: 240, fill: 'forwards' }); }
+    if (quieto()) { b.dentro = false; asienta(); monta(b.c); abierta(b); return; }
+    boca.innerHTML = '';
+    var cae = new Promise(function (f) {
+      b.sale = { t: 0, x: b.x, y: b.y, fin: f }; b.w = 6; despertar();
+      window.setTimeout(function () { if (b.sale) { b.sale = null; b.dentro = false; f(); } }, visible ? 1000 : 0);
+    });
+    Promise.all([cae, listo]).then(function () {
+      var d = document.createElement('div'); d.innerHTML = svg(cupula(FIG ? FIG[b.c.id] : '') + concha(b.c) + BRILLO); boca.appendChild(d);
+      return anima(d, [{ transform: 'translateY(-115%) rotate(-200deg)' }, { transform: 'translateY(0) rotate(0)', offset: 0.72, easing: 'ease-out' }, { transform: 'translateY(-9%) rotate(6deg)', offset: 0.86, easing: 'ease-in' }, { transform: 'translateY(0) rotate(0)' }], { duration: 430, easing: 'cubic-bezier(.5,0,.9,.6)' }).then(function () { return d; });
+    }).then(function (d) {
+      if (hola.hidden) return d;
+      return anima(hola, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }).then(function () { return d; });
+    }).then(function (d) {
+      if (muneco.getAnimations) muneco.getAnimations().forEach(function (a) { a.cancel(); });
+      monta(b.c); caso.style.opacity = '0'; /* ya ocupa su sitio, para saber a dónde saltar */
+      if (window.innerWidth < 861) { var k = caso.getBoundingClientRect(); if (k.bottom > window.innerHeight) window.scrollBy({ top: Math.min(k.bottom - window.innerHeight + 16, k.top - 90), behavior: 'smooth' }); }
+      return espera(window.innerWidth < 861 ? 260 : 30).then(function () { return d; });
+    }).then(function (d) {
+      var E = escena.getBoundingClientRect(), A = d.getBoundingClientRect(), Z = peana.getBoundingClientRect(), t = A.width, x0 = A.left - E.left, y0 = A.top - E.top, x1 = Z.left - E.left + Z.width / 2 - t / 2, y1 = Z.bottom - E.top - t, lado = suelta1.firstElementChild, alto = Math.max(90, Math.min(200, Math.abs(x1 - x0) * 0.45));
+      suelta1.style.width = suelta1.style.height = t + 'px'; lado.innerHTML = d.innerHTML; d.remove(); suelta1.hidden = false;
+      anima(suelta1, [{ transform: 'translateX(' + x0 + 'px)' }, { transform: 'translateX(' + x1 + 'px)' }], { duration: 560, easing: 'linear', fill: 'forwards' });
+      return anima(lado, [{ transform: 'translateY(' + y0 + 'px) rotate(0)', easing: 'cubic-bezier(.2,.6,.5,1)' }, { transform: 'translateY(' + (Math.min(y0, y1) - alto) + 'px) rotate(200deg)', offset: 0.46, easing: 'cubic-bezier(.5,0,.8,.45)' }, { transform: 'translateY(' + y1 + 'px) rotate(360deg)' }], { duration: 560, fill: 'forwards' }).then(function () {
+        return anima(lado, [{ transform: 'translateY(' + y1 + 'px) rotate(360deg)' }, { transform: 'translateY(' + y1 + 'px) rotate(349deg)' }, { transform: 'translateY(' + y1 + 'px) rotate(371deg)' }, { transform: 'translateY(' + (y1 - 6) + 'px) rotate(360deg) scale(1.08)' }], { duration: 300, fill: 'forwards' });
+      });
+    }).then(function () { suelta1.hidden = true; suelta1.getAnimations && suelta1.getAnimations().forEach(function (a) { a.cancel(); }); suelta1.firstElementChild.getAnimations && suelta1.firstElementChild.getAnimations().forEach(function (a) { a.cancel(); }); abierta(b); });
+  }
+  function monta(c) { /* deja puesta la tarima de una cápsula */
+    var q = CAJA[c.id], chica = window.innerWidth < 561, H = chica ? 190 : 246, W = chica ? 118 : 190, e = Math.min(H / q[3], (W + 34) / q[2], chica ? 1.12 : 1.46), caraX = q[0] + q[2] / 2;
+    hola.hidden = true; caso.hidden = false; caso.classList.remove('probada'); caso.style.opacity = ''; if (caso.getAnimations) caso.getAnimations().forEach(function (a) { a.cancel(); });
+    fig.setAttribute('data-c', c.id); $('.mq-quien').innerHTML = '<svg class="mq-cara" viewBox="-38 -45 76 76" aria-hidden="true" focusable="false">' + (FIG ? FIG[c.id] : '') + '</svg><b>' + c.quien + '</b>, ' + GRADO[c.grado][1].toLowerCase(); $('.mq-dicho').textContent = escrito(c);
+    /* la cabeza queda en el centro de la base, aunque el objeto que lleva sea ancho */
+    muneco.innerHTML = '<svg viewBox="' + q.join(' ') + '" width="' + (q[2] * e).toFixed(1) + '" height="' + (q[3] * e).toFixed(1) + '" style="transform:translateX(' + (caraX * e).toFixed(1) + 'px)" aria-hidden="true" focusable="false">' + (FIG ? FIG[c.id] : '') + '</svg>';
+    peana.innerHTML = base(c); tapa.innerHTML = '<svg viewBox="0 0 100 62" aria-hidden="true" focusable="false">' + cupula('') + '</svg>';
+    $('.mq-pregunta').hidden = false; $('.mq-prueba').hidden = true; $('.mq-test').textContent = c.prueba; $('.mq-titulo').innerHTML = '<b>' + c.titulo + '</b> ' + c.tema + '.'; $('.mq-abre').href = '/capsulas/' + c.slug + '.html'; $('.mq-oir').hidden = !voz();
+  }
+  function abierta(b) {
+    var c = b.c, k = GRADO[c.grado][0]; vistas[c.id] = 1; caso.style.opacity = '1';
+    if (!quieto()) {
+      anima(peana, [{ transform: 'rotate(180deg) scale(.5)' }, { transform: 'rotate(0) scale(1.06)', offset: 0.7 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
+      anima(tapa, [{ opacity: 1, transform: 'translate(0,10px) rotate(0) scale(.6)' }, { opacity: 1, transform: 'translate(46px,-150px) rotate(150deg) scale(.8)', offset: 0.55 }, { opacity: 0, transform: 'translate(84px,-70px) rotate(300deg) scale(.7)' }], { duration: 720, easing: 'ease-out' });
+      anima(muneco, [{ transform: 'translateY(34px) scale(.12,.05)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: 'translateY(-16px) scale(.94,1.12)', offset: 0.5 }, { transform: 'translateY(0) scale(1.06,.93)', offset: 0.72 }, { transform: 'translateY(0) scale(.99,1.02)', offset: 0.87 }, { transform: 'none' }], { duration: 640, easing: 'ease-out' });
+      anima(globo, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.03)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 300, fill: 'backwards', easing: 'ease-out' });
+      anima($('.mq-juicio'), [{ transform: 'translateY(10px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: 620, fill: 'backwards', easing: 'ease-out' });
+      papelitos(k);
+    }
+    casillas(); dice.textContent = (b.nota || '') + 'Salió la cápsula de ' + c.quien + ', ' + GRADO[c.grado][1].toLowerCase() + '. Dice: ' + escrito(c) + ' ¿Tiene razón?'; b.nota = '';
+    fig.classList.add('habla'); window.clearTimeout(fig.reloj); fig.reloj = window.setTimeout(function () { if (!sonando) fig.classList.remove('habla'); }, quieto() ? 0 : 2600); ocupada = false;
+  }
+  function papelitos(k) { var i, p, a, d; for (i = 0; i < 14; i++) { p = document.createElement('i'); a = -2.9 + i * 0.19 + Math.random() * 0.12; d = 90 + Math.random() * 80; p.style.cssText = 'position:absolute;left:50%;bottom:58px;width:' + (7 + i % 3 * 2) + 'px;height:' + (7 + i % 2 * 5) + 'px;border-radius:' + (i % 3 ? 2 : 9) + 'px;background:' + [k, '#FFC65C', '#0BC0D8', '#fff'][i % 4] + ';border:1.5px solid ' + NV + ';pointer-events:none'; fig.appendChild(p);
+    (function (q) { anima(q, [{ transform: 'translate(0,0) rotate(0)', opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' }, { transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d - 60) + 'px) rotate(200deg)', opacity: 1, offset: 0.5, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: 'translate(' + Math.cos(a) * d * 1.3 + 'px,' + (Math.sin(a) * d + 90) + 'px) rotate(420deg)', opacity: 0 }], { duration: 1000 }).then(function () { q.remove(); }); })(p); } }
+  todos('.mq-op').forEach(function (b) { b.addEventListener('click', function () {
+    var c = fuera.c, si = b.value === 'si'; $('.mq-pregunta').hidden = true; $('.mq-prueba').hidden = false; caso.classList.add('probada'); $('.mq-lema').textContent = si ? 'Entonces la idea tiene que pasar esta prueba:' : '¿Cómo se lo explicarías? Empieza por aquí:';
+    anima($('.mq-prueba'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); dice.textContent = $('.mq-lema').textContent + ' ' + c.prueba; $('.mq-abre').focus({ preventScroll: true });
+  }); });
+  $('.mq-otra').addEventListener('click', function () { if (ocupada) return; ocupada = true; manija.focus({ preventScroll: true }); if (window.innerWidth < 861 && !quieto()) { var b = manija.getBoundingClientRect(); if (b.top < 80) window.scrollBy({ top: b.top - window.innerHeight * 0.55, behavior: 'smooth' }); } espera(window.innerWidth < 861 ? 380 : 0).then(function () { vuelta(function () { ocupada = false; saca(azar()); }); }); });
+
+  /* ---------- Vitrina ---------- */
+  var cuenta = $('.mq-cuenta');
+  todos('.mq-vitrina li').forEach(function (li, i) { /* el enlace se vuelve botón: saca la cápsula en vez de ir a su página */
+    var a = li.firstElementChild, b = document.createElement('button'); b.type = 'button'; b.className = a.className; b.title = a.title; b.innerHTML = a.innerHTML; b.setAttribute('aria-label', 'Sacar ' + CAPS[i].titulo + ' ' + CAPS[i].grado + '.º grado'); li.replaceChild(b, a);
+    b.addEventListener('click', function () { if (fuera === P[i] || ocupada) return; saca(P[i]); var m = $('.mq-aparato').getBoundingClientRect(); if (m.bottom < 120 || (window.innerWidth < 861 && m.top < -200)) $('.mq-tarima').scrollIntoView({ block: 'nearest', behavior: quieto() ? 'auto' : 'smooth' }); });
+  });
+  function casillas() { var n = 0; todos('.mq-casilla').forEach(function (e, i) { var v = !!vistas[CAPS[i].id]; n += v; if (v && !e.classList.contains('sale') && FIG) { var s = $('.mq-busto', e); s.innerHTML = FIG[CAPS[i].id]; } e.classList.toggle('sale', v && !!FIG); e.classList.toggle('fuera', fuera === P[i]); }); cuenta.textContent = n === CAPS.length ? '¡Ya salieron todas!' : n ? 'Han salido ' + n + ' de ' + CAPS.length : 'Toca una para sacarla'; }
+
+  /* ---------- Voz del dispositivo, solo si alguien la pide ---------- */
+  var sonando = false, oir = $('.mq-oir'), S = window.speechSynthesis;
+  function voz() { if (!S || !window.SpeechSynthesisUtterance) return null; var V = S.getVoices().filter(function (v) { return /^es/i.test(v.lang); }), o = ['es-CO', 'es-419', 'es-MX', 'es-US']; V.sort(function (a, b) { function n(v) { var i = o.indexOf(v.lang.replace('_', '-')); return (i < 0 ? 9 : i) + (v.localService ? 0 : 4.5); } return n(a) - n(b); }); return V[0] || null; }
+  function calla() { if (S && sonando) S.cancel(); sonando = false; oir.setAttribute('aria-pressed', 'false'); fig.classList.remove('habla'); }
+  oir.addEventListener('click', function () { if (sonando) { calla(); return; } var v = voz(); if (!v || !fuera) return; S.cancel(); var u = new window.SpeechSynthesisUtterance(hablado(fuera.c)); u.voice = v; u.lang = v.lang; u.rate = 0.98; u.onend = u.onerror = function () { calla(); }; sonando = true; oir.setAttribute('aria-pressed', 'true'); fig.classList.add('habla'); S.speak(u); });
+  if (S && S.addEventListener) S.addEventListener('voiceschanged', function () { oir.hidden = !voz(); });
+
+  /* ---------- Arranque: las figuras se piden cuando la sección está cerca ---------- */
+  raiz.classList.add('lista'); hola.hidden = false; casillas(); mide();
+  function pide() { if (pide.ya) return; pide.ya = true; window.fetch('/img/capsulas/figuras.json').then(function (q) { if (!q.ok) throw new Error(q.status); return q.json(); }).then(function (d) { FIG = d; P.forEach(prepara); if (fuera) { var n = $('.mq-pregunta').hidden; monta(fuera.c); if (n) { $('.mq-pregunta').hidden = true; $('.mq-prueba').hidden = false; } } casillas(); }).catch(function () { /* sin figuras, las cápsulas siguen funcionando con su signo */ }); }
+  if (window.IntersectionObserver) {
+    new window.IntersectionObserver(function (L, o) { if (L[L.length - 1].isIntersecting) { o.disconnect(); pide(); } }, { rootMargin: '900px 0px' }).observe(raiz);
+    new window.IntersectionObserver(function (L) { visible = L[L.length - 1].isIntersecting; if (visible) { mide(); despertar(); } else calla(); }, { threshold: 0.05 }).observe($('.mq-aparato'));
+  } else { visible = true; pide(); despertar(); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) despertar(); });
+  window.addEventListener('resize', function () { if (mide()) { despertar(); if (fuera && !ocupada) { var n = $('.mq-pregunta').hidden; monta(fuera.c); if (n) { $('.mq-pregunta').hidden = true; $('.mq-prueba').hidden = false; caso.classList.add('probada'); } } } });
+  if (calma && calma.addEventListener) calma.addEventListener('change', despertar);
 })();
 </script>
 </body>

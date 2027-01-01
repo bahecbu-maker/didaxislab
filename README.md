@@ -1,6 +1,6 @@
 # Didaxis Lab
 
-Recursos interactivos y gratuitos de matemáticas para la escuela colombiana: doce laboratorios, diez juegos y doce cápsulas de aprendizaje. Son de Héctor Enrique Banquez Buendía y están publicados en <https://didaxislab.com>.
+Recursos interactivos y gratuitos de matemáticas para la escuela colombiana: trece laboratorios, diez juegos y doce cápsulas de aprendizaje. Son de Héctor Enrique Banquez Buendía y están publicados en <https://didaxislab.com>.
 
 ## Cómo se publica
 
@@ -29,7 +29,7 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 
 1. **Edita esta copia.** No guardes la página desde el navegador para editarla: Cloudflare le agrega su contador al servirla, y ese código se queda en el archivo.
 2. **Cambia la versión en todas partes el mismo día.** El número va en el simulador (etiquetas `citation_`, pie de página y archivos que descarga), la ficha, la guía docente, la portada, el directorio y Zenodo.
-3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas y los simuladores de Un instante de velocidad y ¿Vale el paso? solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
+3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas y los simuladores de Un instante de velocidad, ¿Vale el paso? y Función Racional solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
 4. **Revisa la imagen para compartir.** Mide 1200 × 630 píxeles y su nombre está en la etiqueta `og:image`.
 5. **Anota la página y la fecha en `sitemap.xml`.** Los simuladores no van ahí, porque su dirección oficial es la ficha.
 6. **Cuida lo que guarda el navegador.** El avance de cada cápsula queda en una clave como `didaxis.capsulas.carrera.1.1`. El directorio de cápsulas la lee para mostrar por dónde va el estudiante. Si la cambias en una cápsula, cámbiala también en `capsulas/index.html`.
@@ -44,6 +44,15 @@ La sección de juegos de `index.html` es una mano de diez cartas. Todo está en 
 - Cada juego usa dos imágenes de `img/juegos/`: `carta-….webp` en la mano y `mesa-….webp` como fondo.
 
 Si cambias una opción de `F`, cambia también lo que `J` dibuja para ella.
+
+## La máquina de cápsulas
+
+La sección de cápsulas de `index.html` es una máquina con las doce adentro. El programa está al final del archivo, en `<script id="capsulas-maquina">`, y los dibujos de los personajes en `img/capsulas/figuras.json`.
+
+- **Para agregar una cápsula:** una ficha en la lista `CAPS` del programa (título, grado, quién habla, qué dice y la prueba), su figura en `figuras.json` y su casilla en la vitrina, que es la lista `<ol>` de la sección. `CAJA` guarda el recuadro de cada figura.
+- **La prueba no dice la respuesta.** Propone una cuenta o un experimento corto. La explicación queda para la cápsula.
+- **El color es el grado.** Está en `GRADO` y se repite en la base, la concha y el botón.
+- Sin JavaScript, la vitrina enlaza las doce cápsulas. Con «reducir movimiento», la cápsula aparece de una vez.
 
 ## Incrustar un recurso
 

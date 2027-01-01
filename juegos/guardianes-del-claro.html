@@ -909,6 +909,9 @@
 <!-- three.js r160 incrustado (licencia MIT, Three.js Authors). Antes venía
      de unpkg.com, así que el juego no arrancaba sin conexión ni bajo CSP. -->
 <script>
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var A=Array.prototype,d=function(o,n,f){if(!o[n])Object.defineProperty(o,n,{value:f,writable:true,configurable:true})};d(A,'at',function(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]});})();
+
 /* (el aviso de obsolescencia del build UMD se sustituye por 0, para
    conservar la expresión y no imprimir nada en consola) */
 0,
@@ -1672,7 +1675,8 @@ function mat(name, color, opts={}){
 class SceneManager{
   constructor(host){
     this.scene=new THREE.Scene();
-    this.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+    try{ this.renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}); }
+    catch(e){ const l=document.getElementById('loader'), p=document.createElement('p'); l.querySelector('.d').remove(); p.setAttribute('role','alert'); p.textContent='Este juego necesita gráficos en 3D y este equipo no pudo iniciarlos. Actualiza Chrome o Edge, o abre el juego en otro equipo.'; p.style.cssText='margin:0 24px;max-width:34em;text-align:center;color:#e8dfc8;font:16px/1.5 Rubik,sans-serif'; l.appendChild(p); throw e; }
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     this.renderer.shadowMap.enabled=true;
     this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;

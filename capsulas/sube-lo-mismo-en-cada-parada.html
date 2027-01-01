@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/S3krPTm2Zf83aNX9wPv3094uLPrD0ElFFesb9yDmiE='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9pEsfJFXDqgEFWj6MKYvf2Q3za9+r1RVZld57RiQzjU='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Sube lo mismo en cada parada? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/sube-lo-mismo-en-cada-parada">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -1018,8 +1018,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 <div class="pzg" id="pizGuion" hidden><h3>Guion escrito</h3><div id="pizGuionTexto"></div><button class="btn" type="button" id="pizCierraGuion">Volver a la pizarra</button></div>
 </div>
 </dialog>
-<script>
-'use strict';
+<script>'use strict';
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var H=window.HTMLDialogElement;if(H){var s=H.prototype.showModal;H.prototype.showModal=function(){if(!this.open)s.call(this)}}})();
+
 (function () {
   // ================= Didaxis Lab · núcleo 1.1 de las cápsulas =================
   // Paleta del anexo A (más dos tonos de texto para rótulos sobre fondos teñidos de la escena).

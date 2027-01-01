@@ -1,5 +1,47 @@
 # Cambios
 
+## 31 de diciembre de 2026
+
+### Portada
+
+- **Las cápsulas salen de una máquina.** Se gira la manija, cae una cápsula y de ella sale un personaje con su idea. Quien visita decide si le convence y recibe una prueba corta, sin la respuesta. Las doce están también en la vitrina de abajo, y se pueden filtrar por grado.
+- La máquina se maneja con el ratón, con el dedo o con el teclado. Con «reducir movimiento» activado, la cápsula aparece de una vez. Sin JavaScript, la vitrina enlaza las doce.
+- **El código para incrustar se ve completo**, un atributo por renglón y sin desplazamiento lateral. También en las fichas de los laboratorios.
+
+### Laboratorio nuevo
+
+- **Función Racional: Ver para dudar, 2.2, en pilotaje.** Para 10.º y 11.º. Tres trampas de las gráficas, un explorador con seis retos y cinco preguntas tipo Saber 11. Es el laboratorio 13.
+- Frente a la versión 2.1, que no se publicó:
+  - Antes de argumentar, el estudiante responde otra vez la pregunta de la trampa. Si su respuesta choca con la evidencia, no hay sello: el laboratorio le muestra el dato que no encaja. La 2.1 daba por superada la trampa aunque la conclusión fuera falsa.
+  - El análisis encuentra la raíz doble en cero, el signo junto a una asíntota elevada a la cuarta, y distingue entre cruzar la asíntota y solo tocarla.
+  - Si alguien escribe x2, pregunta si quiso escribir x^2 o 2x.
+  - En el celular, la gráfica queda a la vista mientras se usan las herramientas.
+  - El medidor cuenta las partes del argumento y ya no lo llama «fuerza», porque no juzga si es bueno.
+
+### Autor
+
+- El artículo «Fricción epistémica evaluativa», publicado en *Docentes Conectados*, 9(18), 4–19.
+
+### Kit sin conexión
+
+- Página nueva en `/kit/`, con la carpeta para computadores y el archivo para celulares Android, edición de prueba 0.9.1. No está en el menú ni en el mapa del sitio. Cuando pasen las pruebas en equipos reales, se quita la etiqueta `noindex` y se enlaza desde la portada.
+- El archivo del celular se guarda como `.dat` y se descarga como `.html`. Si terminara en `.html`, Cloudflare le agregaría su contador y dejaría de coincidir con la huella.
+
+### Compatibilidad
+
+- **Los 35 recursos abren en Chrome y Edge desde la versión 88**, de enero de 2021. Antes, seis fallaban en esa versión.
+- **Aetheria.** En navegadores de 2023 o anteriores, una franja dorada tapaba el título. Ya no.
+- **Los cinco juegos en 3D** dicen con claridad si el equipo no puede mostrarlos. Antes, Astral Math y Guardianes del Claro se quedaban quietos sin explicar por qué.
+
+### Uso sin internet
+
+- **¿Queda al mismo precio? y Vigía.** Cuando no hay internet, eligen una voz instalada en el equipo.
+- **Fracciones Vivas.** El enlace para compartir lleva a didaxislab.com aunque el archivo se abra desde el computador, y avisa que necesita internet.
+
+### Catálogo
+
+- La cita y el nombre de descarga de **¿Queda al mismo precio?** ya dicen la versión 1.1.1.
+
 ## 30 de diciembre de 2026, segunda publicación
 
 ### Portada

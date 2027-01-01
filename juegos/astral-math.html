@@ -1963,6 +1963,9 @@ body.show24>div:not(#viewport){visibility:hidden!important}
 </div>
 </div>
 <script>
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var H=window.HTMLDialogElement;if(H){var s=H.prototype.showModal;H.prototype.showModal=function(){if(!this.open)s.call(this)}}var A=Array.prototype,d=function(o,n,f){if(!o[n])Object.defineProperty(o,n,{value:f,writable:true,configurable:true})};d(A,'at',function(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]});})();
+
 (() => {
 'use strict';
 // =========================================================================
@@ -3267,7 +3270,7 @@ alpha: false,
 powerPreference: 'high-performance'
 });
 if (!gl) {
-document.getElementById('mission-expr').textContent = 'Tu navegador no soporta WebGL2.';
+const aviso = document.createElement('div'), tit = document.createElement('strong'), txt = document.createElement('p'); aviso.setAttribute('role', 'alert'); aviso.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#030818;color:#E2E8F0;font:17px/1.55 system-ui,sans-serif'; tit.style.cssText = 'font-size:30px;letter-spacing:.02em'; txt.style.cssText = 'margin:14px 0 0;max-width:34em'; tit.textContent = 'Astral Math'; txt.textContent = 'Este juego necesita gráficos en 3D y este equipo no pudo iniciarlos. Actualiza Chrome o Edge, o abre el juego en otro equipo.'; aviso.append(tit, txt); document.body.appendChild(aviso);
 return;
 }
 function compileShader(type, src) {

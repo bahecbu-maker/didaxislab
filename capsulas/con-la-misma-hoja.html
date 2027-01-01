@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pJEKjT70osc/HBBYiYue0n5npqE3bHSNDvPgG35UpcY='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AvY/eIgHgRat1rf1Rm/zlJ7BLsVV0vsbv17srDayWqI='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Con la misma hoja cabe lo mismo? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/con-la-misma-hoja">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -1436,8 +1436,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 </div>
 </dialog>
 
-<script>
-'use strict';
+<script>'use strict';
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var H=window.HTMLDialogElement;if(H){var s=H.prototype.showModal;H.prototype.showModal=function(){if(!this.open)s.call(this)}}})();
+
 (function(){
 const KEY = 'didaxis.capsulas.hoja.1.1';
 const VOICE_KEY = 'didaxis.voz';

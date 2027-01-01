@@ -1,4 +1,4 @@
-<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-MAYtqpVgfctwRIj0g5oLKXhCzuUGSVA6Vxvv4JH5MjM='; font-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="¿La nueva ecuación conserva exactamente las soluciones de la original? Pon a prueba pasos algebraicos y repara procedimientos defectuosos.">
+<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-dDFJ+85bdhrVpDuTjFtaYJRWYOzD8zppXFA+7HNRtYg='; font-src data:; base-uri 'none'; form-action 'none'"><meta name="description" content="¿La nueva ecuación conserva exactamente las soluciones de la original? Pon a prueba pasos algebraicos y repara procedimientos defectuosos.">
 <title>¿Vale el paso? · Didaxis Lab</title>
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
@@ -291,8 +291,10 @@
     <a href="https://didaxislab.com/" target="_blank" rel="noopener noreferrer">Didaxis Lab</a> · ¿Vale el paso? · v1.0, en pilotaje ·
     Héctor Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
   </footer>
-<script>
-'use strict';
+<script>'use strict';
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var H=window.HTMLDialogElement;if(H){var s=H.prototype.showModal;H.prototype.showModal=function(){if(!this.open)s.call(this)}}var A=Array.prototype,d=function(o,n,f){if(!o[n])Object.defineProperty(o,n,{value:f,writable:true,configurable:true})};d(A,'at',function(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]});d(Object,'hasOwn',function(o,k){return Object.prototype.hasOwnProperty.call(o,k)});})();
+
 const $=id=>document.getElementById(id);
 const cases=[
  {title:'La resta',move:'Lucía restó seis en ambos miembros y simplificó.',eq:['3x + 6 = 18','3x = 12'],sides:[[[3,6],[0,18]],[[3,0],[0,12]]],result:'same'},

@@ -1324,11 +1324,14 @@ body.modal-open #museum-toast{display:none!important}
 <div id="err"></div>
 
 <script>
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var A=Array.prototype,d=function(o,n,f){if(!o[n])Object.defineProperty(o,n,{value:f,writable:true,configurable:true})};d(A,'at',function(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]});})();
+
 (() => {
   const canvas = document.getElementById('gl');
   const errBox = document.getElementById('err');
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, stencil: false, powerPreference: 'high-performance' });
-  if (!gl) { errBox.style.display = 'flex'; errBox.textContent = 'WebGL2 no disponible en este navegador.'; return; }
+  if (!gl) { const aviso = document.createElement('div'), tit = document.createElement('strong'), txt = document.createElement('p'); aviso.setAttribute('role', 'alert'); aviso.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#120C09;color:#EADFCB;font:17px/1.55 system-ui,sans-serif'; tit.style.cssText = 'font:700 28px/1.25 Georgia,serif;color:#E9C46A'; txt.style.cssText = 'margin:14px 0 0;max-width:34em'; tit.textContent = 'Museo de Historia de las Matemáticas'; txt.textContent = 'Este juego necesita gráficos en 3D y este equipo no pudo iniciarlos. Actualiza Chrome o Edge, o abre el juego en otro equipo.'; aviso.append(tit, txt); document.body.appendChild(aviso); return; }
 
   // === ÁLGEBRA 3D ===
   const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };

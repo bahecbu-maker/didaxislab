@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VGiPPGNtZ8urSt3yIMwFFjSESdcc2djKWyzreCBwoqM='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ge23gq1E9gV7R+JrhqkNBeH3JDB1Fvce3BF311WHdME='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>¿Quién iba más rápido? · v1.1 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/quien-iba-mas-rapido">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
@@ -1017,8 +1017,10 @@ g.suena{transform-box:fill-box;transform-origin:50% 100%;animation:suenaA .5s ea
 <div class="pzg" id="pizGuion" hidden><h3>Guion escrito</h3><div id="pizGuionTexto"></div><button class="btn" type="button" id="pizCierraGuion">Volver a la pizarra</button></div>
 </div>
 </dialog>
-<script>
-'use strict';
+<script>'use strict';
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var H=window.HTMLDialogElement;if(H){var s=H.prototype.showModal;H.prototype.showModal=function(){if(!this.open)s.call(this)}}})();
+
 (function () {
   // ================= Didaxis Lab · núcleo 1.1 de las cápsulas =================
   // Paleta del anexo A (más dos tonos de texto para rótulos sobre fondos teñidos de la escena).

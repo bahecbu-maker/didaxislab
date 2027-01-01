@@ -5623,10 +5623,13 @@ function syncUIWithState() {
   }
 }
 
+function enLinea() { return window.location.protocol === 'https:' || window.location.protocol === 'http:'; }
+
 function buildShareURL() {
-  const base = (window.location.origin && window.location.origin !== 'null')
+  /* Copia local (archivo suelto): el enlace lleva a la página publicada, que es la que otra persona puede abrir */
+  const base = enLinea()
              ? window.location.origin + window.location.pathname
-             : window.location.href.split('?')[0].split('#')[0];
+             : 'https://didaxislab.com/recursos/fracciones-vivas/simulador.html';
   const p = new URLSearchParams();
   p.set('n',  state.num1);
   p.set('d',  state.den1);
@@ -5645,6 +5648,7 @@ function buildShareURL() {
 
 function copyShareLink() {
   const url = buildShareURL();
+  const aviso = enLinea() ? '' : ' Quien lo abra necesita internet.';
   const input = document.getElementById('share-link-input');
   const fb    = document.getElementById('share-feedback');
   if (input) {
@@ -5662,15 +5666,15 @@ function copyShareLink() {
         ok = document.execCommand && document.execCommand('copy');
       }
     } catch(e) { ok = false; }
-    if (fb) fb.textContent = ok
+    if (fb) fb.textContent = (ok
       ? 'Enlace copiado al portapapeles.'
-      : 'Selecciona el enlace y cópialo manualmente (Ctrl+C).';
+      : 'Selecciona el enlace y cópialo manualmente (Ctrl+C).') + aviso;
     announce(ok ? 'Enlace copiado al portapapeles.' : 'Copia el enlace manualmente.');
     try { history.replaceState(null, '', url); } catch(e) {}
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(url).then(() => {
-      if (fb) fb.textContent = 'Enlace copiado al portapapeles.';
+      if (fb) fb.textContent = 'Enlace copiado al portapapeles.' + aviso;
       announce('Enlace copiado al portapapeles.');
       try { history.replaceState(null, '', url); } catch(e) {}
     }).catch(_legacyCopy);

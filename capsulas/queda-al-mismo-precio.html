@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JJA0Z0REpeUySZfNL7qV5nR+sz3/cbr8FaXHbgx8bd4='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xwo7cuEoOuWFY4I6CjvX7GBz/vm8fECkY6Lu2IEeDnc='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://didaxislab.com/capsulas/queda-al-mismo-precio">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="description" content="Compara los precios de la tienda escolar y descubre por qué subir 20 % y bajar 20 % no devuelve el precio inicial. Cápsula de matemáticas de 7.º con laboratorio de porcentajes, pizarras narradas y cinco encargos.">
@@ -1069,6 +1069,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
 </dialog>
 
 <script>'use strict';
+/* Compatibilidad: navegadores desde 2021 */
+(function(){var H=window.HTMLDialogElement;if(H){var s=H.prototype.showModal;H.prototype.showModal=function(){if(!this.open)s.call(this)}}var A=Array.prototype,d=function(o,n,f){if(!o[n])Object.defineProperty(o,n,{value:f,writable:true,configurable:true})};d(A,'at',function(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]});})();
+
 (function () {
   const NAVY = '#1B2A5A', CYAN = '#0BC0D8', CYAN_A = '#0E7888', AMBER = '#F59E0B', AMBER_A = '#A84D08', OK = '#047857', ERR = '#B91C1C', MUTED = '#5A6275';
   const AMBER_T = '#8C3F05', CYAN_T = '#0A5E6B';
@@ -1563,6 +1566,9 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
   // ---------- Lectura en voz alta y Ajustes ----------
   const syn = window.speechSynthesis;
   let voices = [];
+    const malas = new Set();
+    const sirve = v => !malas.has(v.voiceURI) && !(v.localService === false && navigator.onLine === false);
+    function mejorVoz() { const L = voices.filter(sirve); return L.find(x => x.voiceURI === state.voice) || L.find(x => x.lang === 'es-CO') || L.find(x => x.localService !== false) || L[0]; }
   function listVoices() {
     voices = (syn?.getVoices() || []).filter(v => /^es/i.test(v.lang));
     $('voice').replaceChildren(new Option('Español del dispositivo', ''), ...voices.map(v => new Option(v.name + ' · ' + v.lang, v.voiceURI)));
@@ -1593,10 +1599,14 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
     if ($('scanData').offsetHeight && $('scanData').dataset.read) text += '. ' + $('scanData').dataset.read;
     const u = speech = new SpeechSynthesisUtterance(sayClean(text));
     u.lang = 'es-CO';
-    const v = voices.find(x => x.voiceURI === state.voice) || voices.find(x => x.lang === 'es-CO') || voices[0];
+    const v = mejorVoz();
     if (v) { u.lang = v.lang; u.voice = v; }
     u.onend = () => { if (speech === u) stopRead(); };
-    u.onerror = () => { if (speech === u) openModal('speech', 'Lectura en voz alta'); };
+    u.onerror = () => {
+      if (speech !== u) return;
+      if (v && v.localService === false && !malas.has(v.voiceURI)) { malas.add(v.voiceURI); stopRead(); if (mejorVoz()) return $('read').onclick(); }
+      openModal('speech', 'Lectura en voz alta');
+    };
     $('read').setAttribute('aria-pressed', 'true');
     $('read').title = 'Detener lectura'; $('read').setAttribute('aria-label', 'Detener lectura');
     syn.speak(u);
@@ -3669,7 +3679,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           syn.cancel();
           const u = utter = new SpeechSynthesisUtterance(sayClean(text));
           u.lang = 'es-CO'; u.rate = spd;
-          const v = voices.find(x => x.voiceURI === state.voice) || voices.find(x => x.lang === 'es-CO') || voices[0];
+          const v = mejorVoz();
           if (v) { u.lang = v.lang; u.voice = v; }
           let wIdx = 0, gotBoundary = false;
           const estMs = Math.round(290 / spd);
@@ -3697,6 +3707,7 @@ dialog a{color:var(--cyan-a);font-weight:700;text-underline-offset:3px}
           };
           u.onerror = () => {
             if (token !== runToken) return;
+            if (v && v.localService === false) malas.add(v.voiceURI);
             clearTimeout(capTimer); utter = null;
             fallbackTimer(text, spd, token, onDone);
           };
