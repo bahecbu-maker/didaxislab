@@ -1350,9 +1350,10 @@ body aside button{border-radius:50%;color:#e2f4fe}
 <h2>Aetheria</h2>
 <div class="label2">El corazón de las funciones</div>
 <div class="byline12"><div>Diseño pedagógico y dirección del proyecto</div>
-<strong>Héctor Banquez</strong>
+<strong>Héctor Enrique Banquez Buendía</strong>
 <p>Desarrollo asistido por inteligencia artificial.</p>
 <div class="label2 signature"><img class="didaxisMark" alt="" width="40" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEaWRheGlzIExhYiI+CiAgPHRpdGxlPkRpZGF4aXMgTGFiPC90aXRsZT4KICA8ZGVzYz5Mb2dvIGRlIERpZGF4aXMgTGFiOiB1bmEgWCBkZSBiYXJyYXMgY29sb3IgbWFyaW5vIGNvbiBjdWF0cm8gbm9kb3MgY2lhbiBlbiBsYXMgZXNxdWluYXMuPC9kZXNjPgogIDxsaW5lIHgxPSIyMiIgeTE9IjIyIiB4Mj0iNzgiIHkyPSI3OCIgc3Ryb2tlPSIjMUIyQTVBIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNzgiIHkxPSIyMiIgeDI9IjIyIiB5Mj0iNzgiIHN0cm9rZT0iIzFCMkE1QSIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiIGZpbGw9IiMwQkMwRDgiLz4KICA8Y2lyY2xlIGN4PSI4MCIgY3k9IjIwIiByPSIxNSIgZmlsbD0iIzBCQzBEOCIvPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iODAiIHI9IjE1IiBmaWxsPSIjMEJDMEQ4Ii8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSI4MCIgcj0iMTUiIGZpbGw9IiMwQkMwRDgiLz4KPC9zdmc+Cg==">Didaxis Lab · 2026</div></div>
+<p>Aetheria se comparte con licencia CC BY 4.0: se puede copiar y adaptar si se cita al autor.</p>
 <p>El motor gráfico Three.js r160 se distribuye bajo la licencia MIT. Los componentes de terceros conservan sus respectivas licencias.</p>
 <details><summary>Three.js · Leer la licencia MIT completa</summary><pre lang="en">The MIT License
 
@@ -3386,7 +3387,7 @@ function exit104(){
  hero.clear();pts.clear();start=null;last=null;oldFrame=performance.now();burst+=(oldFrame-s.stamp)*.001;reset103()
 }
 function reset104(){
- const s=photo104;
+ const s=photo104;if(!s)return;
  s.rot=new T.Euler().setFromQuaternion(s.q,'YXZ');lens104.value=Math.round(s.fov);roll104.value=0;
  hero.actor.visible=s.visible;hero.shade.visible=s.shadow;$('actor104').setAttribute('aria-pressed',String(s.visible));
  change104()

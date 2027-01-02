@@ -335,7 +335,7 @@ body.on-title #labels{opacity:.32}
 @media (max-width:700px){
   .title{display:flex;flex-direction:column;align-items:stretch;padding:14px 18px 18px;background:linear-gradient(0deg,rgba(2,3,7,.96) 45%,rgba(2,3,7,.5) 80%,rgba(2,3,7,.2))}
   #owl-title{position:relative;inset:auto;flex:none;margin:auto auto -6px;width:min(60vw,260px);height:clamp(140px,22vh,230px)}
-  .t-wrap{margin:0;gap:10px}.t-pitch{font-size:16px}.owl-tag,.seg-note,.t-foot{display:none}
+  .t-wrap{margin:0;gap:10px}.t-pitch{font-size:16px}.owl-tag,.seg-note,.t-foot:not(.t-autor){display:none}
   .t-settings{padding:14px 24px}
 }
 </style>
@@ -359,6 +359,7 @@ body.on-title #labels{opacity:.32}
       <div id="quality-note" hidden>La calidad nueva se aplica al reiniciar. <button id="quality-apply" class="link">Reiniciar ahora</button></div>
     </div>
     <p class="t-foot">Mejor con audífonos: cada Sombra se oye desde el lugar donde acecha.</p>
+      <p class="t-foot t-autor">Didaxis Lab · Vigía · Héctor Enrique Banquez Buendía · CC BY 4.0</p>
   </div>
 </section>
 

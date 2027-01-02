@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vbgzX6P6qD+COz/5dCqoQKGmYcVvfqw1lvyUTs/i9rw='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
-<title>¿Con la misma hoja cabe lo mismo? · v1.1 · Didaxis Lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1unJENPxjmg++b84PsT02WdA43VdyvGXKPp+c6dy7vs='; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>¿Con la misma hoja cabe lo mismo? · v1.1.2 · Didaxis Lab</title>
 <link rel="canonical" href="https://didaxislab.com/capsulas/con-la-misma-hoja">
 <meta name="author" content="Héctor Enrique Banquez Buendía">
 <meta name="description" content="Compara dos cilindros hechos con la misma cartulina de 24 cm × 12 cm y descubre por qué el ancho guarda el doble. Cápsula de matemáticas de 9.º (DBA 4) con laboratorio, doce pizarras narradas y cinco encargos.">
 <meta name="dcterms.license" content="https://creativecommons.org/licenses/by/4.0/">
-<meta name="citation_title" content="¿Con la misma hoja cabe lo mismo? Cápsula de matemáticas de Didaxis Lab, versión 1.1">
+<meta name="citation_title" content="¿Con la misma hoja cabe lo mismo? Cápsula de matemáticas de Didaxis Lab, versión 1.1.2">
 <meta name="citation_author" content="Banquez Buendía, Héctor Enrique">
 <meta name="citation_publication_date" content="2026/12/24">
 <meta name="citation_language" content="es">
@@ -34,7 +34,7 @@
       "name": "¿Con la misma hoja cabe lo mismo?",
       "description": "Compara dos cilindros hechos con la misma cartulina de 24 cm × 12 cm y descubre por qué el ancho guarda el doble. Cápsula de matemáticas de 9.º (DBA 4) con laboratorio de cuerpos redondos, doce pizarras narradas y cinco encargos.",
       "inLanguage": "es-CO",
-      "version": "1.1",
+      "version": "1.1.2",
       "learningResourceType": "Cápsula interactiva de matemáticas",
       "educationalLevel": "Noveno grado de educación básica secundaria (repaso en décimo)",
       "competencyRequired": "Calcular área del círculo, longitud de la circunferencia y volumen de prismas.",
@@ -731,6 +731,16 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 .inf footer{font-size:.85em;margin-top:18px;color:#45566c}
 @media(max-width:570px){.inf{font-size:16px}.inf .casos,.inf .flujo{grid-template-columns:1fr}.inf .flujo>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:7px 10px;gap:4px}.inf header h1{font-size:1.55em}}
 @media print{@page{size:A4;margin:14mm}body{background:#fff}.inf{font-size:10.5pt;color:#172950;line-height:1.3}.inf header{background:#fff;color:#1b2a5a;padding:0 0 8pt;border-bottom:2pt solid #0e7888}.inf .sobre,.inf .datos{color:#1b2a5a}.inf .cuerpo{padding:0}.inf .detalle{padding:8pt 0 0}.inf footer{margin-top:5pt;break-before:avoid}.inf h2,.inf h3,.inf b{break-after:avoid}.inf section{padding:5pt 0}.inf .dicho,.inf .flujo,.inf .casos,.inf .sigue,.inf li,.inf p{break-inside:avoid}.inf .flujo>div,.inf .casos>div{padding:6pt}.inf .dicho{margin:6pt 0}.inf p,.inf li{margin:3pt 0}.inf .sigue{padding:7pt;margin:6pt 0 0}}
+
+/* Controles de 44 px o más en cualquier pantalla (marco de calidad, criterio 9.5) */
+input[type=range]{min-height:44px}
+.top-actions .btn,.top-actions button,.pzc .pzb,.step{min-width:44px}
+@media(max-width:420px){.top-actions{gap:3px}.step{padding:0;justify-content:center}.path li+li::before{width:5px}}
+@media(max-width:376px){.brand{font-size:.92rem;gap:4px;padding-right:0}}
+@media(max-width:352px){.bname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(orientation:landscape) and (min-width:640px) and (max-width:970px) and (max-height:520px){.top-actions{gap:3px}.step{padding:0;justify-content:center}.path li+li::before{width:4px}}
+@media(orientation:landscape) and (min-width:640px) and (max-width:720px) and (max-height:520px){.bname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.hint-chip,.preset,.seg button,.jpill{min-height:44px}#rutas summary{padding:11px 0}
 </style>
 </head>
 <body>
@@ -1241,7 +1251,7 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--cyan-a);cur
 </div>
 </div>
 
-<footer class="idline">Didaxis Lab · Versión 1.1 · Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Atkinson Hyperlegible (OFL)</footer>
+<footer class="idline">Didaxis Lab · Versión 1.1.2 · Héctor Enrique Banquez Buendía · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Atkinson Hyperlegible (OFL)</footer>
 </main>
 <p class="sr-only" id="status" role="status"></p>
 
@@ -3408,7 +3418,7 @@ function drawDiploma() {
   } else {
     $('codigoLinea').hidden = true;
   }
-  ctx.fillStyle = MUTED; ctx.font = fontAt(400, 26); ctx.fillText('Cápsula de matemáticas · Grado 9.º · versión 1.1', LX, 880);
+  ctx.fillStyle = MUTED; ctx.font = fontAt(400, 26); ctx.fillText('Cápsula de matemáticas · Grado 9.º · versión 1.1.2', LX, 880);
 
   ctx.save();
   ctx.fillStyle = '#F1F7FA'; ctx.strokeStyle = '#C9CFDC'; ctx.lineWidth = 3;
@@ -3481,7 +3491,7 @@ function buildReportFragment(full) {
     + `<section><h2>Usó la idea en otros envases</h2><div class="casos"><div><b>Envase de más de 700 mL</b><small>${esc(r.envase)}</small></div><div><b>Vaso cónico y cilíndrico</b><small>${esc(r.cono)}</small></div><div><b>Lata de 1,2 litros</b><small>${esc(r.lata)}</small></div><div><b>Encargos del taller</b><small>${esc(r.encargos)}</small></div></div></section>`
     + `<section><h2>Lo que escribió</h2>${escrito ? dicho('Al comienzo', state.initReason) + dicho('Al explicar', state.m3Note) + dicho('Su respuesta a Andrés sobre la hoja de 24 cm × 8 cm', state.m6Arg) : '<p>No escribió respuestas. Las tres eran opcionales.</p>'}<p>Último reto, hoja de 24 cm × 8 cm: ${state.m6Done ? 'resuelto. Encontró que cabe 3 veces y marcó las razones correctas.' : 'pendiente.'}</p></section>`
     + (full ? `<section><h2>Pizarras que vio completas</h2><p>${r.vistas.length ? esc(r.vistas.map(b => b.corto).join(' · ')) : 'Ninguna todavía.'}</p></section>` : '')
-    + '<footer>Didaxis Lab · ¿Con la misma hoja cabe lo mismo? · versión 1.1</footer></div></article>');
+    + '<footer>Didaxis Lab · ¿Con la misma hoja cabe lo mismo? · versión 1.1.2</footer></div></article>');
 }
 function buildReportTxt() {
   const r = resumen(), L = ['Didaxis Lab · ¿Con la misma hoja cabe lo mismo? · Grado 9.º', 'Estudiante: ' + r.quien, 'Estado: ' + (state.m6Done ? 'cápsula terminada' : 'en curso') + ' · ' + fmtDate(r.fecha) + (r.codigo ? ' · Código ' + r.codigo : ''), '',

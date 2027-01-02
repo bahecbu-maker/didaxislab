@@ -1324,6 +1324,12 @@
   /* ---------- Incrustar ---------- */
   .embed{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start;}
   .embed > *{min-width:0;}
+  .sinred{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px 30px;margin-top:38px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);}
+  .sinred-dib{display:flex;gap:14px;align-items:flex-end;} .sinred-dib svg{height:84px;width:auto;display:block;}
+  .sinred h2{font-size:21px;font-weight:800;line-height:1.25;text-wrap:balance;} .sinred p{margin-top:6px;font-size:15.5px;color:var(--muted);max-width:60ch;text-wrap:pretty;}
+  .sinred .btn{justify-content:center;min-height:48px;}
+  @media (max-width:980px){ .sinred{grid-template-columns:auto minmax(0,1fr);} .sinred .btn{grid-column:1/-1;} }
+  @media (max-width:620px){ .sinred{grid-template-columns:minmax(0,1fr);padding:20px 18px;} .sinred-dib svg{height:72px;} }
   .codebox{min-width:0;}
   @media (max-width:820px){ .embed{grid-template-columns:1fr;gap:22px;} }
   .embed-copy p{color:var(--muted);font-size:15.5px;margin-top:10px;}
@@ -1355,12 +1361,23 @@
   .acad-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:start;}
   @media (max-width:860px){ .acad-grid{grid-template-columns:1fr;gap:26px;} }
   .acad-copy p{font-size:16px;color:var(--muted);margin-top:11px;max-width:60ch;}
-  .acad-list{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:2px;}
-  .acad-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--navy);}
-  .acad-list li:first-child a{border-top:1px solid var(--line);}
-  .acad-list a:hover{color:var(--cyan-deep);}
-  .acad-list .meta{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 0 auto;}
+  .acad-copy p:not(.acad-feedback) a{color:var(--cyan-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+  /* los tres documentos: tres portadas y una sola línea */
+  .tomos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 30px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow);}
+  .tomo{display:flex;flex-direction:column;min-width:0;}
+  .tomo-dib{aspect-ratio:612/430;overflow:hidden;} .tomo-dib svg{display:block;width:100%;height:100%;}
+  .tomo-txt{display:flex;flex-direction:column;flex:1;padding:18px 22px 20px;border-left:1px solid var(--line);} .tomo:first-child .tomo-txt{border-left:0;}
+  .tomo h3{font-size:18.5px;font-weight:800;line-height:1.25;text-wrap:balance;}
+  .tomo p{font-size:15px;color:var(--muted);margin-top:7px;text-wrap:pretty;}
+  .tomo .tomo-dato{font-size:14px;color:var(--ink);margin-bottom:12px;}
+  .tomo .tomo-ir{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:auto;font-size:14px;}
+  .tomo-ir a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:2px;text-underline-offset:4px;}
+  .tomo-ir a:last-child{margin-left:auto;} .tomo-ir a:hover{color:var(--cyan-deep);}
+  .tomo.pre .tz{stroke-dasharray:1;stroke-dashoffset:1;} .tomo.pre .rl{opacity:0;}
+  .tomo.ya .tz{stroke-dashoffset:0;transition:stroke-dashoffset .95s cubic-bezier(.45,0,.25,1) var(--d,0s);} .tomo.ya .rl{opacity:1;transition:opacity .5s ease calc(var(--d,0s) + .7s);}
+  .tomo:nth-child(2){--d:.8s;} .tomo:nth-child(3){--d:1.6s;}
+  @media (max-width:820px){ .tomos{grid-template-columns:1fr;} .tomo-txt{border-left:0;} .tomo{--d:0s !important;} }
+  @media (prefers-reduced-motion:reduce){ .tomos .tz,.tomos .rl{transition:none !important;} }
   .acad-feedback{margin-top:14px;font-size:14.5px;color:var(--muted);}
   .acad-feedback a{font-weight:700;color:var(--navy);border-bottom:1px solid var(--cyan);}
   .acad-feedback a:hover{color:var(--cyan-deep);}
@@ -2196,7 +2213,7 @@
 
         <div class="feat">
           <span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-          <div><h3>Funcionan sin internet</h3><p>Un archivo, cero dependencias. Descárgalo y llévalo en USB a una sede sin conexión.</p></div>
+          <div><h3>Funcionan sin internet</h3><p>Un archivo, cero dependencias. Descarga el que necesites, o llévate los 35 en el <a href="/kit/">kit sin conexión</a>.</p></div>
         </div>
 
         <div class="feat">
@@ -2234,7 +2251,7 @@
            tu unidad, junto a la tarea y al foro, sin sacar al estudiante de la plataforma.</p>
         <ol class="embed-steps">
           <li>En Moodle, agrega una etiqueta o una página y abre el editor en modo HTML.</li>
-          <li>Pega el código de abajo y guarda.</li>
+          <li>Pega el código y guarda.</li>
           <li>Si prefieres trabajar sin internet, descarga el archivo HTML y súbelo directo al curso.</li>
         </ol>
       </div>
@@ -2293,6 +2310,15 @@
            enlaza directamente o sube el archivo HTML a tu servidor.</p>
       </div>
     </div>
+
+    <div class="sinred" id="sin-internet">
+      <div class="sinred-dib"><svg viewBox="0 0 190 120" aria-hidden="true" focusable="false"><g stroke="#1B2A5A" stroke-width="4" stroke-linejoin="round"><path d="M14 52h36l9 11h57v44a7 7 0 0 1-7 7H21a7 7 0 0 1-7-7Z" fill="#FFC65C"/><path d="M14 72h102l-8 36a8 8 0 0 1-8 6H20a7 7 0 0 1-6-7Z" fill="#FFD98E"/></g><g stroke="#1B2A5A" stroke-width="4" stroke-linejoin="round"><rect x="72" y="8" width="108" height="74" rx="8" fill="#fff"/><path d="M114 82l-4 16h32l-4-16" fill="#DCE6FB"/><path d="M98 99h56" stroke-linecap="round"/></g><path d="M88 62C102 20 122 20 134 44S158 66 166 26" fill="none" stroke="#0BC0D8" stroke-width="6" stroke-linecap="round"/><circle cx="134" cy="44" r="6.5" fill="#F59E0B" stroke="#1B2A5A" stroke-width="3"/></svg><svg viewBox="0 0 190 120" aria-hidden="true" focusable="false"><g stroke="#1B2A5A" stroke-width="4" stroke-linejoin="round"><rect x="18" y="5" width="62" height="110" rx="12" fill="#1B2A5A"/><rect x="25" y="17" width="48" height="83" rx="3" fill="#fff" stroke-width="0"/><rect x="118" y="25" width="54" height="90" rx="11" fill="#1B2A5A"/><rect x="124.500" y="36" width="41" height="66" rx="3" fill="#fff" stroke-width="0"/></g><circle cx="49" cy="108" r="2.600" fill="#8FA3DA"/><circle cx="145" cy="109" r="2.400" fill="#8FA3DA"/><circle cx="49" cy="50" r="15" fill="#0BC0D8"/><path d="M49 50V35A15 15 0 0 1 62 57.500Z" fill="#F59E0B"/><path d="M34 78h30M34 87h20" stroke="#C9D6F5" stroke-width="5" stroke-linecap="round"/><circle cx="145" cy="61" r="12" fill="#0BC0D8"/><path d="M145 61V49A12 12 0 0 1 155.400 67Z" fill="#F59E0B"/><path d="M133 83h24" stroke="#C9D6F5" stroke-width="4.500" stroke-linecap="round"/><path d="M90 48c5-4 12-4 17 0M86 41c8-7 18-7 25 0" fill="none" stroke="#0E7888" stroke-width="4" stroke-linecap="round"/><path d="M89 66h17m-6-7 7 7-7 7" fill="none" stroke="#0E7888" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="sinred-copy">
+        <h2>¿Y si tu sala no tiene internet?</h2>
+        <p>Llévate los 35 recursos en una carpeta para computadores, con las 13 guías docentes, o en un solo archivo para celulares Android. Funcionan con la red apagada y pasan de un equipo a otro sin gastar datos.</p>
+      </div>
+      <a class="btn btn-primary" href="/kit/">Ver el kit sin conexión</a>
+    </div>
   </section>
 
   <!-- ================= FUNDAMENTACIÓN ================= -->
@@ -2302,26 +2328,42 @@
         <h2>Fundamentación y uso académico</h2>
         <p>Didaxis Lab no es una colección de actividades sueltas. Cada decisión de diseño —qué se
            manipula, cómo se redacta la retroalimentación, por qué el archivo pesa lo que pesa— está
-           documentada y es discutible.</p>
+           documentada y es discutible. Tres documentos la sostienen, y una misma línea recorre sus portadas.</p>
+      </div>
+
+      <div class="tomos" id="tomos">
+        <article class="tomo">
+          <div class="tomo-dib"><svg viewBox="0 330 612 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="612" height="792" fill="#F8FBFD"/><path d="M36 0V576M72 0V576M108 0V576M144 0V576M180 0V576M216 0V576M252 0V576M288 0V576M324 0V576M360 0V576M396 0V576M432 0V576M468 0V576M504 0V576M540 0V576M576 0V576M0 0H612M0 36H612M0 72H612M0 108H612M0 144H612M0 180H612M0 216H612M0 252H612M0 288H612M0 324H612M0 360H612M0 396H612M0 432H612M0 468H612M0 504H612M0 540H612" stroke="#DCEAF1" stroke-width=".8" fill="none"/><rect y="576" width="612" height="216" fill="#1B2A5A"/><path d="M36 576V792M72 576V792M108 576V792M144 576V792M180 576V792M216 576V792M252 576V792M288 576V792M324 576V792M360 576V792M396 576V792M432 576V792M468 576V792M504 576V792M540 576V792M576 576V792M0 612H612M0 648H612M0 684H612M0 720H612M0 756H612" stroke="#fff" stroke-opacity=".09" stroke-width=".8" fill="none"/><path class="rl" d="M216 576L129.6 511.2L194.4 424.8L280.8 489.6Z" fill="#F59E0B" fill-opacity=".30"/><path class="rl" d="M280.8 489.6L367.2 374.4L482.4 460.8L396 576Z" fill="#0BC0D8" fill-opacity=".24"/><path class="rl" d="M216 576L396 576L396 756L216 756Z" fill="#fff" fill-opacity=".10"/><path class="rl" d="M237.6 547.2L151.2 482.4" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M187.2 554.4L252 468" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M259.2 518.4L172.8 453.6" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M158.4 532.8L223.2 446.4" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M309.6 511.2L396 396" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M302.4 460.8L417.6 547.2" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M338.4 532.8L424.8 417.6" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M324 432L439.2 518.4" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M367.2 554.4L453.6 439.2" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M345.6 403.2L460.8 489.6" fill="none" stroke="#1B2A5A" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M252 756L252 576" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M216 720L396 720" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M288 756L288 576" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M216 684L396 684" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M324 756L324 576" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M216 648L396 648" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M360 756L360 576" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M216 612L396 612" fill="none" stroke="#fff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M216 576L216 756L396 756L396 576" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="tz" pathLength="1" d="M-6 576L216 576L129.6 511.2L194.4 424.8L280.8 489.6L367.2 374.4L482.4 460.8L396 576L618 576" fill="none" stroke="#1B2A5A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path class="tz" pathLength="1" d="M216 576L280.8 489.6L396 576L216 576" fill="none" stroke="#1B2A5A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="rl" cx="280.8" cy="489.6" r="13.1" fill="#fff"/><circle class="rl" cx="280.8" cy="489.6" r="9.5" fill="#F59E0B"/></svg></div>
+          <div class="tomo-txt">
+            <h3>Fundamentación</h3>
+            <p>Por qué Didaxis Lab diseña como diseña: teoría, arquitectura, los 35 recursos y su uso en el aula.</p>
+            <p class="tomo-dato">Versión 1.3, enero de 2027. 91 páginas.</p>
+            <p class="tomo-ir"><a href="/fundamentacion/didaxis-lab-fundamentacion.pdf" target="_blank" rel="noopener">Abrir el PDF<span class="sr-only"> de Fundamentación</span></a> <span>1,3 MB</span> <a href="#citePick" data-select-cite="fundamentacion">Citar<span class="sr-only"> Fundamentación</span></a></p>
+          </div>
+        </article>
+        <article class="tomo">
+          <div class="tomo-dib"><svg viewBox="0 330 612 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="612" height="792" fill="#F8FBFD"/><path d="M36 0V576M72 0V576M108 0V576M144 0V576M180 0V576M216 0V576M252 0V576M288 0V576M324 0V576M360 0V576M396 0V576M432 0V576M468 0V576M504 0V576M540 0V576M576 0V576M0 0H612M0 36H612M0 72H612M0 108H612M0 144H612M0 180H612M0 216H612M0 252H612M0 288H612M0 324H612M0 360H612M0 396H612M0 432H612M0 468H612M0 504H612M0 540H612" stroke="#DCEAF1" stroke-width=".8" fill="none"/><rect y="576" width="612" height="216" fill="#0E7888"/><path d="M36 576V792M72 576V792M108 576V792M144 576V792M180 576V792M216 576V792M252 576V792M288 576V792M324 576V792M360 576V792M396 576V792M432 576V792M468 576V792M504 576V792M540 576V792M576 576V792M0 612H612M0 648H612M0 684H612M0 720H612M0 756H612" stroke="#fff" stroke-opacity=".09" stroke-width=".8" fill="none"/><path class="rl" d="M108 576L111 568.56L114 561.25L117 554.06L120 547L123 540.06L126 533.25L129 526.56L132 520L135 513.56L138 507.25L141 501.06L144 495L147 489.06L150 483.25L153 477.56L156 472L159 466.56L162 461.25L165 456.06L168 451L171 446.06L174 441.25L177 436.56L180 432L183 427.56L186 423.25L189 419.06L192 415L195 411.06L198 407.25L201 403.56L204 400L207 396.56L210 393.25L213 390.06L216 387L219 384.06L222 381.25L225 378.56L228 376L231 373.56L234 371.25L237 369.06L240 367L243 365.06L246 363.25L249 361.56L252 360L255 358.56L258 357.25L261 356.06L264 355L267 354.06L270 353.25L273 352.56L276 352L279 351.56L282 351.25L285 351.06L288 351L291 351.06L294 351.25L297 351.56L300 352L303 352.56L306 353.25L309 354.06L312 355L315 356.06L318 357.25L321 358.56L324 360L327 361.56L330 363.25L333 365.06L336 367L339 369.06L342 371.25L345 373.56L348 376L351 378.56L354 381.25L357 384.06L360 387L363 390.06L366 393.25L369 396.56L372 400L375 403.56L378 407.25L381 411.06L384 415L387 419.06L390 423.25L393 427.56L396 432L399 436.56L402 441.25L405 446.06L408 451L411 456.06L414 461.25L417 466.56L420 472L423 477.56L426 483.25L429 489.06L432 495L435 501.06L438 507.25L441 513.56L444 520L447 526.56L450 533.25L453 540.06L456 547L459 554.06L462 561.25L465 568.56L468 576Z" fill="#0BC0D8" fill-opacity=".20"/><path class="rl" d="M108 576L107.1 578.26L106.2 580.52L105.3 582.8L104.4 585.09L103.5 587.39L102.6 589.7L101.7 592.03L100.8 594.36L99.9 596.71L99 599.06L98.1 601.43L97.2 603.81L96.3 606.2L95.4 608.6L94.5 611.02L93.6 613.44L92.7 615.88L91.8 618.32L90.9 620.78L90 623.25L89.1 625.73L88.2 628.22L87.3 630.73L86.4 633.24L85.5 635.77L84.6 638.3L83.7 640.85L82.8 643.41L81.9 645.98L81 648.56L80.1 651.16L79.2 653.76L78.3 656.38L77.4 659L76.5 661.64L75.6 664.29L74.7 666.95L73.8 669.62L72.9 672.31L72 675L71.1 677.71L70.2 680.42L69.3 683.15L68.4 685.89L67.5 688.64L66.6 691.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" stroke-opacity=".8"/><path class="rl" d="M468 576L468.9 578.26L469.8 580.52L470.7 582.8L471.6 585.09L472.5 587.39L473.4 589.7L474.3 592.03L475.2 594.36L476.1 596.71L477 599.06L477.9 601.43L478.8 603.81L479.7 606.2L480.6 608.6L481.5 611.02L482.4 613.44L483.3 615.88L484.2 618.32L485.1 620.78L486 623.25L486.9 625.73L487.8 628.22L488.7 630.73L489.6 633.24L490.5 635.77L491.4 638.3L492.3 640.85L493.2 643.41L494.1 645.98L495 648.56L495.9 651.16L496.8 653.76L497.7 656.38L498.6 659L499.5 661.64L500.4 664.29L501.3 666.95L502.2 669.62L503.1 672.31L504 675L504.9 677.71L505.8 680.42L506.7 683.15L507.6 685.89L508.5 688.64L509.4 691.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" stroke-opacity=".8"/><path class="rl" d="M288 576L288 351" fill="none" stroke="#1B2A5A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/><path class="tz" pathLength="1" d="M-6 576L108 576L111 568.56L114 561.25L117 554.06L120 547L123 540.06L126 533.25L129 526.56L132 520L135 513.56L138 507.25L141 501.06L144 495L147 489.06L150 483.25L153 477.56L156 472L159 466.56L162 461.25L165 456.06L168 451L171 446.06L174 441.25L177 436.56L180 432L183 427.56L186 423.25L189 419.06L192 415L195 411.06L198 407.25L201 403.56L204 400L207 396.56L210 393.25L213 390.06L216 387L219 384.06L222 381.25L225 378.56L228 376L231 373.56L234 371.25L237 369.06L240 367L243 365.06L246 363.25L249 361.56L252 360L255 358.56L258 357.25L261 356.06L264 355L267 354.06L270 353.25L273 352.56L276 352L279 351.56L282 351.25L285 351.06L288 351L291 351.06L294 351.25L297 351.56L300 352L303 352.56L306 353.25L309 354.06L312 355L315 356.06L318 357.25L321 358.56L324 360L327 361.56L330 363.25L333 365.06L336 367L339 369.06L342 371.25L345 373.56L348 376L351 378.56L354 381.25L357 384.06L360 387L363 390.06L366 393.25L369 396.56L372 400L375 403.56L378 407.25L381 411.06L384 415L387 419.06L390 423.25L393 427.56L396 432L399 436.56L402 441.25L405 446.06L408 451L411 456.06L414 461.25L417 466.56L420 472L423 477.56L426 483.25L429 489.06L432 495L435 501.06L438 507.25L441 513.56L444 520L447 526.56L450 533.25L453 540.06L456 547L459 554.06L462 561.25L465 568.56L468 576L618 576" fill="none" stroke="#1B2A5A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path class="tz" pathLength="1" d="M108 576L468 576" fill="none" stroke="#1B2A5A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="rl" cx="180" cy="432" r="5" fill="#fff" stroke="#1B2A5A" stroke-width="2.4"/><circle class="rl" cx="396" cy="432" r="5" fill="#fff" stroke="#1B2A5A" stroke-width="2.4"/><circle class="rl" cx="252" cy="360" r="5" fill="#fff" stroke="#1B2A5A" stroke-width="2.4"/><circle class="rl" cx="324" cy="360" r="5" fill="#fff" stroke="#1B2A5A" stroke-width="2.4"/><circle class="rl" cx="288" cy="351" r="13.1" fill="#fff"/><circle class="rl" cx="288" cy="351" r="9.5" fill="#F59E0B"/></svg></div>
+          <div class="tomo-txt">
+            <h3>Marco de calidad de los recursos</h3>
+            <p>Qué cumple un laboratorio o un juego antes de publicarse, cómo se comprueba y qué falta hoy.</p>
+            <p class="tomo-dato">Versión 2.2, enero de 2027. 53 páginas.</p>
+            <p class="tomo-ir"><a href="/fundamentacion/marco-calidad-recursos.pdf" target="_blank" rel="noopener">Abrir el PDF<span class="sr-only"> de Marco de calidad de los recursos</span></a> <span>0,4 MB</span> <a href="#citePick" data-select-cite="marco">Citar<span class="sr-only"> Marco de calidad de los recursos</span></a></p>
+          </div>
+        </article>
+        <article class="tomo">
+          <div class="tomo-dib"><svg viewBox="0 330 612 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="612" height="792" fill="#F8FBFD"/><path d="M36 0V576M72 0V576M108 0V576M144 0V576M180 0V576M216 0V576M252 0V576M288 0V576M324 0V576M360 0V576M396 0V576M432 0V576M468 0V576M504 0V576M540 0V576M576 0V576M0 0H612M0 36H612M0 72H612M0 108H612M0 144H612M0 180H612M0 216H612M0 252H612M0 288H612M0 324H612M0 360H612M0 396H612M0 432H612M0 468H612M0 504H612M0 540H612" stroke="#DCEAF1" stroke-width=".8" fill="none"/><rect y="576" width="612" height="216" fill="#A84D08"/><path d="M36 576V792M72 576V792M108 576V792M144 576V792M180 576V792M216 576V792M252 576V792M288 576V792M324 576V792M360 576V792M396 576V792M432 576V792M468 576V792M504 576V792M540 576V792M576 576V792M0 612H612M0 648H612M0 684H612M0 720H612M0 756H612" stroke="#fff" stroke-opacity=".09" stroke-width=".8" fill="none"/><path class="rl" d="M36 576L36.15 570.35L36.59 564.71L37.33 559.11L38.36 553.55L39.68 548.05L41.29 542.63L43.17 537.3L45.34 532.07L47.77 526.97L50.47 522L53.42 517.18L56.63 512.52L60.07 508.03L63.74 503.73L67.63 499.63L71.73 495.74L76.03 492.07L80.52 488.63L85.18 485.42L90 482.47L94.97 479.77L100.07 477.34L105.3 475.17L110.63 473.29L116.05 471.68L121.55 470.36L127.11 469.33L132.71 468.59L138.35 468.15L144 468L149.65 468.15L155.29 468.59L160.89 469.33L166.45 470.36L171.95 471.68L177.37 473.29L182.7 475.17L187.93 477.34L193.03 479.77L198 482.47L202.82 485.42L207.48 488.63L211.97 492.07L216.27 495.74L220.37 499.63L224.26 503.73L227.93 508.03L231.37 512.52L234.58 517.18L237.53 522L240.23 526.97L242.66 532.07L244.83 537.3L246.71 542.63L248.32 548.05L249.64 553.55L250.67 559.11L251.41 564.71L251.85 570.35L252 576Z" fill="#F59E0B" fill-opacity=".26"/><path class="rl" d="M252 576L251.85 581.65L251.41 587.29L250.67 592.89L249.64 598.45L248.32 603.95L246.71 609.37L244.83 614.7L242.66 619.93L240.23 625.03L237.53 630L234.58 634.82L231.37 639.48L227.93 643.97L224.26 648.27L220.37 652.37L216.27 656.26L211.97 659.93L207.48 663.37L202.82 666.58L198 669.53L193.03 672.23L187.93 674.66L182.7 676.83L177.37 678.71L171.95 680.32L166.45 681.64L160.89 682.67L155.29 683.41L149.65 683.85L144 684L138.35 683.85L132.71 683.41L127.11 682.67L121.55 681.64L116.05 680.32L110.63 678.71L105.3 676.83L100.07 674.66L94.97 672.23L90 669.53L85.18 666.58L80.52 663.37L76.03 659.93L71.73 656.26L67.63 652.37L63.74 648.27L60.07 643.97L56.63 639.48L53.42 634.82L50.47 630L47.77 625.03L45.34 619.93L43.17 614.7L41.29 609.37L39.68 603.95L38.36 598.45L37.33 592.89L36.59 587.29L36.15 581.65L36 576Z" fill="#fff" fill-opacity=".13"/><path class="rl" d="M252 576L254.7 570.35L257.4 564.71L260.1 559.11L262.8 553.55L265.5 548.05L268.2 542.63L270.9 537.3L273.6 532.07L276.3 526.97L279 522L281.7 517.18L284.4 512.52L287.1 508.03L289.8 503.73L292.5 499.63L295.2 495.74L297.9 492.07L300.6 488.63L303.3 485.42L306 482.47L308.7 479.77L311.4 477.34L314.1 475.17L316.8 473.29L319.5 471.68L322.2 470.36L324.9 469.33L327.6 468.59L330.3 468.15L333 468L335.7 468.15L338.4 468.59L341.1 469.33L343.8 470.36L346.5 471.68L349.2 473.29L351.9 475.17L354.6 477.34L357.3 479.77L360 482.47L362.7 485.42L365.4 488.63L368.1 492.07L370.8 495.74L373.5 499.63L376.2 503.73L378.9 508.03L381.6 512.52L384.3 517.18L387 522L389.7 526.97L392.4 532.07L395.1 537.3L397.8 542.63L400.5 548.05L403.2 553.55L405.9 559.11L408.6 564.71L411.3 570.35L414 576Z" fill="#0BC0D8" fill-opacity=".18"/><path class="rl" d="M414 576L416.7 581.65L419.4 587.29L422.1 592.89L424.8 598.45L427.5 603.95L430.2 609.37L432.9 614.7L435.6 619.93L438.3 625.03L441 630L443.7 634.82L446.4 639.48L449.1 643.97L451.8 648.27L454.5 652.37L457.2 656.26L459.9 659.93L462.6 663.37L465.3 666.58L468 669.53L470.7 672.23L473.4 674.66L476.1 676.83L478.8 678.71L481.5 680.32L484.2 681.64L486.9 682.67L489.6 683.41L492.3 683.85L495 684L497.7 683.85L500.4 683.41L503.1 682.67L505.8 681.64L508.5 680.32L511.2 678.71L513.9 676.83L516.6 674.66L519.3 672.23L522 669.53L524.7 666.58L527.4 663.37L530.1 659.93L532.8 656.26L535.5 652.37L538.2 648.27L540.9 643.97L543.6 639.48L546.3 634.82L549 630L551.7 625.03L554.4 619.93L557.1 614.7L559.8 609.37L562.5 603.95L565.2 598.45L567.9 592.89L570.6 587.29L573.3 581.65L576 576Z" fill="#fff" fill-opacity=".10"/><path class="rl" d="M198 482.47L306 482.47" fill="none" stroke="#1B2A5A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/><path class="rl" d="M144 576L198 482.47" fill="none" stroke="#1B2A5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M252 576L251.85 581.65L251.41 587.29L250.67 592.89L249.64 598.45L248.32 603.95L246.71 609.37L244.83 614.7L242.66 619.93L240.23 625.03L237.53 630L234.58 634.82L231.37 639.48L227.93 643.97L224.26 648.27L220.37 652.37L216.27 656.26L211.97 659.93L207.48 663.37L202.82 666.58L198 669.53L193.03 672.23L187.93 674.66L182.7 676.83L177.37 678.71L171.95 680.32L166.45 681.64L160.89 682.67L155.29 683.41L149.65 683.85L144 684L138.35 683.85L132.71 683.41L127.11 682.67L121.55 681.64L116.05 680.32L110.63 678.71L105.3 676.83L100.07 674.66L94.97 672.23L90 669.53L85.18 666.58L80.52 663.37L76.03 659.93L71.73 656.26L67.63 652.37L63.74 648.27L60.07 643.97L56.63 639.48L53.42 634.82L50.47 630L47.77 625.03L45.34 619.93L43.17 614.7L41.29 609.37L39.68 603.95L38.36 598.45L37.33 592.89L36.59 587.29L36.15 581.65L36 576" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="rl" d="M414 576L416.7 581.65L419.4 587.29L422.1 592.89L424.8 598.45L427.5 603.95L430.2 609.37L432.9 614.7L435.6 619.93L438.3 625.03L441 630L443.7 634.82L446.4 639.48L449.1 643.97L451.8 648.27L454.5 652.37L457.2 656.26L459.9 659.93L462.6 663.37L465.3 666.58L468 669.53L470.7 672.23L473.4 674.66L476.1 676.83L478.8 678.71L481.5 680.32L484.2 681.64L486.9 682.67L489.6 683.41L492.3 683.85L495 684L497.7 683.85L500.4 683.41L503.1 682.67L505.8 681.64L508.5 680.32L511.2 678.71L513.9 676.83L516.6 674.66L519.3 672.23L522 669.53L524.7 666.58L527.4 663.37L530.1 659.93L532.8 656.26L535.5 652.37L538.2 648.27L540.9 643.97L543.6 639.48L546.3 634.82L549 630L551.7 625.03L554.4 619.93L557.1 614.7L559.8 609.37L562.5 603.95L565.2 598.45L567.9 592.89L570.6 587.29L573.3 581.65L576 576" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="tz" pathLength="1" d="M-6 576L36 576L36.15 570.35L36.59 564.71L37.33 559.11L38.36 553.55L39.68 548.05L41.29 542.63L43.17 537.3L45.34 532.07L47.77 526.97L50.47 522L53.42 517.18L56.63 512.52L60.07 508.03L63.74 503.73L67.63 499.63L71.73 495.74L76.03 492.07L80.52 488.63L85.18 485.42L90 482.47L94.97 479.77L100.07 477.34L105.3 475.17L110.63 473.29L116.05 471.68L121.55 470.36L127.11 469.33L132.71 468.59L138.35 468.15L144 468L149.65 468.15L155.29 468.59L160.89 469.33L166.45 470.36L171.95 471.68L177.37 473.29L182.7 475.17L187.93 477.34L193.03 479.77L198 482.47L202.82 485.42L207.48 488.63L211.97 492.07L216.27 495.74L220.37 499.63L224.26 503.73L227.93 508.03L231.37 512.52L234.58 517.18L237.53 522L240.23 526.97L242.66 532.07L244.83 537.3L246.71 542.63L248.32 548.05L249.64 553.55L250.67 559.11L251.41 564.71L251.85 570.35L252 576L252 576L254.7 570.35L257.4 564.71L260.1 559.11L262.8 553.55L265.5 548.05L268.2 542.63L270.9 537.3L273.6 532.07L276.3 526.97L279 522L281.7 517.18L284.4 512.52L287.1 508.03L289.8 503.73L292.5 499.63L295.2 495.74L297.9 492.07L300.6 488.63L303.3 485.42L306 482.47L308.7 479.77L311.4 477.34L314.1 475.17L316.8 473.29L319.5 471.68L322.2 470.36L324.9 469.33L327.6 468.59L330.3 468.15L333 468L335.7 468.15L338.4 468.59L341.1 469.33L343.8 470.36L346.5 471.68L349.2 473.29L351.9 475.17L354.6 477.34L357.3 479.77L360 482.47L362.7 485.42L365.4 488.63L368.1 492.07L370.8 495.74L373.5 499.63L376.2 503.73L378.9 508.03L381.6 512.52L384.3 517.18L387 522L389.7 526.97L392.4 532.07L395.1 537.3L397.8 542.63L400.5 548.05L403.2 553.55L405.9 559.11L408.6 564.71L411.3 570.35L414 576L414 576" fill="none" stroke="#1B2A5A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path class="tz" pathLength="1" d="M-6 576L618 576" fill="none" stroke="#1B2A5A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="rl" cx="306" cy="482.47" r="5" fill="#fff" stroke="#1B2A5A" stroke-width="2.4"/><circle class="rl" cx="144" cy="576" r="5" fill="#fff" stroke="#1B2A5A" stroke-width="2.4"/><circle class="rl" cx="198" cy="482.47" r="13.1" fill="#fff"/><circle class="rl" cx="198" cy="482.47" r="9.5" fill="#F59E0B"/></svg></div>
+          <div class="tomo-txt">
+            <h3>Marco de calidad de las cápsulas</h3>
+            <p>Doce dimensiones, 72 criterios y ocho puertas para aprobar una cápsula, con las teorías que las sostienen.</p>
+            <p class="tomo-dato">Versión 1.1, enero de 2027. 65 páginas.</p>
+            <p class="tomo-ir"><a href="/fundamentacion/marco-calidad-capsulas.pdf" target="_blank" rel="noopener">Abrir el PDF<span class="sr-only"> de Marco de calidad de las cápsulas</span></a> <span>1,2 MB</span> <a href="#citePick" data-select-cite="marco-capsulas">Citar<span class="sr-only"> Marco de calidad de las cápsulas</span></a></p>
+          </div>
+        </article>
       </div>
 
       <div class="acad-grid">
         <div class="acad-copy">
-          <ul class="acad-list">
-            <li><a href="https://doi.org/10.5281/zenodo.24509601" target="_blank" rel="noopener">
-              Fundamentación teórica, didáctica y técnica (v. 1.2)
-              <span class="meta">Ver</span></a></li>
-            <li><a href="https://doi.org/10.5281/zenodo.24509193" target="_blank" rel="noopener">
-              Marco de calidad de los recursos (v. 2.1)
-              <span class="meta">Ver</span></a></li>
-            <li><a href="/fundamentacion/marco-calidad-capsulas.pdf" target="_blank" rel="noopener">
-              Marco de calidad de las cápsulas de aprendizaje (v. 1.0)
-              <span class="meta">PDF</span></a></li>
-            <li><a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">
-              Licencia Creative Commons Atribución 4.0
-              <span class="meta">CC BY 4.0</span></a></li>
-          </ul>
-          <p>Los recursos pueden usarse, adaptarse y redistribuirse en cualquier institución, incluso con
+          <p>Los recursos y los documentos se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Pueden usarse, adaptarse y redistribuirse en cualquier institución, incluso con
              fines comerciales, citando la fuente. Las adaptaciones a otros currículos hispanohablantes y
              la investigación empírica sobre su efecto —incluidos resultados desfavorables— son
              especialmente bienvenidas.</p>
@@ -2336,9 +2378,9 @@
           <select class="cite-pick" id="citePick">
             <optgroup label="Proyecto y documentos marco">
               <option value="proyecto">El proyecto Didaxis Lab</option>
-              <option value="fundamentacion">La fundamentación (v. 1.2 · DOI)</option>
-              <option value="marco">Marco de calidad de los recursos (v. 2.1 · DOI)</option>
-              <option value="marco-capsulas">Marco de calidad de las cápsulas (v. 1.0)</option>
+              <option value="fundamentacion">La fundamentación (v. 1.3 · DOI)</option>
+              <option value="marco">Marco de calidad de los recursos (v. 2.2 · DOI)</option>
+              <option value="marco-capsulas">Marco de calidad de las cápsulas (v. 1.1)</option>
             </optgroup>
             <optgroup label="Laboratorios con DOI (7)">
               <option value="lab-fracciones">Fracciones Vivas (v. 2.3)</option>
@@ -2371,19 +2413,19 @@
               <option value="jue-astral">Astral Math</option>
               <option value="jue-museo">Museo de Historia de las Matemáticas</option>
             </optgroup>
-            <optgroup label="Cápsulas de aprendizaje (12 · v. 1.1)">
-              <option value="cap-choco">4.º · ¿A quién le toca más chocolatina? (v. 1.1)</option>
-              <option value="cap-salto">4.º · ¿Quién saltó más lejos? (v. 1.1)</option>
-              <option value="cap-pico">4.º · ¿Dónde cae el pico? (v. 1.1)</option>
-              <option value="cap-cerca">5.º · ¿Con la misma cerca cabe el mismo huerto? (v. 1.1)</option>
-              <option value="cap-goles">5.º · ¿Metió 3 goles en cada partido? (v. 1.1)</option>
-              <option value="cap-sorteo">5.º · ¿Es justo el sorteo? (v. 1.1)</option>
-              <option value="cap-jugo">6.º · ¿Cuál jugo sabe más dulce? (v. 1.1)</option>
-              <option value="cap-precio">7.º · ¿Queda al mismo precio? (v. 1.1.1)</option>
-              <option value="cap-robot">8.º · ¿Quién deformó al robot? (v. 1.1)</option>
-              <option value="cap-hoja">9.º · ¿Con la misma hoja cabe lo mismo? (v. 1.1)</option>
-              <option value="cap-rueda">10.º · ¿Sube lo mismo en cada parada? (v. 1.1)</option>
-              <option value="cap-rapido">11.º · ¿Quién iba más rápido? (v. 1.1)</option>
+            <optgroup label="Cápsulas de aprendizaje (12 · v. 1.1.2)">
+              <option value="cap-choco">4.º · ¿A quién le toca más chocolatina? (v. 1.1.2)</option>
+              <option value="cap-salto">4.º · ¿Quién saltó más lejos? (v. 1.1.2)</option>
+              <option value="cap-pico">4.º · ¿Dónde cae el pico? (v. 1.1.2)</option>
+              <option value="cap-cerca">5.º · ¿Con la misma cerca cabe el mismo huerto? (v. 1.1.2)</option>
+              <option value="cap-goles">5.º · ¿Metió 3 goles en cada partido? (v. 1.1.2)</option>
+              <option value="cap-sorteo">5.º · ¿Es justo el sorteo? (v. 1.1.2)</option>
+              <option value="cap-jugo">6.º · ¿Cuál jugo sabe más dulce? (v. 1.1.2)</option>
+              <option value="cap-precio">7.º · ¿Queda al mismo precio? (v. 1.1.2)</option>
+              <option value="cap-robot">8.º · ¿Quién deformó al robot? (v. 1.1.2)</option>
+              <option value="cap-hoja">9.º · ¿Con la misma hoja cabe lo mismo? (v. 1.1.2)</option>
+              <option value="cap-rueda">10.º · ¿Sube lo mismo en cada parada? (v. 1.1.2)</option>
+              <option value="cap-rapido">11.º · ¿Quién iba más rápido? (v. 1.1.2)</option>
             </optgroup>
           </select>
           <blockquote id="citaApa"></blockquote>
@@ -2473,6 +2515,7 @@
           <a href="#fundamentacion">Fundamentación</a>
           <a href="#incrustar">Llévalo a tu plataforma</a>
           <a href="/informes/">Lector de informes</a>
+          <a href="/kit/">Kit sin conexión</a>
           <a href="https://orcid.org/0009-0007-6705-0407" target="_blank" rel="noopener">ORCID del autor</a>
           <a href="/autor/#escribir">Escribir al autor</a>
         </div>
@@ -3281,9 +3324,9 @@
 
   var CITAS = {
     proyecto: 'Banquez Buendía, H. E. (2026). <em>Didaxis Lab: laboratorios, juegos y cápsulas interactivas de matemáticas</em> [Recurso educativo abierto]. https://didaxislab.com',
-    fundamentacion: 'Banquez Buendía, H. E. (2026). <em>Didaxis Lab. Matemática que se manipula: fundamentación teórica, didáctica y técnica de un laboratorio abierto de matemáticas interactivas para el aula colombiana</em> (v. 1.2). Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24509601" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24509601</a>',
-    marco: 'Banquez Buendía, H. E. (2026). <em>Didaxis Lab. Marco de calidad de los recursos</em> (v. 2.1). Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24509193" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24509193</a>',
-    "marco-capsulas": 'Banquez Buendía, H. E. (2026). <em>Marco de calidad de las cápsulas de aprendizaje de Didaxis Lab</em> (Versión 1.0). Didaxis Lab.',
+    fundamentacion: 'Banquez Buendía, H. E. (2027). <em>Didaxis Lab. Matemática que se manipula: fundamentación teórica, didáctica y técnica de un laboratorio abierto de matemáticas interactivas para el aula colombiana</em> (v. 1.3). Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24509601" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24509601</a>',
+    marco: 'Banquez Buendía, H. E. (2027). <em>Didaxis Lab. Marco de calidad de los recursos</em> (v. 2.2). Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24509193" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24509193</a>',
+    "marco-capsulas": 'Banquez Buendía, H. E. (2027). <em>Didaxis Lab. Marco de calidad de las cápsulas de aprendizaje</em> (v. 1.1). Didaxis Lab. <a href="https://didaxislab.com/fundamentacion/marco-calidad-capsulas.pdf" target="_blank" rel="noopener">https://didaxislab.com/fundamentacion/marco-calidad-capsulas.pdf</a>',
     "lab-fracciones": 'Banquez Buendía, H. E. (2026). <em>Fracciones Vivas</em> (Versión 2.3) [Simulación interactiva]. Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24396942" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24396942</a>',
     "lab-area": 'Banquez Buendía, H. E. (2026). <em>Laboratorio Interactivo: Área vs Perímetro</em> (Versión 2.2) [Simulación interactiva]. Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24397692" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24397692</a>',
     "lab-pitagoras": 'Banquez Buendía, H. E. (2026). <em>Pitágoras Interactivo</em> (Versión 2.2) [Simulación interactiva]. Didaxis Lab; Zenodo. <a href="https://doi.org/10.5281/zenodo.24398113" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24398113</a>',
@@ -3307,19 +3350,35 @@
     "jue-vigia": 'Banquez Buendía, H. E. (2026). <em>Vigía</em> [Juego educativo abierto]. Didaxis Lab. <a href="https://didaxislab.com/juegos/vigia" target="_blank" rel="noopener">https://didaxislab.com/juegos/vigia</a>',
     "jue-astral": 'Banquez Buendía, H. E. (2026). <em>Astral Math</em> [Juego educativo abierto]. Didaxis Lab. <a href="https://didaxislab.com/juegos/astral-math" target="_blank" rel="noopener">https://didaxislab.com/juegos/astral-math</a>',
     "jue-museo": 'Banquez Buendía, H. E. (2026). <em>Museo de Historia de las Matemáticas</em> [Juego educativo abierto]. Didaxis Lab. <a href="https://didaxislab.com/juegos/museo-matematicas" target="_blank" rel="noopener">https://didaxislab.com/juegos/museo-matematicas</a>',
-    "cap-choco": 'Banquez Buendía, H. E. (2026). <em>¿A quién le toca más chocolatina?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/a-quien-le-toca-mas-chocolatina" target="_blank" rel="noopener">https://didaxislab.com/capsulas/a-quien-le-toca-mas-chocolatina</a>',
-    "cap-salto": 'Banquez Buendía, H. E. (2026). <em>¿Quién saltó más lejos?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/quien-salto-mas-lejos" target="_blank" rel="noopener">https://didaxislab.com/capsulas/quien-salto-mas-lejos</a>',
-    "cap-pico": 'Banquez Buendía, H. E. (2026). <em>¿Dónde cae el pico?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/donde-cae-el-pico" target="_blank" rel="noopener">https://didaxislab.com/capsulas/donde-cae-el-pico</a>',
-    "cap-cerca": 'Banquez Buendía, H. E. (2026). <em>¿Con la misma cerca cabe el mismo huerto?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/con-la-misma-cerca" target="_blank" rel="noopener">https://didaxislab.com/capsulas/con-la-misma-cerca</a>',
-    "cap-goles": 'Banquez Buendía, H. E. (2026). <em>¿Metió 3 goles en cada partido?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/metio-3-goles-en-cada-partido" target="_blank" rel="noopener">https://didaxislab.com/capsulas/metio-3-goles-en-cada-partido</a>',
-    "cap-sorteo": 'Banquez Buendía, H. E. (2026). <em>¿Es justo el sorteo?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/es-justo-el-sorteo" target="_blank" rel="noopener">https://didaxislab.com/capsulas/es-justo-el-sorteo</a>',
-    "cap-jugo": 'Banquez Buendía, H. E. (2026). <em>¿Cuál jugo sabe más dulce?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/cual-jugo-sabe-mas-dulce" target="_blank" rel="noopener">https://didaxislab.com/capsulas/cual-jugo-sabe-mas-dulce</a>',
-    "cap-precio": 'Banquez Buendía, H. E. (2026). <em>¿Queda al mismo precio?</em> (Versión 1.1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/queda-al-mismo-precio" target="_blank" rel="noopener">https://didaxislab.com/capsulas/queda-al-mismo-precio</a>',
-    "cap-robot": 'Banquez Buendía, H. E. (2026). <em>¿Quién deformó al robot?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/quien-deformo-al-robot" target="_blank" rel="noopener">https://didaxislab.com/capsulas/quien-deformo-al-robot</a>',
-    "cap-hoja": 'Banquez Buendía, H. E. (2026). <em>¿Con la misma hoja cabe lo mismo?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/con-la-misma-hoja" target="_blank" rel="noopener">https://didaxislab.com/capsulas/con-la-misma-hoja</a>',
-    "cap-rueda": 'Banquez Buendía, H. E. (2026). <em>¿Sube lo mismo en cada parada?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/sube-lo-mismo-en-cada-parada" target="_blank" rel="noopener">https://didaxislab.com/capsulas/sube-lo-mismo-en-cada-parada</a>',
-    "cap-rapido": 'Banquez Buendía, H. E. (2026). <em>¿Quién iba más rápido?</em> (Versión 1.1) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/quien-iba-mas-rapido" target="_blank" rel="noopener">https://didaxislab.com/capsulas/quien-iba-mas-rapido</a>'
+    "cap-choco": 'Banquez Buendía, H. E. (2026). <em>¿A quién le toca más chocolatina?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/a-quien-le-toca-mas-chocolatina" target="_blank" rel="noopener">https://didaxislab.com/capsulas/a-quien-le-toca-mas-chocolatina</a>',
+    "cap-salto": 'Banquez Buendía, H. E. (2026). <em>¿Quién saltó más lejos?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/quien-salto-mas-lejos" target="_blank" rel="noopener">https://didaxislab.com/capsulas/quien-salto-mas-lejos</a>',
+    "cap-pico": 'Banquez Buendía, H. E. (2026). <em>¿Dónde cae el pico?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/donde-cae-el-pico" target="_blank" rel="noopener">https://didaxislab.com/capsulas/donde-cae-el-pico</a>',
+    "cap-cerca": 'Banquez Buendía, H. E. (2026). <em>¿Con la misma cerca cabe el mismo huerto?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/con-la-misma-cerca" target="_blank" rel="noopener">https://didaxislab.com/capsulas/con-la-misma-cerca</a>',
+    "cap-goles": 'Banquez Buendía, H. E. (2026). <em>¿Metió 3 goles en cada partido?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/metio-3-goles-en-cada-partido" target="_blank" rel="noopener">https://didaxislab.com/capsulas/metio-3-goles-en-cada-partido</a>',
+    "cap-sorteo": 'Banquez Buendía, H. E. (2026). <em>¿Es justo el sorteo?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/es-justo-el-sorteo" target="_blank" rel="noopener">https://didaxislab.com/capsulas/es-justo-el-sorteo</a>',
+    "cap-jugo": 'Banquez Buendía, H. E. (2026). <em>¿Cuál jugo sabe más dulce?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/cual-jugo-sabe-mas-dulce" target="_blank" rel="noopener">https://didaxislab.com/capsulas/cual-jugo-sabe-mas-dulce</a>',
+    "cap-precio": 'Banquez Buendía, H. E. (2026). <em>¿Queda al mismo precio?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/queda-al-mismo-precio" target="_blank" rel="noopener">https://didaxislab.com/capsulas/queda-al-mismo-precio</a>',
+    "cap-robot": 'Banquez Buendía, H. E. (2026). <em>¿Quién deformó al robot?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/quien-deformo-al-robot" target="_blank" rel="noopener">https://didaxislab.com/capsulas/quien-deformo-al-robot</a>',
+    "cap-hoja": 'Banquez Buendía, H. E. (2026). <em>¿Con la misma hoja cabe lo mismo?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/con-la-misma-hoja" target="_blank" rel="noopener">https://didaxislab.com/capsulas/con-la-misma-hoja</a>',
+    "cap-rueda": 'Banquez Buendía, H. E. (2026). <em>¿Sube lo mismo en cada parada?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/sube-lo-mismo-en-cada-parada" target="_blank" rel="noopener">https://didaxislab.com/capsulas/sube-lo-mismo-en-cada-parada</a>',
+    "cap-rapido": 'Banquez Buendía, H. E. (2026). <em>¿Quién iba más rápido?</em> (Versión 1.1.2) [Cápsula interactiva de matemáticas]. Didaxis Lab. <a href="https://didaxislab.com/capsulas/quien-iba-mas-rapido" target="_blank" rel="noopener">https://didaxislab.com/capsulas/quien-iba-mas-rapido</a>'
   };
+  /* Cada portada se dibuja una vez, cuando se ve. Sin movimiento o sin JavaScript ya están dibujadas. */
+  var tomos = Array.prototype.slice.call(document.querySelectorAll("#tomos .tomo"));
+  if (tomos.length && !reduce && "IntersectionObserver" in window) {
+    var miraTomos = new IntersectionObserver(function (e) {
+      e.forEach(function (x) {
+        var t = x.target.parentNode;
+        if (!x.isIntersecting) { return; }
+        miraTomos.unobserve(x.target); t.classList.add("ya");
+        setTimeout(function () { t.classList.remove("pre", "ya"); }, 3600);
+      });
+    }, { threshold: 0.35 });
+    tomos.forEach(function (t) {
+      if (t.getBoundingClientRect().top > window.innerHeight) { t.classList.add("pre"); miraTomos.observe(t.querySelector(".tomo-dib")); }
+    });
+  }
+
   var citePick = document.getElementById("citePick");
   var citaApa = document.getElementById("citaApa");
   function updateCita() {
@@ -3333,7 +3392,8 @@
       if (citePick && CITAS[key]) {
         citePick.value = key;
         updateCita();
-        citePick.focus();
+        citePick.focus({ preventScroll: true });
+        citePick.closest(".citebox").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
       }
     });
   });

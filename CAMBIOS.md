@@ -14,8 +14,34 @@
 - **Una línea viva subraya el título** y sigue hasta formar la figura de cada grado, que se puede arrastrar. Recorre los nueve grados una vez y se detiene. También se puede pausar. Reemplaza la parábola.
 - La sección de rutas enlaza el mapa de los 35 recursos.
 
+### Documentos
+
+- **Los tres documentos del proyecto tienen el mismo diseño y están al día:** Fundamentación 1.3, Marco de calidad de los recursos 2.2 y Marco de calidad de las cápsulas 1.1. Están en `/fundamentacion/`. La portada los presenta con una sola línea que recorre las tres portadas, y se abren con índice, marcadores y texto que leen los lectores de pantalla.
+- La Fundamentación describe los 35 recursos. Suma seis laboratorios, cuatro juegos, un capítulo sobre las cápsulas, el kit y el lector de informes.
+- El marco de los recursos registra la medición de los trece laboratorios y los diez juegos, y actualiza los pendientes. Su lista pasa de 50 a 51 casillas: el identificador del código no se puede repetir.
+- El marco de las cápsulas añade la primera medición de las doce y corrige una figura. No cambia ningún criterio.
+- `/fundamentacion/didaxis-lab-fundamentacion.pdf` vuelve a abrir el PDF. Antes llevaba a Zenodo.
+- La página del autor dice que cada laboratorio se revisa con el marco y que el marco registra lo que le falta. Antes decía que ninguno salía con una casilla sin marcar, y hoy varios tienen pendientes.
+
+### Kit sin conexión
+
+- **Ya está a la vista:** en la portada, debajo de «Llévalo a tu plataforma», en el directorio de laboratorios y en todos los pies de página. También sale en los buscadores.
+- **Edición de prueba 0.9.2.** Lleva las cápsulas 1.1.2, los cuatro juegos con su autor y los tres documentos. Sigue siendo de prueba: falta verla en celulares y en salas de informática reales.
+
+### Cápsulas 1.1.2
+
+- **Todos los botones miden 44 píxeles o más**, también en el celular. Los del encabezado medían 39. En una fila angosta ya no se parten en dos.
+- **¿Queda al mismo precio?** corrige dos descripciones para lectores de pantalla.
+- El avance guardado se conserva.
+- El directorio dice en qué estado están: versión 1.1.2, pendiente de pilotaje.
+
+### Juegos
+
+- **Aetheria, Astral Math, Museo de Historia de las Matemáticas y Vigía** dicen dentro del juego quién los hizo y con qué licencia.
+
 ### Catálogo
 
+- Las fichas de Fracciones Vivas, ¿Vale el paso? y Un instante de velocidad anunciaban una tipografía incorporada que el laboratorio no trae. Ya no.
 - La página de error dice trece simuladores. Decía doce.
 
 ## 31 de diciembre de 2026

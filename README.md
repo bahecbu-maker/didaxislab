@@ -19,7 +19,8 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 | `recursos/` | Directorio y una carpeta por laboratorio: `index.html` es la ficha, `simulador.html` el laboratorio y `guia-docente.pdf` la guía |
 | `juegos/` | Directorio y un archivo por juego. En `mini/` están las vistas previas del directorio |
 | `capsulas/` | Directorio, un archivo por cápsula y su imagen para compartir (`-og.png`) |
-| `fundamentacion/` | Marco de calidad de las cápsulas |
+| `fundamentacion/` | Los tres documentos del proyecto en PDF: la Fundamentación, el marco de los recursos y el de las cápsulas. Conservan siempre el mismo nombre |
+| `kit/` | Página del kit sin conexión y sus dos descargas, en `archivos/` |
 | `trazo/` | «De un solo trazo»: la historia animada de la línea, su video y el mapa de los 35 recursos |
 | `informes/` | Lector de informes: junta los archivos que descargan los estudiantes de una clase |
 | `aulas/` | Página para docentes que prueban un recurso, con sus documentos en `archivos/`. No está enlazada ni sale en los buscadores |
@@ -31,12 +32,16 @@ Cloudflare Pages publica esta carpeta tal como está. No hay que instalar ni com
 ## Antes de publicar un cambio
 
 1. **Edita esta copia.** No guardes la página desde el navegador para editarla: Cloudflare le agrega su contador al servirla, y ese código se queda en el archivo.
-2. **Cambia la versión en todas partes el mismo día.** El número va en el simulador (etiquetas `citation_`, pie de página y archivos que descarga), la ficha, la guía docente, la portada, el directorio y Zenodo.
+2. **Cambia la versión en todas partes el mismo día.** El número va en el simulador (etiquetas `citation_`, pie de página y archivos que descarga), la ficha, la guía docente, la portada, el directorio y Zenodo. El kit lleva una copia de cada recurso: hasta que se rehaga, sigue con la versión anterior.
 3. **Actualiza la huella de seguridad si tocaste un programa.** Las doce cápsulas, las páginas `trazo/`, `informes/` y `aulas/`, y los simuladores de Un instante de velocidad, ¿Vale el paso? y Función Racional solo ejecutan los programas cuya huella `sha256-` está en la línea `Content-Security-Policy`. Si cambias una letra del programa y no la huella, la página abre sin funcionar. Chrome escribe la huella nueva en la consola (F12): cópiala en esa línea.
 4. **Revisa la imagen para compartir.** Mide 1200 × 630 píxeles y su nombre está en la etiqueta `og:image`.
 5. **Anota la página y la fecha en `sitemap.xml`.** Los simuladores no van ahí, porque su dirección oficial es la ficha.
 6. **Cuida lo que guarda el navegador.** El avance de cada cápsula queda en una clave como `didaxis.capsulas.carrera.1.1`. El directorio de cápsulas la lee para mostrar por dónde va el estudiante. Si la cambias en una cápsula, cámbiala también en `capsulas/index.html`.
 7. **Escribe el cambio en `CAMBIOS.md`.**
+
+## Los tres documentos
+
+La sección «Fundamentación» de `index.html` muestra las tres portadas como un solo dibujo. Cuando cambie un documento, reemplaza el PDF con el mismo nombre y actualiza en `index.html` la versión, las páginas, el peso y la cita, que está en la lista `CITAS`. Después deposítalo en Zenodo como versión nueva.
 
 ## La línea viva
 
